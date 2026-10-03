@@ -1,41 +1,16 @@
-const KEY_TO_DIRECTION = {
-  ArrowUp: [0, -1],
-  KeyW: [0, -1],
-  ArrowDown: [0, 1],
-  KeyS: [0, 1],
-  ArrowLeft: [-1, 0],
-  KeyA: [-1, 0],
-  ArrowRight: [1, 0],
-  KeyD: [1, 0],
+const DIRECTIONS = {
+  ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
+  ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
 };
-
-export function bindMovement(onMove) {
-  let locked = false;
-
-  window.addEventListener("keydown", async (event) => {
-    const direction = KEY_TO_DIRECTION[event.code];
-    if (!direction || locked) {
-      return;
-    }
-
+export function bindKeys({ onMove, onCultivate, onInteract, onBreakthrough, onPause }) {
+  const actions = { KeyC: onCultivate, KeyE: onInteract, KeyB: onBreakthrough, KeyP: onPause };
+  window.addEventListener("keydown", (event) => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+    const direction = DIRECTIONS[event.code];
+    const action = actions[event.code];
+    if (!direction && !action) return;
     event.preventDefault();
-    locked = true;
-    try {
-      await onMove(direction[0], direction[1]);
-    } finally {
-      window.setTimeout(() => {
-        locked = false;
-      }, 90);
-    }
-  });
-}
-
-export function bindActionKeys({ onCultivate }) {
-  window.addEventListener("keydown", async (event) => {
-    if (event.code !== "KeyC") {
-      return;
-    }
-    event.preventDefault();
-    await onCultivate();
+    if (direction) onMove(...direction); else action();
   });
 }

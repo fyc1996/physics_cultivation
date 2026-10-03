@@ -1,0 +1,7 @@
+{
+  "root_weights": {"root_poor": 35, "root_mixed": 45, "root_single": 19, "root_heavenly": 1},
+  "elements": {"metal": "金", "wood": "木", "water": "水", "fire": "火", "earth": "土"},
+  "techniques": {"basic_breathing": {"name": "入门吐纳法"}},
+  "intro_technique_id": "basic_breathing",
+  "first_target_realm_id": "qi_1"
+}

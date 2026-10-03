@@ -1,43 +1,30 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dao of AI - 无名山谷</title>
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <main class="game-shell">
-      <section class="game-panel">
-        <canvas id="gameCanvas" width="800" height="544" aria-label="游戏地图"></canvas>
-      </section>
-      <aside class="side-panel">
-        <div class="panel-section">
-          <h1>无名山谷</h1>
-          <p id="timeLabel">加载中</p>
-        </div>
-        <div class="panel-section">
-          <h2>角色</h2>
-          <dl id="playerStats"></dl>
-        </div>
-        <div class="panel-section">
-          <h2>修炼</h2>
-          <div class="progress-shell">
-            <div id="cultivationBar" class="progress-bar"></div>
-          </div>
-          <p id="cultivationText" class="muted">尚未吐纳</p>
-          <button id="cultivateButton" type="button">吐纳 / C</button>
-        </div>
-        <div class="panel-section">
-          <h2>附近修士</h2>
-          <ul id="npcList"></ul>
-        </div>
-        <div class="panel-section log-section">
-          <h2>日志</h2>
-          <ol id="logList"></ol>
-        </div>
-      </aside>
-    </main>
-    <script type="module" src="/src/game.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>物理修仙 · 无名山谷</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="page-header"><div><p class="eyebrow">物理修仙 · 初入仙途</p><h1>无名山谷</h1></div><p id="connectionLabel" role="status">连接山谷中…</p></header>
+  <main class="game-shell">
+    <section class="map-column" aria-label="探索与操作">
+      <div class="objective panel-section"><h2>当前目标</h2><p id="objectiveText">在山谷中醒来，寻找修仙机缘。</p><p id="stoneHint" class="muted">正在寻找测灵石…</p></div>
+      <div class="game-panel"><canvas id="gameCanvas" width="800" height="544" aria-label="游戏地图：金色为玩家，青色晶石为测灵石，橙色为附近修士"></canvas><span id="pauseBadge" hidden>世界已暂停</span></div>
+      <div class="map-footer"><p>方向键 / WASD 移动 · E 测灵 · C 吐纳 · B 突破 · P 暂停</p><p class="muted">金色：你 · 青色：测灵石 · 橙色：修士 · 石地与水面无法通行</p></div>
+      <div class="direction-pad" aria-label="点击移动"><button data-move="0,-1" aria-label="向上移动">↑</button><button data-move="-1,0" aria-label="向左移动">←</button><button data-move="0,1" aria-label="向下移动">↓</button><button data-move="1,0" aria-label="向右移动">→</button></div>
+      <p id="feedback" role="status" aria-live="polite">资质影响初期效率，所有本版资质均可突破。</p>
+    </section>
+    <aside class="side-panel" aria-label="修仙状态">
+      <section class="panel-section"><div class="section-heading"><h2>角色</h2><p id="timeLabel" class="muted">加载中</p></div><dl id="playerStats"></dl></section>
+      <section class="panel-section"><h2>入门与修炼</h2><button id="interactButton" type="button" disabled>检测灵根 · E</button><p class="muted tiny">免费检测并学习入门吐纳法。资质在出生时确定。</p><div class="progress-shell"><div id="cultivationBar" class="progress-bar"></div></div><p id="cultivationText">尚未吐纳</p><p id="densityText" class="muted"></p><button id="cultivateButton" type="button" disabled>开始吐纳 · C</button><p id="cultivationHint" class="muted tiny"></p><button id="breakthroughButton" type="button" disabled>突破炼气一层 · B</button><p id="breakthroughHint" class="muted tiny"></p></section>
+      <section class="panel-section"><h2>世界与存档</h2><button id="pauseButton" type="button" disabled>暂停世界 · P</button><div class="button-row"><button id="saveButton" type="button" disabled>保存进度</button><button id="loadButton" type="button" disabled>加载进度</button></div><p id="saveHint" class="muted tiny">正在检查本地存档…</p><p class="muted tiny">单个本地槽位；关闭页面不会自动保存。暂停时仍可保存与加载。</p></section>
+      <section class="panel-section"><h2>附近修士</h2><ul id="npcList"></ul></section>
+      <section class="panel-section log-section"><h2>山谷见闻</h2><ol id="logList"></ol></section>
+    </aside>
+  </main>
+  <script type="module" src="/src/game.js"></script>
+</body>
 </html>

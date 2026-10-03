@@ -14,7 +14,7 @@
 
 ## 检查与环境
 
-当前本地验证环境为 Windows / Python 3.12.4；程序与检查仅使用 Python 标准库。首次 GitHub CI 已通过 Windows/Ubuntu × Python 3.11/3.12 四个组合；这是后端和工程检查的范围，画面与操作仍需浏览器试玩。
+当前本地验证环境为 Windows / Python 3.12.4；程序与检查仅使用 Python 标准库。首次 GitHub CI 已通过 Windows/Ubuntu × Python 3.11/3.12 四个组合；这是后端和工程检查的范围，当前成长流程另经Edge浏览器验收，证据见发布说明。
 
 ```powershell
 python scripts/check.py
@@ -24,19 +24,9 @@ python scripts/check.py
 
 推送后可在已完成 GitHub 登录的 Windows 环境查看当前提交的 CI：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/github_ci_status.ps1`。成功退出 0，失败退出 1，尚未创建或完成退出 2；凭据只在内存中使用，不输出或存入项目。该查询脚本固定用于本仓库，不是测试运行所必需的依赖。
 
-这是《Dao of AI》的第一版本地单机 MVP。当前实现目标很窄：
+这是《Dao of AI》的0.2本地成长原型：48×48像素山谷、6个规则NPC、随机隐藏灵根、测灵石与入门功法、首次突破、实时推进/暂停、单槽保存加载。只开放炼气一层。无云端模型或第三方Python包。
 
-- 像素风 Canvas 地图
-- 角色居中视角
-- 无名山谷小区域
-- 凡人玩家开局
-- NPC 实时游荡
-- 世界时间实时推进
-- 玩家可原地吐纳并积累修为
-- 不依赖云端模型
-- 不依赖第三方 Python 包
-
-## 运行
+## 运行与试玩
 
 在项目根目录执行：
 
@@ -44,26 +34,26 @@ python scripts/check.py
 python -m backend.main
 ```
 
-然后打开：
+打开 http://127.0.0.1:8765 。向右走一步接近测灵石，检测获得入门吐纳法，开始吐纳，修为达到100后手动突破。
 
-```text
-http://127.0.0.1:8765
+- `WASD`/方向键或界面方向按钮移动，成功移动停止吐纳。
+- `E`检测，`C`吐纳，`B`突破，`P`暂停/继续；也可点击对应按钮。
+- 暂停停止整个世界，保存/加载仍可用。
+- 保存到`saves/slot01.json`，上一个合法主档保留为`.bak`。加载需要确认，替换当前世界。
+- 启动生成新世界；已有存档需要手动加载。没有自动保存，关闭前请保存。
+
+[0.2试玩说明与验证边界](docs/releases/0.2.md)。运行存档不纳入Git及源码备份，请自行保留需要的存档文件。
+
+## 浏览器验收
+
+Python回归检查跨平台运行。可选真实页面检查使用已安装的Node24与Edge：
+
+```powershell
+node scripts/browser_smoke.mjs
 ```
 
-## 操作
-
-- `WASD` 或方向键移动。
-- `C` 或右侧按钮开始/停止吐纳。
-- 玩家处于画面中心。
-- 右侧面板显示时间、玩家信息、附近 NPC 和日志。
+默认Edge路径适用于Windows，可用`BROWSER_PATH`指定浏览器。测试使用独立临时世界、存档和浏览器配置，产物留在忽略的`.backups/browser-qa-*`；普通服务不开放手动tick，测试专用服务显式开启以快速验证突破。
 
 ## 当前架构
 
-当前版本使用 Python 标准库实现本地 HTTP 服务。规划中的 FastAPI 仍然适合后续阶段，但 MVP 先避免安装依赖，保证项目在本机直接可运行。
-
-后续迁移 FastAPI 时，保留现有 API 路径即可：
-
-- `GET /api/world`
-- `POST /api/player/move`
-- `POST /api/player/cultivate`
-- `POST /api/world/tick`
+Python标准库HTTP服务 + HTML/CSS/JavaScript Canvas，接口见[API契约](docs/contracts/API.md)。当前规则和状态集中于game_state，存储模块独立编码与校验。功能扩大时按任务规格评估拆分。

@@ -33,7 +33,48 @@ export function renderWorld(canvas, world) {
   for (const npc of world.npcs) {
     drawCharacter(ctx, npc, startX, startY, viewportWidth, viewportHeight, COLORS.npc);
   }
+  for (const item of world.interactions || []) {
+    drawInteraction(ctx, item, startX, startY, viewportWidth, viewportHeight);
+  }
   drawCharacter(ctx, player, startX, startY, viewportWidth, viewportHeight, COLORS.player);
+}
+
+function drawInteraction(ctx, item, startX, startY, width, height) {
+  const viewX = item.x - startX;
+  const viewY = item.y - startY;
+  if (viewX < 0 || viewY < 0 || viewX >= width || viewY >= height) {
+    // Point toward the stone when it is outside the player's viewport.
+    const cx = width * TILE_SIZE / 2;
+    const cy = height * TILE_SIZE / 2;
+    const dx = (viewX + 0.5) * TILE_SIZE - cx;
+    const dy = (viewY + 0.5) * TILE_SIZE - cy;
+    const factor = Math.min((cx - 28) / Math.max(1, Math.abs(dx)), (cy - 28) / Math.max(1, Math.abs(dy)));
+    ctx.save();
+    ctx.translate(cx + dx * factor, cy + dy * factor);
+    ctx.rotate(Math.atan2(dy, dx));
+    ctx.fillStyle = "#96ece5";
+    ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-7, -7); ctx.lineTo(-7, 7); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    return;
+  }
+  const x = viewX * TILE_SIZE;
+  const y = viewY * TILE_SIZE;
+  ctx.fillStyle = "#294a49";
+  ctx.fillRect(x + 4, y + 22, 24, 6);
+  ctx.fillStyle = "#80d5d2";
+  ctx.fillRect(x + 10, y + 9, 12, 15);
+  ctx.fillRect(x + 13, y + 5, 6, 4);
+  ctx.fillStyle = "#c8fff1";
+  ctx.fillRect(x + 12, y + 10, 3, 10);
+  ctx.fillStyle = "#96ece5";
+  ctx.beginPath(); ctx.moveTo(x + 16, y + 2); ctx.lineTo(x + 11, y - 4); ctx.lineTo(x + 21, y - 4); ctx.closePath(); ctx.fill();
+  ctx.font = "12px Microsoft YaHei, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#15221f";
+  ctx.fillRect(x - 12, y - 25, 56, 16);
+  ctx.fillStyle = "#c8fff1";
+  ctx.fillText("测灵石", x + 16, y - 13);
+  ctx.textAlign = "start";
 }
 
 function drawTile(ctx, world, mapX, mapY, viewX, viewY) {

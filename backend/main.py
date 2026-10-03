@@ -12,9 +12,11 @@ from urllib.parse import unquote
 from backend.data_loader import DataValidationError
 
 try:
-    from backend.game_state import TICK_SECONDS, game_state
+    from backend.game_state import GameState, GameRuleError, TICK_SECONDS, game_state
 except DataValidationError as exc:
     raise SystemExit(f"Cannot start game: {exc}") from exc
+
+from backend.save_manager import SaveError, SaveManager
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -31,17 +33,33 @@ class InvalidRequest(ValueError):
 
 
 class GameRequestHandler(BaseHTTPRequestHandler):
-    server_version = "DaoOfAI/0.1"
+    server_version = "DaoOfAI/0.2"
+
+    @property
+    def game(self) -> GameState:
+        return getattr(self.server, "game_state", game_state)
+
+    @property
+    def saves(self) -> SaveManager:
+        return self.server.save_manager
 
     def do_GET(self) -> None:
         if self.path == "/api/world":
-            self._send_json(game_state.snapshot())
+            self._send_json(self.game.snapshot())
+            return
+        if self.path == "/api/save/status":
+            self._send_json(self.saves.status())
             return
 
         self._serve_static_file()
 
     def do_POST(self) -> None:
-        routes = {"/api/player/move", "/api/player/cultivate", "/api/world/tick"}
+        routes = {
+            "/api/player/move", "/api/player/cultivate", "/api/player/interact",
+            "/api/player/breakthrough", "/api/world/pause", "/api/save", "/api/load",
+        }
+        if getattr(self.server, "enable_debug_tick", False):
+            routes.add("/api/world/tick")
         if self.path not in routes:
             self._send_json({"error": "Not found", "code": "not_found"}, status=HTTPStatus.NOT_FOUND)
             return
@@ -56,22 +74,47 @@ class GameRequestHandler(BaseHTTPRequestHandler):
                     raise InvalidRequest("dx and dy must be integers between -1 and 1.")
                 if dx and dy:
                     raise InvalidRequest("Diagonal movement is not supported.")
-                world = game_state.move_player(dx, dy)
+                world = self.game.move_player(dx, dy)
             elif self.path == "/api/player/cultivate":
-                if payload:
-                    raise InvalidRequest("Cultivation does not accept request fields.")
-                world = game_state.toggle_player_cultivation()
+                active = self._field(payload, "active", bool)
+                world = self.game.set_cultivation(active)
+            elif self.path == "/api/player/interact":
+                target_id = self._field(payload, "target_id", str)
+                world = self.game.interact(target_id)
+            elif self.path == "/api/player/breakthrough":
+                target_id = self._field(payload, "target_realm_id", str)
+                world = self.game.breakthrough(target_id)
+            elif self.path == "/api/world/pause":
+                paused = self._field(payload, "paused", bool)
+                world = self.game.set_paused(paused)
+            elif self.path == "/api/save":
+                slot_id = self._field(payload, "slot_id", str)
+                world = self.saves.save(slot_id)
+            elif self.path == "/api/load":
+                slot_id = self._field(payload, "slot_id", str)
+                world = self.saves.load(slot_id)
             else:
                 if payload:
                     raise InvalidRequest("Tick does not accept request fields.")
-                game_state.tick()
-                world = game_state.snapshot()
+                self.game.tick()
+                world = self.game.snapshot()
         except InvalidRequest as exc:
             self.close_connection = True
             code = "request_too_large" if exc.status == HTTPStatus.REQUEST_ENTITY_TOO_LARGE else "invalid_request"
             self._send_json({"error": str(exc), "code": code}, status=exc.status)
             return
+        except (GameRuleError, SaveError) as exc:
+            self._send_json({"error": str(exc), "code": exc.code}, status=exc.status)
+            return
         self._send_json(world)
+
+    @staticmethod
+    def _field(payload: dict[str, Any], field: str, value_type: type) -> Any:
+        if set(payload) != {field} or type(payload[field]) is not value_type:
+            raise InvalidRequest(f"Request requires exactly {field} as {value_type.__name__}.")
+        if value_type is str and not payload[field]:
+            raise InvalidRequest(f"{field} cannot be empty.")
+        return payload[field]
 
     def log_message(self, format: str, *args: Any) -> None:
         return
@@ -116,12 +159,21 @@ class GameRequestHandler(BaseHTTPRequestHandler):
             return {}
         raw_body = self.rfile.read(content_length)
         try:
-            payload = json.loads(raw_body.decode("utf-8"))
+            payload = json.loads(raw_body.decode("utf-8"), object_pairs_hook=self._unique_keys)
         except (json.JSONDecodeError, UnicodeDecodeError) as exc:
             raise InvalidRequest("Request body must be valid UTF-8 JSON.") from exc
         if not isinstance(payload, dict):
             raise InvalidRequest("Request JSON must be an object.")
         return payload
+
+    @staticmethod
+    def _unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise InvalidRequest("Request JSON contains duplicate fields.")
+            result[key] = value
+        return result
 
     def _send_json(self, payload: dict[str, Any], status: HTTPStatus = HTTPStatus.OK) -> None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -132,17 +184,27 @@ class GameRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-def run_tick_loop(stop_event: threading.Event) -> None:
+def create_server(game: GameState | None = None, *, save_dir: Path | None = None,
+                  port: int = PORT, debug_tick: bool = False) -> ThreadingHTTPServer:
+    httpd = ThreadingHTTPServer((HOST, port), GameRequestHandler)
+    httpd.game_state = game if game is not None else game_state
+    httpd.save_manager = SaveManager(httpd.game_state, save_dir=save_dir)
+    httpd.enable_debug_tick = debug_tick
+    return httpd
+
+
+def run_tick_loop(stop_event: threading.Event, game: GameState | None = None) -> None:
+    game = game if game is not None else game_state
     while not stop_event.wait(TICK_SECONDS):
-        game_state.tick()
+        game.tick()
 
 
 def main() -> None:
+    httpd = create_server()
     stop_event = threading.Event()
-    tick_thread = threading.Thread(target=run_tick_loop, args=(stop_event,), daemon=True)
+    tick_thread = threading.Thread(target=run_tick_loop, args=(stop_event, httpd.game_state), daemon=True)
     tick_thread.start()
 
-    httpd = ThreadingHTTPServer((HOST, PORT), GameRequestHandler)
     print(f"Dao of AI local server running at http://{HOST}:{PORT}")
     print("Press Ctrl+C to stop.")
     try:
@@ -151,6 +213,7 @@ def main() -> None:
         pass
     finally:
         stop_event.set()
+        tick_thread.join(timeout=2)
         httpd.server_close()
 
 

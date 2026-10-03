@@ -7,11 +7,18 @@ class GameStateTests(unittest.TestCase):
     def setUp(self):
         self.game = GameState(seed=12345)
 
+    def unlock_cultivation(self, game):
+        game.move_player(1, 0)
+        game.interact("root_stone_001")
+        game.move_player(-1, 0)
+
     def test_seed_reproduces_world_and_simulation(self):
         other = GameState(seed=12345)
         self.assertEqual(self.game.snapshot(), other.snapshot())
-        self.game.toggle_player_cultivation()
-        other.toggle_player_cultivation()
+        self.unlock_cultivation(self.game)
+        self.unlock_cultivation(other)
+        self.game.set_cultivation(True)
+        other.set_cultivation(True)
         for _ in range(30):
             self.game.tick()
             other.tick()
@@ -50,7 +57,8 @@ class GameStateTests(unittest.TestCase):
         self.assertEqual((result["player"]["x"], result["player"]["y"]), (24, 24))
 
     def test_successful_movement_stops_cultivation(self):
-        self.game.toggle_player_cultivation()
+        self.unlock_cultivation(self.game)
+        self.game.set_cultivation(True)
         result = self.game.move_player(1, 0)
         self.assertEqual(result["player"]["x"], 25)
         self.assertEqual(result["player"]["action_state"], "探索")
@@ -61,10 +69,11 @@ class GameStateTests(unittest.TestCase):
         for _ in range(20):
             self.game.tick()
         self.assertEqual(self.game.snapshot()["player"]["cultivation"], 0)
-        self.game.toggle_player_cultivation()
+        self.unlock_cultivation(self.game)
+        self.game.set_cultivation(True)
         self.game.tick()
         self.assertGreater(self.game.snapshot()["player"]["cultivation"], 0)
-        self.game.toggle_player_cultivation()
+        self.game.set_cultivation(False)
         before = self.game.snapshot()["player"]["cultivation"]
         self.game.tick()
         self.assertEqual(self.game.snapshot()["player"]["cultivation"], before)
@@ -72,9 +81,10 @@ class GameStateTests(unittest.TestCase):
     def test_spirit_density_changes_actual_tick_gain(self):
         low, high = GameState(seed=12345), GameState(seed=12345)
         for game, density in ((low, 1.0), (high, 2.0)):
+            self.unlock_cultivation(game)
             player = game._world.player
             game._world.tiles[player.y][player.x].spirit_density = density
-            game.toggle_player_cultivation()
+            game.set_cultivation(True)
             game.tick()
         self.assertAlmostEqual(high.snapshot()["player"]["cultivation"],
                                low.snapshot()["player"]["cultivation"] * 2, delta=0.01)
@@ -85,6 +95,9 @@ class GameStateTests(unittest.TestCase):
         modified = self.game.snapshot()
         modified["player"]["x"] = -999
         modified["npcs"][0]["hp"] = -999
+        modified["npcs"][0]["root_elements"].append("fake")
+        modified["npcs"][0]["techniques"].append("fake")
+        modified["interactions"][0]["x"] = -999
         modified["map"]["tiles"][24][24]["blocked"] = True
         modified["log"].append("external mutation")
         modified["progression"]["required"] = -1
