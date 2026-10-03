@@ -7,6 +7,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $projectRoot
 $githubHeaders = @{}
 $githubCredential = @{}
+$ciExitCode = 0
 try {
     if (-not $Commit) {
         $Commit = git rev-parse HEAD
@@ -31,18 +32,19 @@ try {
     $projectRuns = @($runResponse.workflow_runs | Where-Object { $_.path -eq '.github/workflows/checks.yml' })
     if ($projectRuns.Count -eq 0) {
         Write-Output 'No Project checks run found for this commit yet.'
-        exit 2
+        $ciExitCode = 2
+    } else {
+        $latestRun = $projectRuns | Sort-Object id -Descending | Select-Object -First 1
+        $latestRun | Select-Object id, head_sha, status, conclusion, html_url | Format-List
+        $jobResponse = Invoke-RestMethod -Uri ($latestRun.jobs_url + '?per_page=100') -Headers $githubHeaders
+        $jobResponse.jobs | Select-Object name, status, conclusion | Format-Table -AutoSize
+        if ($latestRun.status -ne 'completed') { $ciExitCode = 2 }
+        elseif ($latestRun.conclusion -ne 'success') { $ciExitCode = 1 }
     }
-    $latestRun = $projectRuns | Sort-Object id -Descending | Select-Object -First 1
-    $latestRun | Select-Object id, head_sha, status, conclusion, html_url | Format-List
-    $jobResponse = Invoke-RestMethod -Uri ($latestRun.jobs_url + '?per_page=100') -Headers $githubHeaders
-    $jobResponse.jobs | Select-Object name, status, conclusion | Format-Table -AutoSize
-    if ($latestRun.status -ne 'completed') { exit 2 }
-    if ($latestRun.conclusion -ne 'success') { exit 1 }
-    exit 0
 } finally {
     $githubHeaders.Clear()
     $githubCredential.Clear()
     $credentialResult = $null
     Pop-Location
 }
+exit $ciExitCode

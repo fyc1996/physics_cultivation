@@ -14,7 +14,7 @@
 
 ## 检查与环境
 
-当前本地验证环境为 Windows / Python 3.12.4；程序与检查仅使用 Python 标准库。跨平台范围以 GitHub CI 的实际结果为准，画面与操作仍需浏览器试玩。
+当前本地验证环境为 Windows / Python 3.12.4；程序与检查仅使用 Python 标准库。首次 GitHub CI 已通过 Windows/Ubuntu × Python 3.11/3.12 四个组合；这是后端和工程检查的范围，画面与操作仍需浏览器试玩。
 
 ```powershell
 python scripts/check.py
