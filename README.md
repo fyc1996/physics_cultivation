@@ -7,6 +7,7 @@
 - [开发机制](docs/DEVELOPMENT_WORKFLOW.md)：规格、任务拆分、模块边界、验收和版本管理的初版建议。
 - [任务表](docs/BACKLOG.md)：任务状态、依赖与远期候选。
 - [Git 与备份](docs/BACKUP.md)：提交、远端同步、本地备份及恢复方法。
+- [机制落实检查](docs/MECHANISM_AUDIT.md)：已有机制、尚未落实项与建议优先级。
 
 这是《Dao of AI》的第一版本地单机 MVP。当前实现目标很窄：
 
