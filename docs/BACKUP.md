@@ -21,10 +21,10 @@ GitHub 私有仓库连接状态、最新备份及恢复验证以 `PROJECT_LOG.md
 在项目根目录执行：
 
 ```powershell
-powershell -NoProfile -File .\scripts\backup.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\backup.ps1
 ```
 
-脚本要求工作区没有未提交的非忽略改动，并生成两个文件：
+`ExecutionPolicy Bypass` 仅允许本次进程执行本项目脚本，不更改系统执行策略；首次运行仍可能需要环境授权。脚本要求工作区没有未提交的非忽略改动，并生成两个文件：
 
 - `.bundle`：所有本地分支与标签所能引用的 Git 历史，可用于恢复版本库；不保存远端配置、钩子或凭据。
 - `.zip`：当前 HEAD 已跟踪文件的源码快照，可解压后直接查看。
