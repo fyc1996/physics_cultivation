@@ -8,6 +8,21 @@
 - [任务表](docs/BACKLOG.md)：任务状态、依赖与远期候选。
 - [Git 与备份](docs/BACKUP.md)：提交、远端同步、本地备份及恢复方法。
 - [机制落实检查](docs/MECHANISM_AUDIT.md)：已有机制、尚未落实项与建议优先级。
+- [当前接续摘要](docs/HANDOFF.md)：新对话快速接续入口。
+- [AI 协作方法](docs/AI_WORKFLOW.md)：任务卡、上下文、文件分工与自动检查。
+- [下一版本规格](docs/specs/NEXT_VERSION.md)：检测、入门、突破、暂停与存档的实现范围。
+
+## 检查与环境
+
+当前本地验证环境为 Windows / Python 3.12.4；程序与检查仅使用 Python 标准库。跨平台范围以 GitHub CI 的实际结果为准，画面与操作仍需浏览器试玩。
+
+```powershell
+python scripts/check.py
+```
+
+该命令校验配置和项目记录，再运行世界规则、HTTP 与非法配置等回归测试。失败返回非零码；CI 使用相同入口。单独检查配置可运行 `python -m backend.data_loader`。
+
+推送后可在已完成 GitHub 登录的 Windows 环境查看当前提交的 CI：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/github_ci_status.ps1`。成功退出 0，失败退出 1，尚未创建或完成退出 2；凭据只在内存中使用，不输出或存入项目。该查询脚本固定用于本仓库，不是测试运行所必需的依赖。
 
 这是《Dao of AI》的第一版本地单机 MVP。当前实现目标很窄：
 

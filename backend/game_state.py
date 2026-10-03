@@ -311,7 +311,8 @@ class GameState:
             "current": round(character.cultivation, 2),
             "required": required,
             "percent": min(100, round(character.cultivation / required * 100, 1)),
-            "next_realm": realm["next_realm"],
+            "next_realm": realm["next_realm"] or "暂未开放",
+            "next_realm_available": realm["next_realm"] is not None,
         }
 
 

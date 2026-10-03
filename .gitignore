@@ -16,6 +16,7 @@ venv/
 
 # Runtime data and local backups (not game configuration under data/)
 .backups/
+.worktrees/
 saves/
 logs/
 *.log
