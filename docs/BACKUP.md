@@ -6,7 +6,7 @@
 
 GitHub 私有仓库连接状态、最新备份及恢复验证以 `PROJECT_LOG.md` 为准。仅建立本地提交不代表已上传 GitHub。本地 `.backups` 位于同一磁盘，应另行复制到其他介质才能抵御磁盘故障。
 
-本项目 origin 已设为 `https://github.com/fyc1996/physics_cultivation.git`。截至连接准备记录，身份验证仍待完成，仓库是否为空及是否为私有尚未验证；不将提供链接视为上传成功。
+本项目 origin 为 `https://github.com/fyc1996/physics_cultivation.git`。2026-10-03 已通过 GitHub API 确认私有属性，完成官方登录、main 与基线标签上传，并从远端独立克隆验证恢复。本地 main 跟踪 origin/main。后续每次上传仍需核对结果，不能把本次成功当作未来提交已同步。
 
 ## 每个小目标完成时
 

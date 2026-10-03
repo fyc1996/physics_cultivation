@@ -15,7 +15,8 @@
 
 ## 当前实际状态
 
-- 2026-10-03 本地版本与备份已建立：main 基线提交 `0423bde`，标签 `baseline-2026-10-03`；24 个代码/数据/文档文件纳入版本记录，缓存、密钥、运行存档和本地备份排除。GitHub CLI 未安装。用户已提供仓库 `https://github.com/fyc1996/physics_cultivation`，origin 已配置；凭据验证失败，官方设备登录流程等待用户授权。尚未上传，远端内容及私有属性尚未验证。
+- 2026-10-03 本地版本与备份已建立：main 基线提交 `0423bde`，标签 `baseline-2026-10-03`；24 个代码/数据/文档文件纳入版本记录，缓存、密钥、运行存档和本地备份排除。GitHub CLI 未安装，使用 Git Credential Manager 登录。origin 为 `https://github.com/fyc1996/physics_cultivation.git`，已通过 API 确认私有，main 和基线标签上传成功，main 跟踪 origin/main。
+- GitHub 初次上传提交 `05d068b` 已与远端核对一致，并从远端克隆到 `.backups/github-restore-fd14d0db058d4db1ba88d366520d5c95/`，提交一致、Git 完整性及后端修炼检查通过。完成记录提交后继续推送并备份；无周期自动任务。
 - 本地 `.backups/20261003-142839-0423bde-6c959404.bundle` 和同名 ZIP 已生成；bundle 已通过独立 clone、Git 完整性、提交一致性、后端修炼及 HTTP 接口检查。恢复副本保留在 `.backups/restore-check-0fe40d96a56a4ef5b9a237300f76a1a8/`。未执行浏览器试玩；本地同盘副本不代替异地备份。
 
 - 架构：Python 标准库本地 HTTP 服务 + HTML/CSS/JavaScript Canvas；当前并未使用 FastAPI。
@@ -93,13 +94,14 @@
 - 遗留问题：GitHub 尚未连接；未建立周期自动备份任务。当前为每个目标完成后的提交、推送与手动本地备份流程。
 - 下一步：BASE-002 连接用户提供的私有仓库，完成登录、推送和远端一致性验证。
 
-### M004 · 2026-10-03 · 进行中：连接 GitHub 远端
+### M004 · 2026-10-03 · 完成：连接 GitHub 并验证远端恢复
 
 - 目标：将 main 和基线标签上传用户指定仓库，并验证远端一致性。
-- 已完成：将 origin 配置为 `https://github.com/fyc1996/physics_cultivation.git`；检查本地提交与工作区，工作区干净。
-- 验证：首次沙箱连接受网络限制；获得网络授权后 GitHub 返回身份验证失败，未取得远端引用。已启动 Git Credential Manager 官方设备登录流程。
-- 阻碍：等待用户完成 GitHub 授权；不记录设备授权码、密码或令牌。仓库私有属性尚未核实。
-- 下一步：授权后检查远端引用和可见性，推送 main/标签，核对提交并更新日志与备份。
+- 已完成：配置 origin，用户完成 Git Credential Manager 官方设备授权；API 确认私有且初始为空，上传 main 与基线标签并配置分支跟踪。
+- 验证：远端 main 与初次上传的本地提交 `05d068b` 一致；独立 GitHub clone 后提交一致，Git 完整性与后端 tick/NPC/修炼检查通过。未执行浏览器试玩，此次未修改游戏逻辑。
+- 涉及文件：`docs/BACKUP.md`、`docs/BACKLOG.md`、`PROJECT_LOG.md`；另有本地 Git origin 与分支跟踪配置，凭据不入库。
+- 遗留问题：当前为每个小目标完成后的提交、推送与本地备份流程，无周期自动任务；被忽略的存档和运行数据不在代码备份范围。
+- 下一步：按备份约定持续同步，进入 SPEC-001 明确下一版本范围。
 
 ## 新记录模板
 
