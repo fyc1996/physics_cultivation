@@ -1,0 +1,32 @@
+# Python generated files and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Credentials and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+
+# Runtime data and local backups (not game configuration under data/)
+.backups/
+saves/
+logs/
+*.log
+
+# Build output
+build/
+dist/
+node_modules/
+
+# Editor and OS generated files
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

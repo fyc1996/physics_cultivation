@@ -1,0 +1,26 @@
+{
+  "未测": {
+    "efficiency": 0.45,
+    "description": "尚未正式测灵根，修炼效率不稳定。"
+  },
+  "无灵根": {
+    "efficiency": 0.0,
+    "description": "无法稳定坍缩灵子波函数。"
+  },
+  "劣灵根": {
+    "efficiency": 0.35,
+    "description": "灵阻较高，但仍可缓慢积累灵气。"
+  },
+  "杂灵根": {
+    "efficiency": 0.65,
+    "description": "五行均衡，前期效率一般。"
+  },
+  "单灵根": {
+    "efficiency": 1.0,
+    "description": "本命属性共振明确，前期修炼顺畅。"
+  },
+  "天灵根": {
+    "efficiency": 2.4,
+    "description": "近似零阻状态，对灵子有极高吸收效率。"
+  }
+}
