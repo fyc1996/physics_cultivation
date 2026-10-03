@@ -16,6 +16,8 @@
 
 普通服务的POST /api/world/tick返回404；仅注入debug_tick=True的隔离测试实例允许空对象推进一次tick。
 
+修为达到当前境界瓶颈后自动停止吐纳，can_cultivate=false，cultivation_blockers给出瓶颈原因；active=true返回409 / cultivation_capped。旧存档已有超额修为保留但不继续增长。
+
 成功200；未知路径404；非法JSON、重复键、字段或类型400；请求体超过64KiB为413。规则冲突409。存档缺失404，损坏422，未来版本409，I/O故障500。错误统一为`{"error":"说明","code":"稳定错误码"}`。参数和候选存档验证失败不改变当前世界。暂停时移动、检测、吐纳及突破返回规则冲突；查询/保存/加载允许。
 
 快照保留time/map/camera/player/npcs/current_tile/progression/log，并增加interactions。角色用realm_id/root_id/techniques稳定标识，中文展示字段仍保留。检测前player.root_id为null、root_elements为空、efficiency为null；真实资质仅在内部和本地存档中。progression包含can_breakthrough与next_realm_available；qi_1之后尚未开放。time.paused表示暂停，seconds_per_tick为0.5。

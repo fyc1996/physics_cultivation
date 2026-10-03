@@ -123,8 +123,8 @@ class GameplayTests(unittest.TestCase):
         player.techniques = ["basic_breathing"]
         player.cultivation = 99
         self.assert_error_unchanged("insufficient_cultivation", lambda: self.game.breakthrough("qi_1"))
-        player.cultivation = 100
         self.game.set_cultivation(True)
+        player.cultivation = 100
         self.assertTrue(self.game.snapshot()["progression"]["can_breakthrough"])
         rng = self.game._rng.getstate()
         result = self.game.breakthrough("qi_1")
@@ -146,14 +146,34 @@ class GameplayTests(unittest.TestCase):
         self.assertEqual(before, self.game.breakthrough("qi_1"))
         self.assert_error_unchanged("realm_not_available", lambda: self.game.breakthrough("qi_2"))
 
-    def test_no_automatic_breakthrough_or_cultivation_cap(self):
+    def test_cultivation_stops_exactly_at_cap_without_auto_breakthrough(self):
         self.detect()
-        self.game._world.player.cultivation = 100
+        self.game._world.player.cultivation = 99.99
         self.game.set_cultivation(True)
         for _ in range(10):
             self.game.tick()
         self.assertEqual(self.game._world.player.realm_id, "mortal")
-        self.assertGreater(self.game._world.player.cultivation, 100)
+        self.assertEqual(self.game._world.player.cultivation, 100)
+        self.assertEqual(self.game._world.player.action_state, "探索")
+        self.assertFalse(self.game.snapshot()["progression"]["can_cultivate"])
+        self.assertTrue(self.game.snapshot()["progression"]["can_breakthrough"])
+        self.assert_error_unchanged("cultivation_capped", lambda: self.game.set_cultivation(True))
+
+    def test_qi_cap_and_legacy_surplus_survive_save_reload(self):
+        self.detect()
+        self.game._world.player.cultivation = 123.45
+        self.assert_error_unchanged("cultivation_capped", lambda: self.game.set_cultivation(True))
+        self.game.breakthrough("qi_1")
+        self.game._world.player.cultivation = 239.99
+        self.game.set_cultivation(True)
+        self.game.tick()
+        self.assertEqual(self.game._world.player.cultivation, 240)
+        saved = self.game.export_save()
+        self.game.import_save(saved)
+        for _ in range(10):
+            self.game.tick()
+        self.assertEqual(self.game._world.player.cultivation, 240)
+        self.assert_error_unchanged("cultivation_capped", lambda: self.game.set_cultivation(True))
 
     def test_pause_freezes_world_and_rng_and_rejects_commands(self):
         self.detect()

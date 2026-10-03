@@ -158,6 +158,13 @@ try {
     if (state.progression.can_breakthrough) break;
   }
   assert.equal(state.progression.can_breakthrough, true);
+  assert.equal(state.player.cultivation, 100);
+  for (let count = 0; count < 10; count += 1) {
+    const response = await fetch(`${url}/api/world/tick`, { method: "POST" });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).player.cultivation, 100);
+  }
+  await until(() => evaluate("document.querySelector('#cultivateButton').disabled && document.querySelector('#cultivationHint').textContent.includes('瓶颈')"), "cultivation cap feedback");
   await click("breakthroughButton");
   await until(async () => (await world(url)).player.realm_id === "qi_1", "first breakthrough");
   state = await world(url);

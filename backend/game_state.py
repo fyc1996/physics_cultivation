@@ -168,6 +168,8 @@ class GameState:
                     raise GameRuleError("root_not_revealed", "请先到测灵石检测灵根。")
                 if "basic_breathing" not in player.techniques:
                     raise GameRuleError("technique_required", "尚未习得入门吐纳法。")
+                if player.cultivation >= self._realms[player.realm_id][1]["cultivation_required"]:
+                    raise GameRuleError("cultivation_capped", "修为已达当前境界瓶颈，无法继续增长。")
             if active == (player.action_state == "吐纳"):
                 return self._serialize_world()
             if not active:
@@ -426,10 +428,14 @@ class GameState:
         for character in [self._world.player, *self._world.npcs]:
             if character.action_state != "吐纳" or not character.root_revealed or "basic_breathing" not in character.techniques:
                 continue
-            gain = self._calculate_cultivation_gain(character)
+            cap = self._realms[character.realm_id][1]["cultivation_required"]
+            gain = round(min(self._calculate_cultivation_gain(character), max(0, cap - character.cultivation)), 2)
             character.cultivation = round(character.cultivation + gain, 2)
+            if character.kind == "player" and character.cultivation >= cap:
+                character.action_state = "探索"
+                self._add_log("修为已达当前境界瓶颈，停止吐纳。")
 
-            if character.kind == "player" and self._world.tick % 6 == 0:
+            if character.kind == "player" and gain > 0 and self._world.tick % 6 == 0:
                 self._add_log(f"你吐纳一周天，修为 +{gain:.2f}。")
 
     def _calculate_cultivation_gain(self, character: Character) -> float:
@@ -490,6 +496,8 @@ class GameState:
         if "basic_breathing" not in character.techniques:
             blockers.append("尚未习得入门吐纳法")
         cultivation_blockers = [b for b in blockers if b != "后续境界暂未开放"]
+        if character.cultivation >= required:
+            cultivation_blockers.append("修为已达当前境界瓶颈")
         if character.cultivation < required and character.realm_id == "mortal":
             blockers.append("修为不足")
         return {
