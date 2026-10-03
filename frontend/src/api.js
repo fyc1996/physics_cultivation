@@ -26,3 +26,7 @@ export const breakthrough = () => request("/api/player/breakthrough", { target_r
 export const setPaused = (paused) => request("/api/world/pause", { paused });
 export const saveGame = () => request("/api/save", { slot_id: "slot01" });
 export const loadGame = () => request("/api/load", { slot_id: "slot01" });
+export const attackEnemy = (target_id) => request("/api/player/attack", { target_id });
+export const retreatCombat = () => request("/api/player/retreat", {});
+export const setRest = (active) => request("/api/player/rest", { active });
+export const useHerb = () => request("/api/player/use-herb", {});

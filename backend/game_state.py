@@ -9,6 +9,7 @@ import time
 from typing import Any
 
 from backend.data_loader import load_game_data, load_json, DataValidationError
+from backend.combat import CombatState, create_combat, ENEMY_ID, ENEMY_HP
 
 
 MAP_WIDTH = 48
@@ -73,6 +74,7 @@ class World:
     npcs: list[Character] = field(default_factory=list)
     log: list[str] = field(default_factory=list)
     interactions: list[dict[str, Any]] = field(default_factory=list)
+    combat: CombatState | None = None
 
 
 class GameRuleError(ValueError):
@@ -144,14 +146,16 @@ class GameState:
 
         with self._lock:
             self._ensure_running()
+            self._ensure_not_fighting()
             target_x = self._world.player.x + dx
             target_y = self._world.player.y + dy
             if (dx or dy) and self._can_move_to(target_x, target_y) and not any(n.x == target_x and n.y == target_y for n in self._world.npcs):
                 self._world.player.x = target_x
                 self._world.player.y = target_y
-                if self._world.player.action_state == "吐纳":
+                if self._world.player.action_state in {"吐纳", "休息"}:
+                    previous_action = self._world.player.action_state
                     self._world.player.action_state = "探索"
-                    self._add_log("你收束呼吸，停止吐纳。")
+                    self._add_log("你收束呼吸，停止吐纳。" if previous_action == "吐纳" else "你起身移动，结束休息。")
                 self._add_log(f"你移动到 ({target_x}, {target_y})。")
             elif dx or dy:
                 self._add_log("前方无法通行。")
@@ -162,6 +166,7 @@ class GameState:
             raise GameRuleError("invalid_request", "吐纳状态必须为布尔值。", 400)
         with self._lock:
             self._ensure_running()
+            self._ensure_not_fighting()
             player = self._world.player
             if active:
                 if not player.root_revealed:
@@ -189,6 +194,10 @@ class GameState:
         if self._world.paused:
             raise GameRuleError("world_paused", "世界已暂停，请先恢复。")
 
+    def _ensure_not_fighting(self) -> None:
+        if self._world.combat.target_id is not None:
+            raise GameRuleError("combat_active", "交战中无法进行该操作，请先撤退。")
+
     def set_paused(self, paused: bool) -> dict[str, Any]:
         if not isinstance(paused, bool):
             raise GameRuleError("invalid_request", "暂停状态必须为布尔值。", 400)
@@ -201,6 +210,7 @@ class GameState:
             raise GameRuleError("invalid_request", "交互目标必须为非空字符串。", 400)
         with self._lock:
             self._ensure_running()
+            self._ensure_not_fighting()
             target = next((obj for obj in self._world.interactions if obj["id"] == target_id), None)
             if target is None:
                 raise GameRuleError("target_not_found", "找不到该交互目标。", 404)
@@ -223,6 +233,7 @@ class GameState:
             raise GameRuleError("invalid_request", "突破目标必须为非空字符串。", 400)
         with self._lock:
             self._ensure_running()
+            self._ensure_not_fighting()
             player = self._world.player
             if target_realm_id == "qi_1" and player.realm_id == "qi_1" and player.first_breakthrough:
                 return self._serialize_world()
@@ -251,6 +262,153 @@ class GameState:
         with self._lock:
             return encode_state(self._world, self._rng, self._data)
 
+    def start_combat(self, target_id: str) -> dict[str, Any]:
+        if not isinstance(target_id, str) or not target_id:
+            raise GameRuleError("invalid_request", "交战目标必须为非空字符串。", 400)
+        with self._lock:
+            self._ensure_running()
+            combat, player = self._world.combat, self._world.player
+            if target_id != ENEMY_ID:
+                raise GameRuleError("target_not_found", "找不到该敌人。", 404)
+            if combat.target_id == target_id:
+                return self._serialize_world()
+            if player.realm_id != "qi_1":
+                raise GameRuleError("realm_required", "请先突破至炼气一层再挑战。")
+            if player.hp <= 0:
+                raise GameRuleError("enemy_unavailable", "生命不足，请先恢复。")
+            if combat.respawn_tick or combat.enemy_hp <= 0:
+                raise GameRuleError("enemy_unavailable", "赤尾兽尚未刷新，请稍候。")
+            if abs(player.x - combat.enemy_x) + abs(player.y - combat.enemy_y) > 1:
+                raise GameRuleError("out_of_range", "请靠近赤尾兽再交战。")
+            combat.target_id = target_id
+            combat.next_round_tick = self._world.tick + 2
+            combat.result = "none"
+            player.action_state = "交战"
+            player.goal = "击败赤尾兽，受伤时撤退恢复"
+            self._add_log("你向赤尾兽发起挑战，每秒自动交锋一次。")
+            return self._serialize_world()
+
+    def _end_combat(self, result: str, cooldown: int) -> None:
+        combat, player = self._world.combat, self._world.player
+        combat.target_id = None
+        combat.next_round_tick = 0
+        combat.respawn_tick = self._world.tick + cooldown
+        combat.result = result
+        player.action_state = "探索"
+        if result == "victory":
+            combat.wins += 1
+            combat.herbs += 1
+            self._add_log("你击败赤尾兽，获得一株灵草！赤尾兽将在10秒后刷新。")
+        else:
+            player.x, player.y = combat.camp_x, combat.camp_y
+            combat.enemy_hp = ENEMY_HP
+            if result == "defeat":
+                player.hp = 1
+                self._add_log("你负伤败退回营地，保留1点生命；请休息恢复。")
+            else:
+                self._add_log("你撤退回营地，保留当前生命；赤尾兽将在6秒后可挑战。")
+        player.goal = "休息或使用灵草恢复，再次挑战赤尾兽"
+
+    def retreat(self) -> dict[str, Any]:
+        with self._lock:
+            self._ensure_running()
+            if self._world.combat.target_id is not None:
+                self._end_combat("retreat", 12)
+            return self._serialize_world()
+
+    def set_rest(self, active: bool) -> dict[str, Any]:
+        if not isinstance(active, bool):
+            raise GameRuleError("invalid_request", "休息状态必须为布尔值。", 400)
+        with self._lock:
+            self._ensure_running()
+            self._ensure_not_fighting()
+            combat, player = self._world.combat, self._world.player
+            if active:
+                if abs(player.x - combat.camp_x) + abs(player.y - combat.camp_y) > 1:
+                    raise GameRuleError("not_at_camp", "请回到营地附近休息。")
+                if player.hp >= player.max_hp:
+                    raise GameRuleError("health_full", "生命已满，无需休息。")
+                if player.action_state != "休息":
+                    player.action_state = "休息"
+                    self._add_log("你在营地休息，每刻恢复8点生命。")
+            elif player.action_state == "休息":
+                player.action_state = "探索"
+                self._add_log("你结束休息。")
+            return self._serialize_world()
+
+    def use_herb(self) -> dict[str, Any]:
+        with self._lock:
+            self._ensure_running()
+            self._ensure_not_fighting()
+            combat, player = self._world.combat, self._world.player
+            if player.hp >= player.max_hp:
+                raise GameRuleError("health_full", "生命已满，无需使用灵草。")
+            if combat.herbs <= 0:
+                raise GameRuleError("no_herbs", "没有可使用的灵草。")
+            combat.herbs -= 1
+            player.hp = min(player.max_hp, player.hp + 40)
+            if player.hp == player.max_hp and player.action_state == "休息":
+                player.action_state = "探索"
+            self._add_log("你使用一株灵草，恢复生命。")
+            return self._serialize_world()
+
+    def _apply_combat(self) -> None:
+        combat, player = self._world.combat, self._world.player
+        if combat.respawn_tick and self._world.tick >= combat.respawn_tick:
+            combat.respawn_tick = 0
+            combat.enemy_hp = ENEMY_HP
+            self._add_log("赤尾兽已恢复，可以再次挑战。")
+        if combat.target_id is not None and self._world.tick >= combat.next_round_tick:
+            combat.enemy_hp = max(0, combat.enemy_hp - 12)
+            if combat.enemy_hp == 0:
+                self._end_combat("victory", 20)
+            else:
+                player.hp = max(0, player.hp - 8)
+                if player.hp == 0:
+                    self._end_combat("defeat", 12)
+                else:
+                    combat.next_round_tick = self._world.tick + 2
+        if player.action_state == "休息":
+            player.hp = min(player.max_hp, player.hp + 8)
+            if player.hp == player.max_hp:
+                player.action_state = "探索"
+                self._add_log("生命已恢复，结束休息。")
+
+    def _serialize_combat(self) -> dict[str, Any]:
+        combat, player = self._world.combat, self._world.player
+        attack_blockers, rest_blockers = [], []
+        if self._world.paused:
+            attack_blockers.append("世界已暂停")
+            rest_blockers.append("世界已暂停")
+        if combat.target_id is not None:
+            attack_blockers.append("正在交战")
+            rest_blockers.append("正在交战")
+        if player.realm_id != "qi_1":
+            attack_blockers.append("需先突破炼气一层")
+        if player.hp <= 0:
+            attack_blockers.append("生命不足")
+        if combat.respawn_tick or combat.enemy_hp <= 0:
+            attack_blockers.append("敌人尚未刷新")
+        if abs(player.x - combat.enemy_x) + abs(player.y - combat.enemy_y) > 1:
+            attack_blockers.append("请靠近赤尾兽")
+        if abs(player.x - combat.camp_x) + abs(player.y - combat.camp_y) > 1:
+            rest_blockers.append("请靠近营地")
+        if player.hp >= player.max_hp:
+            rest_blockers.append("生命已满")
+        return {
+            "active": combat.target_id is not None, "target_id": combat.target_id,
+            "enemy": {"id": ENEMY_ID, "name": "赤尾兽", "x": combat.enemy_x, "y": combat.enemy_y,
+                      "hp": combat.enemy_hp, "max_hp": ENEMY_HP,
+                      "alive": combat.enemy_hp > 0 and combat.respawn_tick == 0,
+                      "respawn_in_ticks": max(0, combat.respawn_tick - self._world.tick)},
+            "camp": {"x": combat.camp_x, "y": combat.camp_y, "name": "营地"},
+            "round_in_ticks": max(0, combat.next_round_tick - self._world.tick),
+            "wins": combat.wins, "herbs": combat.herbs, "result": combat.result,
+            "can_attack": not attack_blockers, "attack_blockers": attack_blockers,
+            "can_rest": not rest_blockers, "rest_blockers": rest_blockers,
+            "can_use_herb": not self._world.paused and combat.target_id is None and combat.herbs > 0 and player.hp < player.max_hp,
+        }
+
     def validate_save(self, document: dict[str, Any]) -> None:
         from backend.save_codec import decode_state
         decode_state(document, self._data)
@@ -267,6 +425,7 @@ class GameState:
             if self._world.paused:
                 return
             self._world.tick += 1
+            self._apply_combat()
             self._apply_cultivation()
             self._move_npcs()
             if self._world.tick % 20 == 0:
@@ -289,7 +448,7 @@ class GameState:
             goal="寻找附近的测灵石，揭晓灵根",
         )
         npcs = self._generate_npcs(tiles, player)
-        return World(
+        world = World(
             seed=seed,
             width=MAP_WIDTH,
             height=MAP_HEIGHT,
@@ -302,6 +461,8 @@ class GameState:
             log=["你在无名山谷醒来。这里灵气稀薄，但并非绝地。"],
             interactions=[{"id": "root_stone_001", "kind": "root_stone", "name": "测灵石", "x": player.x + 2, "y": player.y}],
         )
+        world.combat = create_combat(world)
+        return world
 
     def _generate_root(self) -> tuple[str, list[str]]:
         weights = self._data["progression"]["root_weights"]
@@ -397,6 +558,7 @@ class GameState:
     def _move_npcs(self) -> None:
         occupied = {(self._world.player.x, self._world.player.y)}
         occupied.update((npc.x, npc.y) for npc in self._world.npcs)
+        occupied.add((self._world.combat.camp_x, self._world.combat.camp_y))
 
         for npc in self._world.npcs:
             self._update_npc_state(npc)
@@ -450,7 +612,8 @@ class GameState:
     def _can_move_to(self, x: int, y: int) -> bool:
         if x < 0 or x >= self._world.width or y < 0 or y >= self._world.height:
             return False
-        return not self._world.tiles[y][x].blocked
+        combat = self._world.combat
+        return not self._world.tiles[y][x].blocked and (combat is None or (x, y) != (combat.enemy_x, combat.enemy_y))
 
     def _add_log(self, message: str) -> None:
         self._world.log.append(f"[{self._world.tick:04d}] {message}")
@@ -480,6 +643,7 @@ class GameState:
             "interactions": [dict(obj) for obj in self._world.interactions],
             "current_tile": asdict(self._current_tile(self._world.player)),
             "progression": self._serialize_progression(self._world.player),
+            "combat": self._serialize_combat(),
             "log": list(self._world.log),
         }
 
@@ -489,6 +653,8 @@ class GameState:
         blockers = []
         if self._world.paused:
             blockers.append("世界已暂停")
+        if self._world.combat.target_id is not None:
+            blockers.append("正在交战")
         if character.realm_id != "mortal":
             blockers.append("后续境界暂未开放")
         if not character.root_revealed:

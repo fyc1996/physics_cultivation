@@ -33,7 +33,7 @@ class InvalidRequest(ValueError):
 
 
 class GameRequestHandler(BaseHTTPRequestHandler):
-    server_version = "DaoOfAI/0.2"
+    server_version = "DaoOfAI/0.3"
 
     @property
     def game(self) -> GameState:
@@ -57,6 +57,7 @@ class GameRequestHandler(BaseHTTPRequestHandler):
         routes = {
             "/api/player/move", "/api/player/cultivate", "/api/player/interact",
             "/api/player/breakthrough", "/api/world/pause", "/api/save", "/api/load",
+            "/api/player/attack", "/api/player/retreat", "/api/player/rest", "/api/player/use-herb",
         }
         if getattr(self.server, "enable_debug_tick", False):
             routes.add("/api/world/tick")
@@ -87,6 +88,16 @@ class GameRequestHandler(BaseHTTPRequestHandler):
             elif self.path == "/api/world/pause":
                 paused = self._field(payload, "paused", bool)
                 world = self.game.set_paused(paused)
+            elif self.path == "/api/player/attack":
+                target_id = self._field(payload, "target_id", str)
+                world = self.game.start_combat(target_id)
+            elif self.path == "/api/player/rest":
+                active = self._field(payload, "active", bool)
+                world = self.game.set_rest(active)
+            elif self.path in {"/api/player/retreat", "/api/player/use-herb"}:
+                if payload:
+                    raise InvalidRequest("This action does not accept request fields.")
+                world = self.game.retreat() if self.path.endswith("retreat") else self.game.use_herb()
             elif self.path == "/api/save":
                 slot_id = self._field(payload, "slot_id", str)
                 world = self.saves.save(slot_id)

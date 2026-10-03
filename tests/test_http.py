@@ -196,6 +196,56 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(status, 404)
         self.assertEqual(self.game.snapshot(), before)
 
+    def test_combat_http_invalid_fields_and_pause_do_not_mutate(self):
+        before = self.game.snapshot()
+        for path, payload in (("/api/player/attack", {}),
+                              ("/api/player/attack", {"target_id": True}),
+                              ("/api/player/attack", {"target_id": "redtail_001", "extra": 0}),
+                              ("/api/player/rest", {"active": 1}),
+                              ("/api/player/retreat", {"target_id": "redtail_001"}),
+                              ("/api/player/use-herb", {"amount": 1})):
+            status, error = self.request_json("POST", path, payload)
+            self.assertEqual((status, error["code"]), (400, "invalid_request"))
+            self.assertEqual(self.game.snapshot(), before)
+        paused = self.game.set_paused(True)
+        for path, payload in (("/api/player/attack", {"target_id": "redtail_001"}),
+                              ("/api/player/rest", {"active": True}),
+                              ("/api/player/retreat", {}), ("/api/player/use-herb", {})):
+            status, error = self.request_json("POST", path, payload)
+            self.assertEqual((status, error["code"]), (409, "world_paused"))
+            self.assertEqual(self.game.snapshot(), paused)
+
+    def test_combat_http_victory_reward_and_recovery(self):
+        self.discover()
+        self.game._world.player.cultivation = 100
+        self.game.breakthrough("qi_1")
+        enemy = self.game.snapshot()["combat"]["enemy"]
+        # Position a test player next to the encounter without changing normal APIs.
+        player = self.game._world.player
+        candidates = [(enemy["x"] - 1, enemy["y"]), (enemy["x"] + 1, enemy["y"]),
+                      (enemy["x"], enemy["y"] - 1), (enemy["x"], enemy["y"] + 1)]
+        player.x, player.y = next((x, y) for x, y in candidates
+                                 if self.game._can_move_to(x, y)
+                                 and not any(n.x == x and n.y == y for n in self.game._world.npcs))
+        status, started = self.request_json("POST", "/api/player/attack", {"target_id": enemy["id"]})
+        self.assertEqual(status, 200)
+        status, repeated = self.request_json("POST", "/api/player/attack", {"target_id": enemy["id"]})
+        self.assertEqual((status, repeated), (200, started))
+        status, error = self.request_json("POST", "/api/player/move", {"dx": 1, "dy": 0})
+        self.assertEqual((status, error["code"]), (409, "combat_active"))
+        for _ in range(12):
+            status, state = self.request_json("POST", "/api/world/tick", {})
+            self.assertEqual(status, 200)
+        self.assertEqual((state["combat"]["wins"], state["combat"]["herbs"]), (1, 1))
+        status, recovered = self.request_json("POST", "/api/player/use-herb", {})
+        self.assertEqual(status, 200)
+        self.assertEqual(recovered["player"]["hp"], 130)
+        self.assertEqual(recovered["combat"]["herbs"], 0)
+        before = self.game.snapshot()
+        status, _ = self.request_json("POST", "/api/player/use-herb", {})
+        self.assertEqual(status, 409)
+        self.assertEqual(self.game.snapshot(), before)
+
     def test_new_endpoints_reject_missing_or_wrong_fields(self):
         before = self.game.snapshot()
         for path, bad in (("/api/player/interact", {"target_id": 1}),

@@ -7,7 +7,7 @@ import math
 import random
 import time
 
-SAVE_VERSION = 1
+SAVE_VERSION = 2
 ELEMENTS = {"metal", "wood", "water", "fire", "earth"}
 ROOTS = {"root_poor", "root_mixed", "root_single", "root_heavenly"}
 
@@ -56,13 +56,14 @@ def encode_state(world, rng, data):
     return {
         "save_version": SAVE_VERSION,
         "metadata": {"saved_at": datetime.now(timezone(timedelta(hours=8))).isoformat(),
-                     "app_version": "0.2", "data_version": 1},
+                     "app_version": "0.3", "data_version": 1},
         "world": {"seed": world.seed, "width": world.width, "height": world.height,
                   "tick": world.tick, "paused": world.paused, "map_id": "nameless_valley",
                   "tiles": [[asdict(tile) for tile in row] for row in world.tiles],
                   "log": list(world.log)},
         "player": character(world.player), "npcs": [character(npc) for npc in world.npcs],
         "interactions": [dict(item) for item in world.interactions], "rng_state": rng.getstate(),
+        "combat": asdict(world.combat),
     }
 
 
@@ -70,9 +71,12 @@ def decode_state(document, data):
     from backend.game_state import Character, Tile, World, TERRAIN
     _require(isinstance(document, dict), "save", "must be an object")
     version = document.get("save_version")
-    if type(version) is not int or version != SAVE_VERSION:
+    if type(version) is not int or version not in (1, SAVE_VERSION):
         raise SaveValidationError("save_version: unsupported or missing version", unsupported=True)
-    _object(document, {"save_version", "metadata", "world", "player", "npcs", "interactions", "rng_state"}, "save")
+    fields = {"save_version", "metadata", "world", "player", "npcs", "interactions", "rng_state"}
+    if version == 2:
+        fields.add("combat")
+    _object(document, fields, "save")
     metadata = document["metadata"]
     _object(metadata, {"saved_at", "app_version", "data_version"}, "metadata")
     try:
@@ -138,7 +142,8 @@ def decode_state(document, data):
             _require(row["root_revealed"] == row["intro_granted"], path, "discovery and reward disagree")
         _require(row["realm_id"] in ("mortal", "qi_1") and row["first_breakthrough"] == (row["realm_id"] == "qi_1"), path, "realm and breakthrough disagree")
         _require(not row["first_breakthrough"] or row["intro_granted"], path, "breakthrough requires technique")
-        _require(row["action_state"] in ("探索", "吐纳"), path + ".action_state", "unknown action")
+        actions = ("探索", "吐纳", "交战", "休息") if version == 2 and kind == "player" else ("探索", "吐纳")
+        _require(row["action_state"] in actions, path + ".action_state", "unknown action")
         if kind == "player" and row["action_state"] == "吐纳":
             _require(row["intro_granted"], path, "cultivation requires technique")
         realm = realms[row["realm_id"]]
@@ -174,4 +179,71 @@ def decode_state(document, data):
     except (ValueError, TypeError, OverflowError) as exc:
         raise SaveValidationError("rng_state: invalid random state") from exc
     world = World(seed=facts["seed"], width=48, height=48, tick=facts["tick"], paused=facts["paused"], started_at=time.time(), tiles=tiles, player=player, npcs=npcs, log=list(facts["log"]), interactions=[dict(stone)])
+    from backend.combat import create_combat
+    if version == 1:
+        # Only add new facts after the old document has passed validation.
+        # Placement is deterministic and does not consume the saved RNG.
+        try:
+            world.combat = create_combat(world)
+        except ValueError as exc:
+            raise SaveValidationError("combat: no available migration positions") from exc
+    else:
+        world.combat = _decode_combat(document["combat"], world)
     return world, candidate_rng
+
+
+def _decode_combat(row, world):
+    from backend.combat import CombatState
+    fields = {"enemy_x", "enemy_y", "camp_x", "camp_y", "enemy_hp", "target_id",
+              "next_round_tick", "respawn_tick", "wins", "herbs", "result"}
+    _object(row, fields, "combat")
+    characters = {(c.x, c.y) for c in [world.player, *world.npcs]}
+    npcs = {(c.x, c.y) for c in world.npcs}
+    stones = {(s["x"], s["y"]) for s in world.interactions}
+    for label in ("enemy", "camp"):
+        x = _integer(row[label + "_x"], "combat." + label + "_x")
+        y = _integer(row[label + "_y"], "combat." + label + "_y")
+        _require(x < world.width and y < world.height and not world.tiles[y][x].blocked,
+                 "combat." + label, "position must be passable and in bounds")
+        forbidden = characters if label == "enemy" else npcs
+        _require((x, y) not in forbidden | stones, "combat." + label, "position overlaps reserved object")
+    _require((row["enemy_x"], row["enemy_y"]) != (row["camp_x"], row["camp_y"]),
+             "combat", "enemy and camp overlap")
+    _integer(row["enemy_hp"], "combat.enemy_hp")
+    _require(row["enemy_hp"] <= 72, "combat.enemy_hp", "exceeds maximum")
+    for name in ("next_round_tick", "respawn_tick", "wins", "herbs"):
+        _integer(row[name], "combat." + name)
+    _require(row["herbs"] <= row["wins"], "combat.herbs", "resources exceed earned rewards")
+    _require(row["result"] in ("none", "victory", "retreat", "defeat"), "combat.result", "unknown result")
+    _require(row["target_id"] in (None, "redtail_001"), "combat.target_id", "unknown target")
+    active = row["target_id"] is not None
+    _require(active == (world.player.action_state == "交战"), "combat", "target and player action disagree")
+    distance = abs(world.player.x - row["enemy_x"]) + abs(world.player.y - row["enemy_y"])
+    if active:
+        _require(row["result"] == "none", "combat.result", "active combat cannot have a finished result")
+        _require(world.player.realm_id == "qi_1" and world.player.hp > 0 and distance <= 1,
+                 "combat", "active combat requires living eligible player next to enemy")
+        _require(row["enemy_hp"] > 0 and row["respawn_tick"] == 0,
+                 "combat", "active enemy cannot be dead or cooling down")
+        _require(world.tick < row["next_round_tick"] <= world.tick + 2,
+                 "combat.next_round_tick", "invalid next attack time")
+    else:
+        _require(row["next_round_tick"] == 0, "combat.next_round_tick", "inactive combat has attack scheduled")
+        _require(row["enemy_hp"] in (0, 72), "combat.enemy_hp", "inactive enemy must be dead or fully reset")
+    cooldown = row["respawn_tick"]
+    if cooldown:
+        _require(not active and world.tick < cooldown <= world.tick + 20,
+                 "combat.respawn_tick", "invalid cooldown time")
+        if row["enemy_hp"] == 72:
+            _require(row["result"] in ("retreat", "defeat") and cooldown <= world.tick + 12,
+                     "combat", "reset cooldown requires retreat or defeat")
+    if row["enemy_hp"] == 0:
+        _require(cooldown > world.tick and row["result"] == "victory" and row["wins"] > 0,
+                 "combat", "dead enemy requires rewarded victory and future respawn")
+    if row["result"] == "victory":
+        _require(row["wins"] > 0, "combat.wins", "victory requires a recorded win")
+    if world.player.action_state == "休息":
+        distance = abs(world.player.x - row["camp_x"]) + abs(world.player.y - row["camp_y"])
+        _require(distance <= 1 and world.player.hp < world.player.max_hp,
+                 "combat", "rest requires wounded player at camp")
+    return CombatState(**row)

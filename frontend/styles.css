@@ -41,6 +41,11 @@ button:disabled { border-color: #4c5547; background: #272f26; color: #8b9184; cu
 .direction-pad button { font-size: 18px; }
 #feedback { min-height: 56px; padding: 12px; background: #202920; border-left: 3px solid #7fa980; }
 #feedback.error { color: #f1b5a3; border-color: #d18a74; }
+.combat-section h2 { color: #ed9c80; }
+#combatHint { min-height: 40px; }
+#attackButton:enabled { border-color: #a76348; background: #513026; }
+#attackButton:hover:enabled { background: #6a3d30; }
+.button-row button { min-width: 0; }
 #pauseBadge { position: absolute; top: 20px; left: 20px; padding: 8px 12px; color: var(--accent); background: #171d17ee; border: 1px solid var(--accent); font-size: 13px; }
 @media (max-width: 960px) { .game-shell { grid-template-columns: minmax(0,1fr); } .map-column { position: static; } .side-panel { min-height: auto; } }
 @media (max-width: 480px) { .page-header { padding: 16px 12px 0; } .game-shell { padding: 12px; gap: 12px; } .side-panel { padding: 14px; } h1 { font-size: 22px; } }

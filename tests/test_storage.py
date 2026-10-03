@@ -76,7 +76,7 @@ class StorageTests(unittest.TestCase):
         self.manager.save()
         original = self.primary.read_bytes()
         future = json.loads(original)
-        future["save_version"] = 2
+        future["save_version"] = 3
         future_bytes = json.dumps(future).encode()
         self.backup.write_bytes(original)
         self.primary.write_bytes(future_bytes)

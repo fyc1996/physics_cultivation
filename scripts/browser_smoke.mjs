@@ -93,6 +93,54 @@ async function world(url) {
   return response.json();
 }
 
+async function advance(url, count) {
+  let state;
+  for (let n = 0; n < count; n += 1) {
+    const response = await fetch(`${url}/api/world/tick`, { method: "POST" });
+    assert.equal(response.status, 200);
+    state = await response.json();
+  }
+  return state;
+}
+
+async function moveNearEnemy(url) {
+  const state = await world(url);
+  const enemy = state.combat.enemy;
+  const occupied = new Set(state.npcs.map(n => `${n.x},${n.y}`));
+  occupied.add(`${enemy.x},${enemy.y}`);
+  const queue = [[state.player.x, state.player.y, []]];
+  const seen = new Set();
+  let path;
+  for (let i = 0; i < queue.length; i += 1) {
+    const [x, y, steps] = queue[i];
+    if (Math.abs(x - enemy.x) + Math.abs(y - enemy.y) <= 1) { path = steps; break; }
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, key = `${nx},${ny}`;
+      if (nx < 0 || ny < 0 || nx >= state.map.width || ny >= state.map.height || seen.has(key) || occupied.has(key) || state.map.tiles[ny][nx].blocked) continue;
+      seen.add(key); queue.push([nx, ny, [...steps, [dx, dy]]]);
+    }
+  }
+  assert.ok(path, "route to encounter");
+  for (const [dx, dy] of path) {
+    const before = await world(url);
+    await evaluate(`document.querySelector('[data-move="${dx},${dy}"]').click()`);
+    await until(async () => { const s = await world(url); return s.player.x === before.player.x + dx && s.player.y === before.player.y + dy; }, "move toward enemy");
+  }
+  await until(() => evaluate("!document.querySelector('#attackButton').disabled"), "attack available");
+}
+
+async function clickEnemy(url) {
+  const state = await world(url);
+  const rect = await evaluate("(() => { const r = document.querySelector('#gameCanvas').getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; })()");
+  const vx = state.combat.enemy.x - state.player.x + Math.floor(state.camera.viewport_width / 2);
+  const vy = state.combat.enemy.y - state.player.y + Math.floor(state.camera.viewport_height / 2);
+  const x = rect.x + (vx + 0.5) / state.camera.viewport_width * rect.width;
+  const y = rect.y + (vy + 0.5) / state.camera.viewport_height * rect.height;
+  await cdp.call("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
+  await cdp.call("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
+  await until(async () => (await world(url)).combat.active, "canvas enemy click starts combat");
+}
+
 try {
   let url = await startBackend();
   const port = await freePort();
@@ -190,6 +238,77 @@ try {
   await until(async () => { const s = await world(url); return s.time.paused && s.player.realm_id === "qi_1"; }, "restart load");
   assert.deepEqual(await world(url), savedFinal);
   await until(() => evaluate("document.querySelector('#playerStats').textContent.includes('炼气一层')"), "breakthrough panel");
+
+  // Exercise combat on the real UI, including paused save and process restart.
+  await click("pauseButton");
+  await until(async () => !(await world(url)).time.paused, "resume for combat");
+  await moveNearEnemy(url);
+  await clickEnemy(url);
+  await until(() => evaluate("document.querySelector('#cultivateButton').disabled && !document.querySelector('#retreatButton').disabled"), "combat controls");
+  await click("pauseButton");
+  await until(async () => (await world(url)).time.paused, "pause combat");
+  const frozen = await world(url);
+  await advance(url, 4);
+  assert.deepEqual(await world(url), frozen);
+  await click("saveButton");
+  await until(() => evaluate("!document.querySelector('#saveButton').disabled"), "combat save");
+  const savedCombat = await world(url);
+  await cdp.call("Page.navigate", { url: "about:blank" });
+  const combatBackend = backend;
+  await new Promise(resolve => { combatBackend.once("exit", resolve); combatBackend.kill(); });
+  url = await startBackend();
+  await cdp.call("Page.navigate", { url });
+  await until(() => evaluate("Boolean(document.querySelector('#playerStats')?.textContent.includes('未测'))"), "combat restart new world");
+  const combatLoading = click("loadButton");
+  await delay(300);
+  await cdp.call("Page.handleJavaScriptDialog", { accept: true });
+  await combatLoading;
+  await until(async () => (await world(url)).combat.active && (await world(url)).time.paused, "combat restart load");
+  assert.deepEqual(await world(url), savedCombat);
+  await click("pauseButton");
+  await until(async () => !(await world(url)).time.paused, "resume battle");
+  await advance(url, 12);
+  state = await world(url);
+  assert.equal(state.combat.result, "victory");
+  assert.equal(state.combat.wins, 1);
+  assert.equal(state.combat.herbs, 1);
+  await click("herbButton");
+  await until(async () => (await world(url)).combat.herbs === 0, "use victory herb");
+  assert.equal((await world(url)).player.hp, 130);
+  await advance(url, 20);
+  await click("attackButton");
+  await until(async () => (await world(url)).combat.active, "rechallenge");
+  await advance(url, 2);
+  const beforeRetreat = await world(url);
+  await click("retreatButton");
+  await until(async () => (await world(url)).combat.result === "retreat", "retreat");
+  state = await world(url);
+  assert.equal(state.player.hp, beforeRetreat.player.hp);
+  assert.equal(state.combat.wins, 1);
+  assert.deepEqual([state.player.x, state.player.y], [state.combat.camp.x, state.combat.camp.y]);
+  await click("restButton");
+  await advance(url, 18);
+  assert.equal((await world(url)).player.hp, 130);
+  // Repeated challenges without healing eventually exercise defeat recovery.
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    await advance(url, 20);
+    await moveNearEnemy(url);
+    await click("attackButton");
+    await until(async () => (await world(url)).combat.active, "next battle");
+    await advance(url, 12);
+  }
+  state = await world(url);
+  assert.equal(state.combat.result, "defeat");
+  assert.equal(state.player.hp, 1);
+  assert.equal(state.combat.wins, 4);
+  assert.equal(state.combat.herbs, 3);
+  await click("restButton");
+  await advance(url, 18);
+  assert.equal((await world(url)).player.hp, 130);
+  await click("pauseButton");
+  await until(async () => (await world(url)).time.paused, "pause completed combat loop");
+  await click("saveButton");
+  await until(() => evaluate("!document.querySelector('#saveButton').disabled"), "save completed combat loop");
   const desktop = await cdp.call("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
   await writeFile(resolve(artifactDir, "desktop.png"), Buffer.from(desktop.data, "base64"));
   await cdp.call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
@@ -197,8 +316,17 @@ try {
   assert.equal(await evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), true);
   const mobile = await cdp.call("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
   await writeFile(resolve(artifactDir, "mobile.png"), Buffer.from(mobile.data, "base64"));
+  await click("pauseButton");
+  await until(async () => !(await world(url)).time.paused, "mobile resume");
+  await moveNearEnemy(url);
+  await clickEnemy(url);
+  await click("pauseButton");
+  await until(async () => (await world(url)).combat.active && (await world(url)).time.paused, "mobile scaled canvas combat");
+  assert.equal(await evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), true);
+  const mobileCombat = await cdp.call("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
+  await writeFile(resolve(artifactDir, "mobile-combat.png"), Buffer.from(mobileCombat.data, "base64"));
   assert.deepEqual(errors, []);
-  await writeFile(resolve(artifactDir, "result.json"), JSON.stringify({ passed: true, flow: ["move", "discover", "cultivate", "pause", "save", "load", "breakthrough", "process_restart_load"], screenshots: ["desktop.png", "mobile.png"] }, null, 2));
+  await writeFile(resolve(artifactDir, "result.json"), JSON.stringify({ passed: true, flow: ["move", "discover", "cultivate", "cultivation_cap", "pause", "save", "load", "breakthrough", "process_restart_load", "canvas_attack", "combat_pause", "combat_process_restart_load", "victory", "herb", "retreat", "rest", "rechallenge", "defeat", "recovery", "mobile_canvas_attack"], screenshots: ["desktop.png", "mobile.png", "mobile-combat.png"] }, null, 2));
   console.log(`Browser flow passed; artifacts: ${artifactDir}`);
 } finally {
   if (cdp) cdp.close();
