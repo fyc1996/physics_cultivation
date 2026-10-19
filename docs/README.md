@@ -6,6 +6,7 @@
 
 - [接续摘要](HANDOFF.md)：新对话快速入口。
 - [产品定义](PRODUCT_DEFINITION.md)：十项已讨论产品共识。
+- [产品补充草案](PRODUCT_BRIEF.md)：玩家画像/参照、代表体验、取舍/约束和验证计划，新增内容待审阅。
 - [详细设计](design/README.md)：角色创建、人物模型、事件评价草案与待讨论项。
 - [大规模NPC研究](research/NPC_SCALE.md)：独立研究接续、约束和验证要求。
 - [实验源码及结果](../research/experiments/appraisal/README.md)：简化模型，可复现，不是游戏实现。

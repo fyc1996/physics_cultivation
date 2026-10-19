@@ -4,6 +4,8 @@
 
 从[产品整体定义](docs/PRODUCT_DEFINITION.md)阅读十项产品共识与待细化边界。下文运行说明对应现有0.3。
 
+[产品定义补充草案](docs/PRODUCT_BRIEF.md)正在完善受众、代表体验、制作约束与验证计划，新增建议待确认。
+
 当前先进行整体游戏设计讨论，用户认可后再编写新功能代码。入口：[设计讨论总目录](docs/design/README.md)。
 
 完整入口：[资料目录](docs/README.md)。新对话研究大量NPC请先读[研究接续](docs/research/NPC_SCALE.md)；可复跑的[人物评价实验](research/experiments/appraisal/README.md)也已入库。旧设计与世界观移至[历史资料](docs/archive/README.md)。
