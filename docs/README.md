@@ -4,10 +4,12 @@
 
 ## 当前设计与研究
 
+- [系统总体设计统一审阅稿](design/REVIEW_OVERVIEW.md)：M049已通过的32组总体方向、分主题正文、覆盖索引与验证边界。
+- [世界底层规则基线](design/WORLD_FOUNDATIONS_REVIEW.md)：M053审核通过的能源、生命意识、高阶、生态社会方向，附保留边界、地域与纸面因果。
 - [接续摘要](HANDOFF.md)：新对话快速入口。
 - [产品定义](PRODUCT_DEFINITION.md)：十项已讨论产品共识。
 - [产品补充草案](PRODUCT_BRIEF.md)：玩家画像/参照、代表体验、取舍/约束和验证计划，新增内容待审阅。
-- [详细设计](design/README.md)：角色创建、人物模型、事件评价草案与待讨论项。
+- [详细设计](design/README.md)：核心循环、世界时间、成长研究、能力战斗、资源设施、NPC社会、操作信息、死亡及创建等主题。
 - [大规模NPC研究](research/NPC_SCALE.md)：独立研究接续、约束和验证要求。
 - [实验源码及结果](../research/experiments/appraisal/README.md)：简化模型，可复现，不是游戏实现。
 
