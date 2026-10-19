@@ -1,8 +1,12 @@
 # Dao of AI
 
-目标产品：以个人修士为主角的 **3D开放世界沙盒角色扮演游戏**。当前代码仍是0.3二维本地技术原型；3D版本尚未实现，视角与引擎尚未确定。
+目标产品：以个人修士为主角的 **3D开放世界沙盒角色扮演游戏**。产品方向为单机PC、第三人称，支持键鼠与手柄。当前代码仍是0.3二维本地技术原型；3D版本尚未实现，引擎尚未确定。
 
-从[产品定义](docs/PRODUCT_DEFINITION.md)了解新定位、体验目标、验证建议和待决策事项。下文运行说明对应现有0.3。
+从[产品整体定义](docs/PRODUCT_DEFINITION.md)阅读十项产品共识与待细化边界。下文运行说明对应现有0.3。
+
+当前先进行整体游戏设计讨论，用户认可后再编写新功能代码。入口：[设计讨论总目录](docs/design/README.md)。
+
+完整入口：[资料目录](docs/README.md)。新对话研究大量NPC请先读[研究接续](docs/research/NPC_SCALE.md)；可复跑的[人物评价实验](research/experiments/appraisal/README.md)也已入库。旧设计与世界观移至[历史资料](docs/archive/README.md)。
 
 ## 项目进度与协作
 
@@ -11,9 +15,7 @@
 - [开发机制](docs/DEVELOPMENT_WORKFLOW.md)：规格、任务拆分、模块边界、验收和版本管理的初版建议。
 - [任务表](docs/BACKLOG.md)：任务状态、依赖与远期候选。
 - [Git 与备份](docs/BACKUP.md)：提交、远端同步、本地备份及恢复方法。
-- [机制落实检查](docs/MECHANISM_AUDIT.md)：已有机制、尚未落实项与建议优先级。
 - [当前接续摘要](docs/HANDOFF.md)：新对话快速接续入口。
-- [AI 协作方法](docs/AI_WORKFLOW.md)：任务卡、上下文、文件分工与自动检查。
 - [0.2成长原型规格](docs/specs/NEXT_VERSION.md)：检测、入门、突破、暂停与存档的实现范围。
 - [0.3战斗规格](docs/specs/SMALL_COMBAT.md)：自动交战、撤退、奖励和恢复闭环。
 
