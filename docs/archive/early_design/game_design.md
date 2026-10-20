@@ -1,8 +1,8 @@
-> 历史资料：保留原始设定和当时方案，不代表当前需求。当前方向见[产品定义](../../PRODUCT_DEFINITION.md)，归档说明见[历史资料目录](../README.md)。
+> 历史资料：保留原始设定和当时方案，不代表当前需求。当前方向见[产品定义](../../product/PRODUCT_DEFINITION.md)，归档说明见[历史资料目录](../README.md)。
 
 # Game Design Document: Project "Dao of AI" (AI修仙世界)
 
-> 2026-10-16定位更新：当前目标为以个人修士为主角的3D开放世界沙盒RPG，详见[产品定义](../../PRODUCT_DEFINITION.md)。本文保留早期设定与原型方案；“每一个NPC都是主角”为早期愿景，当前以玩家扮演个人修士的体验为主体；2D/像素风、全员LLM、AI优先路线及Web技术栈等不代表当前产品承诺或最终架构。0.3实际状态见[项目日志](../../../PROJECT_LOG.md)。
+> 2026-10-16定位更新：当前目标为以个人修士为主角的3D开放世界沙盒RPG，详见[产品定义](../../product/PRODUCT_DEFINITION.md)。本文保留早期设定与原型方案；“每一个NPC都是主角”为早期愿景，当前以玩家扮演个人修士的体验为主体；2D/像素风、全员LLM、AI优先路线及Web技术栈等不代表当前产品承诺或最终架构。0.3实际状态见[项目日志](../../../PROJECT_LOG.md)。
 
 ## 1. 核心概念 (Core Concept)
 这是一个结合了**修仙题材 (Xianxia)** 与 **生成式AI Agent (Generative Agents)** 的2D开放世界游戏。

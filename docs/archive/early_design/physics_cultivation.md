@@ -1,4 +1,4 @@
-> 历史资料：保留原始设定和当时方案，不代表当前需求。当前方向见[产品定义](../../PRODUCT_DEFINITION.md)，归档说明见[历史资料目录](../README.md)。
+> 历史资料：保留原始设定和当时方案，不代表当前需求。当前方向见[产品定义](../../product/PRODUCT_DEFINITION.md)，归档说明见[历史资料目录](../README.md)。
 
 # 第一部分：基础修仙物理体系 (Part I: Foundational Physics)
 
@@ -12,29 +12,29 @@
 ### 第一部分：基础修仙物理体系 (Part I: Foundational Physics)
 *   [第一章：基础公理与灵子物理学 (The Fundamental Laws)](#第一章基础公理与灵子物理学-the-fundamental-laws)
 *   [第二章：五行物理定律 (The Five Fundamental Interactions)](#第二章五行物理定律-the-five-fundamental-interactions)
-*   [第三章：功法理论与灵气运行算法 (Cultivation Technique Theory & Spiritron Flow Algorithm)](#第三章功法理论与灵气运行算法-cultivation-technique-theory-spiritron-flow-algorithm)
+*   [第三章：功法理论与灵气运行算法 (Cultivation Technique Theory & Spiritron Flow Algorithm)](#第三章功法理论与灵气运行算法-cultivation-technique-theory--spiritron-flow-algorithm)
 *   [第四章：修仙材料结构学 (Spirit-Lattice Material Science)](#第四章修仙材料结构学-spirit-lattice-material-science)
 *   [第五章：境界理论：物理干涉尺度的跃迁 (Realm Theory)](#第五章境界理论物理干涉尺度的跃迁-realm-theory)
-*   [第六章：修仙工程学与法宝原理 (Cultivation Engineering & Artifact Physics)](#第六章修仙工程学与法宝原理-cultivation-engineering-artifact-physics)
-*   [第七章：阵法构造与符箓工程学 (Formation Array & Talisman Engineering)](#第七章阵法构造与符箓工程学-formation-array-talisman-engineering)
+*   [第六章：修仙工程学与法宝原理 (Cultivation Engineering & Artifact Physics)](#第六章修仙工程学与法宝原理-cultivation-engineering--artifact-physics)
+*   [第七章：阵法构造与符箓工程学 (Formation Array & Talisman Engineering)](#第七章阵法构造与符箓工程学-formation-array--talisman-engineering)
 *   [第八章：种族架构：灵子利用的物理流派 (Racial Architecture)](#第八章种族架构灵子利用的物理流派-racial-architecture)
-*   [第九章：三族平衡与相克机制 (Racial Balance & Counter-Mechanics)](#第九章三族平衡与相克机制-racial-balance-counter-mechanics)
-*   [第十章：天道与宇宙自稳定机制 (Heavenly Dao & Cosmic Self-Regulation)](#第十章天道与宇宙自稳定机制-heavenly-dao-cosmic-self-regulation)
-*   [第十一章：时间、空间与维度拓扑 (Time, Space & Dimensional Topology)](#第十一章时间、空间与维度拓扑-time-space-dimensional-topology)
+*   [第九章：三族平衡与相克机制 (Racial Balance & Counter-Mechanics)](#第九章三族平衡与相克机制-racial-balance--counter-mechanics)
+*   [第十章：天道与宇宙自稳定机制 (Heavenly Dao & Cosmic Self-Regulation)](#第十章天道与宇宙自稳定机制-heavenly-dao--cosmic-self-regulation)
+*   [第十一章：时间、空间与维度拓扑 (Time, Space & Dimensional Topology)](#第十一章时间空间与维度拓扑-time-space--dimensional-topology)
 *   [第十二章：修仙经济学与灵石货币体系 (Cultivation Economics)](#第十二章修仙经济学与灵石货币体系-cultivation-economics)
-*   [第十三章：生死、意识与转世机制 (Death, Rebirth & Consciousness Transfer)](#第十三章生死、意识与转世机制-death-rebirth-consciousness-transfer)
+*   [第十三章：生死、意识与转世机制 (Death, Rebirth & Consciousness Transfer)](#第十三章生死意识与转世机制-death-rebirth--consciousness-transfer)
 *   [第十四章：五行干涉与元素反应系统 (Five Elements Interference)](#第十四章五行干涉与元素反应系统-five-elements-interference)
 *   [第十五章：系统自洽性与逻辑闭环检查 (System Consistency)](#第十五章系统自洽性与逻辑闭环检查-system-consistency)
 *   [第十六章：战斗系统物理学 (Combat System Physics)](#第十六章战斗系统物理学-combat-system-physics)
 *   [第十七章：基础体系应用指南 (Application Guide)](#第十七章基础体系应用指南-application-guide)
 
 ### 第二部分：高阶理论与边界物理 (Part II: Advanced Theory)
-*   [第十八章：极限物理与异常现象 (Extreme Physics & Anomalies)](#第十八章极限物理与异常现象-extreme-physics-anomalies)
-*   [第十九章：时间膨胀与修炼时间学 (Time Dilation & Cultivation Chronology)](#第十九章时间膨胀与修炼时间学-time-dilation-cultivation-chronology)
+*   [第十八章：极限物理与异常现象 (Extreme Physics & Anomalies)](#第十八章极限物理与异常现象-extreme-physics--anomalies)
+*   [第十九章：时间膨胀与修炼时间学 (Time Dilation & Cultivation Chronology)](#第十九章时间膨胀与修炼时间学-time-dilation--cultivation-chronology)
 
 ### 第三部分：世界探索与资源 (Part III: Exploration & Resources)
-*   [第二十章：灵脉地质学与资源勘探 (Spirit Vein Geology & Resource Exploration)](#第二十章灵脉地质学与资源勘探-spirit-vein-geology-resource-exploration)
-*   [第二十一章：禁忌技术与道德困境 (Forbidden Techniques & Moral Dilemmas)](#第二十一章禁忌技术与道德困境-forbidden-techniques-moral-dilemmas)
+*   [第二十章：灵脉地质学与资源勘探 (Spirit Vein Geology & Resource Exploration)](#第二十章灵脉地质学与资源勘探-spirit-vein-geology--resource-exploration)
+*   [第二十一章：禁忌技术与道德困境 (Forbidden Techniques & Moral Dilemmas)](#第二十一章禁忌技术与道德困境-forbidden-techniques--moral-dilemmas)
 
 ### 终章 (Epilogue)
 *   [第二十二章：终章 (Final Chapter)](#第二十二章终章-final-chapter)

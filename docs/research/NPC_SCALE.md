@@ -4,9 +4,9 @@
 
 ## 新对话先读
 
-1. [产品整体定义](../PRODUCT_DEFINITION.md)：单机、3D开放世界沙盒修仙RPG，玩家与NPC遵循共同规则。
-2. [十层人物结构](../design/CHARACTER_MODEL.md)：结构已确认，具体心理机制未全部确定。
-3. [事件解释与情绪草案](../design/EVENT_APPRAISAL.md)与[验证报告](../design/validation/APPRAISAL_REVIEW_20261019.md)：新机制待审阅，实验不是正式NPC功能。
+1. [产品整体定义](../product/PRODUCT_DEFINITION.md)：单机、3D开放世界沙盒修仙RPG，玩家与NPC遵循共同规则。
+2. [十层人物结构](../design/systems/CHARACTER_MODEL.md)：结构已确认，具体心理机制未全部确定。
+3. [事件解释与情绪草案](EVENT_APPRAISAL.md)与[验证报告](APPRAISAL_REVIEW_20261019.md)：新机制待审阅，实验不是正式NPC功能。
 4. [可复现实验](../../research/experiments/appraisal/README.md)：34项简化内部检查，未测试大量NPC。
 
 本仓库当前可运行代码仍为0.3二维原型；研究不能把现有代码规模或心理实验当作最终架构和性能基线。
