@@ -20,7 +20,7 @@ M062已将三项操作细化为[纸面操作脚本](docs/design/INTERACTION_SCRI
 
 M063已补齐[独立玩家卡](docs/design/interaction/PLAYER_CARDS.md)与[主持手册](docs/design/interaction/HOST_GUIDE.md)：固定起点/反馈/状态账，逐张呈现，尚未开始文字观察。M062完成的是脚本结构，本轮补齐实际使用材料。
 
-本轮先按用户指令同步上述文档，文字观察停在首张卡且尚无场景选择；接续见[暂停记录](docs/design/validation/INTERACTION_OBSERVATION_20261020.md)与[同步任务卡](docs/tasks/DOC_SYNC_002.md)。
+上述设计文档已按用户指令同步GitHub：[设计包442c774](https://github.com/fyc1996/physics_cultivation/commit/442c7748df7b8f24724098995285dbb82b7b736d)，远端CI与恢复核对通过。文字观察停在首张卡、尚无场景选择；接续见[暂停记录](docs/design/validation/INTERACTION_OBSERVATION_20261020.md)与[同步任务卡](docs/tasks/DOC_SYNC_002.md)。
 
 完整入口：[资料目录](docs/README.md)。新对话研究大量NPC请先读[研究接续](docs/research/NPC_SCALE.md)；可复跑的[人物评价实验](research/experiments/appraisal/README.md)也已入库。旧设计与世界观移至[历史资料](docs/archive/README.md)。
 

@@ -1,6 +1,6 @@
 # DOC-SYNC-002：同步代表玩法设计与验证暂停接续
 
-日期：2026-10-20。M064准备，关联DOC-003。状态：同步包准备与检查完成；实际上传、远端一致性与恢复结果待后续回填。
+日期：2026-10-20。M064准备/M065同步完成，关联DOC-003已完成。状态：设计包已上传、远端一致性/CI/独立恢复通过，本条回执另同步。
 
 ## 用户指令与边界
 
@@ -22,3 +22,9 @@
 ## 后续
 
 完成同步后先交付上传结果；文字理解观察保留在首卡，不把行政暂停当作场景选择。所有缺失回答维持未发生。
+
+## M065实际完成
+
+[设计包442c774](https://github.com/fyc1996/physics_cultivation/commit/442c7748df7b8f24724098995285dbb82b7b736d)已正常上传main，父提交为真实797d44f，远端SHA核对一致；[GitHub Actions运行39377227581](https://github.com/fyc1996/physics_cultivation/actions/runs/39377227581)已completed/success。设计包34份改动均Markdown，83项本地旧回归与文档检查通过；本地bundle/ZIP完整性、独立clone后118文件/HEAD核对与记录/配置检查通过，回执`.backups/M064-receipt.json`。
+
+DOC-003已完成，本条实际结果与当前入口随后另提交同步；最终main及`.backups/M065-receipt.json`记录最新SHA/恢复证据，不预写本条自身SHA。旧snapshot分支只留本地，远端main不含人工根。VALID-001仍待验证，观察未产生场景选择/理解回答，08:00/10灵力/未建立保持。
