@@ -1,6 +1,6 @@
 # 资源、生产与居所建设：审阅与通过范围
 
-起草：2026-10-20（M075）；审核登记：同日（M076）。**用户已明确审核通过RP-01—14及对应资源/生产/居所细化，DESIGN-014完成设计审核层。** 既有RF及M049/M053/M060/M070/M073保持；上一批CB-01—15仍待审。
+起草：2026-10-20（M075）；审核登记：同日（M076）。**用户已明确审核通过RP-01—14及对应资源/生产/居所细化，DESIGN-014完成设计审核层。** 既有RF及M049/M053/M060/M070/M073保持；CB另于M078通过，M076批准范围不变。
 
 ## 审核登记（M076）
 
@@ -33,8 +33,8 @@ M075整批交付后，用户明确回复“审核通过”。据此登记RP十�
 
 ## 已有依据与仍需后续处理的内容
 
-依[RF正文](../systems/RESOURCES_AND_FACILITIES.md)、[世界能源/物质](../world/WORLD_FOUNDATIONS.md)、[世界循环](../world/WORLD_CYCLES.md)、[代表细则](REPRESENTATIVE_REVIEW.md)、[整体人生GI](GAMEPLAY_INTEGRATION_REVIEW.md)、[成长CG](CULTIVATION_GROWTH_REVIEW.md)和[共同约束](../systems/SYSTEM_CONTRACTS.md)衔接。RP已于M076明确通过，作为后续设计基线；不重复审核原确认，也不以仍待审的[能力战斗CB](../reviews/ABILITY_COMBAT_REVIEW.md)为已通过前提。
+依[RF正文](../systems/RESOURCES_AND_FACILITIES.md)、[世界能源/物质](../world/WORLD_FOUNDATIONS.md)、[世界循环](../world/WORLD_CYCLES.md)、[代表细则](REPRESENTATIVE_REVIEW.md)、[整体人生GI](GAMEPLAY_INTEGRATION_REVIEW.md)、[成长CG](CULTIVATION_GROWTH_REVIEW.md)和[共同约束](../systems/SYSTEM_CONTRACTS.md)衔接。RP已于M076明确通过；[能力战斗CB](ABILITY_COMBAT_REVIEW.md)另于M078通过，RP起草时不依赖CB先获批准的历史保持。
 
 正式物资/货币/配方/药物/设施/建筑/阵法与身体生活需求、价量/时长/恢复/风险、具体工艺/建造操作、制度信用、组织与NPC心理细则、技术/首版和模拟精度仍未定稿。多地域、多种族、凡人到高阶、个人与组织、研究建造长期愿景保持，DC-002/004仍为倾向。
 
-本轮只交付设计，不新增游戏/实验/测试代码、逐动作卡片、假想参数或功能验证报告；生产经营体验、平衡、功能与性能需对应实现和实际证据。RP已通过、CB仍待审，分别保留审核状态。
+本轮只交付设计，不新增游戏/实验/测试代码、逐动作卡片、假想参数或功能验证报告；生产经营体验、平衡、功能与性能需对应实现和实际证据。RP于M076通过，CB/SO另于M078通过，分别保留批准记录。

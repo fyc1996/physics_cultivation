@@ -1,6 +1,10 @@
-# 能力运用与战斗：统一审阅入口
+# 能力运用与战斗：审阅与通过范围
 
-日期：2026-10-20。M074。**CB-01—15整批细化已成稿，等待用户统一审阅。** AC既有确认及M049/M053/M060/M070/M073保持，新建议尚未通过，不代表开始制作。
+起草：2026-10-20（M074）；审核登记：同日（M078）。**用户已明确审核通过CB-01—15及对应能力/战斗细化，DESIGN-013完成设计审核层。** AC既有确认及其它基线保持，不代表开始制作。
+
+## 审核登记（M078）
+
+CB与SO均已整批交付后，用户明确“都审阅完毕了通过了”。据此登记CB十五组及对应正文通过，同时登记SO通过，不重复等待两批审核。正式内容、参数、操作/技术/首版与实际验证仍按原边界后置，DC-002/004不升级，不新增代码授权。
 
 ## 这批设计的整体主张
 
@@ -8,9 +12,9 @@
 
 详细规则只维护在[能力与战斗正文](../systems/ABILITIES_AND_COMBAT.md)。本页负责审阅导航，无需先读旧卡片、逐动作材料或纸面数值。
 
-## 十五组待审细化
+## 十五组已通过细则
 
-| 编号 | 细化内容 | 主要取舍 |
+| 编号 | 已通过内容 | 主要取舍 |
 |---|---|---|
 | [CB-01](../systems/ABILITIES_AND_COMBAT.md#cb-01能力怎样产生作用) | 来源、对象/途径、作用、操持/承载、结束与遗留 | 名称不代替条件，共用规律但允许不同方法 |
 | [CB-02](../systems/ABILITIES_AND_COMBAT.md#cb-02掌握预制与战前准备) | 成熟用法、预制、器物、认识与研究的准备价值 | 规划与实际准备分开，熟悉准备可简化，不强制每战重新研究 |
@@ -30,7 +34,7 @@
 
 ## 与既有确认和后置内容的关系
 
-依据[AC正文](../systems/ABILITIES_AND_COMBAT.md)、[成长基线](../baselines/CULTIVATION_GROWTH_REVIEW.md)、[世界基线](../baselines/WORLD_FOUNDATIONS_REVIEW.md)、[代表细则](../baselines/REPRESENTATIVE_REVIEW.md)、[整体玩法衔接](../baselines/GAMEPLAY_INTEGRATION_REVIEW.md)及[I操控/时间](../systems/INTERFACE_AND_PRESENTATION.md)。本批覆盖约定五块范围，原AC和已通过正文保持确认；CB新增细化整批待审，不用旧通过替代本次审阅。
+依据[AC正文](../systems/ABILITIES_AND_COMBAT.md)、[成长基线](CULTIVATION_GROWTH_REVIEW.md)、[世界基线](WORLD_FOUNDATIONS_REVIEW.md)、[代表细则](REPRESENTATIVE_REVIEW.md)、[整体玩法衔接](GAMEPLAY_INTEGRATION_REVIEW.md)及[I操控/时间](../systems/INTERFACE_AND_PRESENTATION.md)。本批覆盖约定五块范围，原AC和既有确认保持；CB于M078获用户明确通过，作为后续能力/战斗设计基线。
 
 正式招式/器物/阵法/伤势及各族身体动作、数值平衡、具体按键/视觉/辅助参数、实现算法、引擎/首版及远近战斗近似方案均未定稿。DC-002/004仍为倾向，不加死亡保底，不削减多地域、多种族、凡人到高阶、个人/组织与研究建造的长期愿景。
 

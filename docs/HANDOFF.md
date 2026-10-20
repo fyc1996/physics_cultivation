@@ -1,19 +1,19 @@
 # 当前接续
 
-更新：2026-10-20，M077。用户在RP通过后要求“继续”，本轮完成人物交往、合作与组织生活SO-01—14整批细化，待统一审阅。CB-01—15仍待审；不写游戏或实验代码，不选引擎或首版。
+更新：2026-10-20，M078。用户明确“都审阅完毕了通过了”，CB-01—15与SO-01—14及对应细化已通过，DESIGN-013/015完成设计审核层。不写游戏或实验代码，不选引擎或首版。
 
 ## 最新指令与完成内容
 
-在现有人物与社会正文新增SO-01—14，覆盖完整人物生活、交谈/消息/关系/师友同伴、共同计划/履约/分歧修复、身份/加入退出/职位掌事、委派报告/公共供给/组织更替与长期世界/便利。短审阅页只导航，DESIGN-015待验证（等统一设计审核）；无重复规则正文、逐动作脚本或功能测试报告，M001—M076保留发生时历史。
+两批完整交付后，用户明确批准全部已交付待审批次。本轮登记CB与SO通过范围、任务/索引/接续，将两份短审阅页移至基线目录；详细规则仍在原系统正文，行为规则不改。M001—M077保留发生时历史，不倒改此前待审状态。
 
-本轮只细化交往合作与组织玩法，不锁人格/心理/记忆/信念字段、阈值和算法；未知同源问题、NPC规模/远近精度仍后置，DESIGN-003/RESEARCH-001不因此完成。CB/DESIGN-013仍待审，稿件不改，不将本次继续记为通过。
+这次批准不锁人格/心理/记忆/信念字段、阈值和算法；未知同源问题、NPC规模/远近精度仍后置，DESIGN-003/RESEARCH-001不因此完成。旧过程候选和实际验证维持原边界，不把“都通过”扩大为未列入本批审阅的旧局部稿、所有内容库或代码授权。
 
-已有基线是M049总体、M053世界、M060代表细则、M070整体玩法GI-01—10、M073成长CG-01—12及M076资源生产/居所RP-01—14；DESIGN-007/008/009/011/012/014完成设计审核层。正式内容、参数、操作、技术/首版与实测继续后置，DC-002/004仍倾向。完整长期愿景保持。
+已有基线是M049总体、M053世界、M060代表细则、M070整体GI、M073成长CG、M076资源居所RP及M078能力战斗CB/交往组织SO；DESIGN-007/008/009/011/012/013/014/015完成设计审核层。正式内容、参数、操作、技术/首版与实测继续后置，DC-002/004仍倾向。完整长期愿景保持。
 
 ## 接着读什么
 
-1. 本轮先读[交往合作与组织审阅入口](design/reviews/SOCIAL_ORGANIZATION_REVIEW.md)，十四行各跳到[唯一正文](design/systems/NPC_AND_SOCIETY.md)的SO细节。N与原基线保持，新SO待审；整批交付后按用户意见修订，不自动通过或开启新批次/制作。
-2. [能力与战斗审阅入口](design/reviews/ABILITY_COMBAT_REVIEW.md)仍待用户审阅，CB与SO分别登记。RP与CG已通过，见[资源居所基线](design/baselines/RESOURCE_PRODUCTION_REVIEW.md)和[成长基线](design/baselines/CULTIVATION_GROWTH_REVIEW.md)，不重复等待。
+1. 本轮见[能力与战斗基线](design/baselines/ABILITY_COMBAT_REVIEW.md)和[交往合作与组织基线](design/baselines/SOCIAL_ORGANIZATION_REVIEW.md)，编号链接到各自唯一正文。两批已通过，不重复等待审核。
+2. RP与CG继续已通过，见[资源居所基线](design/baselines/RESOURCE_PRODUCTION_REVIEW.md)和[成长基线](design/baselines/CULTIVATION_GROWTH_REVIEW.md)。后续按用户新指令深化尚未定稿部分，不自动开启下一批、心理实验或制作。
 3. 整体联系需要时读[GI基线](design/baselines/GAMEPLAY_INTEGRATION_REVIEW.md)，分类与后续事项见[设计索引](design/README.md)，状态/历史见[BACKLOG](BACKLOG.md)与[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 不能误接的旧工作
@@ -26,4 +26,4 @@ M061—M068的[过程材料](archive/design_process/README.md)与[阶段任务](
 
 ## 保存与边界
 
-M076审核登记已随1c6d549正常同步，分类继续沿用。M077成稿的检查、正常同步与bundle/ZIP独立恢复实证见`.backups/M077-receipt.json`；检查仅保护记录与既有程序，不作为新NPC/社会玩法验证。真实main历史继续保留，人工snapshot分支不推送。
+M077社会稿已随74e690a正常同步，分类继续沿用。M078审核登记的检查、正常同步与bundle/ZIP独立恢复实证见`.backups/M078-receipt.json`；检查仅保护记录与既有程序，不作为新战斗/NPC/社会玩法验证。真实main历史继续保留，人工snapshot分支不推送。

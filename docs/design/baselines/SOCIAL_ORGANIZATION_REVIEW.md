@@ -1,6 +1,10 @@
-# 人物交往、合作与组织生活：统一审阅入口
+# 人物交往、合作与组织生活：审阅与通过范围
 
-日期：2026-10-20。M077。**SO-01—14整批细化已成稿，等待用户统一审阅。** 原N、人物十层及M049/M053/M060/M070/M073/M076保持；CB-01—15仍待审，本次“继续”不作为任何新增稿通过依据。
+起草：2026-10-20（M077）；审核登记：同日（M078）。**用户已明确审核通过SO-01—14及对应交往/合作/组织细化，DESIGN-015完成设计审核层。** 原N、人物十层及其它基线保持；CB-01—15也于M078通过。
+
+## 审核登记（M078）
+
+两批完整交付后，用户明确“都审阅完毕了通过了”。据此登记SO十四组及对应正文、CB十五组及对应正文通过，不再等待两批审核。心理机制、未知同源风险、NPC规模、正式内容与技术/首版等仍按原边界后置，不把设计通过登记为实现或验证通过，不新增代码授权。
 
 ## 这批设计的整体主张
 
@@ -8,9 +12,9 @@
 
 详细规则只维护在[人物与社会正文](../systems/NPC_AND_SOCIETY.md)，本页只负责审阅导航，不新增第二份规则。无需先读旧卡片、逐动作材料或心理实验报告。
 
-## 十四组待审细化
+## 十四组已通过细则
 
-| 编号 | 细化内容 | 主要取舍 |
+| 编号 | 已通过内容 | 主要取舍 |
 |---|---|---|
 | [SO-01](../systems/NPC_AND_SOCIETY.md#so-01完整人物与自己的生活) | 人物本领、处境、经历、追求与计划惯性 | 人物可以稳定生活或误判，不沦为服务菜单，不锁心理模型 |
 | [SO-02](../systems/NPC_AND_SOCIETY.md#so-02相遇交谈与请求) | 打听、求教、交换、解释、保留与误导 | 表达便捷、回应有依据，不以点击说服次数保证成功或承诺任意自由文本 |
@@ -29,8 +33,8 @@
 
 ## 已有依据与后置边界
 
-衔接[N原方向与正文](../systems/NPC_AND_SOCIETY.md)、[人物十层](../systems/CHARACTER_MODEL.md)、[CL共同计划](../systems/CORE_LOOP.md)、[世界循环](../world/WORLD_CYCLES.md)、[GI长期人生](../baselines/GAMEPLAY_INTEGRATION_REVIEW.md)、[CG成长](../baselines/CULTIVATION_GROWTH_REVIEW.md)、[RP资源居所](../baselines/RESOURCE_PRODUCTION_REVIEW.md)及[I信息与时间](../systems/INTERFACE_AND_PRESENTATION.md)。既有确认保持，SO新增细化待审；[CB能力战斗](ABILITY_COMBAT_REVIEW.md)仍待审，不作为本批已通过前提。
+衔接[N原方向与正文](../systems/NPC_AND_SOCIETY.md)、[人物十层](../systems/CHARACTER_MODEL.md)、[CL共同计划](../systems/CORE_LOOP.md)、[世界循环](../world/WORLD_CYCLES.md)、[GI长期人生](GAMEPLAY_INTEGRATION_REVIEW.md)、[CG成长](CULTIVATION_GROWTH_REVIEW.md)、[RP资源居所](RESOURCE_PRODUCTION_REVIEW.md)及[I信息与时间](../systems/INTERFACE_AND_PRESENTATION.md)。既有确认保持，SO与[CB能力战斗](ABILITY_COMBAT_REVIEW.md)均于M078获明确通过；SO起草时不依赖CB先获批准的历史保持。
 
 本批细化交往、合作和组织的玩法，未锁人格框架、情绪/记忆/信念字段与阈值、心理/证据算法、NPC数量与远近精度或大模型方案；[研究材料](../../research/README.md)的未知同源风险与具体机制仍后置，DESIGN-003未因此完成。正式人物/关系/组织/职位/制度/文化、语言对话、收支继承、婚育与特殊约束、参数/输入/技术/首版仍另定，DC-002/004仍为倾向，长期愿景保持。
 
-本轮不新增游戏/实验/测试代码、逐动作卡片、模拟玩家或假想功能验证报告；人物与组织是否有趣、功能、操作和性能需对应实现与实际证据。整批交付供统一审阅，不把继续设计登记为通过。
+本轮不新增游戏/实验/测试代码、逐动作卡片、模拟玩家或假想功能验证报告；人物与组织是否有趣、功能、操作和性能需对应实现与实际证据。通过依据为交付后的明确审核回复，不是此前继续起草授权。
