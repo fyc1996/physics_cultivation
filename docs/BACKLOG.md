@@ -43,7 +43,7 @@
 | DESIGN-011 | 整体玩法整合与长期人生统一审阅（设计审核层） | 已完成 | DESIGN-002, DESIGN-006, DESIGN-009 | M069四步成稿，M070用户明确“我已审核通过”，GI-01—10及相应整体衔接成为基线，见archive/tasks/GAMEPLAY_INTEGRATION_001.md；内容/参数/技术与实测后置，无新代码，不重启局部纸面功能测试 |
 | DESIGN-012 | 修炼与功法成长体系细化（整批设计审核） | 已完成 | DESIGN-006, DESIGN-008, DESIGN-011 | M072整批起草CG-01—12；M073用户明确“审阅通过，接下来呢”，CG及对应成长细化成为基线，入口design/baselines/CULTIVATION_GROWTH_REVIEW.md，正文仍为design/systems/PROGRESSION_AND_RESEARCH.md；完成设计审核层，正式内容/参数/技术与实测后置，无新代码 |
 | DESIGN-013 | 能力运用与战斗体系细化（整批设计审核） | 待验证 | DESIGN-007, DESIGN-011, DESIGN-012 | M074整批成稿CB-01—15，正文design/systems/ABILITIES_AND_COMBAT.md，入口design/reviews/ABILITY_COMBAT_REVIEW.md；覆盖作用组合、准备调整、过程打断、目标后果与操控/委托接管，兼顾探索生产；等待统一审阅，无新代码或功能性测试 |
-| DESIGN-014 | 资源、生产与居所建设细化（整批设计审核） | 待验证 | DESIGN-006, DESIGN-007, DESIGN-011, DESIGN-012 | M075整批起草RP-01—14，正文design/systems/RESOURCES_AND_FACILITIES.md，入口design/reviews/RESOURCE_PRODUCTION_REVIEW.md；覆盖资源/储运/交易、工艺炼器炼丹、设施建造运作与居所/长期供给，等统一审阅；CB仍待审，不依其新增建议通过，无新代码 |
+| DESIGN-014 | 资源、生产与居所建设细化（整批设计审核） | 已完成 | DESIGN-006, DESIGN-007, DESIGN-011, DESIGN-012 | M075整批起草，M076用户明确“审核通过”，RP-01—14及对应细化成为基线，入口design/baselines/RESOURCE_PRODUCTION_REVIEW.md，正文仍为design/systems/RESOURCES_AND_FACILITIES.md；完成设计审核层，正式内容/参数/技术与实测后置；CB仍待审，无新代码 |
 | DOC-005 | 现有文档分类、索引与重复清理 | 已完成 | DESIGN-011 | M071完成分类迁移、旧过程/阶段任务归档，旧问题表并入覆盖记录后删除独立文件，入口见README.md及design/README.md；不改已通过规则或代码，保存实证见日志/回执 |
 | DOC-001 | 合并归档设计资料与研究接续入口 | 已完成 | M023 | 合并、归档、复现与83/34项检查完成，见M024；本轮提交推送按用户授权执行 |
 | DOC-004 | 修真叙述与玩家提示风格调整 | 已完成 | DOC-003 | M066编辑层完成，25份Markdown；35卡号/数字、S0/S1/B0附表与历史/观察保持，83项旧回归通过，见archive/tasks/STYLE_REVISION_001.md；M063-2措辞未实测，VALID-001待验证 |
