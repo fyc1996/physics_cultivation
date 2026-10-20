@@ -7,7 +7,7 @@
 - 单列的候选、正式世界/族群/境界/方法内容、案例参数、技术与首版、实际功能/体验/性能仍按原边界后置；DC-002/004两项夺舍倾向未升级。设计通过不等于已实现或已验证。
 - 用户已纠偏回到整体设计，要求一批完成后统一审阅。局部卡片、逐动作脚本与纸面走查已归档，不自动续写制造脚本、模拟玩家或恢复逐卡测试；功能性验证在相应代码落地后安排。
 
-- 当前接续（M076）：用户在RP完整交付后明确“审核通过”，RP-01—14及对应资源/生产/居所细化通过，DESIGN-014完成设计审核层；唯一正文`docs/design/systems/RESOURCES_AND_FACILITIES.md`，范围见`docs/design/baselines/RESOURCE_PRODUCTION_REVIEW.md`。CB-01—15/DESIGN-013仍待审，不把本次批准扩大到前批，不开始编码。
+- 当前批次（M077）：用户在RP通过后要求继续，已整批完成交往/合作/组织生活SO-01—14，DESIGN-015待验证（等统一设计审核）；唯一正文`docs/design/systems/NPC_AND_SOCIETY.md`，入口`docs/design/reviews/SOCIAL_ORGANIZATION_REVIEW.md`。RP/CG继续已通过，CB-01—15/DESIGN-013仍待审；具体心理机制/未知同源/规模不因本稿完成，DESIGN-003仍待验证。不把继续当通过，不开始编码。
 
 ## 阅读与文档职责
 

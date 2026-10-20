@@ -44,6 +44,7 @@
 | DESIGN-012 | 修炼与功法成长体系细化（整批设计审核） | 已完成 | DESIGN-006, DESIGN-008, DESIGN-011 | M072整批起草CG-01—12；M073用户明确“审阅通过，接下来呢”，CG及对应成长细化成为基线，入口design/baselines/CULTIVATION_GROWTH_REVIEW.md，正文仍为design/systems/PROGRESSION_AND_RESEARCH.md；完成设计审核层，正式内容/参数/技术与实测后置，无新代码 |
 | DESIGN-013 | 能力运用与战斗体系细化（整批设计审核） | 待验证 | DESIGN-007, DESIGN-011, DESIGN-012 | M074整批成稿CB-01—15，正文design/systems/ABILITIES_AND_COMBAT.md，入口design/reviews/ABILITY_COMBAT_REVIEW.md；覆盖作用组合、准备调整、过程打断、目标后果与操控/委托接管，兼顾探索生产；等待统一审阅，无新代码或功能性测试 |
 | DESIGN-014 | 资源、生产与居所建设细化（整批设计审核） | 已完成 | DESIGN-006, DESIGN-007, DESIGN-011, DESIGN-012 | M075整批起草，M076用户明确“审核通过”，RP-01—14及对应细化成为基线，入口design/baselines/RESOURCE_PRODUCTION_REVIEW.md，正文仍为design/systems/RESOURCES_AND_FACILITIES.md；完成设计审核层，正式内容/参数/技术与实测后置；CB仍待审，无新代码 |
+| DESIGN-015 | 人物交往、合作与组织生活细化（整批设计审核） | 待验证 | DESIGN-002, DESIGN-006, DESIGN-011, DESIGN-014 | M077整批成稿SO-01—14，正文design/systems/NPC_AND_SOCIETY.md，入口design/reviews/SOCIAL_ORGANIZATION_REVIEW.md；覆盖生活交谈、消息关系、计划履约、身份/组织/委派与长期联系，等统一审阅；心理机制/未知同源/规模后置，CB仍待审，无新代码 |
 | DOC-005 | 现有文档分类、索引与重复清理 | 已完成 | DESIGN-011 | M071完成分类迁移、旧过程/阶段任务归档，旧问题表并入覆盖记录后删除独立文件，入口见README.md及design/README.md；不改已通过规则或代码，保存实证见日志/回执 |
 | DOC-001 | 合并归档设计资料与研究接续入口 | 已完成 | M023 | 合并、归档、复现与83/34项检查完成，见M024；本轮提交推送按用户授权执行 |
 | DOC-004 | 修真叙述与玩家提示风格调整 | 已完成 | DOC-003 | M066编辑层完成，25份Markdown；35卡号/数字、S0/S1/B0附表与历史/观察保持，83项旧回归通过，见archive/tasks/STYLE_REVISION_001.md；M063-2措辞未实测，VALID-001待验证 |
