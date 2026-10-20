@@ -8,6 +8,8 @@
 
 当前先进行整体游戏设计讨论，用户认可后再编写新功能代码。入口：[设计讨论总目录](docs/design/README.md)。
 
+**当前审阅入口：[整体玩法整合](docs/design/GAMEPLAY_INTEGRATION_REVIEW.md)。** M069按用户要求回到长期人生、玩法联系、成长变化和整体缺口，四步已全部起草，GI-01—10供统一审阅。下方M061—M068的卡片/局部纸面检查作为前轮参考，不继续扩写或作为设计进展门槛；功能性测试待相应代码实现后进行。
+
 当前[代表玩法详细设计](docs/design/REPRESENTATIVE_PLAY.md)及对应方法/研究/合作、成长与连续联动细则已于M060通过统一审核，入口见[RR-01—09审核登记](docs/design/REPRESENTATIVE_REVIEW.md)。长期愿景保留，案例参数与实测仍后置，不是已实现玩法或首版。
 
 已完成[玩家视角纸面走读](docs/design/validation/PLAY_WALKTHROUGH_20261019.md)并修订代表玩法，[修炼与突破](docs/design/CULTIVATION_BREAKTHROUGH.md)的相应细则也已通过；纸面核对及设计审核不等于试玩通过。
