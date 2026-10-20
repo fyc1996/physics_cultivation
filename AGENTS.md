@@ -7,6 +7,8 @@
 - 单列的候选、正式世界/族群/境界/方法内容、案例参数、技术与首版、实际功能/体验/性能仍按原边界后置；DC-002/004两项夺舍倾向未升级。设计通过不等于已实现或已验证。
 - 用户已纠偏回到整体设计，要求一批完成后统一审阅。局部卡片、逐动作脚本与纸面走查已归档，不自动续写制造脚本、模拟玩家或恢复逐卡测试；功能性验证在相应代码落地后安排。
 
+- 当前批次（M072）：用户在文档整理后要求继续设计，已完成修炼与功法成长CG-01—12细化稿，唯一正文为`docs/design/systems/PROGRESSION_AND_RESEARCH.md`，待审索引见`docs/design/reviews/CULTIVATION_GROWTH_REVIEW.md`；DESIGN-012待验证（等整批设计审核），不逐项中途提问，不追认为通过。
+
 ## 阅读与文档职责
 
 - 开始先读[当前接续](docs/HANDOFF.md)，按任务进入[设计索引](docs/design/README.md)或[资料目录](docs/README.md)；历史按需查[PROJECT_LOG](PROJECT_LOG.md)，不每轮重读全部历史。

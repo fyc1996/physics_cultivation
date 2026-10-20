@@ -41,6 +41,7 @@
 | VALID-001 | 代表玩法关键条件检查与交互验证范围 | 待验证 | DESIGN-007, DESIGN-008, DESIGN-009 | M061—M068局部材料留参考；M069按用户纠偏停止扩卡/纸面功能测试，实际功能与体验待对应实现后验证；不作为整体审阅前置，无新代码 |
 | DESIGN-010 | 引热后的完整短段纹路检视细化（新增建议） | 待验证 | DESIGN-007, M067 | M068设计稿保留参考；M069不再作为当前推进/审核门槛，不继续制造脚本或局部功能测试，见archive/tasks/PATTERN_INSPECTION_001.md；新增细节未审核 |
 | DESIGN-011 | 整体玩法整合与长期人生统一审阅（设计审核层） | 已完成 | DESIGN-002, DESIGN-006, DESIGN-009 | M069四步成稿，M070用户明确“我已审核通过”，GI-01—10及相应整体衔接成为基线，见archive/tasks/GAMEPLAY_INTEGRATION_001.md；内容/参数/技术与实测后置，无新代码，不重启局部纸面功能测试 |
+| DESIGN-012 | 修炼与功法成长体系细化（整批设计审核） | 待验证 | DESIGN-006, DESIGN-008, DESIGN-011 | M072整批起草CG-01—12，正文补入design/systems/PROGRESSION_AND_RESEARCH.md，入口design/reviews/CULTIVATION_GROWTH_REVIEW.md；等待统一审阅，原确认/正式内容与参数边界保持，无新代码或功能性测试 |
 | DOC-005 | 现有文档分类、索引与重复清理 | 已完成 | DESIGN-011 | M071完成分类迁移、旧过程/阶段任务归档，旧问题表并入覆盖记录后删除独立文件，入口见README.md及design/README.md；不改已通过规则或代码，保存实证见日志/回执 |
 | DOC-001 | 合并归档设计资料与研究接续入口 | 已完成 | M023 | 合并、归档、复现与83/34项检查完成，见M024；本轮提交推送按用户授权执行 |
 | DOC-004 | 修真叙述与玩家提示风格调整 | 已完成 | DOC-003 | M066编辑层完成，25份Markdown；35卡号/数字、S0/S1/B0附表与历史/观察保持，83项旧回归通过，见archive/tasks/STYLE_REVISION_001.md；M063-2措辞未实测，VALID-001待验证 |
