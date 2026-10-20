@@ -24,6 +24,8 @@ M063已补齐[独立玩家卡](docs/design/interaction/PLAYER_CARDS.md)与[主�
 
 M066已按[修真叙述规范](docs/design/NARRATIVE_STYLE.md)调整现行世界解释与玩家描述，卡片版本M063-2；保留规则/数值与旧首卡观察记录，尚未重新呈现或产生理解结论。
 
+M067已由agent完成[三片段作者纸面自查](docs/design/validation/INTERACTION_SELF_REVIEW_20261020.md)，修正读数说明、已有器具信息与记录计划反馈；当前材料M063-3，共36卡，实际理解/手感/乐趣仍待验证，用户无需为这轮自查逐卡作答。
+
 完整入口：[资料目录](docs/README.md)。新对话研究大量NPC请先读[研究接续](docs/research/NPC_SCALE.md)；可复跑的[人物评价实验](research/experiments/appraisal/README.md)也已入库。旧设计与世界观移至[历史资料](docs/archive/README.md)。
 
 ## 项目进度与协作
