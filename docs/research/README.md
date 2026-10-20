@@ -10,3 +10,5 @@
 | [可复现实验源码](../../research/experiments/appraisal/README.md) | 原实验的运行方法与产物，不等于游戏系统 |
 
 正式人物与社会方向见[系统正文](../design/systems/NPC_AND_SOCIETY.md)。旧设计者纸面走查位于[过程归档](../archive/design_process/README.md)，不与真实研究实验混列。当前工作仍是设计，新增研究代码或正式实现按用户后续指令决定。
+
+M079（2026-10-21）新增的RC-18—20[规则补齐稿](../design/reviews/RULE_COMPLETION_REVIEW.md)另提消息/认识、记忆/情绪与计划更新的待审玩法规则。它不改原草案/报告或实验，不把未知同源问题、心理模型或规模记为已经验证；规则正文仍只在人物社会页维护。
