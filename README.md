@@ -8,6 +8,20 @@
 
 当前先进行整体游戏设计讨论，用户认可后再编写新功能代码。入口：[设计讨论总目录](docs/design/README.md)。
 
+当前[代表玩法详细设计](docs/design/REPRESENTATIVE_PLAY.md)及对应方法/研究/合作、成长与连续联动细则已于M060通过统一审核，入口见[RR-01—09审核登记](docs/design/REPRESENTATIVE_REVIEW.md)。长期愿景保留，案例参数与实测仍后置，不是已实现玩法或首版。
+
+已完成[玩家视角纸面走读](docs/design/validation/PLAY_WALKTHROUGH_20261019.md)并修订代表玩法，[修炼与突破](docs/design/CULTIVATION_BREAKTHROUGH.md)的相应细则也已通过；纸面核对及设计审核不等于试玩通过。
+
+[连续经历与节奏设计](docs/design/CONTINUOUS_PLAY.md)按同一人物/库存/时间接续两组玩法，联动细则M060已通过，L0数字/时段与事件仍是检查输入；无新游戏代码。
+
+M061已完成[资源/时间/操作条件检查](docs/design/validation/CONDITION_COMPARISON_20261020.md)并澄清案例，提出[三项关键交互验证范围](docs/design/INTERACTION_VALIDATION.md)。纸面结论与新规格建议不代表试玩通过，未制作新原型。
+
+M062已将三项操作细化为[纸面操作脚本](docs/design/INTERACTION_SCRIPTS.md)，含异常/停止/成果与消息分支，配18项作者走查；尚无参与者测试或新交互原型。
+
+M063已补齐[独立玩家卡](docs/design/interaction/PLAYER_CARDS.md)与[主持手册](docs/design/interaction/HOST_GUIDE.md)：固定起点/反馈/状态账，逐张呈现，尚未开始文字观察。M062完成的是脚本结构，本轮补齐实际使用材料。
+
+本轮先按用户指令同步上述文档，文字观察停在首张卡且尚无场景选择；接续见[暂停记录](docs/design/validation/INTERACTION_OBSERVATION_20261020.md)与[同步任务卡](docs/tasks/DOC_SYNC_002.md)。
+
 完整入口：[资料目录](docs/README.md)。新对话研究大量NPC请先读[研究接续](docs/research/NPC_SCALE.md)；可复跑的[人物评价实验](research/experiments/appraisal/README.md)也已入库。旧设计与世界观移至[历史资料](docs/archive/README.md)。
 
 ## 项目进度与协作

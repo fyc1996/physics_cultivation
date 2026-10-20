@@ -4,6 +4,16 @@
 
 ## 当前设计与研究
 
+- [文字观察暂停记录](design/validation/INTERACTION_OBSERVATION_20261020.md)：首卡已呈现，用户要求先同步文档，世界08:00/10灵力/未建立；场景行动0条，无理解结论。同步见[任务卡](tasks/DOC_SYNC_002.md)。
+
+- [文字观察玩家卡](design/interaction/PLAYER_CARDS.md)与[主持手册](design/interaction/HOST_GUIDE.md)：M063补齐具体起点、预设反馈和材料分离；只逐张呈现，未执行观察，不是正式数值/模拟结果。
+
+- [关键交互纸面脚本](design/INTERACTION_SCRIPTS.md)：M062细化IV-01—03，补停止/预算/来源/消息分支，配[18项作者走查](design/validation/INTERACTION_SCRIPT_REVIEW_20261020.md)；无参与者或新原型测试。
+
+- [关键条件检查](design/validation/CONDITION_COMPARISON_20261020.md)：M061资源/时间/操作十六项纸面对照与四项发现，澄清案例而不重开M060；配[三项交互验证范围建议](design/INTERACTION_VALIDATION.md)，未制作/执行原型。
+- [代表玩法细则审核入口](design/REPRESENTATIVE_REVIEW.md)：M060通过RR-01—09及相应正文，案例/参数与实测后置，原总体/世界基线保持；配套[连续经历与节奏](design/CONTINUOUS_PLAY.md)及16类联动核对。
+- [代表玩法完整详细设计](design/REPRESENTATIVE_PLAY.md)：M056起草、M057按[走读](design/validation/PLAY_WALKTHROUGH_20261019.md)修订，M060通过相应探索/研究/合作/制作细则，不是首版或新代码。
+- [修炼与突破代表设计](design/CULTIVATION_BREAKTHROUGH.md)：M060通过自稳结构、阶段停止与适应细则，配套18类纸面核对；正式名录/B0参数及实测仍后置。
 - [系统总体设计统一审阅稿](design/REVIEW_OVERVIEW.md)：M049已通过的32组总体方向、分主题正文、覆盖索引与验证边界。
 - [世界底层规则基线](design/WORLD_FOUNDATIONS_REVIEW.md)：M053审核通过的能源、生命意识、高阶、生态社会方向，附保留边界、地域与纸面因果。
 - [接续摘要](HANDOFF.md)：新对话快速入口。
