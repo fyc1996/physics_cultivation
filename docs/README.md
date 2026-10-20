@@ -4,6 +4,8 @@
 
 ## 当前设计与研究
 
+- [修真叙述与设计说明用语](design/NARRATIVE_STYLE.md)：M066调整世界/代表玩法与M063-2玩家卡的表达，规则/数值保持，旧观察原文保留；文风与理解尚未实测。
+
 - [文字观察暂停记录](design/validation/INTERACTION_OBSERVATION_20261020.md)：首卡已呈现，用户要求先同步文档，世界08:00/10灵力/未建立；场景行动0条，无理解结论。设计包442c774已同步、远端CI/恢复核对通过，见[任务卡](tasks/DOC_SYNC_002.md)。
 
 - [文字观察玩家卡](design/interaction/PLAYER_CARDS.md)与[主持手册](design/interaction/HOST_GUIDE.md)：M063补齐具体起点、预设反馈和材料分离；只逐张呈现，未执行观察，不是正式数值/模拟结果。

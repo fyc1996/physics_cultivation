@@ -22,6 +22,8 @@ M063已补齐[独立玩家卡](docs/design/interaction/PLAYER_CARDS.md)与[主�
 
 上述设计文档已按用户指令同步GitHub：[设计包442c774](https://github.com/fyc1996/physics_cultivation/commit/442c7748df7b8f24724098995285dbb82b7b736d)，远端CI与恢复核对通过。文字观察停在首张卡、尚无场景选择；接续见[暂停记录](docs/design/validation/INTERACTION_OBSERVATION_20261020.md)与[同步任务卡](docs/tasks/DOC_SYNC_002.md)。
 
+M066已按[修真叙述规范](docs/design/NARRATIVE_STYLE.md)调整现行世界解释与玩家描述，卡片版本M063-2；保留规则/数值与旧首卡观察记录，尚未重新呈现或产生理解结论。
+
 完整入口：[资料目录](docs/README.md)。新对话研究大量NPC请先读[研究接续](docs/research/NPC_SCALE.md)；可复跑的[人物评价实验](research/experiments/appraisal/README.md)也已入库。旧设计与世界观移至[历史资料](docs/archive/README.md)。
 
 ## 项目进度与协作
