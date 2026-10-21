@@ -10,7 +10,7 @@
 - 看审查后的规则深化：[M081整批稿](design/baselines/MECHANISM_DEEPENING_REVIEW.md)，能力研究、人物取舍与跨活动衔接，MD/RC均已于M082通过。
 - 看状态与作用关系：[SR-01—15基线](design/baselines/STATE_RELATION_REVIEW.md)，M084已通过含义与联系，具体数值未定；此前RC/MD通过保持。
 - 看人格与决策：[PD-01—12基线](design/baselines/PERSONALITY_DECISION_REVIEW.md)，M086已通过人格参考、情绪与取舍框架，心理数值/算法及实证另定。
-- 看当前待审具体作用规则：[身体、法门与工艺BM-01—14](design/reviews/BODY_METHOD_CRAFT_REVIEW.md)，具体参照与相互关系整批待审，未填数值或升级旧案例。
+- 看身体与方法工艺：[BM-01—14基线](design/baselines/BODY_METHOD_CRAFT_REVIEW.md)，M088已通过具体参照及作用关系；具体数值与旧案例参数不升级。
 - 接续当前工作：[HANDOFF](HANDOFF.md)；确认状态看[BACKLOG](BACKLOG.md)，历史依据看[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 分类
@@ -18,7 +18,7 @@
 | 分类 | 内容与入口 | 使用边界 |
 |---|---|---|
 | 产品 | [产品定义](product/PRODUCT_DEFINITION.md)、[产品补充](product/PRODUCT_BRIEF.md) | 定位、体验和长期愿景；补充中的候选与案例保留原状态 |
-| 当前设计 | [设计索引](design/README.md)：基线、世界规则、系统正文、代表细则 | 已通过范围见基线目录；当前先补规则再做数值，RC/MD/SR/PD已通过，具体内容/参数不自动定稿 |
+| 当前设计 | [设计索引](design/README.md)：基线、世界规则、系统正文、代表细则 | 已通过范围见基线目录；当前先补规则再做数值，RC/MD/SR/PD/BM已通过，具体内容/参数不自动定稿 |
 | 项目协作 | [项目资料](project/README.md)：流程、备份与当前记录 | 管工作和保存，不维护另一份玩法规则 |
 | 研究 | [研究索引](research/README.md)：NPC规模、心理草案与已有实验 | 候选方案与实验结果，不能当作已实现NPC世界 |
 | 现有原型 | [0.3资料索引](prototype/README.md)：契约、规格、发布说明和技术决定 | 只解释现有程序，不限制最终3D产品 |
