@@ -8,7 +8,7 @@
 - 看已经通过的设计及各主题：[设计索引](design/README.md)。
 - 看当前规则是否支撑产品：[M080详细审查](design/reviews/RULE_PRODUCT_AUDIT.md)，机制缺口、覆盖与后续风险分别记录，原发现保留，M082已认可RC/MD设计回应。
 - 看审查后的规则深化：[M081整批稿](design/baselines/MECHANISM_DEEPENING_REVIEW.md)，能力研究、人物取舍与跨活动衔接，MD/RC均已于M082通过。
-- 看当前待审规则：[状态与作用关系SR-01—15](design/reviews/STATE_RELATION_REVIEW.md)，先明确含义和联系，不填具体数值；此前RC/MD通过保持。
+- 看状态与作用关系：[SR-01—15基线](design/baselines/STATE_RELATION_REVIEW.md)，M084已通过含义与联系，具体数值未定；此前RC/MD通过保持。
 - 接续当前工作：[HANDOFF](HANDOFF.md)；确认状态看[BACKLOG](BACKLOG.md)，历史依据看[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 分类
@@ -16,7 +16,7 @@
 | 分类 | 内容与入口 | 使用边界 |
 |---|---|---|
 | 产品 | [产品定义](product/PRODUCT_DEFINITION.md)、[产品补充](product/PRODUCT_BRIEF.md) | 定位、体验和长期愿景；补充中的候选与案例保留原状态 |
-| 当前设计 | [设计索引](design/README.md)：基线、世界规则、系统正文、代表细则 | 已通过范围见基线目录；当前先补规则再做数值，RC/MD已通过，具体内容/参数不自动定稿 |
+| 当前设计 | [设计索引](design/README.md)：基线、世界规则、系统正文、代表细则 | 已通过范围见基线目录；当前先补规则再做数值，RC/MD/SR已通过，具体内容/参数不自动定稿 |
 | 项目协作 | [项目资料](project/README.md)：流程、备份与当前记录 | 管工作和保存，不维护另一份玩法规则 |
 | 研究 | [研究索引](research/README.md)：NPC规模、心理草案与已有实验 | 候选方案与实验结果，不能当作已实现NPC世界 |
 | 现有原型 | [0.3资料索引](prototype/README.md)：契约、规格、发布说明和技术决定 | 只解释现有程序，不限制最终3D产品 |
