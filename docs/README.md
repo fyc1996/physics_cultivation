@@ -14,6 +14,7 @@
 - 看规则收尾结论：[M089整体审查](design/reviews/RULE_CLOSURE_AUDIT.md)，跨系统核对与逐主题数值条件；原审查历史保持。
 - 看已通过的操作：[代表操作规格](design/baselines/INTERACTION_CLOSURE_REVIEW.md)，M091已通过OP-01—12，D01/D02对齐与I01设计处置完成；具体键位/动作、量化与实现另定。
 - 看当前细节审查：[M092产品符合与可执行性](design/reviews/RULE_DETAIL_EXECUTABILITY_AUDIT.md)，按执行链核对全领域，列一项局部规则澄清、六类必要内容及工程/实证边界；未改已批规则。
+- 看待审澄清：[M093期限计时TC-01—05](design/reviews/TIME_BASIS_CLARIFICATION.md)，明确F01，数值和具体化转新对话，接续文字见HANDOFF。
 - 接续当前工作：[HANDOFF](HANDOFF.md)；确认状态看[BACKLOG](BACKLOG.md)，历史依据看[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 分类
