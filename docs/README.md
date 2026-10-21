@@ -6,6 +6,8 @@
 
 - 看游戏是什么：[产品定义](product/PRODUCT_DEFINITION.md)。
 - 看已经通过的设计及各主题：[设计索引](design/README.md)。
+- 看当前规则是否支撑产品：[M080详细审查](design/reviews/RULE_PRODUCT_AUDIT.md)，机制缺口、覆盖与后续风险分别记录，建议尚未转为规则。
+- 看审查后的规则深化：[M081整批稿](design/reviews/MECHANISM_DEEPENING_REVIEW.md)，能力研究、人物取舍与跨活动衔接，MD/RC均待审。
 - 接续当前工作：[HANDOFF](HANDOFF.md)；确认状态看[BACKLOG](BACKLOG.md)，历史依据看[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 分类

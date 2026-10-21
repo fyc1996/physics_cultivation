@@ -1,6 +1,6 @@
 # 开发任务表
 
-更新时间：2026-10-21。记录设计、研究与现有原型任务；确认边界以基线和日志为准，待规格不等于开工授权。编号固定，按[协作流程](project/DEVELOPMENT_WORKFLOW.md)推进。当前用户顺序为先完善规则、统一审阅，再进入具体数值，正式地图提议后置。
+更新时间：2026-10-21，M081。记录设计、研究与现有原型任务；确认边界以基线和日志为准，待规格不等于开工授权。编号固定，按[协作流程](project/DEVELOPMENT_WORKFLOW.md)推进。当前先依产品/规则审查深化机制、统一审阅，再逐主题判断具体数值条件，正式地图提议后置。
 
 | ID | 任务 | 状态 | 依赖 | 验收结果或下一步 |
 |---|---|---|---|---|
@@ -46,6 +46,8 @@
 | DESIGN-014 | 资源、生产与居所建设细化（整批设计审核） | 已完成 | DESIGN-006, DESIGN-007, DESIGN-011, DESIGN-012 | M075整批起草，M076用户明确“审核通过”，RP-01—14及对应细化成为基线，入口design/baselines/RESOURCE_PRODUCTION_REVIEW.md，正文仍为design/systems/RESOURCES_AND_FACILITIES.md；完成设计审核层，正式内容/参数/技术与实测后置；CB另于M078通过，无新代码 |
 | DESIGN-015 | 人物交往、合作与组织生活细化（整批设计审核） | 已完成 | DESIGN-002, DESIGN-006, DESIGN-011, DESIGN-014 | M077起草，M078用户明确“都审阅完毕了通过了”，SO-01—14及对应细化通过，入口design/baselines/SOCIAL_ORGANIZATION_REVIEW.md，正文仍为design/systems/NPC_AND_SOCIETY.md；完成设计审核层，心理机制/未知同源/规模、正式内容/参数/技术与实测仍后置，无新代码 |
 | DESIGN-016 | 规则层缺口补齐与数值阶段衔接（整批设计审核） | 待验证 | DESIGN-002, DESIGN-006, DESIGN-011, DESIGN-012, DESIGN-013, DESIGN-014, DESIGN-015 | M079新增RC-01—23，入口design/reviews/RULE_COMPLETION_REVIEW.md，正文按创建/探索时间/信息操作/死亡/人物动态/共同约束/战斗分题维护；RC-03/14/17含显式待审选择，旧倾向不自动升级；先审规则再判断数值阶段条件，无新代码/实验/地图或参数表 |
+| DESIGN-017 | 现行规则与产品定义/长期愿景的详细审查 | 已完成 | DESIGN-002, DESIGN-006, DESIGN-011, DESIGN-012, DESIGN-013, DESIGN-014, DESIGN-015, M079 | M080对照23份主体设计与八份基线状态交付design/reviews/RULE_PRODUCT_AUDIT.md；方向吻合，但两项优先机制、三项衔接、必要内容/文档问题及三组风险分别记录。完成审查不等于修订/批准/体验验证，RC和旧倾向状态不变，无新代码 |
+| DESIGN-018 | 按产品审查深化核心机制与跨活动衔接（整批设计审核） | 待验证 | DESIGN-017 | M081完成MD-01—17待审稿，入口design/reviews/MECHANISM_DEEPENING_REVIEW.md，规则分别维护在能力/人物/信息/资源/死亡/成长/共同约束正文；回应A01—05，C01只补必要参照，D01更新映射，R01—03仍需内容/定参与实证。未批准MD或RC，数值/地图/心理规模实验/实施计划/代码不自动启动 |
 | DOC-005 | 现有文档分类、索引与重复清理 | 已完成 | DESIGN-011 | M071完成分类迁移、旧过程/阶段任务归档，旧问题表并入覆盖记录后删除独立文件，入口见README.md及design/README.md；不改已通过规则或代码，保存实证见日志/回执 |
 | DOC-001 | 合并归档设计资料与研究接续入口 | 已完成 | M023 | 合并、归档、复现与83/34项检查完成，见M024；本轮提交推送按用户授权执行 |
 | DOC-004 | 修真叙述与玩家提示风格调整 | 已完成 | DOC-003 | M066编辑层完成，25份Markdown；35卡号/数字、S0/S1/B0附表与历史/观察保持，83项旧回归通过，见archive/tasks/STYLE_REVISION_001.md；M063-2措辞未实测，VALID-001待验证 |
