@@ -9,6 +9,7 @@
 - 看当前规则是否支撑产品：[M080详细审查](design/reviews/RULE_PRODUCT_AUDIT.md)，机制缺口、覆盖与后续风险分别记录，原发现保留，M082已认可RC/MD设计回应。
 - 看审查后的规则深化：[M081整批稿](design/baselines/MECHANISM_DEEPENING_REVIEW.md)，能力研究、人物取舍与跨活动衔接，MD/RC均已于M082通过。
 - 看状态与作用关系：[SR-01—15基线](design/baselines/STATE_RELATION_REVIEW.md)，M084已通过含义与联系，具体数值未定；此前RC/MD通过保持。
+- 看新增人格规则：[人格与决策PD-01—12](design/reviews/PERSONALITY_DECISION_REVIEW.md)，具体参考、情绪与取舍框架整批待审，未填心理数值。
 - 接续当前工作：[HANDOFF](HANDOFF.md)；确认状态看[BACKLOG](BACKLOG.md)，历史依据看[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 分类
