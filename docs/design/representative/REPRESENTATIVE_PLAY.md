@@ -1,6 +1,6 @@
 # 代表玩法完整详细设计：热路、旧址与共同研究
 
-M090口径对齐：2026-10-21。5.3旧研究门槛已按后续批准修订；案例/参数与原RR确认保持。下文旧“两项夺舍倾向”只指当时状态，现已由[RC-14](../baselines/RULE_COMPLETION_REVIEW.md)于M082采用；后续成长/人物机制按CG/MD/SR/PD/BM基线承接。新[代表操作规格](../reviews/INTERACTION_CLOSURE_REVIEW.md)待整批审阅，不属于原RR批准。
+M090口径对齐：2026-10-21。5.3旧研究门槛已按后续批准修订；案例/参数与原RR确认保持。下文旧“两项夺舍倾向”只指当时状态，现已由[RC-14](../baselines/RULE_COMPLETION_REVIEW.md)于M082采用；后续成长/人物机制按CG/MD/SR/PD/BM基线承接。[代表操作规格](../baselines/INTERACTION_CLOSURE_REVIEW.md)已于M091另获审核通过，不追认为原RR批准。
 
 M066文风修订：现行叙述见[用语规范](../NARRATIVE_STYLE.md)，方法/器物描述简称不改ID或作用；数值、费用和已通过细则保持，旧内部用语可在附表/历史记录追溯。
 

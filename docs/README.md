@@ -12,7 +12,7 @@
 - 看人格与决策：[PD-01—12基线](design/baselines/PERSONALITY_DECISION_REVIEW.md)，M086已通过人格参考、情绪与取舍框架，心理数值/算法及实证另定。
 - 看身体与方法工艺：[BM-01—14基线](design/baselines/BODY_METHOD_CRAFT_REVIEW.md)，M088已通过具体参照及作用关系；具体数值与旧案例参数不升级。
 - 看规则收尾结论：[M089整体审查](design/reviews/RULE_CLOSURE_AUDIT.md)，跨系统核对与逐主题数值条件；原审查历史保持。
-- 审阅当前收尾：[M090代表操作规格](design/reviews/INTERACTION_CLOSURE_REVIEW.md)，D01/D02文档对齐完成，I01操作草案OP-01—12待统一审核。
+- 看已通过的操作：[代表操作规格](design/baselines/INTERACTION_CLOSURE_REVIEW.md)，M091已通过OP-01—12，D01/D02对齐与I01设计处置完成；具体键位/动作、量化与实现另定。
 - 接续当前工作：[HANDOFF](HANDOFF.md)；确认状态看[BACKLOG](BACKLOG.md)，历史依据看[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 分类
