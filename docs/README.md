@@ -10,6 +10,7 @@
 - 看审查后的规则深化：[M081整批稿](design/baselines/MECHANISM_DEEPENING_REVIEW.md)，能力研究、人物取舍与跨活动衔接，MD/RC均已于M082通过。
 - 看状态与作用关系：[SR-01—15基线](design/baselines/STATE_RELATION_REVIEW.md)，M084已通过含义与联系，具体数值未定；此前RC/MD通过保持。
 - 看人格与决策：[PD-01—12基线](design/baselines/PERSONALITY_DECISION_REVIEW.md)，M086已通过人格参考、情绪与取舍框架，心理数值/算法及实证另定。
+- 看当前待审具体作用规则：[身体、法门与工艺BM-01—14](design/reviews/BODY_METHOD_CRAFT_REVIEW.md)，具体参照与相互关系整批待审，未填数值或升级旧案例。
 - 接续当前工作：[HANDOFF](HANDOFF.md)；确认状态看[BACKLOG](BACKLOG.md)，历史依据看[PROJECT_LOG](../PROJECT_LOG.md)。
 
 ## 分类
