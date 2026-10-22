@@ -1,6 +1,6 @@
 # 项目文档索引
 
-更新：2026-10-22，M101。用户已通过20项世界规则及100项细化，[审核基线](design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)登记范围，详细规则已归并到四份world正文，[原稿](design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)改为取舍记录和导航。原著研究与游戏采用分开，完整产品愿景保持；本次不自动推进玩法、算法、游戏数值或代码。
+更新：2026-10-22，M102。当前成果为[原著参照缺口审查](design/reviews/NOVEL_REFERENCE_GAP_AUDIT.md)与[NE补充证据](literature/fanren/GAP_EVIDENCE.md)：52主稿条目逐项映射，26候选分12未见专门取舍/9部分参考/5内容后置。M101已采用游戏规则保持，本轮不新增采用，不进入玩法、算法、游戏数值或代码。
 
 ## 从哪里开始
 
