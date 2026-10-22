@@ -10,9 +10,9 @@ M066文风修订：现行叙述见[用语规范](../NARRATIVE_STYLE.md)，方法
 
 ## 1. 阅读入口与设计目的
 
-本页维护处境、选择、执行、人物与后果；[代表方法和活动规格](REPRESENTATIVE_METHODS.md)维护能力、器物、研究、生产、投入与案例参数；[纸面审查及验证计划](../../archive/design_process/validation/REPRESENTATIVE_PLAY_REVIEW_20261019.md)维护推演证据和未验证项。总体原则只引用[总体基线](../baselines/REVIEW_OVERVIEW.md)、[世界底层基线](../baselines/WORLD_FOUNDATIONS_REVIEW.md)及[跨系统约束](../systems/SYSTEM_CONTRACTS.md)，不另建一套原则。
+本页维护处境、选择、执行、人物与后果；[代表方法和活动规格](REPRESENTATIVE_METHODS.md)维护能力、器物、研究、生产、投入与案例参数；[纸面审查及验证计划](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/REPRESENTATIVE_PLAY_REVIEW_20261019.md)维护推演证据和未验证项。总体原则只引用[总体基线](../baselines/REVIEW_OVERVIEW.md)、[世界底层基线](../baselines/WORLD_FOUNDATIONS_REVIEW.md)及[跨系统约束](../systems/SYSTEM_CONTRACTS.md)，不另建一套原则。
 
-M057的[玩家视角走读](../../archive/design_process/validation/PLAY_WALKTHROUGH_20261019.md)记录独行短探、一次合作、自主研究及失败止损四条路径与十项修订；它是设计者桌面检查，不是实际玩家测试。M058另有[修炼与突破样本](CULTIVATION_BREAKTHROUGH.md)，两组可独立接触。
+M057的[玩家视角走读](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/PLAY_WALKTHROUGH_20261019.md)记录独行短探、一次合作、自主研究及失败止损四条路径与十项修订；它是设计者桌面检查，不是实际玩家测试。M058另有[修炼与突破样本](CULTIVATION_BREAKTHROUGH.md)，两组可独立接触。
 
 M059的[连续经历L0](CONTINUOUS_PLAY.md)另建同一人物与库存，将合作/研究/修炼及机会变化接起来；它重新计算起点，不把本页S0与成长B0库存相加。[新增细则入口](../baselines/REPRESENTATIVE_REVIEW.md)已登记M060统一通过，案例数字与实测项仍单列待定。
 
@@ -104,7 +104,7 @@ F有能稳定夹持、缓慢施热、测读器件状态的工作台，丙正研�
 
 角色实际观测过的内容自动整理为“这次看见什么、什么办法起了作用、哪些仍不知道”。短暂检视可以得到可见纹路的轮廓认识，完整抄图、拆卸和搬运各需另花实际时间；自动记事不替角色免费完成抄录。受损支架和未知深处仍明确保留。
 
-M068的[引热后纹路检视补充稿](../../archive/design_process/PATTERN_INSPECTION.md)进一步展开走近、辨认、退回与收功，分清热/身体、立足/退路和实际分工；独立I0沿用S1的40秒短段并给出遮挡/提前退出结果。新增案例细节和呈现仍为建议，不把M063的20秒引热卡直接续成通行许可，也不修改已通过规则或原附表。
+M068的[引热后纹路检视补充稿](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/PATTERN_INSPECTION.md)进一步展开走近、辨认、退回与收功，分清热/身体、立足/退路和实际分工；独立I0沿用S1的40秒短段并给出遮挡/提前退出结果。新增案例细节和呈现仍为建议，不把M063的20秒引热卡直接续成通行许可，也不修改已通过规则或原附表。
 
 S0的40秒是找错用的边界输入，不作为默认安全倒计时。开始一段行动前，按本人已知移动、检视和退回条件判断是否有余量；没有充分依据可只留外段。更大受热端与合作的S1示例见方法规格，依然要现场复测，不能按按钮保证安全。
 

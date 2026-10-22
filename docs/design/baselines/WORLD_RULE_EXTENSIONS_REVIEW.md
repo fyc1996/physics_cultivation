@@ -13,7 +13,7 @@
 | [修炼、能力与时空边界](../world/POWER_AND_WORLD_LIMITS.md) | GW-26/GW-30/GW-32/GW-33/GW-35/GW-36 | 36 |
 | [地理、生态与社会循环](../world/WORLD_CYCLES.md) | GW-37/GW-38 | 12 |
 
-原M101的20组/100项保持，合计42个GW主题/232项细化；既有WF/WL/WP/WC、W、RC/MD/TC等批准不变。完整[世界规则目录](../world/README.md)统一导航；[本批审核记录](../reviews/WORLD_RULE_EXTENSIONS.md)保留选择、参照与联系说明，132项只在分题正文维护。
+原M101的20组/100项保持，合计42个GW主题/232项细化；既有WF/WL/WP/WC、W、RC/MD/TC等批准不变。[世界规则目录](../world/README.md)统一导航，[规则联系说明](../world/RULE_CONNECTIONS.md)保留选择、26项参照和场景；M105清理过程稿，旧稿见[历史目录](../../archive/README.md)。132项只在分题正文维护。
 
 ## 一并采用的联系与边界
 

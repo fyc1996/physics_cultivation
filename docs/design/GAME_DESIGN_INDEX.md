@@ -1,6 +1,6 @@
 # 游戏设计索引
 
-更新：2026-10-22，M104。用户明确批准GW-21—42及132项细化并要求升级整理文档；M101的GW-01—20/100项保持，合计42个GW主题/232项细化。先读[世界规则总览](world/README.md)，再按目录进入五份world正文；[M104扩展基线](baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[M101基线](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)登记范围，两批原提案只留审核记录与导航，不另维护详细规则。
+更新：2026-10-22，M105文档清理。M101的GW-01—20/100项和M104的GW-21—42/132项保持，共42个GW主题/232项细化。当前从[世界规则总览](world/README.md)进入五份正文；[两批联系与原著取舍](world/RULE_CONNECTIONS.md)合并过程稿独有说明，[M101基线](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)与[M104扩展基线](baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)保留批准范围。过程稿已清理，固定历史入口见[历史目录](../archive/README.md)。
 
 M049—M094批准事实保持；以下保留M094导航与当时判断，旧“当前/下一步/可量化”不自动恢复为本轮授权。最新阶段与边界见[当前设计入口](README.md)。原著研究独立、覆盖仍局部；游戏批准不反证小说事实，不自动推进正式名录、地图、玩法、算法、游戏数值、引擎/首版或代码。
 
@@ -26,7 +26,7 @@ RC-03的可选未知资质起点、RC-14的两项普通夺舍规则、RC-17的�
 
 [普通身体、代表法门与器物工艺BM-01—14](baselines/BODY_METHOD_CRAFT_REVIEW.md)已于M088获用户明确“审核通过”，DESIGN-021完成设计审核层。普通身体/入门/自稳/恢复、辨热/引热/接触推送/定向护持，以及引热夹材料、构造/工艺、修复回收/替代均按原提交范围采用；作用关系不改，原代表案例参数不升级。当前未定项主要是跨系统收尾复核、必要内容/交互表达、具体取值与工程/实证；不是再将已批机制列为待审，也不据此宣称全产品规则或验证已全部完成。
 
-[M089规则收尾审查](reviews/RULE_CLOSURE_AUDIT.md)已完成交付，范围内未发现需重建通用框架的冲突；跨系统依据、长期内容分类与逐主题数值条件保留。M090已对齐D01旧研究门槛与D02滞后状态；[代表操作OP-01—12](baselines/INTERACTION_CLOSURE_REVIEW.md)承接I01，已于M091获用户明确“审阅通过”，DESIGN-023完成设计审核层，I01完成设计处置。原规则/基线/案例参数保持；普通身体供给、引热器物和材料工艺可按条件进入量/单位与代表工况，不自动填数或编码。
+[M089规则收尾审查](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/design/reviews/RULE_CLOSURE_AUDIT.md)已完成交付，范围内未发现需重建通用框架的冲突；跨系统依据、长期内容分类与逐主题数值条件保留。M090已对齐D01旧研究门槛与D02滞后状态；[代表操作OP-01—12](baselines/INTERACTION_CLOSURE_REVIEW.md)承接I01，已于M091获用户明确“审阅通过”，DESIGN-023完成设计审核层，I01完成设计处置。原规则/基线/案例参数保持；普通身体供给、引热器物和材料工艺可按条件进入量/单位与代表工况，不自动填数或编码。
 
 [M092细节与可执行性审查](reviews/RULE_DETAIL_EXECUTABILITY_AUDIT.md)已交付：按产品承诺核对23份主体和14份批准入口，列16类执行承接、F01跨异速约定期限的计时归属、C01—06必要内容与工程/实证风险。未发现需重建通用框架的冲突，但不能认为全产品已可直接实现；M092当时F01待澄清，后续TC已于M094通过并完成处置；C项按主题补内容，M092原审查未改规则/参数或新增批准。
 
@@ -104,4 +104,4 @@ RC-03的可选未知资质起点、RC-14的两项普通夺舍规则、RC-17的�
 
 M090已对齐D01/D02，M091已通过OP并完成I01设计处置；M092按新指令深化细节审查，未撤销旧批准。M094已通过TC并完成F01澄清处置，后续在已批规则下按主题内容前置推进；数值与具体化内容转新对话，不把引热夹当作全部玩法或唯一推进方向。内容、量化、工程与证据分别处理，不把审查建议登记为已采用或全面定参许可。
 
-旧42项问题及84条映射已合并到[历史覆盖记录](../archive/design_process/REVIEW_COVERAGE.md)；停止推进的卡片、局部走查和检视稿见[过程归档](../archive/design_process/README.md)。它们可追溯，不是当前待办或本轮审核前置。
+旧42项问题及84条映射已合并到[历史覆盖记录](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/REVIEW_COVERAGE.md)；停止推进的卡片、局部走查和检视稿见[过程归档](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/README.md)。它们可追溯，不是当前待办或本轮审核前置。

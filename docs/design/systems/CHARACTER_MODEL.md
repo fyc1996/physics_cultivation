@@ -8,9 +8,9 @@ M085起草、M086审核登记：2026-10-21。[人格与决策框架PD-01—12](.
 
 M079规则补齐稿（2026-10-21）：消息/认识、经历/情绪/学习与计划执行的RC-18—20规则（M079起草、M082通过）统一维护在[人物社会正文](NPC_AND_SOCIETY.md#rc-18消息怎样改变认识而非凭重复变真)，不另复制规则。十层与原确认保持，具体人格框架、字段/阈值/算法仍未定稿，原实验不因此转为正式验收。
 
-本轮批量推荐见[自主人物与社会](NPC_AND_SOCIETY.md)，与本文件七项未决问题的对应见[覆盖表](../../archive/design_process/REVIEW_COVERAGE.md)。相关总体方向已于M049通过；大五参考已由后续PD-01于M086采用，具体字段/数值算法仍未锁定，不改变原确认与历史实验边界。
+本轮批量推荐见[自主人物与社会](NPC_AND_SOCIETY.md)，与本文件七项未决问题的对应见[覆盖表](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/REVIEW_COVERAGE.md)。相关总体方向已于M049通过；大五参考已由后续PD-01于M086采用，具体字段/数值算法仍未锁定，不改变原确认与历史实验边界。
 
-[返回设计目录](../README.md) · [角色创建](CHARACTER_CREATION.md) · [社会机制待讨论](../../archive/design_process/REVIEW_COVERAGE.md#原问题提纲)
+[返回设计目录](../README.md) · [角色创建](CHARACTER_CREATION.md) · [社会机制待讨论](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/REVIEW_COVERAGE.md#原问题提纲)
 
 ## 已确认的十层
 

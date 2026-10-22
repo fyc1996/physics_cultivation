@@ -4,7 +4,7 @@ M090起草、M091审核登记：2026-10-21。用户在整批交付后明确“�
 
 M082审核登记：2026-10-21。用户在MD/RC共同交付后明确“审阅通过”，本文对应RC/MD细化现已通过，DESIGN-016/018完成设计审核层；范围见[规则补齐基线](../baselines/RULE_COMPLETION_REVIEW.md)和[机制深化基线](../baselines/MECHANISM_DEEPENING_REVIEW.md)。当前DC-002/004已随RC-14采用；文中旧批次“不升级”只记录当时范围，不倒改原批准历史。正式内容/参数、心理框架/算法、技术与实测仍按原边界后置。
 
-M066接续：现行玩家描述使用[修真叙述规范](../NARRATIVE_STYLE.md)与[新版玩家卡](../../archive/design_process/interaction/PLAYER_CARDS.md)M063-2；本页旧候选措辞保留设计追溯，不直接复制给参与者。规则、参数与已发生的观察原文不变。
+M066接续：现行玩家描述使用[修真叙述规范](../NARRATIVE_STYLE.md)与[新版玩家卡](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/interaction/PLAYER_CARDS.md)M063-2；本页旧候选措辞保留设计追溯，不直接复制给参与者。规则、参数与已发生的观察原文不变。
 
 更新：2026-10-19。状态：I-01—I-07总体方案已于M049通过；具体按键、视觉参考、容量、参数与实测仍待定。单机PC、第三人称、双输入和水墨意境基线保留。
 

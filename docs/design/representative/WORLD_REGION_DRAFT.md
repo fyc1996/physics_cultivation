@@ -84,4 +84,4 @@ E的可采储能矿物另有500单位存量，未计入上述自然补给。开�
 - 己若垄断A或主持大规模改造，可以改变地域格局；也可能因消息不足、供给、组织或自己的追求选择不介入。世界不预设其决策。
 - 玩家可调查、修炼、经营、游历、帮助、利用局面或另认主线；没有保证每条路线成功，也没有等待玩家解决的唯一公共任务。
 
-上述是条件下的可能发展，不是程序已生成的事件或固定剧情。因果检查见[纸面审查](../../archive/design_process/validation/WORLD_REVIEW_20261019.md)。
+上述是条件下的可能发展，不是程序已生成的事件或固定剧情。因果检查见[纸面审查](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/WORLD_REVIEW_20261019.md)。

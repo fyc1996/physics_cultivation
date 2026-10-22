@@ -1,6 +1,6 @@
 # 第2阶段规则设计入口
 
-更新：2026-10-22（Asia/Shanghai），M104。用户已明确批准M103扩展并要求升级整理世界规则文档。**GW-21—42及132项细化已采用，DESIGN-027完成设计审核层**；M101的20主题/100项保持，合计42个GW主题/232项细化，旧批准与原编号保留。
+更新：2026-10-22（Asia/Shanghai），M105文档清理。两批过程稿已清理，独有内容合并至联系说明，历史全文由Git追溯；原批准保持。**GW-21—42及132项细化已采用，DESIGN-027完成设计审核层**；M101的20主题/100项保持，合计42个GW主题/232项细化，旧批准与原编号保留。
 
 ## 当前从哪里读
 
@@ -14,8 +14,9 @@
 | 地理生态、生产分工、组织契约、制度与界域交融后果 | [生态与社会](world/WORLD_CYCLES.md) |
 | 地域可达、探索同行、共同时间、旅行与长活动 | [世界与时间](world/WORLD_AND_TIME.md)；社会期限另沿[TC基线](baselines/TIME_BASIS_CLARIFICATION.md)进入唯一正文 |
 | 这一批何时通过、采用什么 | [M104扩展基线](baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[M101基线](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)，不复制232项细化 |
-| 为什么这样取舍、原著候选如何处理 | [扩展审核记录](reviews/WORLD_RULE_EXTENSIONS.md)、[首批审核记录](reviews/NOVEL_TO_GAME_WORLD_RULES.md)，旧稿可由Git历史追溯 |
+| 为什么这样取舍、原著候选如何处理 | [规则联系与原著取舍](world/RULE_CONNECTIONS.md)；已删除过程稿见[历史目录](../archive/README.md) |
 | 完整产品、其它系统及批准历史 | [产品定义](../product/PRODUCT_DEFINITION.md)、[游戏设计索引](GAME_DESIGN_INDEX.md)，旧“下一步/可量化”不自动开工 |
+| 当前未决事项 | [M080产品审查](reviews/RULE_PRODUCT_AUDIT.md)的R01—03与[M092细节审查](reviews/RULE_DETAIL_EXECUTABILITY_AUDIT.md)的C01—06保留；F01已由TC处置，不自动开新工作 |
 | 小说实际怎样、证据与缺口 | [原著研究](../literature/fanren/README.md)、[M102参照审查](reviews/NOVEL_REFERENCE_GAP_AUDIT.md)，独立于游戏原创与批准 |
 
 ## 来源与覆盖

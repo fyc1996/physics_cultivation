@@ -109,7 +109,7 @@ flowchart LR
 
 [代表地域草案](../representative/WORLD_REGION_DRAFT.md)给出8类相联系地点、3层历史、8位有不同意图与认识的人物样本、起始资源收支及开放变化。它用于说明怎样落地，不是全世界只有这些地点或NPC，也不是为玩家编排的唯一主线。
 
-[纸面因果审查](../../archive/design_process/validation/WORLD_REVIEW_20261019.md)包含20类极端/长期情境及3条较长因果链，检查聚灵、能源回收、量产、夺舍、副本、长寿、高阶控制、天劫、特殊空间及人员流失。它给出采用草案后的预期和证据缺口，没有新模拟运行或试玩结论。
+[纸面因果审查](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/WORLD_REVIEW_20261019.md)包含20类极端/长期情境及3条较长因果链，检查聚灵、能源回收、量产、夺舍、副本、长寿、高阶控制、天劫、特殊空间及人员流失。它给出采用草案后的预期和证据缺口，没有新模拟运行或试玩结论。
 
 ## 本轮完成与未完成
 
@@ -127,4 +127,4 @@ flowchart LR
 
 ## 检查与保存状态
 
-起草检查见M052，审核及状态同步检查见M053与[任务卡](../../archive/tasks/WORLD_REVIEW_001.md)。设计包已按M054用户新授权于M055提交同步main（e6a4dd6），远端CI、bundle/ZIP及独立恢复核对完成，实际证据见PROJECT_LOG的M055。旧原型检查不证明本轮世界运行成立，未来发布和正式制作仍按新指令处理。
+起草检查见M052，审核及状态同步检查见M053与[任务卡](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/tasks/WORLD_REVIEW_001.md)。设计包已按M054用户新授权于M055提交同步main（e6a4dd6），远端CI、bundle/ZIP及独立恢复核对完成，实际证据见PROJECT_LOG的M055。旧原型检查不证明本轮世界运行成立，未来发布和正式制作仍按新指令处理。

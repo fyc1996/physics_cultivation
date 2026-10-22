@@ -1,23 +1,20 @@
 # 当前接续
 
-更新：2026-10-22（Asia/Shanghai），M104。用户在M103完整交付后明确“好的，审批通过，最后升级整理一下世界规则的文档吧”。**GW-21—42及132项细化已采用，DESIGN-027完成设计审核层。** M101的GW-01—20/100项保持，合计42个GW主题/232项细化；本批不再待审，起草时的历史不倒改。
+更新：2026-10-22（Asia/Shanghai），M105。用户允许清理中间过程文档。本轮删除42份过时过程稿，另将M064真实原始观察迁到研究目录；独有的规则联系、取舍和案例已合并，历史全文固定到Git提交5282b2b追溯。**不改变规则、批准、未决事项或任务审核状态。**
 
-## 当前先读
+## 当前入口
 
-1. [世界规则总览](design/world/README.md)：五份正文职责、42主题完整目录、术语速查、跨题联系及原著/游戏/记录边界，作为当前世界规则统一入口。
-2. 四份GW唯一正文：[灵气与器物](design/world/WORLD_FOUNDATIONS.md)、[生命与成长](design/world/LIFE_AND_CONSCIOUSNESS.md)、[修炼与能力](design/world/POWER_AND_WORLD_LIMITS.md)、[生态与社会](design/world/WORLD_CYCLES.md)。旧WF/WL/WP/WC和GW-01—20保留，新增22组按主题归并，每页有目录。
-3. [世界与时间](design/world/WORLD_AND_TIME.md)：W-01—05与RC-05—08原规则保持、整理定位；跨异速社会期限仍唯一维护在[SYSTEM_CONTRACTS](design/systems/SYSTEM_CONTRACTS.md)，不另复制TC细则。
-4. [M104扩展基线](design/baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[M101基线](design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)：分别登记通过范围。[扩展审核记录](design/reviews/WORLD_RULE_EXTENSIONS.md)保留26参照处置、衔接与六组说明性场景，原提案不再维护第二份132项正文。
-5. [原著研究](literature/fanren/README.md)与[M102参照审查](design/reviews/NOVEL_REFERENCE_GAP_AUDIT.md)：原著事实/性质/证据独立；M102的12未见专门取舍/9部分参考/5内容后置是当时分类，不能当作本批仍未处置。
+1. [世界规则总览](design/world/README.md)：42个GW主题/232项细化及既有世界规则，五份分题正文是唯一详细规则。
+2. [规则联系与原著取舍](design/world/RULE_CONNECTIONS.md)：合并两批过程稿中仍有用的选择理由、26项参照、18组关系、9组说明性场景及8项集中取舍，不新增规则或剧情。
+3. [M101基线](design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)、[M104扩展基线](design/baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)：分别登记已批准范围，DESIGN-026/027完成设计审核层，不再等待同批批准。
+4. [设计索引](design/README.md)与[游戏总索引](design/GAME_DESIGN_INDEX.md)：其它系统和未定内容；M080的R01—03风险、M092的C01—06内容依赖仍保留，F01已于M094完成规则处置。
+5. [原著研究](literature/fanren/README.md)：主规则、证据、覆盖和TXT保持，本轮无新增回读。[原始观察](research/INTERACTION_OBSERVATION_20261020.md)保持实际场景行动0条，不恢复纸面测试或升级VALID-001。
+6. [历史资料目录](archive/README.md)：已删除过程文件的固定Git版本、原发生时状态及恢复入口；历史引用已修复。
 
-## 整理结果与下一步边界
+## 后续边界
 
-采用内容包括生灵成长、认主、化形、真血、透支、合修、器灵、傀儡、文字与传承、命牌、跨界适应、封禁、远感、占感、心境，以及生态制度、界域交融、煞气、材料替代、符宝与外来魔念。迁移保留原条文和编号，只改标题层级、相对链接与审核表述；通用允许仍不等于具体内容都已成立。
+本轮只整理文档，未改世界/系统规则、产品愿景、原著证据、程序、数据或测试。RESEARCH-002、DESIGN-003/010、VALID-001、RESEARCH-001等旧待验状态保持；删除材料不等于取消这些问题，也不把未审建议转为通过。
 
-本批已完成批准登记和文档整理，不重等用户批准。后续依用户新目标继续；不自动开始正式名录、地图、玩法、算法、游戏数值、引擎/首版、游戏/实验代码或局部纸面功能测试。完整单机PC第三人称3D开放世界沙盒修仙RPG愿景保持，程序仍为0.3二维原型；运行、体验与性能未由本次批准验证。
+完整单机PC第三人称3D开放世界沙盒修仙RPG愿景保持，多地域、多种族、凡人到高阶、个人与组织、能力研究、生产与建造。后续按用户新目标继续，不自动开正式名录、地图、玩法、算法、游戏数值、引擎/首版或游戏/实验代码。程序仍为0.3二维原型。
 
-## 原著与旧待验状态
-
-本轮无新增回读，研究主规则/证据/覆盖与TXT不改。本传52条/114项E、26项NE及累计158章号局部回读保持；用户“仙界篇”是TXT第十一卷《真仙降世》2171—2446共276章，主E表18章局部证据，M102另8章相关段落回读，不是整卷通读。M097独立续作额外资料暂不展开。TXT原位字节与GB18030保持，版本冲突、重复/缺标签等缺口保留。
-
-RESEARCH-002原著整批审阅、DESIGN-003/010、VALID-001、RESEARCH-001等旧未完成状态不升级。任务见[BACKLOG](BACKLOG.md)，历史见[PROJECT_LOG](../PROJECT_LOG.md)。实际检查、正常同步与bundle/ZIP独立恢复见交付及`.backups/M104-receipt.json`。
+状态见[BACKLOG](BACKLOG.md)，决定与历史见[PROJECT_LOG](../PROJECT_LOG.md)。实际检查、正常同步及bundle/ZIP独立恢复见交付与`.backups/M105-receipt.json`。

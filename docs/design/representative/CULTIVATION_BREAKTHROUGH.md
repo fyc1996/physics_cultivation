@@ -6,7 +6,7 @@ M066文风修订：现行叙述见[用语规范](../NARRATIVE_STYLE.md)，方法
 
 更新：2026-10-20。M058起草，本页对应RR-05/06及相关默认节奏细则已于M060获用户明确通过，见[审核登记](../baselines/REPRESENTATIVE_REVIEW.md)。自稳结构方法、分阶段停止/失败与动作适应成为基线；B0参数、正式境界/方法名录、载体形态、交互技术与实测边界仍后置。没有编写游戏、实验或新测试代码。
 
-本文维护一条代表成长方法，从修炼、准备、突破、失误/停止、适应到改变行动与社会处境。[纸面核对](../../archive/design_process/validation/CULTIVATION_REVIEW_20261019.md)维护反例与验证边界；[热路玩法](REPRESENTATIVE_PLAY.md)仍可独立接触，不把两组串成必过任务链。
+本文维护一条代表成长方法，从修炼、准备、突破、失误/停止、适应到改变行动与社会处境。[纸面核对](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CULTIVATION_REVIEW_20261019.md)维护反例与验证边界；[热路玩法](REPRESENTATIVE_PLAY.md)仍可独立接触，不把两组串成必过任务链。
 
 M059另有[同一人物的连续经历L0](CONTINUOUS_PLAY.md)，用已发生的储能、材料、承诺和世界时间重算联动；本页B0仍是独立输入，不能额外发给L0人物。[统一入口](../baselines/REPRESENTATIVE_REVIEW.md)已登记M060通过，不代表新玩法已经实现/验证。
 

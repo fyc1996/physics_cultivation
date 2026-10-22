@@ -40,7 +40,7 @@ M066文风修订：现行叙述见[用语规范](../NARRATIVE_STYLE.md)，方法
 
 优先读[连续经历L0](../representative/CONTINUOUS_PLAY.md)：共同试探后从同一13 S继续，合作/研究/修炼留下不同结果。40 S供给不足以自动完成18+27 S的完整研究加修炼计划；但若真实补给充足，可以组合，不能为了抉择另造永久缺口。
 
-愿意看具体操作时，分别读热路主稿和成长稿；需要判断依据时读[四路径走读](../../archive/design_process/validation/PLAY_WALKTHROUGH_20261019.md)、[热路因果核对](../../archive/design_process/validation/REPRESENTATIVE_PLAY_REVIEW_20261019.md)、[成长核对](../../archive/design_process/validation/CULTIVATION_REVIEW_20261019.md)与[联动核对](../../archive/design_process/validation/CONTINUOUS_PLAY_REVIEW_20261019.md)。这些是设计者桌面工作，不是实际玩家体验报告。
+愿意看具体操作时，分别读热路主稿和成长稿；需要判断依据时读[四路径走读](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/PLAY_WALKTHROUGH_20261019.md)、[热路因果核对](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/REPRESENTATIVE_PLAY_REVIEW_20261019.md)、[成长核对](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CULTIVATION_REVIEW_20261019.md)与[联动核对](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CONTINUOUS_PLAY_REVIEW_20261019.md)。这些是设计者桌面工作，不是实际玩家体验报告。
 
 ## 统一审阅不包含的定稿与承诺
 
@@ -57,4 +57,4 @@ M066文风修订：现行叙述见[用语规范](../NARRATIVE_STYLE.md)，方法
 
 仍未知的是玩家是否在意这些发现、能否据已有信息做选择、是否喜欢各路投入、是否觉得成长和错过有意义。下一步可基于已通过细则明确纸面对照与后续交互/自由体验验证的具体输入和范围；不以旧83项原型回归替代，也不自动执行新实验或制作。
 
-M061已完成[关键条件纸面检查](../../archive/design_process/validation/CONDITION_COMPARISON_20261020.md)，澄清跨日占用/施工急迫、返程借物与容器比较边界，并提出[三项交互验证范围](../../archive/design_process/INTERACTION_VALIDATION.md)。它不改M060审核结论，也不构成新交互建议已获批或新玩法已实测。
+M061已完成[关键条件纸面检查](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CONDITION_COMPARISON_20261020.md)，澄清跨日占用/施工急迫、返程借物与容器比较边界，并提出[三项交互验证范围](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/INTERACTION_VALIDATION.md)。它不改M060审核结论，也不构成新交互建议已获批或新玩法已实测。

@@ -24,7 +24,7 @@ M048完成系统总体决策层的第一轮草案，其总体方向已于M049通
 
 1. 本页看总体取舍与32组审阅项。
 2. [核心循环](../systems/CORE_LOOP.md)与[跨系统约束](../systems/SYSTEM_CONTRACTS.md)看联系，再按关注的主题回读正文。
-3. [覆盖表](../../archive/design_process/REVIEW_COVERAGE.md)逐条对照原问题；[纸面情境与验证计划](../../archive/design_process/validation/SYSTEM_REVIEW_20261019.md)检查结果和缺口。
+3. [覆盖表](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/REVIEW_COVERAGE.md)逐条对照原问题；[纸面情境与验证计划](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/SYSTEM_REVIEW_20261019.md)检查结果和缺口。
 
 | 状态 | 内容 | 本轮处理 |
 |---|---|---|
@@ -71,7 +71,7 @@ M048完成系统总体决策层的第一轮草案，其总体方向已于M049通
 | R29 | 存读档与随时停下 | 多手动＋轮换自动，恢复完整同刻世界；退出不推进 | 界面I-06，容量与兼容后置 |
 | R30 | 美术与可读性 | 风格化3D水墨方向、交互可辨、可访问调整 | 界面I-07，参考图与素材待审 |
 | R31 | 跨系统一致性 | 时间、资源、信息、成长、权利、承诺、身份和保存共同核对 | [跨系统约束](../systems/SYSTEM_CONTRACTS.md) |
-| R32 | 验证与进入制作 | 因果/情境/自由体验三层；先获准检验完整联系，再定技术和首版 | [验证计划](../../archive/design_process/validation/SYSTEM_REVIEW_20261019.md) |
+| R32 | 验证与进入制作 | 因果/情境/自由体验三层；先获准检验完整联系，再定技术和首版 | [验证计划](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/SYSTEM_REVIEW_20261019.md) |
 
 ## 保留的长期愿景
 

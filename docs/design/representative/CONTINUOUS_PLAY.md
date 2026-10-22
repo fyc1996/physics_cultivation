@@ -4,7 +4,7 @@ M066文风修订：现行叙述见[用语规范](../NARRATIVE_STYLE.md)，方法
 
 起草：2026-10-19；审核登记：2026-10-20。M059起草，本页RR-07/08及相关联动细则已于M060获用户明确通过，见[统一入口](../baselines/REPRESENTATIVE_REVIEW.md)。同一历史结转、条件性分支/组合和默认节奏成为基线，L0数字/时段/事件等检查输入及实测边界保留。未授权正式代码、引擎、首版或发布，长期愿景保持。
 
-本页维护同一人物的共同起点、选择、连续时间、库存/承诺结转和转向；具体方法仍以[热路方法](REPRESENTATIVE_METHODS.md)及[修炼突破](CULTIVATION_BREAKTHROUGH.md)为唯一正文。本轮[因果核对](../../archive/design_process/validation/CONTINUOUS_PLAY_REVIEW_20261019.md)记录纸面证据，[新增细则统一入口](../baselines/REPRESENTATIVE_REVIEW.md)供集中阅读。
+本页维护同一人物的共同起点、选择、连续时间、库存/承诺结转和转向；具体方法仍以[热路方法](REPRESENTATIVE_METHODS.md)及[修炼突破](CULTIVATION_BREAKTHROUGH.md)为唯一正文。本轮[因果核对](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CONTINUOUS_PLAY_REVIEW_20261019.md)记录纸面证据，[新增细则统一入口](../baselines/REPRESENTATIVE_REVIEW.md)供集中阅读。
 
 ## 1. 连续体验要检验什么
 
@@ -119,7 +119,7 @@ J仍可第2日与丁同行、借同一只适用防砂罩去H；它不要求先�
 
 J在共同试探后选择成环准备，暂不接受丙11:00短探，也不承诺赶丁第2日13:00的队伍。把关注点设为G可达性消息与既有借物；先交回借物，不在闭关中自动续借。
 
-此处“不承诺赶队伍”是这条样本历史的主动选择，不是修炼必然占满全天。第2日练习10:30结束，赴丁队伍要12:30从F出发，中间有2小时；可以另拟穿插计划，但要核对行程、返程防护/借物、疲劳/恢复及第3日条件，不能一概认定必错过或必可兼顾。M061的[条件对照](../../archive/design_process/validation/CONDITION_COMPARISON_20261020.md)区分日程可排与身体/人物实际允许。
+此处“不承诺赶队伍”是这条样本历史的主动选择，不是修炼必然占满全天。第2日练习10:30结束，赴丁队伍要12:30从F出发，中间有2小时；可以另拟穿插计划，但要核对行程、返程防护/借物、疲劳/恢复及第3日条件，不能一概认定必错过或必可兼顾。M061的[条件对照](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CONDITION_COMPARISON_20261020.md)区分日程可排与身体/人物实际允许。
 
 L0沿用C-01—04的作用、费用和已有积累前提，只结转新的13 S起点；**不领取B0独立情境的12 S初始值**。
 
@@ -191,6 +191,6 @@ R若在研究阶段耗6 S、毁掉第一组两块坯/一份隔离料却没有结
 
 本轮有意保留的实质取舍是：当次机会与长期能力可能冲突；同一批资源不能支撑全部计划；错过后仍从已有历史继续。具体库存、时段与消息事件都是候选检查输入，不能为制造抉择而固定全世界永远缺5 S或永远恰好有人离开。
 
-M061已进一步检查[资源/时间/操作条件](../../archive/design_process/validation/CONDITION_COMPARISON_20261020.md)，澄清上述案例的占用/急迫/返程与比较归因，不改变M060方法规则或擅定新参数。资源充裕、合作便利时单次合作可以更适合，研究/成长的吸引力仍需按玩家追求与未来用途实际验证，不保证所有情境三路同样有价值。
+M061已进一步检查[资源/时间/操作条件](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CONDITION_COMPARISON_20261020.md)，澄清上述案例的占用/急迫/返程与比较归因，不改变M060方法规则或擅定新参数。资源充裕、合作便利时单次合作可以更适合，研究/成长的吸引力仍需按玩家追求与未来用途实际验证，不保证所有情境三路同样有价值。
 
 方法、成长与联动细则已在[统一入口](../baselines/REPRESENTATIVE_REVIEW.md)登记M060通过，下一步据此明确哪些问题需要纸面对照或后续获准验证。引擎、首版、规模、正式名录与长期高阶内容继续另定；没有编写正式游戏或实验代码。

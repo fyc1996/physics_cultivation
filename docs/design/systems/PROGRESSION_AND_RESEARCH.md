@@ -71,7 +71,7 @@ M052补充的[世界底层方向](../baselines/WORLD_FOUNDATIONS_REVIEW.md)已�
 
 ## 待实测与定稿
 
-M056新增[代表研究/制作规格](../representative/REPRESENTATIVE_METHODS.md)与[成长在处境中的来源](../representative/REPRESENTATIVE_PLAY.md)，细化固定路径方法的研究、复现、练习和迁移；该方法改善本身不是境界突破。M058另起草[修炼与突破详细设计](../representative/CULTIVATION_BREAKTHROUGH.md)及[纸面核对](../../archive/design_process/validation/CULTIVATION_REVIEW_20261019.md)，展开自稳结构、分阶段停止/失败、适应和新行动。两组相应细则已于M060通过，案例/参数、完整境界和其他成长道路仍后置，不代表运行或体验验证完成。
+M056新增[代表研究/制作规格](../representative/REPRESENTATIVE_METHODS.md)与[成长在处境中的来源](../representative/REPRESENTATIVE_PLAY.md)，细化固定路径方法的研究、复现、练习和迁移；该方法改善本身不是境界突破。M058另起草[修炼与突破详细设计](../representative/CULTIVATION_BREAKTHROUGH.md)及[纸面核对](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/design_process/validation/CULTIVATION_REVIEW_20261019.md)，展开自稳结构、分阶段停止/失败、适应和新行动。两组相应细则已于M060通过，案例/参数、完整境界和其他成长道路仍后置，不代表运行或体验验证完成。
 
 境界名称与上限、具体灵根分类、寿命表、增长曲线、资源量、研究时长与突破风险都需要内容定稿或体验证据。推荐总体规则已经给出，不把这些未填参数解释为玩法已验证或首版已划定。
 

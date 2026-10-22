@@ -7,9 +7,10 @@
 | [NPC规模研究](NPC_SCALE.md) | 问题、约束与待比较方案；未选算法、未做规模测试 |
 | [事件解释与情绪草案](EVENT_APPRAISAL.md) | 具体心理机制草案；总体人物方向已通过，字段/阈值未整体定稿 |
 | [已有评价实验报告](APPRAISAL_REVIEW_20261019.md) | 简化内部模型结果；未知同源风险仍在，不是新NPC验收 |
+| [原始文字观察](INTERACTION_OBSERVATION_20261020.md) | M064原始交互，M105原文迁入；场景行动0条，不恢复旧流程或称理解/乐趣已验证 |
 | [可复现实验源码](../../research/experiments/appraisal/README.md) | 原实验的运行方法与产物，不等于游戏系统 |
 
-正式人物与社会方向见[系统正文](../design/systems/NPC_AND_SOCIETY.md)。旧设计者纸面走查位于[过程归档](../archive/design_process/README.md)，不与真实研究实验混列。当前工作仍是设计，新增研究代码或正式实现按用户后续指令决定。
+正式人物与社会方向见[系统正文](../design/systems/NPC_AND_SOCIETY.md)。M105清理作者纸面走查等过程稿，全文从[历史资料目录](../archive/README.md)追溯；真实原始观察和实验报告仍独立保留，旧未验证状态不变。新增研究代码或正式实现按用户后续指令决定。
 
 M079（2026-10-21）新增的RC-18—20[规则补齐稿](../design/baselines/RULE_COMPLETION_REVIEW.md)提出消息/认识、记忆/情绪与计划更新的玩法规则，后于M082随RC/MD整批通过设计审核。它不改原草案/报告或实验，不把未知同源问题、心理模型或规模记为已经验证；规则正文仍只在人物社会页维护。
 
