@@ -193,7 +193,7 @@ class CatalogExportTests(unittest.TestCase):
         self.assertTrue(self.render.check_outputs(self.path))
         self.render.export(self.path)
         self.assertEqual(self.render.check_outputs(self.path),[])
-        self.assertIn('养脉散新名',(self.path.parent/'CATALOG.md').read_text())
+        self.assertIn('养脉散新名',(self.path.parent/'CATALOG.md').read_text(encoding='utf-8'))
 
     def test_name_change_preserves_relationships_and_snapshot(self):
         with store.connect(self.path) as db:
