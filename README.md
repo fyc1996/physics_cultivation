@@ -17,6 +17,11 @@
 - `content_catalog/`：维护、校验及导出工具；`research/`：独立研究实验。
 - `scripts/` 和 `tests/`：项目资料与内容库检查。
 
+## 协作工作台
+
+- [Notion 设计工作台](https://app.notion.com/p/401a220414fc81bf959fe8bd3edde7aa?pvs=204)与[底层规则审查专项](https://app.notion.com/p/401a220414fc81979234fd056337a728?pvs=204)：讨论、候选方案、待审核问题；不是正式规则源。
+- GitHub 管正式批准规则与审查历史；SQLite 管具体内容实体与修订。AI / Codex 必须先读 [AGENTS.md](AGENTS.md) 及[协作流程](docs/project/DEVELOPMENT_WORKFLOW.md)，未获明确批准不得将草案升为正式基线。
+
 ## 检查
 
 Python 3.11/3.12，标准库即可：
