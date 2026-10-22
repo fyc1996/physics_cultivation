@@ -20,7 +20,7 @@ from backend.save_manager import SaveError, SaveManager
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-FRONTEND_DIR = ROOT_DIR / "frontend"
+FRONTEND_DIR = ROOT_DIR / "prototype" / "frontend"
 HOST = "127.0.0.1"
 PORT = 8765
 MAX_REQUEST_BYTES = 64 * 1024

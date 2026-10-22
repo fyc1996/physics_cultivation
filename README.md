@@ -4,6 +4,15 @@
 
 当前为第2阶段规则设计。M110已登记用户对M108具体内容与M109数据库方案的整体批准，DESIGN-029/030完成设计审核层；43项CN及创建/占用配套内容已拆分为84个实体迁入SQLite。规则相对稳定，具体设计可频繁调整；工作修订、批准快照和规则基线分别保存。[内容目录](content/CATALOG.md)与[维护说明](content/README.md)为具体设计入口，[世界规则](docs/design/world/README.md)与[系统设计](docs/design/systems/README.md)继续文档维护。程序仍为下文的0.3二维原型。
 
+## 仓库结构与分工
+
+- `docs/`：产品、世界规则、系统设计、原著研究、审核基线与历史索引；正式规则以批准正文为准。
+- `content/` 与 `content_catalog/`：SQLite 具体内容设计库及维护工具；保留现有维护源、生成 SQL 与目录。
+- `prototype/frontend/` 与 `prototype/data/`：0.3 二维原型的页面和专属运行配置，**不等于正式 3D 实现及正式内容库**。
+- `backend/`：0.3 原型 Python 包，保留 `python -m backend.main` 兼容入口，避免本次整理改动 API、测试和存档导入路径。
+- `scripts/` 与 `tests/`：项目级检查、独立浏览器验收和回归测试；`research/` 保存实验。
+- [迁移说明与后续边界](docs/project/REPOSITORY_LAYOUT.md)。
+
 ## 文档入口
 
 - [产品定义](docs/product/PRODUCT_DEFINITION.md)：游戏定位、体验与长期愿景。
