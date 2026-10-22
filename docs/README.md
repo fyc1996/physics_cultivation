@@ -1,11 +1,11 @@
 # 项目文档索引
 
-更新：2026-10-22，M109。当前新增[内容数据库结构与维护方案](design/CONTENT_DATABASE.md)，建议SQLite承接具体条目、来源与修订，方案待审、尚未建库迁移。M108的43项内容仍待审，旧批准与原著资料保持，运行代码/配置未改。
+更新：2026-10-22，M110已登记用户对M108具体内容与M109数据库方案的整体批准，DESIGN-029/030完成设计审核层；43项CN及创建/占用配套内容已拆分为84个实体迁入SQLite。规则相对稳定，具体设计可频繁调整；工作修订、批准快照和规则基线分别保存。
 
 ## 从哪里开始
 
-- [内容数据库方案](design/CONTENT_DATABASE.md)：具体条目与文档分工、关联/来源/审核、版本和迁移验收，方案待审；存储方式与内容取舍分别审阅。
-- [具体内容首批提案](design/CONTENT_DESIGN.md)：生命起点、境界与道路、具体法门、占用/救治、资源工艺、探索社会，原著参照/游戏原创/缺口分清；整批待审。
+- [内容库维护](../content/README.md)及[生成目录](../content/CATALOG.md)：当前84个具体实体，SQLite维护、SQL/阅读页生成；[结构与职责](design/CONTENT_DATABASE.md)说明三种版本。
+- [具体内容跨题解释](design/CONTENT_DESIGN.md)：原著取舍、跨题联系、未决范围与旧CN去向；[M110基线](design/baselines/CONTENT_CATALOG_REVIEW.md)登记整体通过。
 - [系统设计总览](design/systems/README.md)：10份已采用正文、原著对应、旧条款承接与变化；[M107基线](design/baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)登记本批批准范围。
 - [原著研究](literature/fanren/README.md)：规则精要、章节证据、实际覆盖与缺口；主文本为用户上传TXT，本传与仙界篇分开。
 - [世界规则总览](design/world/README.md)：五份正文、完整编号、术语和跨题联系。

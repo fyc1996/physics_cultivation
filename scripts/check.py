@@ -12,6 +12,9 @@ def main() -> int:
     validation = subprocess.run([sys.executable, "-m", "backend.data_loader"], cwd=ROOT)
     if validation.returncode:
         return validation.returncode
+    catalog_check = subprocess.run([sys.executable, "-m", "content_catalog", "check"], cwd=ROOT)
+    if catalog_check.returncode:
+        return catalog_check.returncode
     project_check = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_project.py")], cwd=ROOT)
     if project_check.returncode:
         return project_check.returncode
