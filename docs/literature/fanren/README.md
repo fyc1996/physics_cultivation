@@ -1,6 +1,6 @@
 # 《凡人修仙传》原著规则研究
 
-更新：2026-10-22（Asia/Shanghai），M102。当前主稿52条/主E表114项保持；另有[NE-01—26补充证据](GAP_EVIDENCE.md)，服务于[原著参照覆盖审查](../../design/reviews/NOVEL_REFERENCE_GAP_AUDIT.md)。本轮46章号局部回读、40新增，累计158章号，不是全书通读或主题核尽。M101游戏规则通过与原著研究整批审阅分别记录，研究稿未因此升级。
+更新：2026-10-22（Asia/Shanghai），M104流程对齐。原著主稿52条/主E表114项、[NE-01—26补充证据](GAP_EVIDENCE.md)及覆盖保持；M102另46章号局部回读、40新增、累计158章号，不是全书通读或主题核尽。本轮无新增原著回读，只对齐游戏扩展已通过与[世界规则统一入口](../../design/world/README.md)；RESEARCH-002原著整批审阅不因此升级。
 
 ## 阅读入口
 
@@ -10,7 +10,7 @@
 4. [新增主题补充证据](GAP_EVIDENCE.md)：NE-01—26的卷章/行号、性质和边界，不是新游戏采用清单。
 5. [资料覆盖与缺口](COVERAGE.md)：文件检查、实际阅读方式、版本差异、未证实事项和续接位置。
 
-正文只提炼原著。M099用户最新确认游戏可以参考原著、作符合逻辑的扩展并形成自己的理解，要求继续，故已另结合[产品定义](../../product/PRODUCT_DEFINITION.md)形成[游戏世界规则取舍稿](../../design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)；不再以本批先获批为启动前置。M101用户已通过游戏稿GW-01—20及100项细化，批准与正文见[游戏基线](../../design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)；本目录研究稿不因该次游戏审阅升级，本目录不作游戏采用决定。[既有游戏设计](../../design/GAME_DESIGN_INDEX.md)独立保留，不作为原著证据。M109提案也不得充当原著事实。
+正文只提炼原著。M099用户最新确认游戏可以参考原著、作符合逻辑的扩展并形成自己的理解，要求继续，故已另结合[产品定义](../../product/PRODUCT_DEFINITION.md)形成[游戏世界规则取舍稿](../../design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)；不再以本批先获批为启动前置。M101用户已通过游戏稿GW-01—20及100项细化，批准与正文见[游戏基线](../../design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)；M104用户另明确通过GW-21—42/132项扩展并要求文档整理，见[扩展基线](../../design/baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)。本目录研究稿不因两次游戏批准升级，本目录不作游戏采用决定。[既有游戏设计](../../design/GAME_DESIGN_INDEX.md)独立保留，不作为原著证据。M109提案也不得充当原著事实。
 
 ## 资料基准
 

@@ -1,8 +1,8 @@
 # 游戏设计索引
 
-更新：2026-10-22，M101。用户在M100世界规则细化交付后明确“审阅通过”，GW-01—20及100项细化已采用；[批准范围](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)、[逐项导航](reviews/NOVEL_TO_GAME_WORLD_RULES.md)。唯一正文已归入[灵气与器物](world/WORLD_FOUNDATIONS.md)、[生命与意识](world/LIFE_AND_CONSCIOUSNESS.md)、[修炼与高阶](world/POWER_AND_WORLD_LIMITS.md)、[社会循环](world/WORLD_CYCLES.md)，原提案不另维护第二份详细规则。
+更新：2026-10-22，M104。用户明确批准GW-21—42及132项细化并要求升级整理文档；M101的GW-01—20/100项保持，合计42个GW主题/232项细化。先读[世界规则总览](world/README.md)，再按目录进入五份world正文；[M104扩展基线](baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[M101基线](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)登记范围，两批原提案只留审核记录与导航，不另维护详细规则。
 
-M049—M094批准事实保持；以下保留M094导航与当时判断，旧“当前/下一步/可量化”不自动恢复为本轮授权。最新阶段与边界见[当前设计入口](README.md)。原著研究独立、覆盖仍局部，本次游戏审阅不反证小说事实，也不自动推进玩法、算法、游戏数值、地图、技术/首版或代码。
+M049—M094批准事实保持；以下保留M094导航与当时判断，旧“当前/下一步/可量化”不自动恢复为本轮授权。最新阶段与边界见[当前设计入口](README.md)。原著研究独立、覆盖仍局部；游戏批准不反证小说事实，不自动推进正式名录、地图、玩法、算法、游戏数值、引擎/首版或代码。
 
 ## M094导航与批准历史（保留）
 
