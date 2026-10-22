@@ -64,3 +64,7 @@
 本次仅移除当前工作树中的历史副本，没有重写Git历史。需要完整旧文件时，可使用上表固定版本，或从该提交恢复指定路径；不必恢复其旧任务流程。清理前的历史目录说明、M071迁移与更早合并记录见[原归档索引](https://github.com/fyc1996/physics_cultivation/blob/5282b2b6d20e8f0c568cb1eca73516a7d08bfc3d/docs/archive/README.md)。旧行内路径保留撰写时含义，Markdown引用已改为固定历史链接或迁移后的当前路径。
 
 玩家存档、凭据与本机设置不在此目录；原著TXT及研究证据不在删除范围。实际检查与本轮保存恢复见项目日志M105和`.backups/M105-receipt.json`。
+
+## M107系统重写过程稿归并
+
+用户“审核通过”后，`docs/design/SYSTEM_DESIGN_REWRITE.md`的66项活动条款归入[10份系统正文](../design/systems/README.md)，原著参照、26项NE对应与取舍合入总览；过程稿删除，批准范围见[M107基线](../design/baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)。[归并前完整稿](https://github.com/fyc1996/physics_cultivation/blob/00da41ce606888d0b2c1ccc81474fc3f3622ce51/docs/design/SYSTEM_DESIGN_REWRITE.md)供历史追溯，不另存重复正文。

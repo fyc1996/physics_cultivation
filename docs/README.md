@@ -1,14 +1,14 @@
 # 项目文档索引
 
-更新：2026-10-22，M106。当前新增[系统设计整批重写稿](design/SYSTEM_DESIGN_REWRITE.md)，依据已通过世界规则、参考原著对应内容并作游戏自己的取舍，覆盖10主题，整批待审。旧系统与批准、原著资料和M105清理结果保持；不推进数值或代码。
+更新：2026-10-22，M107。用户已通过系统重写，10主题/66项活动条款已归入现行正文；[系统总览](design/systems/README.md)集中原著对应、取舍与导航。旧批准与原著资料保持，原重写过程稿已归并删除，不推进数值或代码。
 
 ## 从哪里开始
 
-- [系统设计重写](design/SYSTEM_DESIGN_REWRITE.md)：当前整批待审正文，原著对应、活动设计与旧方案变化集中审阅。
+- [系统设计总览](design/systems/README.md)：10份已采用正文、原著对应、旧条款承接与变化；[M107基线](design/baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)登记本批批准范围。
 - [原著研究](literature/fanren/README.md)：规则精要、章节证据、实际覆盖与缺口；主文本为用户上传TXT，本传与仙界篇分开。
 - [世界规则总览](design/world/README.md)：五份正文、完整编号、术语和跨题联系。
 - [当前设计入口](design/README.md)：世界规则、联系说明、原著研究与其它游戏设计分流。
-- [游戏设计索引](design/GAME_DESIGN_INDEX.md)：M101/M104世界规则与M049—M094批准历史，按唯一正文导航；旧推进语句不自动开工。
+- [游戏设计索引](design/GAME_DESIGN_INDEX.md)：M107现行系统、M101/M104世界规则与M049—M094批准历史，按唯一正文导航；旧推进语句不自动开工。
 - [产品定义](product/PRODUCT_DEFINITION.md)：3D开放世界沙盒修仙RPG定位与完整长期愿景，本轮取舍已结合，完整愿景不缩减。
 - 接续见[HANDOFF](HANDOFF.md)，状态见[BACKLOG](BACKLOG.md)，历史依据见[PROJECT_LOG](../PROJECT_LOG.md)。
 

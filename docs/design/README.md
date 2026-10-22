@@ -1,20 +1,20 @@
 # 第2阶段规则设计入口
 
-更新：2026-10-22（Asia/Shanghai），M106。当前交付[根据世界规则与原著重写的系统设计](SYSTEM_DESIGN_REWRITE.md)，NS-01—10完整覆盖10主题，整批待审。M101/M104已通过的42个GW主题/232项细化与旧系统批准保持；本轮不替换旧正文或预先采用新稿。
+更新：2026-10-22（Asia/Shanghai），M107。用户已明确“审核通过”，NS-01—10/66项活动条款已归入10份系统正文，DESIGN-028完成设计审核层。M101/M104已通过的42个GW主题/232项细化及既有批准保持。
 
 ## 当前从哪里读
 
-当前先读[完整系统重写稿](SYSTEM_DESIGN_REWRITE.md)：原著对应与性质、各系统的活动条件/反馈/遗留、旧方案承接与变化，整批统一审阅。设计依据见[世界规则总览](world/README.md)；旧系统正文保留当前批准，待新稿通过后再归并，不把同一主题复制成多份过程记录。
+当前先读[系统设计总览](systems/README.md)，按主题进入唯一正文；原著对应与性质、26项NE活动承接、旧条款取舍在总览集中维护。本批批准见[M107基线](baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)，原重写过程稿已归并删除，旧稿以固定Git历史追溯。设计依据见[世界规则总览](world/README.md)。
 
 | 需要什么 | 入口与职责 |
 |---|---|
-| 新的完整系统设计 | [NS-01—10重写稿](SYSTEM_DESIGN_REWRITE.md)，整批待审，不是已采用正文 |
+| 已采用的系统设计 | [系统总览及10份正文](systems/README.md)，NS-01—10/66项条款与明确承接的具体细则 |
 | 灵气与力量、器物/阵法、符文、命牌/榜录、煞气/材料/符宝 | [灵气与器物](world/WORLD_FOUNDATIONS.md) |
 | 主体连续性、成长/化形/真血/透支、器灵/傀儡/外来魔念 | [生命与成长](world/LIFE_AND_CONSCIOUSNESS.md) |
 | 资质/境界/功法、术法神识、合修/传承、适应/封禁/占感/心境、高阶时空 | [修炼与能力](world/POWER_AND_WORLD_LIMITS.md) |
 | 地理生态、生产分工、组织契约、制度与界域交融后果 | [生态与社会](world/WORLD_CYCLES.md) |
 | 地域可达、探索同行、共同时间、旅行与长活动 | [世界与时间](world/WORLD_AND_TIME.md)；社会期限另沿[TC基线](baselines/TIME_BASIS_CLARIFICATION.md)进入唯一正文 |
-| 这一批何时通过、采用什么 | [M104扩展基线](baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[M101基线](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)，不复制232项细化 |
+| 这一批何时通过、采用什么 | [M107系统基线](baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)、[M104扩展基线](baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[M101基线](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)，不复制232项细化 |
 | 为什么这样取舍、原著候选如何处理 | [规则联系与原著取舍](world/RULE_CONNECTIONS.md)；已删除过程稿见[历史目录](../archive/README.md) |
 | 完整产品、其它系统及批准历史 | [产品定义](../product/PRODUCT_DEFINITION.md)、[游戏设计索引](GAME_DESIGN_INDEX.md)，旧“下一步/可量化”不自动开工 |
 | 当前未决事项 | [M080产品审查](reviews/RULE_PRODUCT_AUDIT.md)的R01—03与[M092细节审查](reviews/RULE_DETAIL_EXECUTABILITY_AUDIT.md)的C01—06保留；F01已由TC处置，不自动开新工作 |
@@ -26,6 +26,6 @@
 
 ## 当前边界
 
-完整单机PC第三人称3D开放世界沙盒修仙RPG愿景保持：多地域、多种族、凡人到高阶、个人与组织、能力研究、生产与建造。本轮允许重写系统层活动、条件、反馈和联系；正式名录、地图、逐动作流程、算法、游戏数值、引擎、首版或游戏/实验代码未自动启动；旧案例参数不升级，不恢复逐动作卡片和纸面功能测试。程序仍为[0.3二维原型](../prototype/README.md)，规则获批和文档检查不等于新世界运行或体验验证。
+完整单机PC第三人称3D开放世界沙盒修仙RPG愿景保持：多地域、多种族、凡人到高阶、个人与组织、能力研究、生产与建造。本轮完成系统层审核登记与正文归并；正式名录、地图、逐动作流程、算法、游戏数值、引擎、首版或游戏/实验代码未自动启动；旧案例参数不升级，不恢复逐动作卡片和纸面功能测试。程序仍为[0.3二维原型](../prototype/README.md)，规则获批和文档检查不等于新世界运行或体验验证。
 
 接续见[HANDOFF](../HANDOFF.md)，任务见[BACKLOG](../BACKLOG.md)，历史见[PROJECT_LOG](../../PROJECT_LOG.md)。
