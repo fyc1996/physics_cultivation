@@ -2,7 +2,7 @@
 
 一款以个人修仙人生、自由探索、功法成长和自主世界为核心的3D开放世界沙盒RPG，面向单机PC，第三人称，支持键鼠与手柄。
 
-当前为第2阶段规则设计。M108交付[参考原著的具体内容首批提案](docs/design/CONTENT_DESIGN.md)，43项覆盖生命起点、境界道路、法门、救治、工艺和社会，整批待审。已通过的[世界规则](docs/design/world/README.md)与[现行系统](docs/design/systems/README.md)、原著资料及完整产品愿景保持；程序仍为下文的0.3二维原型，未推进数值或代码。
+当前为第2阶段规则设计。M109交付[内容数据库结构与维护方案](docs/design/CONTENT_DATABASE.md)，建议用SQLite维护种族、境界、丹药、功法等具体条目，方案待审、尚未迁移。M108的[43项内容提案](docs/design/CONTENT_DESIGN.md)仍待审，[世界规则](docs/design/world/README.md)、[现行系统](docs/design/systems/README.md)、原著资料及完整产品愿景保持；程序仍为下文的0.3二维原型。
 
 ## 文档入口
 
