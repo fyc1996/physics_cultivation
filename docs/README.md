@@ -1,6 +1,6 @@
 # 项目文档索引
 
-更新：2026-10-22，M102。当前成果为[原著参照缺口审查](design/reviews/NOVEL_REFERENCE_GAP_AUDIT.md)与[NE补充证据](literature/fanren/GAP_EVIDENCE.md)：52主稿条目逐项映射，26候选分12未见专门取舍/9部分参考/5内容后置。M101已采用游戏规则保持，本轮不新增采用，不进入玩法、算法、游戏数值或代码。
+更新：2026-10-22，M103。当前成果为[世界规则扩展提案](design/reviews/WORLD_RULE_EXTENSIONS.md)：GW-21—42共22组/132项细化，承接[M102的26候选](design/reviews/NOVEL_REFERENCE_GAP_AUDIT.md)，整批待审。M101已采用规则与原著研究保持，本轮未新增原著回读，不进入玩法、算法、游戏数值或代码。
 
 ## 从哪里开始
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | 原著研究 | [凡人原著规则](literature/fanren/README.md)及[上传TXT](《凡人修xian传》作者：忘语.txt) | 独立的小说资料和提炼；不把游戏/动画、旧规则或M109当原著事实 |
 | 产品 | [产品定义](product/PRODUCT_DEFINITION.md)、[产品补充](product/PRODUCT_BRIEF.md) | 定位和长期愿景保留，不反推小说设定 |
-| 游戏设计 | [M101基线](design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)、[设计索引](design/GAME_DESIGN_INDEX.md) | GW已通过并归并正文，旧通过事实保留；旧“可量化/下一步”不自动开工 |
+| 游戏设计 | [M103待审扩展](design/reviews/WORLD_RULE_EXTENSIONS.md)、[M101基线](design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)、[设计索引](design/GAME_DESIGN_INDEX.md) | GW-01—20已通过并归并；GW-21—42待审，不混作采用；旧推进语句不自动开工 |
 | 项目协作 | [项目资料](project/README.md) | 工作、保存和协作，不维护第二份规则正文 |
 | NPC研究 | [研究索引](research/README.md) | 候选和旧实验；当前不启动心理/规模研究 |
 | 现有原型 | [0.3资料](prototype/README.md) | 只解释现有二维程序，不是原著证据或最终产品范围 |
