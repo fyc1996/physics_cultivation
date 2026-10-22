@@ -1,12 +1,12 @@
 # 项目文档索引
 
-更新：2026-10-22，M100。按用户“是不是可以再细致一点”深化[世界规则取舍稿](design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)：20主题、100项细化，补成立条件、作用、失败/中断、恢复及跨题关系，仍待统一审阅。原著研究与旧设计批准独立保留，未把要求细化视作原稿通过；完整产品愿景保持，不推进玩法、算法、游戏数值或代码。
+更新：2026-10-22，M101。用户已通过20项世界规则及100项细化，[审核基线](design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)登记范围，详细规则已归并到四份world正文，[原稿](design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)改为取舍记录和导航。原著研究与游戏采用分开，完整产品愿景保持；本次不自动推进玩法、算法、游戏数值或代码。
 
 ## 从哪里开始
 
 - [原著研究](literature/fanren/README.md)：规则精要、章节证据、实际覆盖与缺口；主文本为用户上传TXT，本传与仙界篇分开。
 - [当前设计入口](design/README.md)：游戏世界规则取舍稿、原著研究与旧游戏设计分流。
-- [既有游戏设计索引](design/GAME_DESIGN_INDEX.md)：M049—M094的基线、世界、系统、代表稿和审查原样保留为冻结参考。
+- [游戏设计索引](design/GAME_DESIGN_INDEX.md)：M101世界规则与M049—M094批准历史，按唯一正文导航；旧推进语句不自动开工。
 - [产品定义](product/PRODUCT_DEFINITION.md)：3D开放世界沙盒修仙RPG定位与完整长期愿景，本轮取舍已结合，完整愿景不缩减。
 - 接续见[HANDOFF](HANDOFF.md)，状态见[BACKLOG](BACKLOG.md)，历史依据见[PROJECT_LOG](../PROJECT_LOG.md)。
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | 原著研究 | [凡人原著规则](literature/fanren/README.md)及[上传TXT](《凡人修xian传》作者：忘语.txt) | 独立的小说资料和提炼；不把游戏/动画、旧规则或M109当原著事实 |
 | 产品 | [产品定义](product/PRODUCT_DEFINITION.md)、[产品补充](product/PRODUCT_BRIEF.md) | 定位和长期愿景保留，不反推小说设定 |
-| 游戏设计 | [当前取舍稿](design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)、[既有索引](design/GAME_DESIGN_INDEX.md) | 新建议待整批审阅，旧通过事实保留，旧“可量化/下一步”不自动开工 |
+| 游戏设计 | [M101基线](design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)、[设计索引](design/GAME_DESIGN_INDEX.md) | GW已通过并归并正文，旧通过事实保留；旧“可量化/下一步”不自动开工 |
 | 项目协作 | [项目资料](project/README.md) | 工作、保存和协作，不维护第二份规则正文 |
 | NPC研究 | [研究索引](research/README.md) | 候选和旧实验；当前不启动心理/规模研究 |
 | 现有原型 | [0.3资料](prototype/README.md) | 只解释现有二维程序，不是原著证据或最终产品范围 |

@@ -9,7 +9,7 @@
 3. [独立续作资料](XIANJIE.md)：M097误解范围后另行整理的独立续作资料，20条局部规则/30证据保留为额外参考；不替代本次指定卷次核对。
 4. [资料覆盖与缺口](COVERAGE.md)：文件检查、实际阅读方式、版本差异、未证实事项和续接位置。
 
-正文只提炼原著。M099用户最新确认游戏可以参考原著、作符合逻辑的扩展并形成自己的理解，要求继续，故已另结合[产品定义](../../product/PRODUCT_DEFINITION.md)形成[游戏世界规则取舍稿](../../design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)；不再以本批先获批为启动前置。两稿均待统一审阅，本目录不作游戏采用决定。[既有游戏设计](../../design/GAME_DESIGN_INDEX.md)独立保留，不作为原著证据。M109提案也不得充当原著事实。
+正文只提炼原著。M099用户最新确认游戏可以参考原著、作符合逻辑的扩展并形成自己的理解，要求继续，故已另结合[产品定义](../../product/PRODUCT_DEFINITION.md)形成[游戏世界规则取舍稿](../../design/reviews/NOVEL_TO_GAME_WORLD_RULES.md)；不再以本批先获批为启动前置。M101用户已通过游戏稿GW-01—20及100项细化，批准与正文见[游戏基线](../../design/baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)；本目录研究稿不因该次游戏审阅升级，本目录不作游戏采用决定。[既有游戏设计](../../design/GAME_DESIGN_INDEX.md)独立保留，不作为原著证据。M109提案也不得充当原著事实。
 
 ## 资料基准
 
