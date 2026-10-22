@@ -1,4 +1,5 @@
 """Deterministic review exports and explicit, non-overwriting recovery tools."""
+from contextlib import closing
 from pathlib import Path
 import os
 import sqlite3
@@ -90,7 +91,7 @@ def restore(sql_path,destination):
     sql=Path(sql_path).read_text(encoding='utf-8');destination=Path(destination)
     with destination.open('xb'):pass
     try:
-        with sqlite3.connect(destination) as db:
+        with closing(sqlite3.connect(destination)) as db:
             db.row_factory=sqlite3.Row
             db.executescript(sql)
             db.execute('PRAGMA foreign_keys=ON')
@@ -105,7 +106,7 @@ def backup(source,destination):
     destination=Path(destination)
     with destination.open('xb'):pass
     try:
-        with store.connect(source,readonly=True) as original,sqlite3.connect(destination) as target:
+        with store.connect(source,readonly=True) as original,closing(sqlite3.connect(destination)) as target:
             original.backup(target)
             target.row_factory=sqlite3.Row
             errors=store.validate(target)

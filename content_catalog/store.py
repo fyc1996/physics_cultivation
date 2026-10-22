@@ -1,5 +1,5 @@
 """Typed design content with append-only revisions and independent rule baselines."""
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
@@ -23,11 +23,20 @@ def timestamp():
     return datetime.now(timezone.utc).isoformat(timespec='microseconds')
 
 
+class CatalogConnection(sqlite3.Connection):
+    """Close the file handle when leaving a with block (not just commit)."""
+    def __exit__(self, exc_type, exc_value, traceback):
+        try:
+            return super().__exit__(exc_type, exc_value, traceback)
+        finally:
+            self.close()
+
+
 def connect(path: Path, readonly: bool = False):
     path = Path(path).resolve()
     if not path.is_file():
         raise FileNotFoundError(path)
-    db = sqlite3.connect(path.as_uri() + ('?mode=ro' if readonly else '?mode=rw'), uri=True, isolation_level=None)
+    db = sqlite3.connect(path.as_uri() + ('?mode=ro' if readonly else '?mode=rw'), uri=True, isolation_level=None, factory=CatalogConnection)
     db.row_factory = sqlite3.Row
     db.execute('PRAGMA foreign_keys=ON')
     return db
@@ -39,7 +48,7 @@ def create(path: Path):
     with path.open('xb'):
         pass
     try:
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db:
             db.executescript(Path(__file__).with_name('schema.sql').read_text())
     except BaseException:
         path.unlink()
