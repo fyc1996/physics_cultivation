@@ -1,29 +1,19 @@
-# 仓库结构与迁移说明
+# 项目结构整理与原型清理
 
-本次仅整理文件职责与 0.3 原型资源位置，不变更世界/系统规则、SQLite 内容设计源、固定批准基线或 0.3 行为。
+2026-10-22：用户明确允许删除不再维护的 0.3 二维游戏代码。本次从工作树中移除 `backend/`、`frontend/`、`data/`（第一阶段暂移至 `prototype/` 的对应内容一并删除）、原型专用浏览器验收脚本及依赖该运行时的测试。旧版本仍可通过 Git 历史查阅。
 
-## 当前目录职责
+## 当前维护边界
 
-- `docs/product/`：产品定义；`docs/design/world/` 和 `docs/design/systems/`：正式规则唯一正文。
-- `docs/design/baselines/`：批准范围；`docs/literature/`：原著研究与证据；`docs/archive/`：历史入口。
-- `content/catalog.sqlite3`：具体内容唯一维护源；`content/catalog.sql` 和 `content/CATALOG.md`：确定性生成物；`content_catalog/`：维护工具。
-- `prototype/frontend/` 和 `prototype/data/`：0.3 原型静态页面及运行配置。
-- `backend/`：0.3 Python 运行时，暂保留原包名与入口以免破坏测试和存档；`scripts/`、`tests/`：全仓库检查与验收。
-- `research/`：隔离研究实验，不作为已批准规则。
+- `docs/product/`：产品定义；`docs/design/world/` 和 `docs/design/systems/`：正式规则唯一正文；`docs/design/baselines/`：批准范围。
+- `docs/literature/`：原著研究与证据；`docs/prototype/`：历史原型规格与结果，不代表当前仍有可运行的游戏。
+- `content/catalog.sqlite3`：具体设计维护源；`content/catalog.sql`、`content/CATALOG.md`：其生成物；`content_catalog/`：维护工具。
+- `scripts/check.py`：只执行现行资料、SQLite 和剩余测试检查。
+- `research/`：独立实验，不代表已采用规则。
 
-## 本次路径对照
+## 删除范围与保留范围
 
-| 原路径 | 新路径 |
-| --- | --- |
-| `frontend/` | `prototype/frontend/` |
-| `data/` | `prototype/data/` |
-| `backend/` | 保持原路径（兼容入口） |
-| `content/`, `content_catalog/` | 保持原路径（受保护） |
+删除：旧 0.3 游戏运行时、网页与运行配置，以及专用的游戏回归/浏览器脚本。保留：已批准世界和系统规则、全部批准基线、原著 TXT 与研究证据、项目历史、SQLite 数据库及维护器、内容和项目检查测试。保留 `docs/prototype/` 作为历史说明；其中原运行命令不再适用于当前工作树。
 
-## 兼容与验收
+## 验证
 
-`python -m backend.main`、`python -m backend.data_loader`、`python scripts/check.py` 与 `node scripts/browser_smoke.mjs` 仍为现有入口。后端静态资源根路径和配置路径已随迁移更新。项目 README/AGENTS/文档中的历史命令不重写其发生时状态。迁移应经 CI Windows/Ubuntu Python 3.11/3.12 和可选 Edge 页面验收后才合并。当前 PR 中的远端检查如未运行或未通过，不得视作已验证。
-
-## 后续独立迁移
-
-仅在明确兼容层、存档导入依赖、测试 mock 路径和浏览器测试路径以后，再评估物理移动 `backend/`；不为目录对称性强行重命名 Python 包。
+`python scripts/check.py` 和 GitHub CI 现只验证仍维护的项目资料、内容库及相应测试；不将历史原型的通过状态写作当前正式游戏的实现情况。后续正式游戏技术架构另立方案。
