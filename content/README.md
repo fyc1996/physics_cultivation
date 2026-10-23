@@ -1,6 +1,6 @@
 # 具体设计内容库
 
-更新：2026-10-22，M110。M108内容与M109存储方案已获用户整体批准；43项CN及创建/占用配套内容已迁入84个实体。这里维护具体设计，尚不接入游戏运行。
+更新：2026-10-23，M114新增只读修订对比。M110已登记M108内容与M109存储方案的整体批准；43项CN及创建/占用配套内容已迁入84个实体。这里维护具体设计，尚不接入游戏运行。
 
 [生成内容目录](CATALOG.md) · [跨题解释与未决范围](../docs/design/CONTENT_DESIGN.md) · [数据库职责与结构](../docs/design/CONTENT_DATABASE.md) · [批准范围](../docs/design/baselines/CONTENT_CATALOG_REVIEW.md)
 
@@ -33,6 +33,22 @@ python -m content_catalog dependents pill_yangmai
 ```
 
 `show`默认读取当前工作修订；`--adopted`读取最近一次明确采用版，`--snapshot`读取固定快照。关联同时保存稳定ID和当时目标修订，目标改名/改内容不会静默替换下游依据；`dependents`列出当前下游及`outdated`标记，提示人工核对，不自动改写关联。
+
+## 审阅修订差异
+
+```bash
+python -m content_catalog diff pill_yangmai
+python -m content_catalog diff pill_yangmai --from snapshot:content-m110 --to working
+python -m content_catalog diff pill_yangmai --from working --to adopted
+```
+
+`diff`默认比较最近采用版到当前工作版。`--from`和`--to`均支持`working`、`adopted`、`snapshot:快照ID`，可反向比较。输出JSON包含两端选择器、实际修订ID/状态，以及`changes`列表；每项有`field`、`before`、`after`。无差异为`changes: []`，有无差异都成功退出0；缺条目、缺采用版/快照或错误选择器报错退出2，不静默改用工作版。
+
+名称、摘要、规则基线及各`profile.字段名`逐字段比较；`relations`、`path_stages`、`provenance`、`sources`和`rules`分别给出整个集合的前后值，保留固定目标修订、条件、顺序与来源性质。目标条目更新不会被当成该关联已自动更新；关系需要明确重定向时再产生自己的修订。
+
+比较的是已保存的设计与复核信息；创建时间、修改理由、父修订和不同修订ID本身不产生差异。状态在两端元信息展示，当前条目未版本化的退役标记不参与历史比较。字段来源因编辑变为`needs_review`等也会显示，不等于本次修改已经采用或获得新原著证据。
+
+命令在同一只读事务中读取两端，不新建修订、不改变快照、不写数据库或刷新SQL/Markdown。它不比较任意历史修订、不自动合并或执行审核；完整历史、来源正文和下游影响仍通过`history`、`source`、`dependents`查看。
 
 编辑补丁只含要变更的名称、摘要或本类型字段，例如将以下内容写入临时`patch.json`：
 
