@@ -1,56 +1,71 @@
-# Git 与备份操作
+# Git、同步与备份
 
-## 范围与当前状态
+更新：2026-10-23（Asia/Shanghai），M111。日常修改按任务提交/同步；重要里程碑再做独立备份与恢复检查，避免每次小修改重复完整恢复。旧恢复事实保留在[项目日志](../../PROJECT_LOG.md)，精简前细则见[固定版本](https://github.com/fyc1996/physics_cultivation/blob/bb1757127b04906c8576e5bfb312721a2d384a13/docs/project/BACKUP.md)。
 
-本机制保存源代码、玩法配置、项目文档及 Git 提交历史。运行存档、日志、密钥和本机设置由 `.gitignore` 排除；GitHub 和本脚本不会备份这些文件。
+## 三层保存
 
-GitHub 私有仓库连接状态、最新备份及恢复验证以 `PROJECT_LOG.md` 为准。仅建立本地提交不代表已上传 GitHub。本地 `.backups` 位于同一磁盘，应另行复制到其他介质才能抵御磁盘故障。
+| 层次 | 何时做 | 成功证据 |
+|---|---|---|
+| 本地Git提交 | 每个可恢复、可审查的小目标 | status/diff核对；提交SHA与任务状态 |
+| 远端任务分支 | 提交后、离开临时环境或交接前 | 正常push成功，远端分支SHA与本地一致 |
+| 独立bundle/ZIP及恢复 | 重要里程碑、结构迁移或大规模清理前后 | bundle验证、独立目录恢复、正确HEAD及相应检查 |
 
-本项目 origin 为 `https://github.com/fyc1996/physics_cultivation.git`。2026-10-03 已通过 GitHub API 确认私有属性，完成官方登录、main 与基线标签上传，并从远端独立克隆验证恢复。本地 main 跟踪 origin/main。后续每次上传仍需核对结果，不能把本次成功当作未来提交已同步。
+源码、设计库、资料及Git历史由Git覆盖；运行存档、日志、凭据、本机配置和忽略文件不在其中。大型素材引入时明确来源、许可及存储策略；使用LFS/外部素材存储后，另验证这些对象可恢复，不能仅凭bundle宣称全部资源已备份。
 
-## 每个小目标完成时
+本地.backups与项目同盘，不能抵御磁盘损坏；临时云环境也可能消失。任务分支应及时同步，里程碑备份需复制到独立持久存储。外部目的地未配置时如实说明，不假称异地备份完成。不擅自清理旧备份或创建周期任务。
 
-1. 完成适当验证，更新任务表与项目日志。
-2. 检查 `git status --short` 和 `git diff`，只提交属于本目标的文件；检查新增文件是否含凭据。
-3. 使用明确文件路径 `git add`，再用 `git commit -m "目标说明"` 建立提交。
-4. 远端已配置且身份验证成功时执行 `git push origin main`；需同步标签时执行 `git push origin --tags`。失败就记录尚未同步，不能宣称备份完成。
-5. 执行本地备份脚本；稳定可玩版本用独立标签记录。
+## 日常提交与同步
 
-代码完成但尚未验收，可以提交并明确状态，不能标记为功能已完成。远端有别人新增的提交时，先检查差异再整合，不使用强制推送覆盖历史。
+先按[协作流程](DEVELOPMENT_WORKFLOW.md)完成检查，查看git status与diff，只暂存明确文件。未验收完也可保存工作提交，但任务保持待验证。默认任务分支，不直接推main；合并、发布或标签范围以用户明确授权为准。
 
-## 创建本地备份
+```bash
+git status --short
+git diff --check
+git branch --show-current
+git log -1 --oneline
+```
 
-在项目根目录执行：
+确认当前确为本任务分支后：
+
+```bash
+git push -u origin HEAD
+```
+
+此命令把当前分支推到同名远端，执行前必须确认没有停在main。随后用git ls-remote或GitHub连接核对精确分支和SHA，记录本地提交/远端同步/CI分别是否成功。远端有新提交先检查再整合，不强推、不覆盖别人工作，不将人工快照根推成真实主线；历史snapshot分支保留但不上传覆盖main。
+
+仓库远端为https://github.com/fyc1996/physics_cultivation.git；首次认证使用官方凭据机制，不把令牌写入文件/命令或对话。环境无认证/网络或权限受限时保存已完成工作和具体错误，不反复尝试覆盖权限。已有授权不消除平台权限限制。
+
+## 创建里程碑备份
+
+已有Windows脚本要求工作区干净，生成唯一命名的bundle和ZIP并验证bundle：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\backup.ps1
 ```
 
-`ExecutionPolicy Bypass` 仅允许本次进程执行本项目脚本，不更改系统执行策略；首次运行仍可能需要环境授权。脚本要求工作区没有未提交的非忽略改动，并生成两个文件：
+仅本次进程绕过脚本执行策略，不改变系统策略。Linux/无PowerShell环境可使用现有Git命令（先提交；每次选新目录，不能复用覆盖旧备份）：
 
-- `.bundle`：所有本地分支与标签所能引用的 Git 历史，可用于恢复版本库；不保存远端配置、钩子或凭据。
-- `.zip`：当前 HEAD 已跟踪文件的源码快照，可解压后直接查看。
-
-脚本验证 bundle 格式，但完整恢复还需在独立目录 clone 并检查。失败时保留输出供诊断，失败产物不能视为有效备份。脚本不删除旧备份。
-
-## 从备份恢复
-
-选择新的空目标路径，保留原项目：
-
-```powershell
-git clone "D:\AI\physics_cultivation\.backups\实际文件名.bundle" "D:\AI\physics_cultivation-restored"
+```bash
+git status --short
+mkdir -p .backups
+mkdir .backups/milestone-example
+git bundle create .backups/milestone-example/repository.bundle --all
+git bundle verify .backups/milestone-example/repository.bundle
+git archive --format=zip --output=.backups/milestone-example/source.zip HEAD
 ```
 
-检查 `git log -1`、`git status` 和关键文件，进入恢复目录执行 `python -m backend.main`，确认能启动。bundle 恢复后 `origin` 指向本地 bundle；要恢复远端同步需将其改为实际 GitHub 仓库地址。
+`milestone-example`是示例名，已有则停止并选新名；命令逐条确认成功后再继续。bundle保存其引用可达的Git历史，不保存远端配置、钩子和凭据；ZIP只保存HEAD已跟踪源码。SQLite在线备份与SQL恢复用[内容维护命令](../../content/README.md)，数据库维护必须串行。
 
-GitHub 备份成功后也可以在新目录通过 `git clone 实际仓库地址` 恢复。重新安装运行环境，再做启动和流程验证。
+## 独立恢复检查
 
-## GitHub 连接
+在新的空路径恢复，保留原项目，分支名替换成备份时记录的实际分支：
 
-创建私有空仓库后提供链接。连接方式为设置 `origin` 并推送 `main`；首次 HTTPS 推送通常通过 Git Credential Manager 完成登录。身份验证由用户在官方页面或系统凭据窗口操作，不把密码或令牌写入项目、日志或对话。
+```bash
+git clone --branch docs/example-task /absolute/path/repository.bundle /new/empty/restore-directory
+git -C /new/empty/restore-directory rev-parse HEAD
+git -C /new/empty/restore-directory status --short
+```
 
-尚无周期性自动备份任务。当前使用每个小目标完成后的提交、同步与本地备份流程；如需定时备份，再另行配置和验证。
+核对恢复HEAD等于预期提交，进入恢复目录运行`python scripts/check.py`。当前无游戏运行时，不执行已删除的backend.main；未来游戏加入后，再补对应启动/加载验证。检查ZIP关键文件；需要确认完整快照时解压到另一空目录并执行同一检查。执行位置、实际命令、结果及未覆盖部分记交付或恢复回执。
 
-## 本轮恢复真实历史的接续
-
-2026-10-20本轮已取回GitHub真实历史；确认远端main为797d44f、其文件树与原人工快照一致后，main从该真实提交正常接续累计设计文档。此前人工根及本地设计提交保留在`snapshot/main-pre-sync-cce41c4`，不推送该分支覆盖远端；本轮同步实际结果见PROJECT_LOG和DOC-SYNC-002。新bundle可能同时含main真实历史与该明确归档的本地历史，恢复后应以main和回执核对，不把归档分支当成远端main。
+bundle恢复后的origin指向本地bundle，若要继续开发须核对后改回真实远端。也可从GitHub正常克隆独立恢复；已有可恢复工作区不能被覆盖。恢复成功不等于游戏功能或性能已验证。

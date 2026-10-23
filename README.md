@@ -26,6 +26,10 @@
 - [Notion 设计工作台](https://app.notion.com/p/401a220414fc81bf959fe8bd3edde7aa?pvs=204)与[底层规则审查专项](https://app.notion.com/p/401a220414fc81979234fd056337a728?pvs=204)：讨论、候选方案、待审核问题；不是正式规则源。
 - GitHub 管正式批准规则与审查历史；SQLite 管具体内容实体与修订。AI / Codex 必须先读 [AGENTS.md](AGENTS.md) 及[协作流程](docs/project/DEVELOPMENT_WORKFLOW.md)，未获明确批准不得将草案升为正式基线。
 
+## Codex接手
+
+先读[AGENTS.md](AGENTS.md)、[当前接续](docs/HANDOFF.md)和[当前任务](docs/BACKLOG.md)，再按任务读取相关材料。[协作流程](docs/project/DEVELOPMENT_WORKFLOW.md)说明修改、验证和交接；复杂任务使用[轻量模板](docs/project/TASK_TEMPLATE.md)，小修改直接完成。
+
 ## 检查
 
 Python 3.11/3.12，标准库即可：
