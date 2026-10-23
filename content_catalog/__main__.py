@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sqlite3
 import sys
-from . import store,render
+from . import store,render,compare
 
 DEFAULT=Path(__file__).resolve().parents[1]/'content/catalog.sqlite3'
 
@@ -16,6 +16,7 @@ def main(argv=None):
     sub.add_parser('check');sub.add_parser('export')
     listing=sub.add_parser('list');listing.add_argument('--kind',choices=store.KINDS);listing.add_argument('--status',choices=['working','adopted','rejected']);listing.add_argument('--source')
     show=sub.add_parser('show');show.add_argument('id');view=show.add_mutually_exclusive_group();view.add_argument('--adopted',action='store_true');view.add_argument('--snapshot')
+    diff=sub.add_parser('diff',help='只读比较内容修订（默认采用版到工作版）');diff.add_argument('id');diff.add_argument('--from',dest='before',default='adopted',help='working / adopted / snapshot:ID');diff.add_argument('--to',dest='after',default='working',help='working / adopted / snapshot:ID')
     source=sub.add_parser('source');source.add_argument('id')
     for cmd in ('history','dependents'):
         p=sub.add_parser(cmd);p.add_argument('id')
@@ -43,6 +44,7 @@ def main(argv=None):
                         if args.source and not db.execute('SELECT 1 FROM source_map WHERE entry_id=? AND fragment_id=? UNION SELECT 1 FROM entry_source WHERE revision_id=? AND source_id=?',(e['id'],args.source,e['revision_id'],args.source)).fetchone():continue
                         if (not args.kind or e['kind']==args.kind) and (not args.status or e['status']==args.status):print(e['id'],e['kind'],e['status'],e['name'],sep='\t')
                 elif args.command=='show':print(json.dumps(store.get_entry(db,args.id,adopted=args.adopted,snapshot=args.snapshot),ensure_ascii=False,indent=2))
+                elif args.command=='diff':print(json.dumps(compare.diff_entry(db,args.id,args.before,args.after),ensure_ascii=False,indent=2))
                 elif args.command=='history':print(json.dumps([dict(r) for r in db.execute('SELECT * FROM entry_revision WHERE entry_id=? ORDER BY created_at,id',(args.id,))],ensure_ascii=False,indent=2))
                 elif args.command=='dependents':print(json.dumps(store.dependents(db,args.id),ensure_ascii=False,indent=2))
                 elif args.command=='source':
