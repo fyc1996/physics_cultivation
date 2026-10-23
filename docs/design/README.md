@@ -19,6 +19,7 @@
 | 这一批何时通过、采用什么 | [M107系统基线](baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)、[M104扩展基线](baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[M101基线](baselines/NOVEL_INSPIRED_WORLD_RULES_REVIEW.md)，不复制232项细化 |
 | 为什么这样取舍、原著候选如何处理 | [规则联系与原著取舍](world/RULE_CONNECTIONS.md)；已删除过程稿见[历史目录](../archive/README.md) |
 | 完整产品、其它系统及批准历史 | [产品定义](../product/PRODUCT_DEFINITION.md)、[游戏设计索引](GAME_DESIGN_INDEX.md)，旧“下一步/可量化”不自动开工 |
+| 事实/信息/中断首批审查 | [M112 / FCI-001—003](reviews/FACT_CAUSALITY_FIRST_BATCH.md)：现行规则解释、反例边界与内容/工程余项，不改正式规则 |
 | 当前未决事项 | [M080产品审查](reviews/RULE_PRODUCT_AUDIT.md)的R01—03与[M092细节审查](reviews/RULE_DETAIL_EXECUTABILITY_AUDIT.md)的C01—06保留；F01已由TC处置，不自动开新工作 |
 | 小说实际怎样、证据与缺口 | [原著研究](../literature/fanren/README.md)、[M102参照审查](reviews/NOVEL_REFERENCE_GAP_AUDIT.md)，独立于游戏原创与批准 |
 
