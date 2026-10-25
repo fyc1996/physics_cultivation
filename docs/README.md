@@ -25,7 +25,7 @@
 | 游戏设计 | [世界规则总览](design/world/README.md)、[扩展基线](design/baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[设计索引](design/GAME_DESIGN_INDEX.md) | GW-01—42已采用、细化唯一归并；旧批准与后置边界保持，旧推进语句不自动开工 |
 | 项目协作 | [项目资料](project/README.md) | 工作、保存和协作，不维护第二份规则正文 |
 | NPC研究 | [研究索引](research/README.md) | 候选和旧实验；当前不启动心理/规模研究 |
-| 原型历史 | [0.3资料](prototype/README.md) | 只保留已删除二维原型的规格与结果，不是当前运行时、原著证据或最终产品范围 |
+| 原型历史 | [0.3资料](archive/README.md#cleanup-20261025) | 只保留已删除二维原型的规格与结果，不是当前运行时、原著证据或最终产品范围 |
 | 历史 | [历史目录](archive/README.md) | 过程全文固定到清理前Git版本，当前树只保留目录；不作推进或审核门槛 |
 
 规则、证据、覆盖各有唯一职责；索引只导航，HANDOFF只写当前，PROJECT_LOG保存历史。新研究补入同一正文，不逐轮复制同权报告。原始小说不擅自校改；发现差异记录来源和定位，未核实的不补造解释。

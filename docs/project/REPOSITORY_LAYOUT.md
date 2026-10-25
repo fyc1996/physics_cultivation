@@ -1,19 +1,32 @@
-# 项目结构整理与原型清理
+# 项目目录职责与清理记录
 
-2026-10-22：用户明确允许删除不再维护的 0.3 二维游戏代码。本次从工作树中移除 `backend/`、`frontend/`、`data/`（第一阶段暂移至 `prototype/` 的对应内容一并删除）、原型专用浏览器验收脚本及依赖该运行时的测试。旧版本仍可通过 Git 历史查阅。
+更新：2026-10-25。目录按维护职责划分，不预建尚未实现的游戏模块。
 
-## 当前维护边界
+| 路径 | 维护内容 |
+|---|---|
+| `README.md`、`AGENTS.md` | 项目入口与稳定协作约定 |
+| `PROJECT_LOG.md` | 重要决定与里程碑历史 |
+| `docs/product/` | 产品定义与体验目标 |
+| `docs/design/world/`、`docs/design/systems/` | 当前世界与系统规则的唯一正文 |
+| `docs/design/baselines/` | 批准范围与依据，不能作为冗余稿删除 |
+| `docs/design/representative/`、`docs/design/reviews/` | 仍有关联的代表设计、审查结论和未决事项 |
+| `docs/literature/`、`docs/research/` | 原著证据、研究与真实观察；原著TXT保留原路径和字节 |
+| `docs/project/` | 协作、备份、目录说明、任务模板及仍有接续价值的任务记录 |
+| `docs/archive/README.md` | 已清理资料的固定Git版本入口 |
+| `docs/HANDOFF.md`、`docs/BACKLOG.md` | 当前接续与正式任务状态 |
+| `content/` | SQLite具体内容维护源、生成SQL与阅读目录，三者配套保留 |
+| `content_catalog/` | 内容维护工具，尚未接入游戏运行 |
+| `research/experiments/` | 可复现实验及结果，与研究文档互相引用 |
+| `scripts/`、`tests/`、`.github/` | 检查、备份、测试与CI |
 
-- `docs/product/`：产品定义；`docs/design/world/` 和 `docs/design/systems/`：正式规则唯一正文；`docs/design/baselines/`：批准范围。
-- `docs/literature/`：原著研究与证据；`docs/prototype/`：历史原型规格与结果，不代表当前仍有可运行的游戏。
-- `content/catalog.sqlite3`：具体设计维护源；`content/catalog.sql`、`content/CATALOG.md`：其生成物；`content_catalog/`：维护工具。
-- `scripts/check.py`：只执行现行资料、SQLite 和剩余测试检查。
-- `research/`：独立实验，不代表已采用规则。
+## 本次清理
 
-## 删除范围与保留范围
+2026-10-25：移除11份已停用二维原型资料及2份已完成实施计划，统一从[历史索引](../archive/README.md#cleanup-20261025)查阅原文。修正当前入口引用及世界总览中“仍有0.3程序”的过时说明，HANDOFF恢复为当前仓库的接续信息。
 
-删除：旧 0.3 游戏运行时、网页与运行配置，以及专用的游戏回归/浏览器脚本。保留：已批准世界和系统规则、全部批准基线、原著 TXT 与研究证据、项目历史、SQLite 数据库及维护器、内容和项目检查测试。保留 `docs/prototype/` 作为历史说明；其中原运行命令不再适用于当前工作树。
+清理前版本为 `88ee3cc97217171cb1a1a95e319cbb9b3953d902`，本地备份位于 `.backups/cleanup-20261025-before/`。Git历史、正式设计与批准、SQLite及导出、原著、研究和实验保持。内容对比任务含延期验证事项，继续保留。研究、案例或审查文件不能仅凭名称判定无用。
 
-## 验证
+2026-10-22已移除旧0.3运行源码、网页和专用回归脚本，该历史事实保持。当前没有游戏运行时或启动命令。后续实现规格细化、引擎和游戏开发另按具体任务推进。
 
-`python scripts/check.py` 和 GitHub CI 现只验证仍维护的项目资料、内容库及相应测试；不将历史原型的通过状态写作当前正式游戏的实现情况。后续正式游戏技术架构另立方案。
+## 新文件放置原则
+
+规则修改回到对应唯一正文；具体内容通过内容库工具维护；复杂持续任务按需保留一份任务记录。已完成过程稿可合并到固定Git历史入口，保留未决事项与来源。缓存、构建产物和本机备份按 `.gitignore` 排除，不清除未授权旧备份、凭据或玩家存档。

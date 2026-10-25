@@ -68,3 +68,26 @@
 ## M107系统重写过程稿归并
 
 用户“审核通过”后，`docs/design/SYSTEM_DESIGN_REWRITE.md`的66项活动条款归入[10份系统正文](../design/systems/README.md)，原著参照、26项NE对应与取舍合入总览；过程稿删除，批准范围见[M107基线](../design/baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)。[归并前完整稿](https://github.com/fyc1996/physics_cultivation/blob/00da41ce606888d0b2c1ccc81474fc3f3622ce51/docs/design/SYSTEM_DESIGN_REWRITE.md)供历史追溯，不另存重复正文。
+
+<a id="cleanup-20261025"></a>
+## 2026-10-25 · 原型资料与已完成计划清理
+
+当前工作树移除11份停用二维原型资料和2份已完成实施计划。全文固定在清理前提交 `88ee3cc97217171cb1a1a95e319cbb9b3953d902`，Git历史未改写；原型运行命令和旧计划不作为当前执行入口。
+
+| 历史文件 | 查阅用途 |
+|---|---|
+| [docs/prototype/README.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/README.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/contracts/API.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/contracts/API.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/contracts/DATA.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/contracts/DATA.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/decisions/ADR-001.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/decisions/ADR-001.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/releases/0.2.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/releases/0.2.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/releases/0.3.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/releases/0.3.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/specs/FIRST_BREAKTHROUGH.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/FIRST_BREAKTHROUGH.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/specs/NEXT_VERSION.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/NEXT_VERSION.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/specs/ROOT_DISCOVERY.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/ROOT_DISCOVERY.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/specs/SMALL_COMBAT.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/SMALL_COMBAT.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/prototype/specs/TIME_SAVE.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/TIME_SAVE.md) | 旧二维原型规格、契约与发布结果 |
+| [docs/project/CODEX_WORKFLOW_PLAN.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/project/CODEX_WORKFLOW_PLAN.md) | 已完成的协作整理或内容库迁移过程 |
+| [docs/project/CONTENT_DATABASE_PLAN.md](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/project/CONTENT_DATABASE_PLAN.md) | 已完成的协作整理或内容库迁移过程 |
+
+当前协作方法见[协作流程](../project/DEVELOPMENT_WORKFLOW.md)，内容库结构见[数据库职责](../design/CONTENT_DATABASE.md)；内容对比任务仍有延期验证事项，保留其任务记录。

@@ -39,4 +39,4 @@ python scripts/check.py
 python -m content_catalog check
 ```
 
-这两个命令检查现有内容库及项目记录；**不再启动或验证已删除的 0.3 游戏原型**。此前原型运行、战斗和 Edge 体验证据仅具历史意义，参见[原型历史资料](docs/prototype/README.md)。
+这两个命令检查现有内容库及项目记录；**不再启动或验证已删除的 0.3 游戏原型**。此前原型运行、战斗和 Edge 体验证据仅具历史意义，参见[原型历史资料](docs/archive/README.md#cleanup-20261025)。

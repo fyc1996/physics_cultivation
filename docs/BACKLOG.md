@@ -1,6 +1,6 @@
 # 开发任务表
 
-更新时间：2026-10-23（Asia/Shanghai），M115。正式任务状态只在本表维护；Notion用于讨论，HANDOFF链接当前入口。M110内容迁移和既有批准保持。
+更新时间：2026-10-25（Asia/Shanghai），M116。正式任务状态只在本表维护；Notion用于讨论，HANDOFF链接当前入口。M110内容迁移和既有批准保持。
 
 ## 当前执行入口
 
@@ -8,6 +8,7 @@
 
 | ID | 任务 | 状态 | 依赖 | 验收结果或下一步 |
 |---|---|---|---|---|
+| DOC-011 | 项目目录与过时资料清理 | 已完成 | DOC-010 | 删除13份停用原型/已完成计划，统一历史入口并修正接续；44项检查、链接/diff、保护文件核对及清理前独立恢复通过；保存回执见.backups/cleanup-20261025-receipt.json与M116 |
 | DOC-010 | 将Token与上下文成本控制写入协作规则 | 已完成 | DOC-009 | M115在AGENTS保留简短执行原则，详细做法并入既有协作流程；只改文档，未改CI配置或新增成本管理系统 |
 | TOOL-001 | 只读内容修订对比与真实开发流程试用 | 已完成 | DOC-009 | M114[工具实现与验收](project/CONTENT_DIFF_TASK.md)完成，13项新增/全量44项、两轮临时修改及独立审查通过；远端CI见PR，未自动合并main，跨新会话续作仍待使用 |
 | DOC-009 | 整理长期Codex协作、接续与保存机制 | 已完成 | DOC-008 | M111资料整理与独立审查完成，统一检查31项通过；同步/CI/恢复分别以PR和交付实证为准，不表示已合并main |
@@ -21,10 +22,10 @@
 | BASE-001 | 建立本地 Git 与可恢复原型基线 | 已完成 | 无 | main 首次提交 0423bde，基线标签、bundle 与 ZIP 已建立；独立恢复和后端/HTTP 检查通过，见 M003 |
 | BASE-002 | 连接 GitHub 私有仓库并验证远端备份 | 已完成 | BASE-001 | 已确认私有，main/基线标签上传成功，远端提交一致；独立 GitHub 克隆、完整性及后端检查通过，见 M004 |
 | PLAN-002 | 检查大型开发机制落实缺口 | 已完成 | PLAN-001, BASE-002 | 对照文件与代码登记缺口，见 MECHANISM_AUDIT.md 与 M005；未实现下列工程任务 |
-| SPEC-001 | 下一版本范围与验收流程 | 已完成 | 无 | docs/prototype/specs/NEXT_VERSION.md 已定义范围和验收；玩法未实现，见 M006 |
-| SPEC-002 | 随机资质与测灵根规则 | 已完成 | SPEC-001 | docs/prototype/specs/ROOT_DISCOVERY.md 已定义；概率为可调实现默认，见 M006 |
-| SPEC-003 | 功法入门与首次突破规则 | 已完成 | SPEC-001 | docs/prototype/specs/FIRST_BREAKTHROUGH.md 已定义必成功与重复请求规则，见 M006 |
-| SPEC-004 | 时间、随机与存档契约 | 已完成 | SPEC-001 | docs/prototype/specs/TIME_SAVE.md 已定义暂停、版本、原子写入与恢复，见 M006 |
+| SPEC-001 | 下一版本范围与验收流程 | 已完成 | 无 | [历史规格](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/NEXT_VERSION.md) 已定义范围和验收；玩法未实现，见 M006 |
+| SPEC-002 | 随机资质与测灵根规则 | 已完成 | SPEC-001 | [历史规格](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/ROOT_DISCOVERY.md) 已定义；概率为可调实现默认，见 M006 |
+| SPEC-003 | 功法入门与首次突破规则 | 已完成 | SPEC-001 | [历史规格](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/FIRST_BREAKTHROUGH.md) 已定义必成功与重复请求规则，见 M006 |
+| SPEC-004 | 时间、随机与存档契约 | 已完成 | SPEC-001 | [历史规格](https://github.com/fyc1996/physics_cultivation/blob/88ee3cc97217171cb1a1a95e319cbb9b3953d902/docs/prototype/specs/TIME_SAVE.md) 已定义暂停、版本、原子写入与恢复，见 M006 |
 | GAME-001 | 实现随机资质与测灵根 | 已完成 | SPEC-002, SPEC-004 | 随机资质隐藏与检测一次性、浏览器验证通过，见M009/M011 |
 | GAME-002 | 实现入门功法与首次突破 | 已完成 | SPEC-003, SPEC-004 | 入门功法/手动必成功首次突破/暂停已验证，见M009/M011 |
 | SAVE-001 | 实现基础保存和加载 | 已完成 | SPEC-004 | 原子保存、RNG恢复、异常备份回退、重启读档验证通过，见M010/M011 |
