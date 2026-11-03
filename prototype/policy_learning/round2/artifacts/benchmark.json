@@ -1,0 +1,119 @@
+{
+  "rss_before_runtime": 33210368,
+  "rss_after_runtime": 50909184,
+  "batches": [
+    {
+      "persons": 1,
+      "candidate_rows": 7,
+      "unique_views": 1,
+      "encode": {
+        "p50_ms": 0.27454999999999996,
+        "p95_ms": 0.3986099999999999,
+        "samples": 40
+      },
+      "infer": {
+        "p50_ms": 0.06915,
+        "p95_ms": 0.09463499999999997,
+        "samples": 40
+      },
+      "decode": {
+        "p50_ms": 0.0022,
+        "p95_ms": 0.008005,
+        "samples": 40
+      },
+      "execute": {
+        "p50_ms": 0.296,
+        "p95_ms": 0.41315499999999994,
+        "samples": 8
+      },
+      "rss_bytes": 51490816,
+      "peak_working_set_bytes": 51490816,
+      "input_bytes": 7532
+    },
+    {
+      "persons": 16,
+      "candidate_rows": 112,
+      "unique_views": 16,
+      "encode": {
+        "p50_ms": 4.57535,
+        "p95_ms": 6.78036,
+        "samples": 40
+      },
+      "infer": {
+        "p50_ms": 0.7688999999999999,
+        "p95_ms": 0.980595,
+        "samples": 40
+      },
+      "decode": {
+        "p50_ms": 0.01395,
+        "p95_ms": 0.02335,
+        "samples": 40
+      },
+      "execute": {
+        "p50_ms": 6.3206500000000005,
+        "p95_ms": 7.543989999999999,
+        "samples": 8
+      },
+      "rss_bytes": 54042624,
+      "peak_working_set_bytes": 54042624,
+      "input_bytes": 120512
+    },
+    {
+      "persons": 64,
+      "candidate_rows": 446,
+      "unique_views": 64,
+      "encode": {
+        "p50_ms": 18.7945,
+        "p95_ms": 30.05574499999997,
+        "samples": 40
+      },
+      "infer": {
+        "p50_ms": 2.984,
+        "p95_ms": 3.39917,
+        "samples": 40
+      },
+      "decode": {
+        "p50_ms": 0.0581,
+        "p95_ms": 0.09544499999999997,
+        "samples": 40
+      },
+      "execute": {
+        "p50_ms": 25.6068,
+        "p95_ms": 29.257154999999997,
+        "samples": 8
+      },
+      "rss_bytes": 63393792,
+      "peak_working_set_bytes": 63832064,
+      "input_bytes": 479896
+    },
+    {
+      "persons": 500,
+      "candidate_rows": 3484,
+      "unique_views": 500,
+      "encode": {
+        "p50_ms": 243.89975,
+        "p95_ms": 392.55811,
+        "samples": 40
+      },
+      "infer": {
+        "p50_ms": 29.543599999999998,
+        "p95_ms": 54.513855,
+        "samples": 40
+      },
+      "decode": {
+        "p50_ms": 0.5680000000000001,
+        "p95_ms": 0.8078199999999999,
+        "samples": 40
+      },
+      "execute": {
+        "p50_ms": 290.13025000000005,
+        "p95_ms": 379.53497,
+        "samples": 8
+      },
+      "rss_bytes": 141045760,
+      "peak_working_set_bytes": 145838080,
+      "input_bytes": 3748784
+    }
+  ],
+  "boundary": "reset/initialization/candidates excluded; encode includes array allocation; infer ctypes+ORT+output; execute step+finish with independent worlds and K feedback, not shared500 world; peak working set cumulative"
+}

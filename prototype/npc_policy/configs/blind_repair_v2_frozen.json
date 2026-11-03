@@ -1,0 +1,53 @@
+[
+  {
+    "scarcity": 1,
+    "preference_shift": 0,
+    "message_delay": 0,
+    "population": 500,
+    "seed": 19001,
+    "group": "sp1-v2-blind-0001",
+    "split": "blind_test",
+    "rounds": 24,
+    "backend": "cpu",
+    "archive_source": true,
+    "checkpoint_interval_hours": 12,
+    "audit_mode": "streaming",
+    "output": "prototype\\npc_policy\\runs\\repair-v2-blind-19001",
+    "wall_limit_seconds": 1800,
+    "rss_budget_mib": 8192
+  },
+  {
+    "scarcity": 4,
+    "preference_shift": -40,
+    "message_delay": 2,
+    "population": 500,
+    "seed": 19002,
+    "group": "sp1-v2-blind-0002",
+    "split": "blind_test",
+    "rounds": 24,
+    "backend": "cpu",
+    "archive_source": true,
+    "checkpoint_interval_hours": 12,
+    "audit_mode": "streaming",
+    "output": "prototype\\npc_policy\\runs\\repair-v2-blind-19002",
+    "wall_limit_seconds": 1800,
+    "rss_budget_mib": 8192
+  },
+  {
+    "scarcity": 8,
+    "preference_shift": 20,
+    "message_delay": 0,
+    "population": 500,
+    "seed": 19003,
+    "group": "sp1-v2-blind-0003",
+    "split": "blind_test",
+    "rounds": 24,
+    "backend": "cpu",
+    "archive_source": true,
+    "checkpoint_interval_hours": 12,
+    "audit_mode": "streaming",
+    "output": "prototype\\npc_policy\\runs\\repair-v2-blind-19003",
+    "wall_limit_seconds": 1800,
+    "rss_budget_mib": 8192
+  }
+]

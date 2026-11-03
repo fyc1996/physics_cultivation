@@ -1,0 +1,992 @@
+{
+  "schema_version": "0.9.0",
+  "content_version": "0.9.0",
+  "ruleset_version": "0.9.0",
+  "date": "2026-10-31",
+  "artifact_kind": "cross_catalog_arithmetic_and_conditional_budget_not_world_snapshot",
+  "status": "design_calibration_not_runtime_or_policy_training",
+  "document": "../content/JOINT_CALIBRATION.md",
+  "dependencies": [
+    {
+      "document": "realm_lifespan_v0.5.json",
+      "version": "0.5.0",
+      "sha256": "3b5212c48a2cd9e7ca0f4bf3f0a5b844ad6cbc2fdb021e1aacfe5a0e7412a552"
+    },
+    {
+      "document": "ability_library_v0.6.json",
+      "version": "0.6.0",
+      "sha256": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b"
+    },
+    {
+      "document": "regions_peoples_v0.7.json",
+      "version": "0.7.0",
+      "sha256": "c910ee6db97a7204e50f90b78f5929b9ea7776b38e6b3a5239c6c912fab8114e"
+    },
+    {
+      "document": "resources_processes_v0.8.json",
+      "version": "0.8.0",
+      "sha256": "7256a566e095678a506f69fd5c877b512a86cc7b398b375df36e3f3f23c346fc"
+    }
+  ],
+  "provenance": {
+    "exact_values": "original_game_proposals_and_arithmetic",
+    "novel_facts_added": false,
+    "world_years": "user_confirmed_original_scale",
+    "calendar_days_per_year": 360,
+    "calendar_seconds_per_day": 86400
+  },
+  "adoption": {
+    "mutates_previous_catalogs": false,
+    "fixed_NPC_behavior": false,
+    "reference_targets_are": "author conditional allocation, actual accepted interval schedules required",
+    "unknown_unconfigured_currency_is_zero": false,
+    "unbound_process_means": "not executable, not absent, not free",
+    "W_K": "all author checks and future true inputs are W/author only; K requires personal evidence"
+  },
+  "time_contract": {
+    "cultivation_day_occupied_hours": 24,
+    "work_or_study_effective_hours_per_day_cap": 8,
+    "growth_plus_independent_full_work_day": false,
+    "parent_child_time_count_once": true,
+    "travel_ref": "travel.human_foot",
+    "eight_hour_work_day_remaining_time_grants_growth": false
+  },
+  "allocation": {
+    "id": "calibration.allocation.reference",
+    "targets": [
+      {
+        "realm_ref": "realm.qi",
+        "people": 300,
+        "ordinary_growth_share": {
+          "numerator": 11,
+          "denominator": 20
+        },
+        "environment_tier_ref": "environment.E1",
+        "mean_claims": {
+          "numerator": 165,
+          "denominator": 1
+        }
+      },
+      {
+        "realm_ref": "realm.foundation",
+        "people": 54,
+        "ordinary_growth_share": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "environment_tier_ref": "environment.E1",
+        "mean_claims": {
+          "numerator": 162,
+          "denominator": 5
+        }
+      },
+      {
+        "realm_ref": "realm.core",
+        "people": 6,
+        "ordinary_growth_share": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "environment_tier_ref": "environment.E2",
+        "mean_claims": {
+          "numerator": 18,
+          "denominator": 5
+        }
+      }
+    ],
+    "rated_capacities": {
+      "E1": 210,
+      "E2": 12
+    },
+    "mean_growth_claims": 201,
+    "mean_other_claim_headroom": {
+      "E1": {
+        "numerator": 63,
+        "denominator": 5
+      },
+      "E2": {
+        "numerator": 42,
+        "denominator": 5
+      }
+    },
+    "headroom_required_for": [
+      "actual method practice and control training",
+      "mana rest",
+      "healing",
+      "minor transitions",
+      "major gate and stabilization"
+    ],
+    "not_proven": [
+      "integer interval feasibility",
+      "local rights and arrival",
+      "all support demand fits headroom"
+    ],
+    "non_growth_workload_upper_bound_h_day": 2712,
+    "upper_bound_requires": "all180 mortal actors capable and willing; every non-growth day of cultivators used for8h work, no learning/social/travel/injury"
+  },
+  "growth_calibration": {
+    "id": "calibration.growth.learning",
+    "scope": "alreadyQi age16 through stablecore; no newly enabled higher gate",
+    "method_ref": "method.clear_balance",
+    "method_proficiency": 30,
+    "control_each_realm": 80,
+    "meridians": 80,
+    "constitution_factor_permille": 1000,
+    "growth_fit_environment_aid_permille": [
+      1000,
+      1000,
+      1000
+    ],
+    "separately_learned_in_qi_refs": [
+      "tech.regulate_breath",
+      "tech.mend_channels"
+    ],
+    "control0to80_h": 1280,
+    "qi_learning_h": 1568,
+    "foundation_learning_h": 1920,
+    "core_learning_h_after_endpoint": 2560,
+    "qi_learning_days": 196,
+    "foundation_learning_days": 240,
+    "core_learning_days_after_endpoint": 320,
+    "learning_allocation": "append separate8h learning days, outside29/q and80/f ordinary-growth budgets; do not double-count spare wages",
+    "minor_transition_days": {
+      "qi_total": 120,
+      "foundation_total": 120
+    },
+    "successful_gate_days": {
+      "G1": 125,
+      "G2": 2340
+    },
+    "first_success_formula_years": {
+      "stable_foundation": "16 +29/q +(120+196+125)/360",
+      "stable_core": "stable_foundation +80/f +(120+240+2340)/360",
+      "core_condensation": "stable_core -360/360"
+    },
+    "fixedP_estimate": {
+      "G1": {
+        "numerator": 3,
+        "denominator": 5
+      },
+      "G2": {
+        "numerator": 9,
+        "denominator": 20
+      },
+      "extra_to_foundation_years": "(1-P1)/P1 * (0.5/q +49/360)",
+      "extra_from_foundation_to_core_years": "(1-P2)/P2 * (3.5/f +2070/360)",
+      "interpretation": "uncensored work estimate, not survival rate or mean of survivors"
+    },
+    "omits": [
+      "knowledge access wait",
+      "travel and lodging",
+      "resource and teacher queues",
+      "extra gate trials",
+      "changing choices",
+      "mortality truncation in fixedP arithmetic"
+    ],
+    "rows": [
+      {
+        "qi_share": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "foundation_share": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "first_stable_foundation_years": 61.84038462,
+        "first_core_condensation_years": 191.41730769,
+        "first_stable_core_arithmetic_years": 192.41730769,
+        "core_survives_default_life_budget": true,
+        "uncensored_foundation_work_age": 62.44394587,
+        "uncensored_core_work_age_arithmetic": 206.6298433,
+        "core_age_is_surviving_trajectory": true
+      },
+      {
+        "qi_share": {
+          "numerator": 11,
+          "denominator": 20
+        },
+        "foundation_share": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "first_stable_foundation_years": 69.95227273,
+        "first_core_condensation_years": 209.78560606,
+        "first_stable_core_arithmetic_years": 210.78560606,
+        "core_survives_default_life_budget": true,
+        "uncensored_foundation_work_age": 70.64907407,
+        "uncensored_core_work_age_arithmetic": 225.63981481,
+        "core_age_is_surviving_trajectory": true
+      },
+      {
+        "qi_share": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "foundation_share": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "first_stable_foundation_years": 75.225,
+        "first_core_condensation_years": 241.725,
+        "first_stable_core_arithmetic_years": 242.725,
+        "core_survives_default_life_budget": false,
+        "uncensored_foundation_work_age": 75.98240741,
+        "uncensored_core_work_age_arithmetic": 259.06574074,
+        "core_age_is_surviving_trajectory": false
+      }
+    ]
+  },
+  "transport": {
+    "id": "calibration.transport.lower_bound",
+    "source_location_ref": "loc.rice_village",
+    "mode_ref": "travel.human_foot",
+    "payload_kg_upper_for_lower_bound": 20,
+    "rice_kg_actor_day": {
+      "numerator": 3,
+      "denominator": 5
+    },
+    "living_fuel_HFU_actor_day": 100,
+    "boiling_fuel_HFU_batch": 1000,
+    "clean_water_L_batch": 90,
+    "daily_rice_and_fuel_kg_per_actor": {
+      "numerator": 13,
+      "denominator": 15
+    },
+    "formula_h_day": "sum(nonvillage_population * payload_kg_per_actor /20 * 2 * shortest_walking_seconds /3600)",
+    "rice_only_h_day": {
+      "numerator": 7169,
+      "denominator": 18
+    },
+    "rice_plus_straw_h_day": {
+      "numerator": 93197,
+      "denominator": 162
+    },
+    "rows": [
+      {
+        "location_ref": "loc.willow_town",
+        "population": 120,
+        "shortest_walking_s": {
+          "numerator": 12000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 24,
+          "denominator": 1
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 104,
+          "denominator": 3
+        }
+      },
+      {
+        "location_ref": "loc.twin_market",
+        "population": 90,
+        "shortest_walking_s": {
+          "numerator": 36000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 54,
+          "denominator": 1
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 78,
+          "denominator": 1
+        }
+      },
+      {
+        "location_ref": "loc.rice_village",
+        "population": 70,
+        "shortest_walking_s": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      {
+        "location_ref": "loc.stone_academy",
+        "population": 70,
+        "shortest_walking_s": {
+          "numerator": 188000,
+          "denominator": 3
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 658,
+          "denominator": 9
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 8554,
+          "denominator": 81
+        }
+      },
+      {
+        "location_ref": "loc.herb_valley",
+        "population": 55,
+        "shortest_walking_s": {
+          "numerator": 62000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 341,
+          "denominator": 6
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 4433,
+          "denominator": 54
+        }
+      },
+      {
+        "location_ref": "loc.red_quarry",
+        "population": 45,
+        "shortest_walking_s": {
+          "numerator": 64000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 48,
+          "denominator": 1
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 208,
+          "denominator": 3
+        }
+      },
+      {
+        "location_ref": "loc.fire_workshops",
+        "population": 35,
+        "shortest_walking_s": {
+          "numerator": 60000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 35,
+          "denominator": 1
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 455,
+          "denominator": 9
+        }
+      },
+      {
+        "location_ref": "loc.mist_marsh",
+        "population": 0,
+        "shortest_walking_s": {
+          "numerator": 102000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      {
+        "location_ref": "loc.cloud_pass",
+        "population": 20,
+        "shortest_walking_s": {
+          "numerator": 92000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 92,
+          "denominator": 3
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 1196,
+          "denominator": 27
+        }
+      },
+      {
+        "location_ref": "loc.spring_caves",
+        "population": 15,
+        "shortest_walking_s": {
+          "numerator": 104000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 26,
+          "denominator": 1
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 338,
+          "denominator": 9
+        }
+      },
+      {
+        "location_ref": "loc.outer_station",
+        "population": 20,
+        "shortest_walking_s": {
+          "numerator": 152000,
+          "denominator": 1
+        },
+        "rice_only_h_day_lower": {
+          "numerator": 152,
+          "denominator": 3
+        },
+        "rice_plus_straw_h_day_lower": {
+          "numerator": 1976,
+          "denominator": 27
+        }
+      }
+    ],
+    "bound": "optimistic lower; empty return included; no transport of drinking water between locations",
+    "excluded_costs": [
+      "container and tools reduce useful20kg payload",
+      "own travel rations and water",
+      "16h continuous rest lock after8h walk",
+      "loading and unloading",
+      "uncertain obstruction",
+      "uneven load and pack availability"
+    ],
+    "actual_execution_requires": [
+      "real routes and permissions or explicit unlawful attempts",
+      "carrier acceptance and feasible body and fatigue intervals",
+      "real containers",
+      "dispatch/receipt events with stock transfer once"
+    ]
+  },
+  "labor": {
+    "id": "calibration.labor.known_subset",
+    "rows": [
+      {
+        "id": "work.grain",
+        "hours_day": {
+          "numerator": 1120,
+          "denominator": 9
+        },
+        "assumption": "ideal full rotation;4h planting and4h harvest per plot, no gap"
+      },
+      {
+        "id": "work.mill",
+        "hours_day": {
+          "numerator": 322,
+          "denominator": 15
+        },
+        "assumption": "all net grain milled after seed retention"
+      },
+      {
+        "id": "work.boil",
+        "hours_day": {
+          "numerator": 6,
+          "denominator": 1
+        },
+        "assumption": "540*3L per day divided90L and3batches/hour"
+      },
+      {
+        "id": "work.prepare",
+        "hours_day": {
+          "numerator": 54,
+          "denominator": 1
+        },
+        "assumption": "540*0.1h shared actual labor"
+      },
+      {
+        "id": "work.canal",
+        "hours_day": {
+          "numerator": 4,
+          "denominator": 1
+        },
+        "assumption": "actual local canal maintenance"
+      },
+      {
+        "id": "work.herb_care",
+        "hours_day": {
+          "numerator": 5,
+          "denominator": 1
+        },
+        "assumption": "500 real plants *.01h, excludes other plant operations"
+      }
+    ],
+    "transport_hours_day": {
+      "numerator": 93197,
+      "denominator": 162
+    },
+    "total_hours_day_lower_bound": {
+      "numerator": 640063,
+      "denominator": 810
+    },
+    "eight_hour_worker_equivalent_lower_bound": {
+      "numerator": 640063,
+      "denominator": 6480
+    },
+    "missing_is_not_zero": [
+      "local water hauling",
+      "loading",
+      "herb planting/harvest",
+      "fertilizer processing",
+      "fuel processing beyond declared baseline",
+      "new tool and repairs",
+      "teaching",
+      "administration and protection",
+      "illness and refusal"
+    ]
+  },
+  "food_water_fuel": {
+    "id": "calibration.supplies.balance",
+    "annual_rice_available_kg_ideal": 135240,
+    "annual_rice_demand_kg": 116640,
+    "annual_margin_before_losses_kg": 18600,
+    "initial_rice_kg": 9720,
+    "first_maturity_days": {
+      "numerator": 45,
+      "denominator": 2
+    },
+    "rice_used_to_first_maturity_kg": 7290,
+    "remaining_kg": 2430,
+    "remaining_days": {
+      "numerator": 15,
+      "denominator": 2
+    },
+    "grain_work_split_h": {
+      "plant": 4,
+      "harvest": 4
+    },
+    "first_350_harvest_h": 1400,
+    "full_harvest_within_buffer_workers8h": {
+      "numerator": 70,
+      "denominator": 3
+    },
+    "harvest_receipt": "per actual finished plot, not maturity event alone; plant and processing delays extend ideal cycle",
+    "daily_fuel_HFU_baseline": 72000,
+    "annual_fuel_HFU_baseline": 25920000,
+    "annual_straw_g_to_fuel": 51840000,
+    "annual_straw_yield_g_ideal": 112000000,
+    "raw_water_for_drinking_L_day": 1800,
+    "valley_herb_water_L_day": 1100,
+    "water_handling_labor": "unconfigured, not0",
+    "dry_season_reservoir_need_L": 9180000,
+    "full_reservoir_L": 10000000,
+    "initial_reservoir_L": 8000000
+  },
+  "herb_continuity": {
+    "id": "calibration.herbs.continuity",
+    "cohort_age_rule": "for i=0..n-1 use rational_seconds(period_days*86400*i/n); actual growth history funded once",
+    "cohorts": [
+      {
+        "id": "cohort.dew.harvest",
+        "plant_ref": "plant.dew",
+        "purpose": "harvest",
+        "count": 300,
+        "period_days": 360
+      },
+      {
+        "id": "cohort.dew.seed",
+        "plant_ref": "plant.dew",
+        "purpose": "seed",
+        "count": 100,
+        "period_days": 450
+      },
+      {
+        "id": "cohort.red.harvest",
+        "plant_ref": "plant.red",
+        "purpose": "harvest",
+        "count": 60,
+        "period_days": 1080
+      },
+      {
+        "id": "cohort.red.seed",
+        "plant_ref": "plant.red",
+        "purpose": "seed",
+        "count": 40,
+        "period_days": 1260
+      }
+    ],
+    "initial_current_seeds": [
+      {
+        "resource_ref": "res.herb_seed",
+        "quantity": 20
+      },
+      {
+        "resource_ref": "res.red_seed",
+        "quantity": 5
+      }
+    ],
+    "reference_W_potency": 80,
+    "other_generated_potency": "explicit actual0..100 plus lineage and conditions; no K disclosure",
+    "dried_potency_multiplier": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "ideal_annual": {
+      "dew_harvest_g": 30000,
+      "dew_seed_created": {
+        "numerator": 400,
+        "denominator": 1
+      },
+      "dew_seed_required": {
+        "numerator": 380,
+        "denominator": 1
+      },
+      "dew_seed_surplus": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "red_harvest_g": 4000,
+      "red_seed_created": {
+        "numerator": 240,
+        "denominator": 7
+      },
+      "red_seed_required": {
+        "numerator": 220,
+        "denominator": 7
+      },
+      "red_seed_surplus": {
+        "numerator": 20,
+        "denominator": 7
+      }
+    },
+    "first_events_days": {
+      "dew_harvest": {
+        "numerator": 6,
+        "denominator": 5
+      },
+      "dew_seed": {
+        "numerator": 9,
+        "denominator": 2
+      },
+      "red_harvest": {
+        "numerator": 18,
+        "denominator": 1
+      },
+      "red_seed": {
+        "numerator": 63,
+        "denominator": 2
+      }
+    },
+    "rate_caveat": "upper rates ignore planting/harvest pauses, deficits, death and spoilage; real seeds remain integer batches",
+    "plant_E1": "actual plant area environment, not one human cultivation claim per plant; cannot add plant numbers to facility capacity",
+    "dew_annual_allocation_constraint": "200*G1_attempts +10*aid_doses +other_fresh_equivalent_use +losses +stock_increase <=30000 +actual_old_stock_draw",
+    "endpoints_not_additive": {
+      "G1_attempts_upper": 150,
+      "aid_doses_upper": 3000,
+      "aid_calendar_days_upper": 30000,
+      "continuously_covered_actor_years_upper": {
+        "numerator": 250,
+        "denominator": 3
+      }
+    },
+    "red_G2_attempts_upper": {
+      "numerator": 40,
+      "denominator": 9
+    },
+    "fresh_dew_recipe_input_commit_deadline_days": {
+      "numerator": 42,
+      "denominator": 5
+    },
+    "unbound": "red dry-root substitution; do not copy dew conversion"
+  },
+  "service_capacity": {
+    "id": "calibration.services.capacity",
+    "teaching": {
+      "teachers": 8,
+      "teaching_share": {
+        "numerator": 1,
+        "denominator": 5
+      },
+      "hours_teaching_day_cap": 8,
+      "students_cap_per_class": 2,
+      "teacher_h_day": {
+        "numerator": 64,
+        "denominator": 5
+      },
+      "student_h_day_upper": {
+        "numerator": 128,
+        "denominator": 5
+      },
+      "student_h_year_upper": 9216,
+      "full_guided_Qi80_actor_entries_year_upper": {
+        "numerator": 288,
+        "denominator": 49
+      },
+      "qualifications_and_unit_matching_required": true,
+      "self_study_requires": "acquired complete procedure plus actual calibrated feedback, no automatic teacher inside book"
+    },
+    "G2_geothermal": {
+      "portions": 6,
+      "hours_per_portion": 12,
+      "workstation_h": 72,
+      "same_actor_compatible_parent_child_h_lower": 72,
+      "separate_heat_operator_and_alchemist_h_lower": 144,
+      "shift_h_cap": 8,
+      "total_operator_work_days8h_min": 9,
+      "continuous_12h_batch_needs_real_relief": true,
+      "two_stations_do_not_imply_two_free_operators": true
+    },
+    "maintenance": {
+      "modules": 25,
+      "active_days_between20point_restoration": 600,
+      "labor_h_day_longrun": {
+        "numerator": 1,
+        "denominator": 6
+      },
+      "metal_g_day_longrun": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "wood_g_day_longrun": {
+        "numerator": 125,
+        "denominator": 6
+      },
+      "state_after1200active_days": 60,
+      "first_unavailable_active_days_from100": 1230,
+      "interval_receipts_not_fractional_products": true
+    }
+  },
+  "budget_example": {
+    "id": "calibration.budget.closed_copper",
+    "kind": "conditional30day_author_ledger_not_spawned_accounts",
+    "currency_ref": "currency.copper_cash",
+    "period_days": 30,
+    "all_initial_cash_origin": "INITIAL_HISTORY if this illustrative fixture is instantiated once; never runtime income",
+    "total_initial_cash": 120000,
+    "private_initial_cash": 84000,
+    "org_initial_cash_total": 36000,
+    "other_currency_state": "not_configured_not_zero",
+    "fixed_exchange_rate": null,
+    "reference_quotes": {
+      "rice_copper_per_kg": 1,
+      "work_copper_per_8h_accepted_shift": 3,
+      "rounding": "accumulate partial accepted work, unpaid remainder stays obligation, no ceil each tick"
+    },
+    "organizations": [
+      {
+        "organization_ref": "org.stone_academy",
+        "opening_copper": 6000,
+        "conditional_income_target_copper": 1200,
+        "expense_cap_copper": {
+          "wages": 600,
+          "rice_board": 360,
+          "materials": 240,
+          "alliance_contribution": 300
+        },
+        "total_expense_cap_copper": 1500,
+        "conditional_closing_copper": 5700,
+        "whole_periods_funded_without_income": 4
+      },
+      {
+        "organization_ref": "org.red_guild",
+        "opening_copper": 6000,
+        "conditional_income_target_copper": 3500,
+        "expense_cap_copper": {
+          "wages": 1800,
+          "rice_board": 360,
+          "materials": 540,
+          "alliance_contribution": 300
+        },
+        "total_expense_cap_copper": 3000,
+        "conditional_closing_copper": 6500,
+        "whole_periods_funded_without_income": 2
+      },
+      {
+        "organization_ref": "org.long_bank_family",
+        "opening_copper": 6000,
+        "conditional_income_target_copper": 1800,
+        "expense_cap_copper": {
+          "wages": 600,
+          "rice_board": 360,
+          "materials": 240,
+          "alliance_contribution": 300
+        },
+        "total_expense_cap_copper": 1500,
+        "conditional_closing_copper": 6300,
+        "whole_periods_funded_without_income": 4
+      },
+      {
+        "organization_ref": "org.willow_caravan",
+        "opening_copper": 12000,
+        "conditional_income_target_copper": 10000,
+        "expense_cap_copper": {
+          "wages": 6600,
+          "rice_board": 1260,
+          "materials": 840,
+          "alliance_contribution": 300
+        },
+        "total_expense_cap_copper": 9000,
+        "conditional_closing_copper": 13000,
+        "whole_periods_funded_without_income": 1
+      },
+      {
+        "organization_ref": "org.valley_alliance",
+        "opening_copper": 6000,
+        "conditional_income_target_copper": 1500,
+        "expense_cap_copper": {
+          "wages": 900,
+          "rice_board": 180,
+          "materials": 420,
+          "alliance_contribution": 0
+        },
+        "total_expense_cap_copper": 1500,
+        "conditional_closing_copper": 6000,
+        "whole_periods_funded_without_income": 4
+      }
+    ],
+    "projected_revenue_is_cash": false,
+    "expense_caps_auto_execute": false,
+    "private_payment_for_external_org_services_if_all_delivered": 16800,
+    "org_payment_to_private_accounts_if_all_expenses_delivered": 15300,
+    "internal_contributions": 1200,
+    "org_total_projected_closing": 37500,
+    "private_projected_closing": 82500,
+    "net_private_outflow": 1500,
+    "private_aggregate_depletion_periods_if_repeated_unchanged": 56,
+    "supported_people_unique": 140,
+    "org_food_kg_period": 2520,
+    "other_people": 400,
+    "private_food_kg_period": 7200,
+    "academy_supported_people": 20,
+    "academy_supported_member_duty_h_period": 640,
+    "caravan_transport_wage_hours_cap": 17600,
+    "caravan_minimum_rice_fuel_walk_h_period": {
+      "numerator": 465985,
+      "denominator": 27
+    },
+    "caravan_h_margin_before_excluded_costs": {
+      "numerator": 9215,
+      "denominator": 27
+    },
+    "fulfillment_conditions": [
+      "real consenting qualified worker and accepted time",
+      "actual materials and storage",
+      "no support-person duplicate count",
+      "service delivery and payer willingness",
+      "cash transfer once",
+      "lawful authorization for each budget or explicit unlawful act with consequences"
+    ],
+    "cash_pressure_responses": [
+      "actual higher wages or procurement",
+      "authorized dividends/refunds",
+      "reduced quotes or scope",
+      "accepted loan or asset sale",
+      "retain reserves and accept unmet demand"
+    ],
+    "equations": "cash_closing=cash_open+received-paid; receivables/debt never create coins; transfers cancel at whole-ledger level"
+  },
+  "population": {
+    "id": "calibration.population.flow",
+    "initial": 540,
+    "target_threshold": 500,
+    "initial_headroom": 40,
+    "persistent_minimum_verified": false,
+    "identity": "Nend=Nstart+births+arrivals-deaths-departures",
+    "net_loss1_year_sensitivity": {
+      "years_to_exact500": 40,
+      "next_loss_below500": true,
+      "is_demographic_prediction": false
+    },
+    "assessment_horizons_years": [
+      30,
+      120,
+      360
+    ],
+    "initial_history_requires": [
+      "actual age and life-factor",
+      "paid learning and cultivation",
+      "work capability by age/body",
+      "actual resources and ownership",
+      "kinship and role records"
+    ],
+    "unbound": [
+      "full human fertility and childhood numeric profiles",
+      "human deficit physiology",
+      "actual boundary-arrival content",
+      "generated valid full age distribution"
+    ],
+    "never": [
+      "spawn replacement on death",
+      "count unborn as available workers",
+      "inherit deceased private knowledge",
+      "credit migrants resources before arrival"
+    ]
+  },
+  "next_content_priority": [
+    "physical initial stock and local water/loading paths",
+    "plot harvest and replant feasible schedule",
+    "per-unit teacher and heat-relief queues",
+    "medicine age and quality ledger",
+    "human demographic and deficit physiology parameters",
+    "higher stage content after these constraints"
+  ],
+  "field_dictionary": [
+    {
+      "field": "dependency_versions/source_hashes",
+      "type_unit_range": "SemVer/SHA256",
+      "updated_by": "content publication",
+      "affects": "reject mismatched source catalog",
+      "projection": "author metadata"
+    },
+    {
+      "field": "allocation_target",
+      "type_unit_range": "rational fraction0..1; mean claim units",
+      "updated_by": "author calibration or real proposal",
+      "affects": "request real intervals and access",
+      "projection": "not universal K"
+    },
+    {
+      "field": "occupied_interval",
+      "type_unit_range": "actor reference; integer seconds; parent task",
+      "updated_by": "actual accepted schedule",
+      "affects": "prevent double work and growth",
+      "projection": "W; personal known commitments only"
+    },
+    {
+      "field": "cohort_effective_age",
+      "type_unit_range": "rational seconds>=0",
+      "updated_by": "funded history and actual growth",
+      "affects": "harvest/seed schedule",
+      "projection": "W; K observed/claimed/inferred separately"
+    },
+    {
+      "field": "quality_reference",
+      "type_unit_range": "integer0..100 potency",
+      "updated_by": "explicit initialization and actual process",
+      "affects": "drying suitability versus fresh delivery",
+      "projection": "W; not auto known"
+    },
+    {
+      "field": "workload_bound",
+      "type_unit_range": "rational effective hours/day; lower/upper/conditional",
+      "updated_by": "declared inputs and arithmetic",
+      "affects": "capacity and labor choice",
+      "projection": "author answer not policy feature"
+    },
+    {
+      "field": "cash/budget_cap/receivable",
+      "type_unit_range": "nonnegative integer units by configured currency",
+      "updated_by": "actual receipt/approval/obligation",
+      "affects": "funding, quote, scope, default",
+      "projection": "each distinct; other currency unknown not0"
+    },
+    {
+      "field": "settlement_remainder",
+      "type_unit_range": "rational bounded amount with event reference",
+      "updated_by": "split actual work and transfer",
+      "affects": "no duplicate wages or seeds",
+      "projection": "W; payable statement separately"
+    },
+    {
+      "field": "population_flow",
+      "type_unit_range": "signed event count with entities and arrival times",
+      "updated_by": "actual births/deaths/migration",
+      "affects": "labor and succession",
+      "projection": "W; only actual discoveries in K"
+    },
+    {
+      "field": "binding_status",
+      "type_unit_range": "bound/unbound with named process",
+      "updated_by": "content authoring and implementation",
+      "affects": "no false runnable or free process",
+      "projection": "author metadata"
+    }
+  ]
+}

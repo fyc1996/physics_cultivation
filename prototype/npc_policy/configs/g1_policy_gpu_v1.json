@@ -1,0 +1,13 @@
+{
+  "device_preference": "gpu",
+  "architectures": [[64, 32]],
+  "initialization_seeds": [101, 103, 107],
+  "minibatch_seed": 701,
+  "updates": 700,
+  "batch_size": 128,
+  "validate_every": 100,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "purpose": "D5 G1 first bounded multi-answer K-only course; engineering rubric, not human gold",
+  "selection": "three initializations; actual new shared-world validation; no automatic default replacement"
+}

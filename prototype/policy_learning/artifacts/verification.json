@@ -1,0 +1,9 @@
+{
+  "verified_worlds": 9472,
+  "disjoint_seed_groups": true,
+  "duplicate_personal_states": 0,
+  "cache_matches_encoder": true,
+  "exact_native_replays": 9,
+  "native_permutation_checks": 32,
+  "frozen_source_files": 5
+}

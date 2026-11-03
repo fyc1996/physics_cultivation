@@ -1,0 +1,14 @@
+{
+  "test": {
+    "kl": 0.011530774645507336,
+    "top1": 0.931640625,
+    "reasonable_025": 0.986328125,
+    "regret": 0.010385291650891304
+  },
+  "export": {
+    "max_abs_error": 1.71661376953125e-05,
+    "actions_identical": 2048,
+    "worlds": 2048
+  },
+  "test_role": "held-out same-generator worlds, not unseen world rules"
+}

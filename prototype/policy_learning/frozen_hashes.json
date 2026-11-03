@@ -1,0 +1,26 @@
+{
+  "version": "SF0-PL1.0.0",
+  "origin": "interaction_core working tree 2026-10-30; source files copied verbatim, no official system data imported",
+  "files": [
+    {
+      "path": "frozen/include/interaction/core.hpp",
+      "sha256": "ed2e6eede9c80466928c2d2272361cc0d2721404317d7295924a8ba102320f2f"
+    },
+    {
+      "path": "frozen/include/interaction/npc.hpp",
+      "sha256": "97f6490de50381d4b4b2437b4ffe2ac4e48de5bef46cfdb6919b752e6bd9614a"
+    },
+    {
+      "path": "frozen/src/core.cpp",
+      "sha256": "971086f0fce394b7cd057df797f786ee338d6aa89219be0bd984bd1c613a4c78"
+    },
+    {
+      "path": "frozen/src/npc.cpp",
+      "sha256": "01c1279d7e8473aeb764d1ccbd44a4f0f42549629ff29720860b6875cb438bce"
+    },
+    {
+      "path": "frozen/src/save.cpp",
+      "sha256": "5cae1c7137c80ad84b292234b195afb914031d1bfe437951ebc2bafd44c69ecf"
+    }
+  ]
+}

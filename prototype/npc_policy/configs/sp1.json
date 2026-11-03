@@ -1,0 +1,228 @@
+{
+  "schema": "npc-policy-experiment/0.1",
+  "status": "contracts_only_not_trained",
+  "split_unit": "world_and_shared_history",
+  "history_forks_inherit_group": true,
+  "world_groups": {
+    "train": [
+      "sp1-train-0001",
+      "sp1-train-0002",
+      "sp1-train-0003",
+      "sp1-train-0004",
+      "sp1-train-0005",
+      "sp1-train-0006",
+      "sp1-train-0007",
+      "sp1-train-0008",
+      "sp1-train-0009",
+      "sp1-train-0010",
+      "sp1-train-0011",
+      "sp1-train-0012",
+      "sp1-train-0013",
+      "sp1-train-0014"
+    ],
+    "validation": [
+      "sp1-validation-0001",
+      "sp1-validation-0002",
+      "sp1-validation-0003"
+    ],
+    "blind_test": [
+      "sp1-blind_test-0001",
+      "sp1-blind_test-0002",
+      "sp1-blind_test-0003"
+    ]
+  },
+  "seed_pools": {
+    "train": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ],
+    "validation": [
+      1001,
+      1002,
+      1003
+    ],
+    "blind_test": [
+      9001,
+      9002,
+      9003
+    ]
+  },
+  "generation_rules": {
+    "schema": "shared-world-grid/0.1",
+    "assignment": "pair groups and seeds by list position; cyclic parameter grids by index within split",
+    "train": {
+      "populations": [
+        16,
+        32,
+        64,
+        128,
+        500
+      ],
+      "scarcity": [
+        1,
+        4,
+        8
+      ],
+      "preference_shift": [
+        0,
+        -40,
+        20
+      ],
+      "message_delay": [
+        0,
+        2
+      ]
+    },
+    "validation": {
+      "populations": [
+        128,
+        500,
+        500
+      ],
+      "scarcity": [
+        1,
+        4,
+        8
+      ],
+      "preference_shift": [
+        0,
+        -40,
+        20
+      ],
+      "message_delay": [
+        0,
+        2,
+        0
+      ]
+    },
+    "blind_test": {
+      "populations": [
+        500,
+        500,
+        500
+      ],
+      "scarcity": [
+        1,
+        4,
+        8
+      ],
+      "preference_shift": [
+        0,
+        -40,
+        20
+      ],
+      "message_delay": [
+        0,
+        2,
+        0
+      ]
+    },
+    "initial_conditions": "NativeWorld seeded qualified holdings/cache/money and T0 recipe history as pinned profile; Simulation seeded preferences; no new daily living tasks",
+    "history": "all offspring, retries, policy forks and saved continuations retain the root world group; no trajectory-prefix split",
+    "audit_rules": "same K hidden-truth interventions; candidate/entity permutations; preference/obligation counterfactuals stay in their root split",
+    "blind_results": "do not run for tuning; unseal only after freezing selected model and evaluation build; failed final test requires a new version and new blind pool"
+  },
+  "pilot": {
+    "maximum_effective_decisions": 20000,
+    "bootstrap_policy": "rule",
+    "episode_world_seconds": 86400,
+    "qwen_required": false,
+    "label_schema": "npc-policy-rubric/0.1",
+    "unreviewed_is_gold": false
+  },
+  "training": {
+    "state": "not_started",
+    "feature_count": null,
+    "candidate_hidden_layers": [
+      [
+        128,
+        64
+      ],
+      [
+        256,
+        128
+      ],
+      [
+        512,
+        256
+      ]
+    ],
+    "initialization_seeds": [
+      11,
+      23,
+      47
+    ],
+    "minibatch_seed": 311,
+    "environment_rng": "separate_from_training_rng",
+    "selection": "validation_behavior_and_quality_then_cost; blind_test_last",
+    "optimizer_settings": "freeze at Task5 before first run"
+  },
+  "measurement": {
+    "population": 500,
+    "phases": [
+      "cold_start",
+      "steady",
+      "concentrated_review"
+    ],
+    "windows_world_seconds": [
+      86400,
+      2592000,
+      31536000
+    ],
+    "window_meaning": "day/30-day month/365-day year are measurement durations, not lifespan changes",
+    "wall_budget_per_run_seconds": 1800,
+    "rss_budget_mib": 8192,
+    "budget_meaning": "initial experiment stop/report limits, not confirmed game experience thresholds; report incomplete on hit",
+    "latency_gameplay_pass_threshold_ms": null,
+    "include_e2e_queue_result_execution": true,
+    "include_3d": false
+  },
+  "policy_manifest": {
+    "rule_binding": "shared-world/0.2:5c94d76060c30717cb1e6368a3f3b0583b017d9ef9f9db37fe5fdb6576483c80",
+    "content_binding": "shared-autonomy-profile/0.1:1fe76794103b7cc5e626d2737e53c3eab1ad3cf54098342f86a278096e899409",
+    "supported_capabilities": [
+      "cooperation",
+      "cultivation",
+      "learning",
+      "plan_control",
+      "processing",
+      "resource_acquisition",
+      "trade"
+    ],
+    "model_id": "untrained",
+    "model_sha256": null,
+    "feature_schema": null,
+    "feature_count": null,
+    "schema": "npc-policy-manifest/0.1",
+    "request_schema": "npc-policy-request/0.1",
+    "knowledge_schema": "npc-policy-knowledge/0.1",
+    "action_schema": "npc-policy-actions/0.1"
+  },
+  "audited_source_sha256": {
+    "prototype/shared_world/profile.json": "1fe76794103b7cc5e626d2737e53c3eab1ad3cf54098342f86a278096e899409",
+    "prototype/shared_world/cpp/engine.cpp": "58636d74b3fd328e3ddad8562ad7f254f6f3f1057187216e4cc21a2d67fa9769",
+    "prototype/shared_world/cpp/engine.hpp": "6c705a55aadfd3c45a249ca8e4423eee4a731c841c194b9970ed483e34c8000b",
+    "prototype/shared_world/cpp/bridge.cpp": "7c13a287949b6d5004741bc70883c25fddd7ebaed1b53bd411dfdae0b8b49f2e",
+    "prototype/shared_world/decisions.py": "97b557115fefd0d57884ca76c8f829ffa53ffbbe5dac3a969756ce16edbe602a",
+    "prototype/shared_world/knowledge.py": "2bfbd4e4ee35960b5dad4bc62c66adc1217f85f90d740970c418ad9b01258300",
+    "prototype/shared_world/simulation.py": "dc4a77625f30832b8568c87c5119b4a633f94ef26d9a9868cd9eb0c8caa044ad",
+    "docs/game_content/packages/data/resources_processes_v0.8.json": "7256a566e095678a506f69fd5c877b512a86cc7b398b375df36e3f3f23c346fc"
+  },
+  "artifact_policy": {
+    "new_root": "prototype/npc_policy",
+    "preserve_old_pl": true,
+    "no_auto_generate_or_train_on_load": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "g1-information-profile/0.1",
+  "origin": "original engineering calibration; not herb-assay ability or novel fact",
+  "read_label_seconds": 60,
+  "read_label_mana": 0,
+  "access": "owned and held lot in current single-place prototype",
+  "bad_material_outcome": "material_preparation_failed",
+  "failure_phase": "end of existing settling period; committed material/time lost, no condensing backlash"
+}

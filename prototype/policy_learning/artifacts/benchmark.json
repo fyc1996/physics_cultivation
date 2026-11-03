@@ -1,0 +1,148 @@
+{
+  "host": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.4",
+  "threads": 1,
+  "rss_before_runtime_bytes": 31592448,
+  "batches": [
+    {
+      "persons": 1,
+      "candidate_rows": 7,
+      "unique_views": 1,
+      "encode": {
+        "p50_ms": 0.2138,
+        "p95_ms": 0.38476499999999997,
+        "min_ms": 0.2116,
+        "samples": 60
+      },
+      "infer": {
+        "p50_ms": 0.0144,
+        "p95_ms": 0.032705,
+        "min_ms": 0.0139,
+        "samples": 60
+      },
+      "decode": {
+        "p50_ms": 0.0012,
+        "p95_ms": 0.003914999999999999,
+        "min_ms": 0.0011,
+        "samples": 60
+      },
+      "execute": {
+        "p50_ms": 0.1352,
+        "p95_ms": 0.23667999999999995,
+        "min_ms": 0.1289,
+        "samples": 8
+      },
+      "rss_before_bytes": 49328128,
+      "rss_after_bytes": 49430528,
+      "process_peak_working_set_bytes": 49430528,
+      "input_tensor_bytes": 6160,
+      "output_tensor_bytes": 28
+    },
+    {
+      "persons": 16,
+      "candidate_rows": 112,
+      "unique_views": 16,
+      "encode": {
+        "p50_ms": 3.4071499999999997,
+        "p95_ms": 3.7548899999999996,
+        "min_ms": 3.3314,
+        "samples": 60
+      },
+      "infer": {
+        "p50_ms": 0.0645,
+        "p95_ms": 0.08051,
+        "min_ms": 0.0613,
+        "samples": 60
+      },
+      "decode": {
+        "p50_ms": 0.0084,
+        "p95_ms": 0.010729999999999998,
+        "min_ms": 0.0079,
+        "samples": 60
+      },
+      "execute": {
+        "p50_ms": 2.48215,
+        "p95_ms": 2.624135,
+        "min_ms": 2.4331,
+        "samples": 8
+      },
+      "rss_before_bytes": 51404800,
+      "rss_after_bytes": 51793920,
+      "process_peak_working_set_bytes": 51793920,
+      "input_tensor_bytes": 98560,
+      "output_tensor_bytes": 448
+    },
+    {
+      "persons": 64,
+      "candidate_rows": 446,
+      "unique_views": 64,
+      "encode": {
+        "p50_ms": 13.708400000000001,
+        "p95_ms": 14.306869999999998,
+        "min_ms": 13.3582,
+        "samples": 60
+      },
+      "infer": {
+        "p50_ms": 0.24605,
+        "p95_ms": 0.28158,
+        "min_ms": 0.2133,
+        "samples": 60
+      },
+      "decode": {
+        "p50_ms": 0.03345,
+        "p95_ms": 0.04048499999999999,
+        "min_ms": 0.0293,
+        "samples": 60
+      },
+      "execute": {
+        "p50_ms": 9.79075,
+        "p95_ms": 10.557839999999999,
+        "min_ms": 9.4673,
+        "samples": 8
+      },
+      "rss_before_bytes": 57208832,
+      "rss_after_bytes": 57655296,
+      "process_peak_working_set_bytes": 58466304,
+      "input_tensor_bytes": 392480,
+      "output_tensor_bytes": 1784
+    },
+    {
+      "persons": 500,
+      "candidate_rows": 3492,
+      "unique_views": 500,
+      "encode": {
+        "p50_ms": 117.27795,
+        "p95_ms": 130.827235,
+        "min_ms": 113.8249,
+        "samples": 60
+      },
+      "infer": {
+        "p50_ms": 1.79475,
+        "p95_ms": 1.9077849999999998,
+        "min_ms": 1.7435,
+        "samples": 60
+      },
+      "decode": {
+        "p50_ms": 0.301,
+        "p95_ms": 0.36359499999999995,
+        "min_ms": 0.2942,
+        "samples": 60
+      },
+      "execute": {
+        "p50_ms": 75.7508,
+        "p95_ms": 84.118815,
+        "min_ms": 75.4144,
+        "samples": 8
+      },
+      "rss_before_bytes": 82731008,
+      "rss_after_bytes": 105295872,
+      "process_peak_working_set_bytes": 110239744,
+      "input_tensor_bytes": 3072960,
+      "output_tensor_bytes": 13968
+    }
+  ],
+  "timing_boundary": "Inference-only process benchmark. All batch entries are different personal views.\n\nNo torch import. World reset/projection/candidate generation is outside timing;\nencoding includes tensor allocation; inference includes ctypes and output allocation;\ndecode picks bound candidate; execution includes Python validation, native encounter\ncontinuation and K feedback. This is not a 500-person shared world simulation.\n",
+  "warmup_calls": 20,
+  "rss_after_runtime_bytes": 48902144,
+  "rss_end_bytes": 79122432
+}

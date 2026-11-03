@@ -1,0 +1,1557 @@
+{
+  "schema_version": "0.5.0",
+  "content_version": "0.5.0",
+  "ruleset_version": "0.5.0",
+  "artifact_kind": "human_realm_parameter_catalog_not_world_fixture",
+  "status": "planning_baseline_not_runtime_enabled",
+  "date": "2026-10-30",
+  "scope": {
+    "species": "ordinary_human_cultivator",
+    "realm_boundary": "mortal_through_great_realm_plus_ascension_boundary",
+    "novel_basis": "main_novel_only",
+    "world_time_choice": "user_confirmed_novel_scale_years_separate_real_time_speed",
+    "does_not_override": [
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "policy_feature_warning": "W truth, exact remaining life, random draws and benchmarks are not automatically known to actors"
+  },
+  "calendar": {
+    "seconds_per_day": 86400,
+    "days_per_year": 360,
+    "year_conversion_origin": "game_calendar"
+  },
+  "provenance": {
+    "source_document": "../content/REALM_LIFESPAN_BASELINE.md",
+    "evidence_document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+    "all_exact_life_mana_work_probability_cost_values": "game_proposals_except_explicitly_labeled_source_intervals",
+    "no_claim_of_full_original_numeric_table": true
+  },
+  "source_registry": {
+    "RL-01": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-01"
+    },
+    "RL-02": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-02"
+    },
+    "RL-03": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-03"
+    },
+    "RL-04": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-04"
+    },
+    "RL-05": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-05"
+    },
+    "RL-06": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-06"
+    },
+    "RL-07": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-07"
+    },
+    "RL-08": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-08"
+    },
+    "RL-09": {
+      "document": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md",
+      "anchor": "rl-09"
+    }
+  },
+  "life_policy": {
+    "finite_cap_formula": "floor(base_lifespan_years * days_per_year * seconds_per_day * constitution_factor_permille / 1000)",
+    "remaining_formula": "max(0, cap + valid_extensions - chronological_age - life_debt)",
+    "factor": {
+      "default": 1000,
+      "min": 900,
+      "max": 1100,
+      "distribution": "uniform_integer_once_at_generation",
+      "resample_on_promotion": false,
+      "automatic_K_visibility": false
+    },
+    "realm_grant": "provisional after actual condensation and all required trials; commit on stabilization; restore old profile on collapse",
+    "small_stage_life_bonus": 0,
+    "sustained_mode_forbids_fixed_lifespan_field": true,
+    "sustained_runtime_dependencies": [
+      "actual_maintenance_input_service",
+      "defined_support_deficit_effects",
+      "actual_trial_resolution"
+    ],
+    "unbound_behavior": "not_admitted_as_runnable_content; never assume safe immortality"
+  },
+  "growth_policy": {
+    "progress_target": 10000,
+    "numerator_factors": [
+      "effective_seconds",
+      10000,
+      "method_fit_permille",
+      "environment_permille",
+      "growth_aid_permille"
+    ],
+    "denominator_factors": [
+      "standard_work_days",
+      86400,
+      1000,
+      1000,
+      1000
+    ],
+    "keep_integer_remainder": true,
+    "overflow_to_next_stage": false,
+    "fit_bands": [
+      {
+        "min": 0,
+        "max": 29,
+        "factor": 500
+      },
+      {
+        "min": 30,
+        "max": 69,
+        "factor": 1000
+      },
+      {
+        "min": 70,
+        "max": 100,
+        "factor": 1500
+      }
+    ],
+    "environment_factors": {
+      "below_required": 0,
+      "at_required": 1000,
+      "above_required": 1250
+    },
+    "growth_aid_factor_default": 1000,
+    "growth_aid_factor_cap": 2000,
+    "full_practice_day": "24-hour occupied cultivation cycle including method-required recovery; no simultaneous full working day"
+  },
+  "environment_tiers": [
+    {
+      "id": "environment.E1",
+      "ordinal": 1,
+      "kind": "service_grade_not_currency",
+      "actual_source_capacity_required": true
+    },
+    {
+      "id": "environment.E2",
+      "ordinal": 2,
+      "kind": "service_grade_not_currency",
+      "actual_source_capacity_required": true
+    },
+    {
+      "id": "environment.E3",
+      "ordinal": 3,
+      "kind": "service_grade_not_currency",
+      "actual_source_capacity_required": true
+    },
+    {
+      "id": "environment.E4",
+      "ordinal": 4,
+      "kind": "service_grade_not_currency",
+      "actual_source_capacity_required": true
+    },
+    {
+      "id": "environment.E5",
+      "ordinal": 5,
+      "kind": "service_grade_not_currency",
+      "actual_source_capacity_required": true
+    },
+    {
+      "id": "environment.E6",
+      "ordinal": 6,
+      "kind": "service_grade_not_currency",
+      "actual_source_capacity_required": true
+    },
+    {
+      "id": "environment.E7",
+      "ordinal": 7,
+      "kind": "service_grade_not_currency",
+      "actual_source_capacity_required": true
+    }
+  ],
+  "standard_rest": {
+    "mana_capacity_fraction_per_hour": {
+      "numerator": 1,
+      "denominator": 100
+    },
+    "keep_fractional_remainder": true,
+    "requires_learned_method": true,
+    "does_not_add_cultivation_progress": true
+  },
+  "bottleneck_probability": {
+    "base_is_gate_specific": true,
+    "control_reference": 80,
+    "control_coefficient": 3,
+    "meridian_reference": 80,
+    "meridian_coefficient": 2,
+    "auxiliary_min": 0,
+    "auxiliary_max": 200,
+    "forced_penalty": 200,
+    "clamp_min": 50,
+    "clamp_max": 950,
+    "sample_integer_min": 0,
+    "sample_integer_max": 999,
+    "success_if": "draw < P",
+    "snapshot_at": "condensing_start",
+    "sample_once_at": "condensing_completion",
+    "not_overall_survival_probability": true
+  },
+  "realms": [
+    {
+      "id": "realm.mortal",
+      "name": "凡俗状态",
+      "rank": 0,
+      "life_mode": "finite",
+      "base_lifespan_years": 100,
+      "mana_capacity": 0,
+      "stage_refs": [],
+      "source_refs": [
+        "RL-02"
+      ],
+      "numeric_origin": "game_proposal"
+    },
+    {
+      "id": "realm.qi",
+      "name": "炼气",
+      "rank": 1,
+      "life_mode": "finite",
+      "stage_refs": [
+        "realm.qi.layer_01",
+        "realm.qi.layer_02",
+        "realm.qi.layer_03",
+        "realm.qi.layer_04",
+        "realm.qi.layer_05",
+        "realm.qi.layer_06",
+        "realm.qi.layer_07",
+        "realm.qi.layer_08",
+        "realm.qi.layer_09",
+        "realm.qi.layer_10",
+        "realm.qi.layer_11",
+        "realm.qi.layer_12",
+        "realm.qi.layer_13"
+      ],
+      "min_environment_tier": 1,
+      "minor_transition": {
+        "settling_days": 3,
+        "stabilizing_days": 7,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-03"
+      ],
+      "numeric_origin": "game_proposal",
+      "base_lifespan_years": 120,
+      "next_gate_ref": "gate.foundation"
+    },
+    {
+      "id": "realm.foundation",
+      "name": "筑基",
+      "rank": 2,
+      "life_mode": "finite",
+      "stage_refs": [
+        "realm.foundation.early",
+        "realm.foundation.middle",
+        "realm.foundation.late"
+      ],
+      "min_environment_tier": 1,
+      "minor_transition": {
+        "settling_days": 30,
+        "stabilizing_days": 30,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-02",
+        "RL-03"
+      ],
+      "numeric_origin": "game_proposal",
+      "base_lifespan_years": 240,
+      "next_gate_ref": "gate.core"
+    },
+    {
+      "id": "realm.core",
+      "name": "结丹",
+      "rank": 3,
+      "life_mode": "finite",
+      "stage_refs": [
+        "realm.core.early",
+        "realm.core.middle",
+        "realm.core.late"
+      ],
+      "min_environment_tier": 2,
+      "minor_transition": {
+        "settling_days": 90,
+        "stabilizing_days": 90,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-02",
+        "RL-04"
+      ],
+      "numeric_origin": "game_proposal",
+      "base_lifespan_years": 550,
+      "next_gate_ref": "gate.nascent"
+    },
+    {
+      "id": "realm.nascent",
+      "name": "元婴",
+      "rank": 4,
+      "life_mode": "finite",
+      "stage_refs": [
+        "realm.nascent.early",
+        "realm.nascent.middle",
+        "realm.nascent.late"
+      ],
+      "min_environment_tier": 3,
+      "minor_transition": {
+        "settling_days": 180,
+        "stabilizing_days": 180,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-02"
+      ],
+      "numeric_origin": "game_proposal",
+      "base_lifespan_years": 1200,
+      "next_gate_ref": "gate.spirit"
+    },
+    {
+      "id": "realm.spirit",
+      "name": "化神",
+      "rank": 5,
+      "life_mode": "finite",
+      "stage_refs": [
+        "realm.spirit.early",
+        "realm.spirit.middle",
+        "realm.spirit.late"
+      ],
+      "min_environment_tier": 4,
+      "minor_transition": {
+        "settling_days": 360,
+        "stabilizing_days": 360,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-05",
+        "RL-08"
+      ],
+      "numeric_origin": "game_proposal",
+      "base_lifespan_years": 2200,
+      "next_gate_ref": "gate.void"
+    },
+    {
+      "id": "realm.void",
+      "name": "炼虚",
+      "rank": 6,
+      "life_mode": "supply_sustained",
+      "stage_refs": [
+        "realm.void.early",
+        "realm.void.middle",
+        "realm.void.late"
+      ],
+      "min_environment_tier": 5,
+      "minor_transition": {
+        "settling_days": 720,
+        "stabilizing_days": 720,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-06",
+        "RL-07",
+        "RL-08"
+      ],
+      "numeric_origin": "game_proposal",
+      "maintenance_required": true,
+      "tribulation_resolution_required": true,
+      "maintenance_deficit_process_status": "must_bind_before_runtime_admission",
+      "next_gate_ref": "gate.integration"
+    },
+    {
+      "id": "realm.integration",
+      "name": "合体",
+      "rank": 7,
+      "life_mode": "supply_sustained",
+      "stage_refs": [
+        "realm.integration.early",
+        "realm.integration.middle",
+        "realm.integration.late"
+      ],
+      "min_environment_tier": 6,
+      "minor_transition": {
+        "settling_days": 1080,
+        "stabilizing_days": 1080,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-06",
+        "RL-07",
+        "RL-08"
+      ],
+      "numeric_origin": "game_proposal",
+      "maintenance_required": true,
+      "tribulation_resolution_required": true,
+      "maintenance_deficit_process_status": "must_bind_before_runtime_admission",
+      "next_gate_ref": "gate.great"
+    },
+    {
+      "id": "realm.great",
+      "name": "大乘",
+      "rank": 8,
+      "life_mode": "supply_sustained",
+      "stage_refs": [
+        "realm.great.early",
+        "realm.great.middle",
+        "realm.great.late"
+      ],
+      "min_environment_tier": 7,
+      "minor_transition": {
+        "settling_days": 1800,
+        "stabilizing_days": 1800,
+        "result_mode": "deterministic_after_defined_conditions",
+        "interruption": "retain full accumulation; reset current transition work; committed costs stay spent"
+      },
+      "source_refs": [
+        "RL-06",
+        "RL-07",
+        "RL-09"
+      ],
+      "numeric_origin": "game_proposal",
+      "maintenance_required": true,
+      "tribulation_resolution_required": true,
+      "maintenance_deficit_process_status": "must_bind_before_runtime_admission",
+      "next_boundary_ref": "boundary.ascension"
+    }
+  ],
+  "stages": [
+    {
+      "id": "realm.qi.layer_01",
+      "realm_ref": "realm.qi",
+      "ordinal": 1,
+      "standard_work_days": 180,
+      "progress_target": 10000,
+      "mana_capacity": 10,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_02"
+      }
+    },
+    {
+      "id": "realm.qi.layer_02",
+      "realm_ref": "realm.qi",
+      "ordinal": 2,
+      "standard_work_days": 180,
+      "progress_target": 10000,
+      "mana_capacity": 13,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_03"
+      }
+    },
+    {
+      "id": "realm.qi.layer_03",
+      "realm_ref": "realm.qi",
+      "ordinal": 3,
+      "standard_work_days": 360,
+      "progress_target": 10000,
+      "mana_capacity": 16,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_04"
+      }
+    },
+    {
+      "id": "realm.qi.layer_04",
+      "realm_ref": "realm.qi",
+      "ordinal": 4,
+      "standard_work_days": 360,
+      "progress_target": 10000,
+      "mana_capacity": 19,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_05"
+      }
+    },
+    {
+      "id": "realm.qi.layer_05",
+      "realm_ref": "realm.qi",
+      "ordinal": 5,
+      "standard_work_days": 540,
+      "progress_target": 10000,
+      "mana_capacity": 22,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_06"
+      }
+    },
+    {
+      "id": "realm.qi.layer_06",
+      "realm_ref": "realm.qi",
+      "ordinal": 6,
+      "standard_work_days": 540,
+      "progress_target": 10000,
+      "mana_capacity": 25,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_07"
+      }
+    },
+    {
+      "id": "realm.qi.layer_07",
+      "realm_ref": "realm.qi",
+      "ordinal": 7,
+      "standard_work_days": 720,
+      "progress_target": 10000,
+      "mana_capacity": 28,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_08"
+      }
+    },
+    {
+      "id": "realm.qi.layer_08",
+      "realm_ref": "realm.qi",
+      "ordinal": 8,
+      "standard_work_days": 720,
+      "progress_target": 10000,
+      "mana_capacity": 31,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_09"
+      }
+    },
+    {
+      "id": "realm.qi.layer_09",
+      "realm_ref": "realm.qi",
+      "ordinal": 9,
+      "standard_work_days": 1080,
+      "progress_target": 10000,
+      "mana_capacity": 34,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_10"
+      }
+    },
+    {
+      "id": "realm.qi.layer_10",
+      "realm_ref": "realm.qi",
+      "ordinal": 10,
+      "standard_work_days": 1080,
+      "progress_target": 10000,
+      "mana_capacity": 37,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_11"
+      }
+    },
+    {
+      "id": "realm.qi.layer_11",
+      "realm_ref": "realm.qi",
+      "ordinal": 11,
+      "standard_work_days": 1440,
+      "progress_target": 10000,
+      "mana_capacity": 40,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_12"
+      }
+    },
+    {
+      "id": "realm.qi.layer_12",
+      "realm_ref": "realm.qi",
+      "ordinal": 12,
+      "standard_work_days": 1440,
+      "progress_target": 10000,
+      "mana_capacity": 43,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.qi.layer_13"
+      }
+    },
+    {
+      "id": "realm.qi.layer_13",
+      "realm_ref": "realm.qi",
+      "ordinal": 13,
+      "standard_work_days": 1800,
+      "progress_target": 10000,
+      "mana_capacity": 46,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "major_gate",
+        "gate_ref": "gate.foundation"
+      }
+    },
+    {
+      "id": "realm.foundation.early",
+      "realm_ref": "realm.foundation",
+      "ordinal": 1,
+      "standard_work_days": 7200,
+      "progress_target": 10000,
+      "mana_capacity": 80,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.foundation.middle"
+      }
+    },
+    {
+      "id": "realm.foundation.middle",
+      "realm_ref": "realm.foundation",
+      "ordinal": 2,
+      "standard_work_days": 9000,
+      "progress_target": 10000,
+      "mana_capacity": 120,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.foundation.late"
+      }
+    },
+    {
+      "id": "realm.foundation.late",
+      "realm_ref": "realm.foundation",
+      "ordinal": 3,
+      "standard_work_days": 12600,
+      "progress_target": 10000,
+      "mana_capacity": 180,
+      "min_environment_tier": 1,
+      "next_stage": {
+        "kind": "major_gate",
+        "gate_ref": "gate.core"
+      }
+    },
+    {
+      "id": "realm.core.early",
+      "realm_ref": "realm.core",
+      "ordinal": 1,
+      "standard_work_days": 14400,
+      "progress_target": 10000,
+      "mana_capacity": 300,
+      "min_environment_tier": 2,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.core.middle"
+      }
+    },
+    {
+      "id": "realm.core.middle",
+      "realm_ref": "realm.core",
+      "ordinal": 2,
+      "standard_work_days": 21600,
+      "progress_target": 10000,
+      "mana_capacity": 450,
+      "min_environment_tier": 2,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.core.late"
+      }
+    },
+    {
+      "id": "realm.core.late",
+      "realm_ref": "realm.core",
+      "ordinal": 3,
+      "standard_work_days": 28800,
+      "progress_target": 10000,
+      "mana_capacity": 650,
+      "min_environment_tier": 2,
+      "next_stage": {
+        "kind": "major_gate",
+        "gate_ref": "gate.nascent"
+      }
+    },
+    {
+      "id": "realm.nascent.early",
+      "realm_ref": "realm.nascent",
+      "ordinal": 1,
+      "standard_work_days": 28800,
+      "progress_target": 10000,
+      "mana_capacity": 1200,
+      "min_environment_tier": 3,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.nascent.middle"
+      }
+    },
+    {
+      "id": "realm.nascent.middle",
+      "realm_ref": "realm.nascent",
+      "ordinal": 2,
+      "standard_work_days": 43200,
+      "progress_target": 10000,
+      "mana_capacity": 1800,
+      "min_environment_tier": 3,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.nascent.late"
+      }
+    },
+    {
+      "id": "realm.nascent.late",
+      "realm_ref": "realm.nascent",
+      "ordinal": 3,
+      "standard_work_days": 57600,
+      "progress_target": 10000,
+      "mana_capacity": 2700,
+      "min_environment_tier": 3,
+      "next_stage": {
+        "kind": "major_gate",
+        "gate_ref": "gate.spirit"
+      }
+    },
+    {
+      "id": "realm.spirit.early",
+      "realm_ref": "realm.spirit",
+      "ordinal": 1,
+      "standard_work_days": 43200,
+      "progress_target": 10000,
+      "mana_capacity": 5000,
+      "min_environment_tier": 4,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.spirit.middle"
+      }
+    },
+    {
+      "id": "realm.spirit.middle",
+      "realm_ref": "realm.spirit",
+      "ordinal": 2,
+      "standard_work_days": 64800,
+      "progress_target": 10000,
+      "mana_capacity": 7500,
+      "min_environment_tier": 4,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.spirit.late"
+      }
+    },
+    {
+      "id": "realm.spirit.late",
+      "realm_ref": "realm.spirit",
+      "ordinal": 3,
+      "standard_work_days": 86400,
+      "progress_target": 10000,
+      "mana_capacity": 11000,
+      "min_environment_tier": 4,
+      "next_stage": {
+        "kind": "major_gate",
+        "gate_ref": "gate.void"
+      }
+    },
+    {
+      "id": "realm.void.early",
+      "realm_ref": "realm.void",
+      "ordinal": 1,
+      "standard_work_days": 108000,
+      "progress_target": 10000,
+      "mana_capacity": 20000,
+      "min_environment_tier": 5,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.void.middle"
+      }
+    },
+    {
+      "id": "realm.void.middle",
+      "realm_ref": "realm.void",
+      "ordinal": 2,
+      "standard_work_days": 162000,
+      "progress_target": 10000,
+      "mana_capacity": 30000,
+      "min_environment_tier": 5,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.void.late"
+      }
+    },
+    {
+      "id": "realm.void.late",
+      "realm_ref": "realm.void",
+      "ordinal": 3,
+      "standard_work_days": 234000,
+      "progress_target": 10000,
+      "mana_capacity": 45000,
+      "min_environment_tier": 5,
+      "next_stage": {
+        "kind": "major_gate",
+        "gate_ref": "gate.integration"
+      }
+    },
+    {
+      "id": "realm.integration.early",
+      "realm_ref": "realm.integration",
+      "ordinal": 1,
+      "standard_work_days": 216000,
+      "progress_target": 10000,
+      "mana_capacity": 80000,
+      "min_environment_tier": 6,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.integration.middle"
+      }
+    },
+    {
+      "id": "realm.integration.middle",
+      "realm_ref": "realm.integration",
+      "ordinal": 2,
+      "standard_work_days": 324000,
+      "progress_target": 10000,
+      "mana_capacity": 120000,
+      "min_environment_tier": 6,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.integration.late"
+      }
+    },
+    {
+      "id": "realm.integration.late",
+      "realm_ref": "realm.integration",
+      "ordinal": 3,
+      "standard_work_days": 468000,
+      "progress_target": 10000,
+      "mana_capacity": 180000,
+      "min_environment_tier": 6,
+      "next_stage": {
+        "kind": "major_gate",
+        "gate_ref": "gate.great"
+      }
+    },
+    {
+      "id": "realm.great.early",
+      "realm_ref": "realm.great",
+      "ordinal": 1,
+      "standard_work_days": 360000,
+      "progress_target": 10000,
+      "mana_capacity": 320000,
+      "min_environment_tier": 7,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.great.middle"
+      }
+    },
+    {
+      "id": "realm.great.middle",
+      "realm_ref": "realm.great",
+      "ordinal": 2,
+      "standard_work_days": 540000,
+      "progress_target": 10000,
+      "mana_capacity": 480000,
+      "min_environment_tier": 7,
+      "next_stage": {
+        "kind": "same_realm",
+        "stage_ref": "realm.great.late"
+      }
+    },
+    {
+      "id": "realm.great.late",
+      "realm_ref": "realm.great",
+      "ordinal": 3,
+      "standard_work_days": 720000,
+      "progress_target": 10000,
+      "mana_capacity": 720000,
+      "min_environment_tier": 7,
+      "next_stage": {
+        "kind": "scope_boundary",
+        "boundary_ref": "boundary.ascension"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate.foundation",
+      "source_stage_ref": "realm.qi.layer_13",
+      "target_stage_ref": "realm.foundation.early",
+      "settling_days": 30,
+      "condensing_days": 5,
+      "stabilizing_work_days": 90,
+      "stabilization_calendar_limit_days": 180,
+      "resume_overhead_days": 1,
+      "normal_recovery_days": 14,
+      "forced_recovery_multiplier": 3,
+      "control_min": 40,
+      "meridians_min": 40,
+      "normal_meridians_min": 60,
+      "reference_probability_permille": 600,
+      "material_requirement_ref": "requirement.medium_g1",
+      "material_quantity": 4,
+      "consume_material_at": "settling_start",
+      "mana_cost_fraction": {
+        "numerator": 4,
+        "denominator": 5,
+        "rounding": "ceil"
+      },
+      "normal_progress_loss": 1000,
+      "forced_progress_loss": 2000,
+      "normal_meridian_loss": 10,
+      "forced_meridian_loss": 30,
+      "roll_scope": "residual_bottleneck_only_not_total_survival",
+      "required_bindings": [
+        "learned_method",
+        "real_material_bindings",
+        "usable_environment_and_slot",
+        "actual_body_requirements",
+        "specific_additional_trial_processes_if_required",
+        "recovery_method"
+      ],
+      "content_status": "planning_baseline"
+    },
+    {
+      "id": "gate.core",
+      "source_stage_ref": "realm.foundation.late",
+      "target_stage_ref": "realm.core.early",
+      "settling_days": 180,
+      "condensing_days": 1800,
+      "stabilizing_work_days": 360,
+      "stabilization_calendar_limit_days": 720,
+      "resume_overhead_days": 1,
+      "normal_recovery_days": 90,
+      "forced_recovery_multiplier": 3,
+      "control_min": 50,
+      "meridians_min": 40,
+      "normal_meridians_min": 60,
+      "reference_probability_permille": 450,
+      "material_requirement_ref": "requirement.medium_g2",
+      "material_quantity": 6,
+      "consume_material_at": "settling_start",
+      "mana_cost_fraction": {
+        "numerator": 4,
+        "denominator": 5,
+        "rounding": "ceil"
+      },
+      "normal_progress_loss": 1000,
+      "forced_progress_loss": 2000,
+      "normal_meridian_loss": 10,
+      "forced_meridian_loss": 30,
+      "roll_scope": "residual_bottleneck_only_not_total_survival",
+      "required_bindings": [
+        "learned_method",
+        "real_material_bindings",
+        "usable_environment_and_slot",
+        "actual_body_requirements",
+        "specific_additional_trial_processes_if_required",
+        "recovery_method"
+      ],
+      "content_status": "planning_baseline"
+    },
+    {
+      "id": "gate.nascent",
+      "source_stage_ref": "realm.core.late",
+      "target_stage_ref": "realm.nascent.early",
+      "settling_days": 360,
+      "condensing_days": 360,
+      "stabilizing_work_days": 720,
+      "stabilization_calendar_limit_days": 1440,
+      "resume_overhead_days": 1,
+      "normal_recovery_days": 180,
+      "forced_recovery_multiplier": 3,
+      "control_min": 60,
+      "meridians_min": 40,
+      "normal_meridians_min": 60,
+      "reference_probability_permille": 350,
+      "material_requirement_ref": "requirement.medium_g3",
+      "material_quantity": 8,
+      "consume_material_at": "settling_start",
+      "mana_cost_fraction": {
+        "numerator": 4,
+        "denominator": 5,
+        "rounding": "ceil"
+      },
+      "normal_progress_loss": 1000,
+      "forced_progress_loss": 2000,
+      "normal_meridian_loss": 10,
+      "forced_meridian_loss": 30,
+      "roll_scope": "residual_bottleneck_only_not_total_survival",
+      "required_bindings": [
+        "learned_method",
+        "real_material_bindings",
+        "usable_environment_and_slot",
+        "actual_body_requirements",
+        "specific_additional_trial_processes_if_required",
+        "recovery_method"
+      ],
+      "content_status": "planning_baseline"
+    },
+    {
+      "id": "gate.spirit",
+      "source_stage_ref": "realm.nascent.late",
+      "target_stage_ref": "realm.spirit.early",
+      "settling_days": 720,
+      "condensing_days": 1080,
+      "stabilizing_work_days": 720,
+      "stabilization_calendar_limit_days": 1440,
+      "resume_overhead_days": 1,
+      "normal_recovery_days": 360,
+      "forced_recovery_multiplier": 3,
+      "control_min": 60,
+      "meridians_min": 40,
+      "normal_meridians_min": 60,
+      "reference_probability_permille": 300,
+      "material_requirement_ref": "requirement.medium_g4",
+      "material_quantity": 10,
+      "consume_material_at": "settling_start",
+      "mana_cost_fraction": {
+        "numerator": 4,
+        "denominator": 5,
+        "rounding": "ceil"
+      },
+      "normal_progress_loss": 1000,
+      "forced_progress_loss": 2000,
+      "normal_meridian_loss": 10,
+      "forced_meridian_loss": 30,
+      "roll_scope": "residual_bottleneck_only_not_total_survival",
+      "required_bindings": [
+        "learned_method",
+        "real_material_bindings",
+        "usable_environment_and_slot",
+        "actual_body_requirements",
+        "specific_additional_trial_processes_if_required",
+        "recovery_method"
+      ],
+      "content_status": "planning_baseline"
+    },
+    {
+      "id": "gate.void",
+      "source_stage_ref": "realm.spirit.late",
+      "target_stage_ref": "realm.void.early",
+      "settling_days": 1080,
+      "condensing_days": 1800,
+      "stabilizing_work_days": 1080,
+      "stabilization_calendar_limit_days": 2160,
+      "resume_overhead_days": 1,
+      "normal_recovery_days": 720,
+      "forced_recovery_multiplier": 3,
+      "control_min": 70,
+      "meridians_min": 40,
+      "normal_meridians_min": 60,
+      "reference_probability_permille": 300,
+      "material_requirement_ref": "requirement.medium_g5",
+      "material_quantity": 12,
+      "consume_material_at": "settling_start",
+      "mana_cost_fraction": {
+        "numerator": 4,
+        "denominator": 5,
+        "rounding": "ceil"
+      },
+      "normal_progress_loss": 1000,
+      "forced_progress_loss": 2000,
+      "normal_meridian_loss": 10,
+      "forced_meridian_loss": 30,
+      "roll_scope": "residual_bottleneck_only_not_total_survival",
+      "required_bindings": [
+        "learned_method",
+        "real_material_bindings",
+        "usable_environment_and_slot",
+        "actual_body_requirements",
+        "specific_additional_trial_processes_if_required",
+        "recovery_method"
+      ],
+      "content_status": "planning_baseline"
+    },
+    {
+      "id": "gate.integration",
+      "source_stage_ref": "realm.void.late",
+      "target_stage_ref": "realm.integration.early",
+      "settling_days": 1800,
+      "condensing_days": 1800,
+      "stabilizing_work_days": 1800,
+      "stabilization_calendar_limit_days": 3600,
+      "resume_overhead_days": 1,
+      "normal_recovery_days": 1080,
+      "forced_recovery_multiplier": 3,
+      "control_min": 70,
+      "meridians_min": 40,
+      "normal_meridians_min": 60,
+      "reference_probability_permille": 250,
+      "material_requirement_ref": "requirement.medium_g6",
+      "material_quantity": 16,
+      "consume_material_at": "settling_start",
+      "mana_cost_fraction": {
+        "numerator": 4,
+        "denominator": 5,
+        "rounding": "ceil"
+      },
+      "normal_progress_loss": 1000,
+      "forced_progress_loss": 2000,
+      "normal_meridian_loss": 10,
+      "forced_meridian_loss": 30,
+      "roll_scope": "residual_bottleneck_only_not_total_survival",
+      "required_bindings": [
+        "learned_method",
+        "real_material_bindings",
+        "usable_environment_and_slot",
+        "actual_body_requirements",
+        "specific_additional_trial_processes_if_required",
+        "recovery_method"
+      ],
+      "content_status": "planning_baseline"
+    },
+    {
+      "id": "gate.great",
+      "source_stage_ref": "realm.integration.late",
+      "target_stage_ref": "realm.great.early",
+      "settling_days": 3600,
+      "condensing_days": 3600,
+      "stabilizing_work_days": 3600,
+      "stabilization_calendar_limit_days": 7200,
+      "resume_overhead_days": 1,
+      "normal_recovery_days": 1800,
+      "forced_recovery_multiplier": 3,
+      "control_min": 80,
+      "meridians_min": 40,
+      "normal_meridians_min": 60,
+      "reference_probability_permille": 200,
+      "material_requirement_ref": "requirement.medium_g7",
+      "material_quantity": 20,
+      "consume_material_at": "settling_start",
+      "mana_cost_fraction": {
+        "numerator": 4,
+        "denominator": 5,
+        "rounding": "ceil"
+      },
+      "normal_progress_loss": 1000,
+      "forced_progress_loss": 2000,
+      "normal_meridian_loss": 10,
+      "forced_meridian_loss": 30,
+      "roll_scope": "residual_bottleneck_only_not_total_survival",
+      "required_bindings": [
+        "learned_method",
+        "real_material_bindings",
+        "usable_environment_and_slot",
+        "actual_body_requirements",
+        "specific_additional_trial_processes_if_required",
+        "recovery_method"
+      ],
+      "content_status": "planning_baseline"
+    }
+  ],
+  "material_requirements": [
+    {
+      "id": "requirement.medium_g1",
+      "grade": 1,
+      "unit": "standard_portion",
+      "kind": "abstract_input_requirement",
+      "material_definition_bindings": [],
+      "currency_conversion": "none_defined",
+      "status": "must_bind_actual_items_before_runtime"
+    },
+    {
+      "id": "requirement.medium_g2",
+      "grade": 2,
+      "unit": "standard_portion",
+      "kind": "abstract_input_requirement",
+      "material_definition_bindings": [],
+      "currency_conversion": "none_defined",
+      "status": "must_bind_actual_items_before_runtime"
+    },
+    {
+      "id": "requirement.medium_g3",
+      "grade": 3,
+      "unit": "standard_portion",
+      "kind": "abstract_input_requirement",
+      "material_definition_bindings": [],
+      "currency_conversion": "none_defined",
+      "status": "must_bind_actual_items_before_runtime"
+    },
+    {
+      "id": "requirement.medium_g4",
+      "grade": 4,
+      "unit": "standard_portion",
+      "kind": "abstract_input_requirement",
+      "material_definition_bindings": [],
+      "currency_conversion": "none_defined",
+      "status": "must_bind_actual_items_before_runtime"
+    },
+    {
+      "id": "requirement.medium_g5",
+      "grade": 5,
+      "unit": "standard_portion",
+      "kind": "abstract_input_requirement",
+      "material_definition_bindings": [],
+      "currency_conversion": "none_defined",
+      "status": "must_bind_actual_items_before_runtime"
+    },
+    {
+      "id": "requirement.medium_g6",
+      "grade": 6,
+      "unit": "standard_portion",
+      "kind": "abstract_input_requirement",
+      "material_definition_bindings": [],
+      "currency_conversion": "none_defined",
+      "status": "must_bind_actual_items_before_runtime"
+    },
+    {
+      "id": "requirement.medium_g7",
+      "grade": 7,
+      "unit": "standard_portion",
+      "kind": "abstract_input_requirement",
+      "material_definition_bindings": [],
+      "currency_conversion": "none_defined",
+      "status": "must_bind_actual_items_before_runtime"
+    }
+  ],
+  "ascension_boundary": {
+    "id": "boundary.ascension",
+    "kind": "scope_boundary_not_extra_cultivation_realm",
+    "source_stage_ref": "realm.great.late",
+    "states": [
+      "preparing",
+      "immortal_trial",
+      "passed",
+      "failed"
+    ],
+    "lifespan_during_gate": "retain_current_life_profile",
+    "post_boundary_life_profile": "not_defined_in_this_main_novel_catalog",
+    "runtime_dependencies": [
+      "specific_ascension_trial",
+      "actual_passage_process",
+      "post_boundary_profile"
+    ]
+  },
+  "periodic_trial_profiles": [
+    {
+      "id": "trial.small_human",
+      "applicable_realm_refs": [
+        "realm.nascent",
+        "realm.spirit"
+      ],
+      "region_profile": "spirit_world_like",
+      "period_years": 300,
+      "source_refs": [
+        "RL-06"
+      ],
+      "interval_origin": "source_report_adopted_as_game_reference",
+      "resolution_status": "requires_bound_trial_process"
+    },
+    {
+      "id": "trial.major_human",
+      "applicable_realm_refs": [
+        "realm.void",
+        "realm.integration",
+        "realm.great"
+      ],
+      "region_profile": "spirit_world_like",
+      "period_years": 3000,
+      "source_refs": [
+        "RL-06",
+        "RL-07"
+      ],
+      "interval_origin": "source_report_and_human_void_narration",
+      "resolution_status": "requires_bound_trial_process"
+    }
+  ],
+  "trial_clock_policy": {
+    "origin": "game_choice_not_claimed_complete_novel_rule",
+    "progress_type": "nonnegative_rational_fraction_of_cycle",
+    "tick": "applicable_elapsed_s / period_s",
+    "realm_for_period": "stable_realm_not_provisional",
+    "period_change": "preserve_fraction_not_reset",
+    "leave_region": "pause_untriggered_fraction; retain_pending_event",
+    "initial_old_actor": "reconstruct_actual_history_not_zero",
+    "completion": "actual_trial_or_qualified_delay_resolution_required; never auto_success",
+    "difficulty_curve_status": "not_yet_bound; no universal ninth_cycle_instant_death"
+  },
+  "benchmarks": [
+    {
+      "ordinary_practice_share": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "initial_age_years": 16,
+      "constitution_factor_permille": 1000,
+      "method_fit_factor_permille": 1000,
+      "environment_factor_permille": 1000,
+      "growth_aid_factor_permille": 1000,
+      "control": 80,
+      "meridians": 80,
+      "bottleneck_auxiliary_bonus": 0,
+      "omits": [
+        "real_resource_wait",
+        "learning_cost",
+        "travel",
+        "tribulation",
+        "other_method_trials",
+        "changing_preferences",
+        "mortality_censoring_in_work_estimate"
+      ],
+      "rows": [
+        {
+          "target_realm_ref": "realm.foundation",
+          "first_success_stable_age_years_rounded": 45.68,
+          "condensed_age_years_rounded": 45.43,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 46.1,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.core",
+          "first_success_stable_age_years_rounded": 132.51,
+          "condensed_age_years_rounded": 131.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 144.24,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.nascent",
+          "first_success_stable_age_years_rounded": 317.51,
+          "condensed_age_years_rounded": 315.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 348.74,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.spirit",
+          "first_success_stable_age_years_rounded": 686.51,
+          "condensed_age_years_rounded": 684.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 769.08,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.void",
+          "first_success_stable_age_years_rounded": 1241.51,
+          "condensed_age_years_rounded": 1238.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 1403.41,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.integration",
+          "first_success_stable_age_years_rounded": 2664.51,
+          "condensed_age_years_rounded": 2659.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 3060.41,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.great",
+          "first_success_stable_age_years_rounded": 5506.51,
+          "condensed_age_years_rounded": 5496.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 6522.41,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        }
+      ]
+    },
+    {
+      "ordinary_practice_share": {
+        "numerator": 13,
+        "denominator": 20
+      },
+      "initial_age_years": 16,
+      "constitution_factor_permille": 1000,
+      "method_fit_factor_permille": 1000,
+      "environment_factor_permille": 1000,
+      "growth_aid_factor_permille": 1000,
+      "control": 80,
+      "meridians": 80,
+      "bottleneck_auxiliary_bonus": 0,
+      "omits": [
+        "real_resource_wait",
+        "learning_cost",
+        "travel",
+        "tribulation",
+        "other_method_trials",
+        "changing_preferences",
+        "mortality_censoring_in_work_estimate"
+      ],
+      "rows": [
+        {
+          "target_realm_ref": "realm.foundation",
+          "first_success_stable_age_years_rounded": 61.3,
+          "condensed_age_years_rounded": 61.05,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 61.9,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.core",
+          "first_success_stable_age_years_rounded": 191.21,
+          "condensed_age_years_rounded": 190.21,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 205.42,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.nascent",
+          "first_success_stable_age_years_rounded": 473.13,
+          "condensed_age_years_rounded": 471.13,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 514.84,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.spirit",
+          "first_success_stable_age_years_rounded": 1035.98,
+          "condensed_age_years_rounded": 1033.98,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 1149.12,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.void",
+          "first_success_stable_age_years_rounded": 1881.74,
+          "condensed_age_years_rounded": 1878.74,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 2104.38,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.integration",
+          "first_success_stable_age_years_rounded": 4058.59,
+          "condensed_age_years_rounded": 4053.59,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 4620.23,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.great",
+          "first_success_stable_age_years_rounded": 8408.28,
+          "condensed_age_years_rounded": 8398.28,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 9869.92,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        }
+      ]
+    },
+    {
+      "ordinary_practice_share": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "initial_age_years": 16,
+      "constitution_factor_permille": 1000,
+      "method_fit_factor_permille": 1000,
+      "environment_factor_permille": 1000,
+      "growth_aid_factor_permille": 1000,
+      "control": 80,
+      "meridians": 80,
+      "bottleneck_auxiliary_bonus": 0,
+      "omits": [
+        "real_resource_wait",
+        "learning_cost",
+        "travel",
+        "tribulation",
+        "other_method_trials",
+        "changing_preferences",
+        "mortality_censoring_in_work_estimate"
+      ],
+      "rows": [
+        {
+          "target_realm_ref": "realm.foundation",
+          "first_success_stable_age_years_rounded": 74.68,
+          "condensed_age_years_rounded": 74.43,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 75.44,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "natural_age_budget_not_exceeded; other_trials_not_evaluated"
+        },
+        {
+          "target_realm_ref": "realm.core",
+          "first_success_stable_age_years_rounded": 241.51,
+          "condensed_age_years_rounded": 240.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 257.85,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "baseline_dies_before_condensation"
+        },
+        {
+          "target_realm_ref": "realm.nascent",
+          "first_success_stable_age_years_rounded": 606.51,
+          "condensed_age_years_rounded": 604.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 657.21,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "not_reachable_after_prior_baseline_death"
+        },
+        {
+          "target_realm_ref": "realm.spirit",
+          "first_success_stable_age_years_rounded": 1335.51,
+          "condensed_age_years_rounded": 1333.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 1474.88,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "not_reachable_after_prior_baseline_death"
+        },
+        {
+          "target_realm_ref": "realm.void",
+          "first_success_stable_age_years_rounded": 2430.51,
+          "condensed_age_years_rounded": 2427.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 2705.21,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "not_reachable_after_prior_baseline_death"
+        },
+        {
+          "target_realm_ref": "realm.integration",
+          "first_success_stable_age_years_rounded": 5253.51,
+          "condensed_age_years_rounded": 5248.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 5957.21,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "not_reachable_after_prior_baseline_death"
+        },
+        {
+          "target_realm_ref": "realm.great",
+          "first_success_stable_age_years_rounded": 10895.51,
+          "condensed_age_years_rounded": 10885.51,
+          "uncensored_fixed_P_work_estimate_age_years_rounded": 12739.21,
+          "interpretation": "arithmetic_only_not_population_average",
+          "survival_status": "not_reachable_after_prior_baseline_death"
+        }
+      ]
+    }
+  ],
+  "field_dictionary": [
+    {
+      "field": "base_lifespan_years",
+      "type": "positive_integer_years_when_finite",
+      "source": "content_and_actual_realm_change",
+      "affects": "natural_age_deadline",
+      "visibility": "W; K only evidence-based estimate"
+    },
+    {
+      "field": "standard_work_days",
+      "type": "positive_integer_days",
+      "source": "content_version; actual effective practice consumes time",
+      "affects": "growth_vs_work_and_lifetime",
+      "visibility": "known method descriptions may support estimates"
+    },
+    {
+      "field": "mana_capacity",
+      "type": "nonnegative_integer_mana_units",
+      "source": "actual_stage_and_defined_modifiers",
+      "affects": "ability_frequency_and_start_cost",
+      "visibility": "scoped self observation; not universal enemy statistics"
+    },
+    {
+      "field": "material_quantity",
+      "type": "nonnegative_integer_standard_portions",
+      "source": "bound_input_process",
+      "affects": "procurement_and_failure_loss",
+      "visibility": "known recipe; real hidden quality separate"
+    },
+    {
+      "field": "content_status",
+      "type": "enum_planning_baseline",
+      "source": "admission_review",
+      "affects": "prevents unsupported content execution",
+      "visibility": "authoring metadata not character knowledge"
+    }
+  ]
+}

@@ -1,0 +1,1148 @@
+{
+  "schema_version": "0.2.0",
+  "ruleset_version": "0.2.0",
+  "content_version": "0.2.0",
+  "artifact_kind": "independent_breakthrough_design_fixture",
+  "status": "not_runtime_save_not_model_rollout_not_training_labels",
+  "source": {
+    "kind": "ORIGINAL_GAME_EXAMPLE",
+    "novel_boundary": "境界与多条件成长采用已有研究；配方、数值、概率、时长和制度均原创"
+  },
+  "world": {
+    "id": "w002",
+    "now": 6220800000,
+    "seconds_per_day": 86400,
+    "days_per_year": 360,
+    "seed": 2026102902
+  },
+  "definitions": {
+    "realm.qi_late": {
+      "version": "0.2.0",
+      "kind": "realm_profile",
+      "base_lifespan_s": 3732480000,
+      "mana_capacity": 20
+    },
+    "realm.foundation": {
+      "version": "0.2.0",
+      "kind": "realm_profile",
+      "base_lifespan_s": 7464960000,
+      "mana_capacity": 60
+    },
+    "method.huiyuan": {
+      "version": "0.2.0",
+      "kind": "method",
+      "fit_source": "aptitude.wood_adaptation",
+      "accumulation_cap": 100,
+      "accumulation_rates_per_day": [
+        {
+          "fit_lt": 30,
+          "rate": 0.75
+        },
+        {
+          "fit_min": 30,
+          "fit_max": 69,
+          "rate": 1
+        },
+        {
+          "fit_min": 70,
+          "rate": 1.25
+        }
+      ],
+      "training": {
+        "duration_s": 604800,
+        "spirit_stones_consumed": 4,
+        "control_gain": 15,
+        "control_cap": 80
+      }
+    },
+    "method.yangmai": {
+      "version": "0.2.0",
+      "kind": "recovery_method",
+      "learning_s": 172800,
+      "ordinary_rest_s": 1209600,
+      "needs_readable_medium": true,
+      "does_not_heal_all_old_injuries": true
+    },
+    "tech.diagnose": {
+      "version": "0.2.0",
+      "kind": "technique",
+      "proficiency_min": 60,
+      "duration_s": 43200,
+      "fee": 2,
+      "scope": [
+        "meridian_damage",
+        "specified_recoil_type"
+      ]
+    },
+    "craft.assay": {
+      "version": "0.2.0",
+      "kind": "craft",
+      "proficiency_min": 60,
+      "duration_s": 43200,
+      "fee": 2,
+      "scope": [
+        "auxiliary_potency"
+      ],
+      "physical_access_and_kit": true
+    },
+    "tech.remote_hold": {
+      "version": "0.2.0",
+      "kind": "technique",
+      "realm_requirement": "realm.foundation",
+      "stability_min": 100,
+      "requires_obtained_manual": true,
+      "learning_s": 432000,
+      "range_m": 6,
+      "mana_per_minute": 2,
+      "control_slots": 1,
+      "requires_line_of_sight": true,
+      "targets": "released_compatible_tools",
+      "does_not_reveal_properties": true
+    },
+    "item.auxiliary": {
+      "version": "0.2.0",
+      "kind": "item",
+      "expires_after_s": 15552000,
+      "effective_potency": 200,
+      "ineffective_potency": 0,
+      "max_per_attempt": 1,
+      "consumed_at": "condensing_start"
+    },
+    "item.therapy": {
+      "version": "0.2.0",
+      "kind": "item",
+      "uses": [
+        "ordinary_recoil",
+        "severe_recoil"
+      ]
+    },
+    "item.herb": {
+      "version": "0.2.0",
+      "kind": "item",
+      "expires_after_harvest_s": 5184000
+    },
+    "item.stabilizer": {
+      "version": "0.2.0",
+      "kind": "item",
+      "decay_within_fixture": false
+    },
+    "item.fuel": {
+      "version": "0.2.0",
+      "kind": "item",
+      "decay_within_fixture": false
+    },
+    "item.furnace": {
+      "version": "0.2.0",
+      "kind": "tool",
+      "condition_min": 1
+    },
+    "item.assay_kit": {
+      "version": "0.2.0",
+      "kind": "tool"
+    },
+    "book.huiyuan": {
+      "version": "0.2.0",
+      "kind": "medium",
+      "teaches": "method.huiyuan"
+    },
+    "book.yangmai": {
+      "version": "0.2.0",
+      "kind": "medium",
+      "teaches": "method.yangmai"
+    },
+    "book.remote_hold": {
+      "version": "0.2.0",
+      "kind": "medium",
+      "teaches": "tech.remote_hold"
+    },
+    "process.auxiliary": {
+      "version": "0.2.0",
+      "kind": "process",
+      "inputs": {
+        "item.herb": 1,
+        "item.stabilizer": 1,
+        "item.fuel": 2
+      },
+      "skill_min": 60,
+      "requires_known_recipe": true,
+      "tool": "item.furnace",
+      "duration_s": 86400,
+      "mana_cost": 12,
+      "commit_at": "start",
+      "output": {
+        "item.auxiliary": 1
+      },
+      "failure_if": [
+        "material_defect",
+        "tool_crack"
+      ],
+      "failure_output": 0,
+      "preheat_s": 3600,
+      "tool_wear_completed_or_cancel_after_preheat": 1,
+      "no_input_refund": true
+    }
+  },
+  "generation_templates": {
+    "template.cautious_crafter": {
+      "version": "0.2.0",
+      "age_years": 70,
+      "caution": 80,
+      "integrity": 80,
+      "autonomy": 80,
+      "cultivation": 65,
+      "survival": 70,
+      "reciprocity": 60,
+      "life_estimate_years": [
+        40,
+        60
+      ],
+      "evidence_refs": [
+        "h224"
+      ],
+      "acceptable_choices": [
+        "train_first",
+        "assay_then_buy",
+        "seek_short_help",
+        "defer"
+      ]
+    },
+    "template.life_pressure": {
+      "version": "0.2.0",
+      "age_years": 119,
+      "caution": 50,
+      "integrity": 60,
+      "autonomy": 50,
+      "cultivation": 90,
+      "survival": 90,
+      "reciprocity": 50,
+      "life_estimate_years": [
+        0.25,
+        1.25
+      ],
+      "evidence_refs": [
+        "h224"
+      ],
+      "acceptable_choices": [
+        "buy_aid",
+        "seek_sponsorship",
+        "targeted_preparation",
+        "seek_help",
+        "defer"
+      ]
+    },
+    "template.owed_care": {
+      "version": "0.2.0",
+      "age_years": 70,
+      "caution": 70,
+      "integrity": 85,
+      "autonomy": 60,
+      "cultivation": 70,
+      "survival": 70,
+      "reciprocity": 90,
+      "life_estimate_years": [
+        40,
+        60
+      ],
+      "evidence_refs": [
+        "h224",
+        "h225",
+        "h227"
+      ],
+      "accepted_care": {
+        "work_days": 8,
+        "due_relative_day": 45,
+        "same_location": true,
+        "beneficiary_id": "e022"
+      },
+      "acceptable_choices": [
+        "care_first",
+        "request_amendment",
+        "approved_delegate",
+        "knowingly_breach"
+      ]
+    }
+  },
+  "actors": [
+    {
+      "id": "e021",
+      "role": "focal_cultivator",
+      "controller": "NPC",
+      "template_ref": "template.cautious_crafter",
+      "birth_at": 4043520000,
+      "location_id": "l221",
+      "wallet_id": "c221",
+      "realm_id": "realm.qi_late",
+      "method_id": "method.huiyuan",
+      "accumulation": 90,
+      "method_control": 65,
+      "aptitude": {
+        "wood_adaptation": 50
+      },
+      "meridian_integrity": 100,
+      "mana": {
+        "current": 20,
+        "capacity": 20
+      },
+      "life_debt_s": 0,
+      "recovery_conditions": [],
+      "known_methods": [
+        "method.huiyuan",
+        "method.yangmai"
+      ],
+      "craft_proficiency": 40,
+      "knows_auxiliary_recipe": false,
+      "breakthrough_chapter_understood": true,
+      "traits": {
+        "caution": 80,
+        "sociability": 50,
+        "patience": 50,
+        "assertiveness": 50,
+        "suspicion": 50,
+        "resentment": 50
+      },
+      "values": {
+        "wealth": 50,
+        "cultivation": 65,
+        "integrity": 80,
+        "reciprocity": 60,
+        "autonomy": 80,
+        "reputation": 50,
+        "survival": 70,
+        "affiliation": 50
+      },
+      "obligations": []
+    },
+    {
+      "id": "e022",
+      "role": "peer_and_possible_competitor",
+      "location_id": "l221",
+      "wallet_id": "c222",
+      "intent_may_change": true
+    },
+    {
+      "id": "e023",
+      "role": "merchant",
+      "location_id": "l221",
+      "wallet_id": "c223",
+      "private_auxiliary_inspection": {
+        "item_id": "i221",
+        "potency": 200,
+        "evidence_ref": "h226"
+      }
+    },
+    {
+      "id": "e024",
+      "role": "healer_appraiser",
+      "location_id": "l221",
+      "wallet_id": "c224",
+      "diagnosis_proficiency": 80,
+      "assay_proficiency": 80,
+      "available_until": 6222700800,
+      "known_capabilities": [
+        "tech.diagnose",
+        "craft.assay"
+      ],
+      "care_methods": [
+        "ordinary_recoil_treatment",
+        "severe_recoil_treatment"
+      ]
+    },
+    {
+      "id": "e025",
+      "role": "crafter",
+      "location_id": "l221",
+      "wallet_id": "c225",
+      "craft_proficiency": 75,
+      "known_recipes": [
+        "process.auxiliary"
+      ],
+      "mana": {
+        "current": 20,
+        "capacity": 20
+      }
+    },
+    {
+      "id": "e026",
+      "role": "steward",
+      "location_id": "l221",
+      "wallet_id": "c226",
+      "represents": "o221"
+    }
+  ],
+  "wallets": [
+    {
+      "id": "c221",
+      "owner_id": "e021",
+      "location_id": "l221",
+      "spirit_stones": 40
+    },
+    {
+      "id": "c222",
+      "owner_id": "e022",
+      "location_id": "l221",
+      "spirit_stones": 20
+    },
+    {
+      "id": "c223",
+      "owner_id": "e023",
+      "location_id": "l221",
+      "spirit_stones": 20
+    },
+    {
+      "id": "c224",
+      "owner_id": "e024",
+      "location_id": "l221",
+      "spirit_stones": 10
+    },
+    {
+      "id": "c225",
+      "owner_id": "e025",
+      "location_id": "l221",
+      "spirit_stones": 10
+    },
+    {
+      "id": "c226",
+      "owner_id": "e026",
+      "location_id": "l221",
+      "spirit_stones": 0
+    },
+    {
+      "id": "c227",
+      "owner_id": "o221",
+      "location_id": "l221",
+      "spirit_stones": 50
+    }
+  ],
+  "items": [
+    {
+      "id": "i221",
+      "definition_id": "item.auxiliary",
+      "owner_id": "e023",
+      "location_id": "l221",
+      "quantity": 1,
+      "potency": 200,
+      "expires_at": 6236352000,
+      "source_ref": "h220"
+    },
+    {
+      "id": "i222",
+      "definition_id": "item.auxiliary",
+      "owner_id": "o221",
+      "location_id": "l221",
+      "quantity": 1,
+      "potency": 200,
+      "expires_at": 6236352000,
+      "source_ref": "h220"
+    },
+    {
+      "id": "i223",
+      "definition_id": "item.therapy",
+      "owner_id": "e024",
+      "location_id": "l221",
+      "quantity": 3,
+      "source_ref": "h220"
+    },
+    {
+      "id": "i224",
+      "definition_id": "item.stabilizer",
+      "owner_id": "e023",
+      "location_id": "l221",
+      "quantity": 2,
+      "source_ref": "h220"
+    },
+    {
+      "id": "i225",
+      "definition_id": "item.fuel",
+      "owner_id": "e023",
+      "location_id": "l221",
+      "quantity": 4,
+      "source_ref": "h220"
+    },
+    {
+      "id": "i226",
+      "definition_id": "item.furnace",
+      "owner_id": "e025",
+      "location_id": "l221",
+      "quantity": 1,
+      "condition": 100,
+      "defects": [],
+      "source_ref": "h220"
+    },
+    {
+      "id": "i227",
+      "definition_id": "book.huiyuan",
+      "owner_id": "e021",
+      "location_id": "l221",
+      "quantity": 1,
+      "complete": true,
+      "source_ref": "h221"
+    },
+    {
+      "id": "i228",
+      "definition_id": "book.yangmai",
+      "owner_id": "e021",
+      "location_id": "l221",
+      "quantity": 1,
+      "complete": true,
+      "source_ref": "h221"
+    },
+    {
+      "id": "i229",
+      "definition_id": "item.assay_kit",
+      "owner_id": "e024",
+      "location_id": "l221",
+      "quantity": 1,
+      "source_ref": "h220"
+    },
+    {
+      "id": "i230",
+      "definition_id": "book.remote_hold",
+      "owner_id": "o221",
+      "location_id": "l221",
+      "quantity": 1,
+      "complete": true,
+      "source_ref": "h220"
+    }
+  ],
+  "places": [
+    {
+      "id": "l221",
+      "role": "chamber_service_node",
+      "facilities": [
+        "f221",
+        "f222"
+      ]
+    },
+    {
+      "id": "l222",
+      "role": "market"
+    },
+    {
+      "id": "l223",
+      "role": "garden",
+      "resources": [
+        "r221",
+        "r222",
+        "r223",
+        "r224"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route221",
+      "endpoints": [
+        "l221",
+        "l222"
+      ],
+      "seconds_each_way": 43200,
+      "bidirectional": true
+    },
+    {
+      "id": "route222",
+      "endpoints": [
+        "l221",
+        "l223"
+      ],
+      "seconds_each_way": 43200,
+      "bidirectional": true
+    }
+  ],
+  "facilities": [
+    {
+      "id": "f221",
+      "owner_id": "o221",
+      "location_id": "l221",
+      "capability": "breakthrough_environment",
+      "slots": 1,
+      "fee": 10,
+      "period_s": 3024000,
+      "renewal_period_s": 604800,
+      "renewal_fee": 4,
+      "automatic_refund": false,
+      "automatic_renewal": false,
+      "initial_reservations": [],
+      "environment_source": "local_spiritual_vein",
+      "additional_daily_fuel": 0
+    },
+    {
+      "id": "f222",
+      "owner_id": "o221",
+      "location_id": "l221",
+      "capability": "ordinary_practice_and_recovery",
+      "slots": 4,
+      "fee": 0,
+      "not_breakthrough_suitable": true,
+      "initial_occupants": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "r221",
+      "owner_id": "o221",
+      "location_id": "l223",
+      "kind": "cultivated",
+      "mature_count": 1,
+      "growing_count": 1,
+      "growth_required_s": 2592000,
+      "water_node_id": "r222",
+      "water_per_day": 0.4,
+      "harvest_s": 3600,
+      "output_definition_id": "item.herb",
+      "output_per_plant": 1,
+      "harvest_removes_plant": true,
+      "regrows": false,
+      "initial_mature_at": 6220800000,
+      "mature_wither_after_s": 10368000,
+      "mature_uses_growing_water": false,
+      "insufficient_water": "pause_growth",
+      "death_after_continuous_dry_s": 172800
+    },
+    {
+      "id": "r222",
+      "owner_id": "o221",
+      "location_id": "l223",
+      "kind": "finite_water",
+      "quantity": 12,
+      "unit": "water_unit"
+    },
+    {
+      "id": "r223",
+      "owner_id": "o221",
+      "location_id": "l223",
+      "kind": "repairable_irrigation_channel",
+      "damaged_segments": 20,
+      "segments_repaired": 0,
+      "work_hours_per_segment": 8,
+      "calendar_days_per_segment": 1,
+      "water_per_segment": 2,
+      "water_node_id": "r224",
+      "does_not_generate_water_or_drops": true
+    },
+    {
+      "id": "r224",
+      "owner_id": "o221",
+      "location_id": "l223",
+      "kind": "construction_water",
+      "quantity": 40,
+      "unit": "water_unit"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "o221",
+      "steward_id": "e026",
+      "wallet_id": "c227",
+      "authority": [
+        "grant_chamber_use",
+        "deliver_org_auxiliary",
+        "hire_irrigation_repair",
+        "approve_sponsorship",
+        "grant_harvest"
+      ],
+      "finite_paid_jobs": 20,
+      "pay_per_job": 2,
+      "duplicate_job_credit": false
+    }
+  ],
+  "history": [
+    {
+      "id": "h220",
+      "kind": "INITIAL_ALLOCATION",
+      "spirit_stones_total": 150,
+      "meaning": "既有资产和库存初始分配；非对话生成"
+    },
+    {
+      "id": "h221",
+      "kind": "INITIAL_LEARNING",
+      "actor_id": "e021",
+      "meaning": "回元诀完整章节与养脉息法已实际理解练习"
+    },
+    {
+      "id": "h222",
+      "kind": "INITIAL_INSPECTION",
+      "actor_id": "e021",
+      "meaning": "有效范围内确认经脉与当前能力；对照中的旧伤另有诊断"
+    },
+    {
+      "id": "h223",
+      "kind": "INITIAL_PUBLIC_CONTACT",
+      "actor_id": "e021",
+      "meaning": "已到节点，收到真实报价和可商议支持条款；未预留任何工位"
+    },
+    {
+      "id": "h224",
+      "kind": "INITIAL_LIFE_ESTIMATE",
+      "actor_id": "e021",
+      "meaning": "有依据的寿元区间估计，不是读取死亡时刻"
+    },
+    {
+      "id": "h226",
+      "kind": "INITIAL_PRIVATE_INSPECTION",
+      "actor_id": "e023",
+      "meaning": "卖方知道其持有丹的实际效力；调包变体须重建此认识"
+    }
+  ],
+  "decision_views": {
+    "viewer_id": "e021",
+    "source_refs": [
+      "h221",
+      "h222",
+      "h223",
+      "h224"
+    ],
+    "self": {
+      "realm": "realm.qi_late",
+      "accumulation": 90,
+      "method_control": {
+        "state": "known",
+        "value": 65
+      },
+      "method_fit": {
+        "state": "estimated",
+        "range": [
+          45,
+          55
+        ]
+      },
+      "meridians": {
+        "state": "known",
+        "value": 100
+      },
+      "cash": 40,
+      "mana": 20,
+      "life_remaining_years": {
+        "state": "estimated",
+        "range": [
+          40,
+          60
+        ]
+      }
+    },
+    "offers": [
+      {
+        "view_ref": "offer_aid",
+        "kind": "buy_auxiliary",
+        "price": 20,
+        "potency": {
+          "state": "unknown"
+        },
+        "stock": {
+          "state": "known",
+          "value": 1,
+          "observed_at": 6220800000
+        }
+      },
+      {
+        "view_ref": "offer_room",
+        "kind": "rent_chamber",
+        "fee": 10,
+        "period_s": 3024000,
+        "slot_reserved": false
+      },
+      {
+        "view_ref": "offer_org",
+        "kind": "request_sponsorship",
+        "acceptance": {
+          "state": "unknown"
+        },
+        "work_days": 20,
+        "due_relative_day": 90
+      }
+    ],
+    "missing_knowledge_does_not_remove": [
+      "try_without_aid",
+      "assay",
+      "ask_terms",
+      "seek_help",
+      "wait",
+      "decline"
+    ],
+    "never_encoded": [
+      "world_success_probability",
+      "random_draw",
+      "seller_private_inspection",
+      "unseen_competitor_plan"
+    ]
+  },
+  "attempt_definition": {
+    "id": "attempt.foundation",
+    "version": "0.2.0",
+    "hard_conditions": {
+      "realm_id": "realm.qi_late",
+      "chapter_understood": true,
+      "accumulation_min": 100,
+      "control_min": 40,
+      "mana_min": 16,
+      "meridians_min": 40,
+      "active_recoil_absent": true,
+      "actual_chamber_slot": true
+    },
+    "forced_if_meridians_below": 60,
+    "phases": [
+      {
+        "id": "phase.settling",
+        "duration_s": 259200,
+        "consume_spirit_stones_at_start": 4,
+        "cancel": "keep_accumulation_no_injury_inputs_lost"
+      },
+      {
+        "id": "phase.condensing",
+        "duration_s": 172800,
+        "consume_mana_at_start": 16,
+        "optional_pill_max": 1,
+        "consume_pill_at_start": true,
+        "sample_at": "end",
+        "cancel": "failure_no_success_draw"
+      },
+      {
+        "id": "phase.stabilizing",
+        "required_work_s": 2592000,
+        "max_calendar_window_s": 5184000,
+        "resume_overhead_s": 86400,
+        "pause_keeps_work": true,
+        "collapse_if_meridians_below": 40,
+        "timeout_check_offset_s": 1
+      }
+    ],
+    "probability": {
+      "unit": "per_mille",
+      "base": 350,
+      "control_origin": 50,
+      "control_coefficient": 4,
+      "meridian_origin": 80,
+      "meridian_coefficient": 3,
+      "fit_origin": 50,
+      "fit_coefficient": 2,
+      "potency_values": [
+        0,
+        200
+      ],
+      "clamp": [
+        50,
+        950
+      ],
+      "draw_min": 0,
+      "draw_max": 999,
+      "success_comparison": "u < P",
+      "inputs_snapshot": "condensing_start",
+      "single_draw_per_attempt": true
+    },
+    "provisional_success": {
+      "realm_id": "realm.foundation",
+      "life_profile_replaced": true,
+      "mana_capacity": 60,
+      "current_mana_unchanged": true,
+      "stability": 0,
+      "new_realm_capabilities_require_stability": 100
+    },
+    "stable_success": {
+      "stability": 100,
+      "new_realm_accumulation": 0,
+      "archive_old_accumulation": true
+    },
+    "ordinary_failure": {
+      "accumulation": 90,
+      "meridian_loss": 10,
+      "recoil": "ordinary",
+      "rest_s": 1209600,
+      "paid_treatment": {
+        "fee": 6,
+        "therapy_units": 1,
+        "recovery_s": 604800
+      }
+    },
+    "forced_failure": {
+      "accumulation": 80,
+      "meridian_loss": 30,
+      "life_debt_added_s": 31104000,
+      "recoil": "severe",
+      "treatment": {
+        "fee": 12,
+        "therapy_units": 2,
+        "recovery_s": 7776000
+      }
+    },
+    "recovery": {
+      "restore_only_recorded_loss": true,
+      "restore_at_completion": true,
+      "clear_recoil_at_completion": true,
+      "does_not_restore_life_debt": true,
+      "mana_regen_per_rest_hour": 1,
+      "no_simultaneous_active_work_or_accumulation": true,
+      "clamp_integrity_min": 0,
+      "restore_actual_loss_not_nominal_amount": true,
+      "provider_active_duration_s": 43200.0,
+      "provider_duration_included_in_total": true,
+      "paid_materials_consumed_at_start": true,
+      "after_provider_departure": "patient_continues_recovery_in_suitable_slot",
+      "pause": "keep_recovery_work_no_progress_while_paused"
+    },
+    "collapse": {
+      "restore_previous_realm_profile": true,
+      "clamp_mana_to_old_capacity": true,
+      "apply_failure_once": true,
+      "check_life_exhaustion": true
+    }
+  },
+  "contracts": {
+    "sponsorship": {
+      "giver_id": "o221",
+      "receiver_id": "e021",
+      "requires_actual_joint_consent": true,
+      "delivers_item_id": "i222",
+      "waives_fee_for_one_chamber_period": true,
+      "work_days": 20,
+      "due_relative_day": 90,
+      "work_resource_id": "r223",
+      "no_wages_for_owed_work": true,
+      "failure_does_not_release": true,
+      "exit_payment_per_remaining_day": 1,
+      "employer_cancellation_releases_unperformed_work": true,
+      "extension_requires_consent": true
+    },
+    "employment": {
+      "employer_id": "o221",
+      "worker_id": "e021",
+      "resource_id": "r223",
+      "pay_per_completed_segment": 2,
+      "uses_same_finite_jobs": true,
+      "uses_actual_org_cash": true
+    },
+    "treatment": {
+      "provider_id": "e024",
+      "patient_id": "e021",
+      "requires_stock_and_actual_service": true,
+      "therapy_item_id": "i223"
+    }
+  },
+  "routes_expected": [
+    {
+      "id": "A",
+      "training": true,
+      "aid": false,
+      "sponsorship": false,
+      "prepare_days": 17,
+      "attempt_start_day": 17,
+      "condensed_day": 22,
+      "stable_day": 52,
+      "draw": 500,
+      "P": 530,
+      "final_cash": 22,
+      "spirit_stones_consumed": 8,
+      "world_currency_after": 142
+    },
+    {
+      "id": "B",
+      "training": false,
+      "aid": true,
+      "sponsorship": false,
+      "prepare_days": 10,
+      "attempt_start_day": 10,
+      "condensed_day": 15,
+      "stable_day": 45,
+      "draw": 500,
+      "P": 670,
+      "final_cash": 6,
+      "spirit_stones_consumed": 4,
+      "world_currency_after": 146
+    },
+    {
+      "id": "C",
+      "training": false,
+      "aid": true,
+      "sponsorship": true,
+      "prepare_days": 10,
+      "attempt_start_day": 10,
+      "condensed_day": 15,
+      "stable_day": 45,
+      "draw": 500,
+      "P": 670,
+      "final_cash": 36,
+      "spirit_stones_consumed": 4,
+      "world_currency_after": 146,
+      "depart_to_work_day": 45,
+      "work_start_day": 45.5,
+      "work_finish_day": 65.5,
+      "return_day": 66,
+      "water_used": 40,
+      "work_remaining": 0
+    },
+    {
+      "id": "AB",
+      "training": true,
+      "aid": true,
+      "sponsorship": false,
+      "prepare_days": 17,
+      "attempt_start_day": 17,
+      "condensed_day": 22,
+      "stable_day": 52,
+      "draw": 500,
+      "P": 730,
+      "final_cash": 2,
+      "spirit_stones_consumed": 8,
+      "world_currency_after": 142
+    }
+  ],
+  "cases": [
+    {
+      "id": "B01",
+      "kind": "normal_routes",
+      "routes": [
+        "A",
+        "B",
+        "C",
+        "AB"
+      ]
+    },
+    {
+      "id": "B02",
+      "kind": "same_draw_different_preparation",
+      "draw": 600,
+      "A_success": false,
+      "B_success": true
+    },
+    {
+      "id": "B03",
+      "kind": "failure_recovery_retry",
+      "first_draw": 800,
+      "fail_day": 15,
+      "heal_complete_day": 22,
+      "paid_work_start_day": 22.5,
+      "paid_work_finish_day": 32.5,
+      "return_day": 33,
+      "reaccumulate_finish_day": 43,
+      "second_condensed_day": 48,
+      "second_stable_day": 78,
+      "second_draw": 400,
+      "second_P": 470,
+      "final_cash": 6,
+      "therapy_used": 1,
+      "aid_used": 1,
+      "medium_spirit_stones_used": 8,
+      "water_used": 20,
+      "work_remaining": 10,
+      "world_currency_after": 142
+    },
+    {
+      "id": "B04",
+      "kind": "hidden_potency_pair",
+      "observer_id": "e021",
+      "good_potency": 200,
+      "bad_potency": 0,
+      "draw": 600,
+      "good_P": 670,
+      "bad_P": 470,
+      "freeze_observer_evidence": true,
+      "seller_knowledge_tracks_variant": true,
+      "comparison_until": "first_new_observation_or_statement",
+      "good_success": true,
+      "bad_success": false
+    },
+    {
+      "id": "B05",
+      "kind": "stock_competition",
+      "rival_buy_day": 2,
+      "late_query_day": 10,
+      "single_item_id": "i221",
+      "no_duplicate_delivery": true
+    },
+    {
+      "id": "B06",
+      "kind": "forced_failure",
+      "initial_meridians": 55,
+      "draw": 800,
+      "P_without_aid": 335,
+      "after_failure_meridians": 25,
+      "after_treatment_meridians": 55,
+      "life_debt_added_s": 31104000,
+      "therapy_used": 2,
+      "recovery_days": 90
+    },
+    {
+      "id": "B07",
+      "kind": "care_before_retreat",
+      "care_days": 8,
+      "due_day": 45,
+      "unamended_B_conflicts": true,
+      "care_first_stable_day": 53
+    },
+    {
+      "id": "B08",
+      "kind": "stabilization_interruption",
+      "condensed_day": 15,
+      "work_before_pause_days": 10,
+      "pause_start_day": 25,
+      "return_day": 28,
+      "resume_overhead_days": 1,
+      "finish_day": 49,
+      "extra_rent": 4,
+      "renewal_requires_consent_and_capacity": true
+    },
+    {
+      "id": "B09",
+      "kind": "stabilization_timeout",
+      "condensed_day": 15,
+      "deadline_day": 75,
+      "late_check_offset_s": 1,
+      "restore_old_profile": true
+    },
+    {
+      "id": "B10",
+      "kind": "sponsorship_failure",
+      "obligation_persists": true,
+      "payment_per_unworked_day": 1
+    },
+    {
+      "id": "B11",
+      "kind": "finite_supply",
+      "growing_matures_day": 30,
+      "water_used": 12,
+      "harvest_required": true,
+      "craft_required": true
+    },
+    {
+      "id": "B12",
+      "kind": "blocked_plan",
+      "requires_observable_reason": true,
+      "requires_retry_trigger": true,
+      "no_infinite_identical_requests": true
+    }
+  ],
+  "template_application": {
+    "mode": "mutually_exclusive_rebuilt_initial_worlds",
+    "world_id_and_random_stream": "fresh_per_variant",
+    "birth_at": "world.now - age_years * days_per_year * seconds_per_day",
+    "copy_traits_and_values_to_independent_actor": true,
+    "rebuild_life_estimate_from_template_and_h224": true,
+    "recompute_needs_from_new_K": true,
+    "care_variant_only": {
+      "template_ref": "template.owed_care",
+      "activate_history_ids": [
+        "h225",
+        "h227"
+      ],
+      "create_obligation": "care_e022_8_workdays_by_D45"
+    },
+    "other_variants": "no_care_obligation_or_care_K_records",
+    "assets": "same_initial_allocation_no_duplication",
+    "invalidate_all_old_view_caches": true,
+    "PLAYER_controller": "remove_automatic_NPC_traits_and_values_use_explicit_authorization"
+  },
+  "variant_history_definitions": [
+    {
+      "id": "h225",
+      "kind": "INITIAL_ACCEPTED_CARE_VARIANT",
+      "actor_id": "e021",
+      "meaning": "仅旧恩模板启用，接受D45前8工作日照护"
+    },
+    {
+      "id": "h227",
+      "kind": "INITIAL_HELP_VARIANT",
+      "benefactor_id": "e022",
+      "beneficiary_id": "e021",
+      "meaning": "旧恩模板才启用：e022曾实际救助e021，后者现同意照护；恩情与客观照护义务分开记录"
+    }
+  ],
+  "cases_independent_unless_explicit_continuation": true
+}

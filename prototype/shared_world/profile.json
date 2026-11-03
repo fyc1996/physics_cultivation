@@ -1,0 +1,19 @@
+{
+  "schema": "shared-autonomy-profile/0.1",
+  "origin": "game_test_configuration_not_novel_fact",
+  "recipe_id": "proc.ink",
+  "recipe_source": "resources_processes_v0.8.json",
+  "stock_origin": "INITIAL_STOCK: declared finite qualified holdings and ownerless recovery cache at T0, no respawn or free replenishment",
+  "resource_ids": ["res.charcoal", "res.binder", "res.clean_water", "res.ink"],
+  "quality_scope": "initial charcoal/binder/clean water are declared suitable for proc.ink; hidden quality, spoilage and inspection are unsupported in this first subset",
+  "location_scope": "all actors physically share loc.stone_academy and a local noticeboard; does not instantiate the full v0.7 regional map",
+  "workstations": 1,
+  "cultivation_seats": "min(210,population//2), calibration fixture not a generated v0.7 facility allocation",
+  "initial_holdings": "i%4=0 receives one recipe; 1 receives2000g charcoal; 2 receives200g binder; 3 receives2L clean water; money20..40 sampled once; total recorded",
+  "cache": "[population*1000//scarcity,population*100//scarcity,population//scarcity,0]; actual unowned quantities are reserved during recovery",
+  "initial_recipe_history": "even-numbered people have completed proc.ink learning beforeT0; others have not; independent of later occupational choices",
+  "learning": {"hours": 8, "fee": 2, "status": "new calibration parameter, simplified recipe lesson; not the complete v0.6 knowledge-unit learning system"},
+  "commission": {"reward": 3, "open_hours": 48, "status": "negotiable-world-rule subset with fixed candidate terms for this version; requester escrows real materials and payment"},
+  "trade": "posted offer is seller consent; buyer separately accepts or refuses; no auto market maker",
+  "background_living": "no hunger, cooking, rent, maintenance jobs or free tradable living allowance"
+}

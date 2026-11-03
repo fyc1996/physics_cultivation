@@ -1,0 +1,31 @@
+{
+  "version": "SF0-PL1.0.0",
+  "encoder": "knowledge31x7+kind3-v1",
+  "input_dim": 220,
+  "training_tensor_sha256": {
+    "x": "320e9a78de4529019b290f43630696d594fab104d86928973f4f8f73d28d54c8",
+    "p": "5eb168d1fc32682507a532e568618cea776d5e47f28b875c26d0355c9e7a7576",
+    "u": "be4ffcc481c0a221d1ce1b84d451dc3924c16d4143b0c9c175bf969bbf467c8a",
+    "mask": "a208a5ffd10f5ecc8152d102593c9c0ae9d75f46ccaa4d62880607eceb752ee8"
+  },
+  "architecture": [
+    220,
+    96,
+    48,
+    1
+  ],
+  "activation": "tanh",
+  "parameters": 25921,
+  "train_worlds": 8192,
+  "epoch": 120,
+  "seed": 20261030,
+  "threads": 4,
+  "optimizer": "AdamW",
+  "lr": 0.002,
+  "batch": 128,
+  "loss": "soft-label listwise cross entropy",
+  "soft_temperature": 0.7,
+  "selection": "validation KL only, early stop patience16, max120 epochs",
+  "exporter": "torch.onnx.export(dynamo=False), opset17, dynamic candidate rows",
+  "torch": "2.5.1+cpu"
+}

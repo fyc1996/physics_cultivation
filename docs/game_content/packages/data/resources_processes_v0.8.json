@@ -1,0 +1,1704 @@
+{
+  "schema_version": "0.8.0",
+  "ruleset_version": "0.8.0",
+  "content_version": "0.8.0",
+  "date": "2026-10-30",
+  "artifact_kind": "resource_ecology_and_process_parameter_catalog",
+  "status": "design_parameters_not_runtime_package",
+  "document": "../content/RESOURCES_PROCESSES.md",
+  "dependencies": [
+    {
+      "document": "realm_lifespan_v0.5.json",
+      "version": "0.5.0"
+    },
+    {
+      "document": "ability_library_v0.6.json",
+      "version": "0.6.0"
+    },
+    {
+      "document": "regions_peoples_v0.7.json",
+      "version": "0.7.0"
+    }
+  ],
+  "origin": "all local species yields, recipes, durations and nutrition values are game proposals; novel mechanisms reused from existing research only",
+  "materials": [
+    {
+      "id": "res.raw_water",
+      "name": "原水",
+      "unit": "L",
+      "shelf_life_days": null,
+      "use": "灌溉、净水与加工",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.clean_water",
+      "name": "净水",
+      "unit": "L",
+      "shelf_life_days": 2,
+      "use": "生活、药物与检验",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.grain",
+      "name": "原谷",
+      "unit": "g",
+      "shelf_life_days": 360,
+      "use": "留种、碾米",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.seed_grain",
+      "name": "谷种",
+      "unit": "g",
+      "shelf_life_days": 360,
+      "use": "播种",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.rice",
+      "name": "口粮米",
+      "unit": "g",
+      "shelf_life_days": 180,
+      "use": "日常生活与黏结剂",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.straw",
+      "name": "干秸秆",
+      "unit": "g",
+      "shelf_life_days": 360,
+      "use": "燃料、纸和堆肥",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.wood",
+      "name": "干薪木",
+      "unit": "g",
+      "shelf_life_days": 720,
+      "use": "燃料与制炭",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.charcoal",
+      "name": "木炭",
+      "unit": "g",
+      "shelf_life_days": null,
+      "use": "高密度燃料、墨与试剂",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.ash",
+      "name": "草木灰",
+      "unit": "g",
+      "shelf_life_days": null,
+      "use": "试剂、介质",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.compost",
+      "name": "熟堆肥",
+      "unit": "g",
+      "shelf_life_days": 180,
+      "use": "种植肥料",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.herb_seed",
+      "name": "凝露草种",
+      "unit": "piece",
+      "shelf_life_days": 360,
+      "use": "药植繁育",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 100,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.red_seed",
+      "name": "赤髓参种",
+      "unit": "piece",
+      "shelf_life_days": 720,
+      "use": "药植繁育",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 200,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.dew_herb",
+      "name": "凝露草鲜药",
+      "unit": "g",
+      "shelf_life_days": 14,
+      "use": "修炼辅助与G1介质",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "freshness",
+        "potency",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.red_root",
+      "name": "赤髓参鲜根",
+      "unit": "g",
+      "shelf_life_days": 30,
+      "use": "G2介质",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "freshness",
+        "potency",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.ore",
+      "name": "赤砾原矿",
+      "unit": "g",
+      "shelf_life_days": null,
+      "use": "冶炼",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.metal",
+      "name": "炼制金属",
+      "unit": "g",
+      "shelf_life_days": null,
+      "use": "工具和维修",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.binder",
+      "name": "米胶",
+      "unit": "g",
+      "shelf_life_days": 7,
+      "use": "制纸、墨与药物黏结",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.paper",
+      "name": "纸张",
+      "unit": "sheet",
+      "shelf_life_days": 720,
+      "use": "传承复制与制符",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 10000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.ink",
+      "name": "炭墨",
+      "unit": "unit",
+      "shelf_life_days": 360,
+      "use": "复制；每单位10g",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 10000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.reagent",
+      "name": "察药试剂",
+      "unit": "portion",
+      "shelf_life_days": 7,
+      "use": "每份检验一次样品",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 120000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.aid_pill",
+      "name": "凝露丸",
+      "unit": "dose",
+      "shelf_life_days": 180,
+      "use": "炼气积累辅助",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 5000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.medium_g1",
+      "name": "一阶凝元介质",
+      "unit": "portion",
+      "shelf_life_days": 180,
+      "use": "G1启动投入",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 110000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.medium_g2",
+      "name": "二阶凝元介质",
+      "unit": "portion",
+      "shelf_life_days": 360,
+      "use": "G2启动投入",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 210000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.grass",
+      "name": "湿地草料",
+      "unit": "g",
+      "shelf_life_days": 3,
+      "use": "泽鹿采食",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    },
+    {
+      "id": "res.insects",
+      "name": "岩坡虫食",
+      "unit": "g",
+      "shelf_life_days": 2,
+      "use": "岩蜥采食",
+      "version": "0.8.0",
+      "storage": "closed dry storage for dry goods; covered clean container for water; cold/shade for fresh goods",
+      "expired_effect": "unusable for listed quality-sensitive process; retained as identified waste, never silently restored",
+      "ownership": "actual owner, controller and container recorded independently",
+      "mass_mg_per_unit": 1000,
+      "quality_dimensions": [
+        "storage_condition",
+        "contamination"
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "id": "plant.grain",
+      "location_ref": "loc.rice_village",
+      "area_m2_per_plot": 100,
+      "capacity_plots": 1400,
+      "growth_days": 90,
+      "seed_input": {
+        "resource_ref": "res.seed_grain",
+        "quantity": 500
+      },
+      "water_L_per_plot_day": 500,
+      "compost_g_per_plot_cycle": 1000,
+      "plant_harvest_work_hours_per_plot": 8,
+      "harvest": {
+        "grain_g": 35000,
+        "straw_g": 20000
+      },
+      "initial_cohorts": [
+        {
+          "plots": 350,
+          "effective_growth_days": 0
+        },
+        {
+          "plots": 350,
+          "effective_growth_days": 22.5
+        },
+        {
+          "plots": 350,
+          "effective_growth_days": 45
+        },
+        {
+          "plots": 350,
+          "effective_growth_days": 67.5
+        }
+      ],
+      "deficit_grace_days": 2,
+      "deprivation_death_days": 7,
+      "labor": "grain planting/harvest8h per plot total each cycle; herbs planting1h, harvesting0.5h or seed collection0.5h per plant; live herb care0.01h/plant/day; plant/care labor must be allocated, never automatic from calendar",
+      "input_commit": "500g seed and1000g compost per plot at sowing; full daily water; actual planting/harvest labor8h total per cycle"
+    },
+    {
+      "id": "plant.dew",
+      "location_ref": "loc.herb_valley",
+      "area_m2_per_plant": 1,
+      "capacity_plants": 400,
+      "growth_days": 360,
+      "seed_resource_ref": "res.herb_seed",
+      "seed_quantity": 1,
+      "water_L_per_plant_day": 2,
+      "compost_g_per_plant_per30days": 20,
+      "min_environment_tier": 1,
+      "harvest": {
+        "resource_ref": "res.dew_herb",
+        "quantity": 100,
+        "kills_plant": true
+      },
+      "seed_route": {
+        "total_growth_days": 450,
+        "seeds": 5,
+        "active_herb_yield": 0,
+        "kills_plant": true
+      },
+      "reference_production_plants": 300,
+      "reference_seed_plants": 100,
+      "deficit_grace_days": 3,
+      "deprivation_death_days": 10,
+      "labor": "grain planting/harvest8h per plot total each cycle; herbs planting1h, harvesting0.5h or seed collection0.5h per plant; live herb care0.01h/plant/day; plant/care labor must be allocated, never automatic from calendar",
+      "input_commit": "seed and cycle compost at sowing; recurrent water and declared monthly compost at real interval; shared canal labor is separate4h/day"
+    },
+    {
+      "id": "plant.red",
+      "location_ref": "loc.herb_valley",
+      "area_m2_per_plant": 1,
+      "capacity_plants": 100,
+      "growth_days": 1080,
+      "seed_resource_ref": "res.red_seed",
+      "seed_quantity": 1,
+      "water_L_per_plant_day": 3,
+      "compost_g_per_plant_per30days": 30,
+      "min_environment_tier": 1,
+      "harvest": {
+        "resource_ref": "res.red_root",
+        "quantity": 200,
+        "kills_plant": true
+      },
+      "seed_route": {
+        "total_growth_days": 1260,
+        "seeds": 3,
+        "active_root_yield": 0,
+        "kills_plant": true
+      },
+      "reference_production_plants": 60,
+      "reference_seed_plants": 40,
+      "deficit_grace_days": 5,
+      "deprivation_death_days": 15,
+      "labor": "grain planting/harvest8h per plot total each cycle; herbs planting1h, harvesting0.5h or seed collection0.5h per plant; live herb care0.01h/plant/day; plant/care labor must be allocated, never automatic from calendar",
+      "input_commit": "seed and cycle compost at sowing; recurrent water and declared monthly compost at real interval; shared canal labor is separate4h/day"
+    },
+    {
+      "id": "plant.coppice",
+      "location_ref": "loc.mist_marsh",
+      "area_m2_per_plot": 100,
+      "capacity_plots": 200,
+      "growth_days": 360,
+      "water_origin": "实际湿地水文，干旱不满足则停长",
+      "harvest": {
+        "resource_ref": "res.wood",
+        "quantity": 20000,
+        "retains_root": true
+      },
+      "regrowth_days": 360,
+      "work_hours_per_harvest": 2,
+      "root_loss": "拔根/火毁则不能再生；需真实种源重植",
+      "labor": "grain planting/harvest8h per plot total each cycle; herbs planting1h, harvesting0.5h or seed collection0.5h per plant; live herb care0.01h/plant/day; plant/care labor must be allocated, never automatic from calendar",
+      "input_commit": "actual rooted coppice from initial history or defined replanting; root-regrowth is only supported route here"
+    }
+  ],
+  "animals": [
+    {
+      "id": "ecology.deer",
+      "species_ref": "species.frost_deer",
+      "habitat_location_refs": [
+        "loc.mist_marsh",
+        "loc.herb_valley"
+      ],
+      "food_resource_ref": "res.grass",
+      "adult_food_g_day": 5000,
+      "water_L_day": 5,
+      "juvenile_diet_multiplier_permille": 500,
+      "maturity_days": 1080,
+      "natural_life_days": 10800,
+      "gestation_or_incubation_days": 180,
+      "offspring_per_success": 1,
+      "capacity": 24,
+      "reference_initial_count": 16,
+      "adult_mass_g": 60000,
+      "breeding_requires": [
+        "actual mature opposite-sex parents present",
+        "food and water funded for pregnancy/incubation",
+        "real habitat room for young",
+        "no ongoing breeding cycle on same mother"
+      ],
+      "maternal_recovery_days": 180,
+      "shortage_days_before_injury": 3,
+      "integrity_loss_per_starved_day": 10,
+      "integrity_recovery_per_fed_day": 5,
+      "integrity_death_threshold": 0,
+      "max_integrity": 100,
+      "offspring_not_auto_success_if_conditions_fail": true,
+      "offspring_origin": "actual parent event with new EntityIds; parent count unchanged; no automatic respawn",
+      "behavior": "need/perception driven forage, avoid, protect young; individual disposition and experience separate",
+      "combat_capture_harvest": "requires later actual encounter/capture rules; ecology numbers do not grant kill success",
+      "capacity_scope": "combined population over all habitat refs, not per-location repeated capacity",
+      "initial_history_constraints": "include actual sexes, ages, current pregnancy/incubation, parentage and >=one mature pair; natural-life deadlines checked; do not initialize all at age0",
+      "juvenile_water_multiplier_permille": 500,
+      "breeding_start_rule": "one actual pair starts one mother cycle; mother interval gestation/incubation + recovery; source history and habitat allocation persist"
+    },
+    {
+      "id": "ecology.lizard",
+      "species_ref": "species.redback_lizard",
+      "habitat_location_refs": [
+        "loc.red_quarry",
+        "loc.fire_workshops"
+      ],
+      "food_resource_ref": "res.insects",
+      "adult_food_g_day": 500,
+      "water_L_day": 1,
+      "juvenile_diet_multiplier_permille": 500,
+      "maturity_days": 360,
+      "natural_life_days": 18000,
+      "gestation_or_incubation_days": 60,
+      "offspring_per_success": 3,
+      "capacity": 12,
+      "reference_initial_count": 8,
+      "adult_mass_g": 8000,
+      "breeding_requires": [
+        "actual mature opposite-sex parents present",
+        "food and water funded for pregnancy/incubation",
+        "real habitat room for young",
+        "no ongoing breeding cycle on same mother"
+      ],
+      "maternal_recovery_days": 120,
+      "shortage_days_before_injury": 7,
+      "integrity_loss_per_starved_day": 10,
+      "integrity_recovery_per_fed_day": 5,
+      "integrity_death_threshold": 0,
+      "max_integrity": 100,
+      "offspring_not_auto_success_if_conditions_fail": true,
+      "offspring_origin": "actual parent event with new EntityIds; parent count unchanged; no automatic respawn",
+      "behavior": "need/perception driven forage, avoid, protect young; individual disposition and experience separate",
+      "combat_capture_harvest": "requires later actual encounter/capture rules; ecology numbers do not grant kill success",
+      "capacity_scope": "combined population over all habitat refs, not per-location repeated capacity",
+      "initial_history_constraints": "include actual sexes, ages, current pregnancy/incubation, parentage and >=one mature pair; natural-life deadlines checked; do not initialize all at age0",
+      "juvenile_water_multiplier_permille": 500,
+      "breeding_start_rule": "one actual pair starts one mother cycle; mother interval gestation/incubation + recovery; source history and habitat allocation persist"
+    }
+  ],
+  "processes": [
+    {
+      "id": "proc.boil",
+      "name": "煮净水",
+      "inputs": [
+        {
+          "resource_ref": "res.raw_water",
+          "quantity": 100
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 90
+        }
+      ],
+      "work_hours": 0.3333333333333333,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": "H1",
+      "fuel_heat_units": 1000,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "noninventory_outputs": [
+        "10L水蒸气；只处理已确认适用的自然原水，不保证消除化学毒物"
+      ],
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.mill",
+      "name": "碾谷",
+      "inputs": [
+        {
+          "resource_ref": "res.grain",
+          "quantity": 100000
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 70000
+        },
+        {
+          "resource_ref": "res.compost",
+          "quantity": 30000
+        }
+      ],
+      "work_hours": 4,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "byproduct_note": "此处compost为直接可用谷糠肥料；不得再将同一谷糠登记一次",
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.select_seed",
+      "name": "选留谷种",
+      "inputs": [
+        {
+          "resource_ref": "res.grain",
+          "quantity": 500
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.seed_grain",
+          "quantity": 500
+        }
+      ],
+      "work_hours": 0.1,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.binder",
+      "name": "米胶",
+      "inputs": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.binder",
+          "quantity": 200
+        }
+      ],
+      "work_hours": 0.5,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": "H1",
+      "fuel_heat_units": 100,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "noninventory_outputs": [
+        "约900g水蒸气；为游戏工艺预算"
+      ],
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.charcoal",
+      "name": "制炭",
+      "inputs": [
+        {
+          "resource_ref": "res.wood",
+          "quantity": 10000
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.charcoal",
+          "quantity": 3000
+        }
+      ],
+      "work_hours": 4,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": "H1",
+      "fuel_heat_units": 1000,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "noninventory_outputs": [
+        "7000g木材热解烟气；燃料烟灰另外按共用燃烧规则结算"
+      ],
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.compost",
+      "name": "堆肥",
+      "inputs": [
+        {
+          "resource_ref": "res.straw",
+          "quantity": 10000
+        },
+        {
+          "resource_ref": "res.raw_water",
+          "quantity": 5
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.compost",
+          "quantity": 8000
+        }
+      ],
+      "work_hours": 1,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "elapsed_days": 30,
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.paper",
+      "name": "抄纸",
+      "inputs": [
+        {
+          "resource_ref": "res.straw",
+          "quantity": 10000
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 100
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.paper",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.compost",
+          "quantity": 9000
+        }
+      ],
+      "work_hours": 8,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": "H1",
+      "fuel_heat_units": 2000,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "noninventory_outputs": [
+        "100L废水，不直接回到净水库存；每张纸10g"
+      ],
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.ink",
+      "name": "调墨",
+      "inputs": [
+        {
+          "resource_ref": "res.charcoal",
+          "quantity": 1000
+        },
+        {
+          "resource_ref": "res.binder",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.ink",
+          "quantity": 200
+        }
+      ],
+      "work_hours": 1,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "noninventory_outputs": [
+        "100g残渣；200单位墨共2000g"
+      ],
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.reagent",
+      "name": "配试剂",
+      "inputs": [
+        {
+          "resource_ref": "res.charcoal",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.ash",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.reagent",
+          "quantity": 10
+        }
+      ],
+      "work_hours": 1,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "assay_scope": "仅凝露草/赤髓参同质样品的鲜度档，与v0.6一致；不能鉴所有毒",
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.smelt",
+      "name": "冶炼",
+      "inputs": [
+        {
+          "resource_ref": "res.ore",
+          "quantity": 10000
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 3000
+        }
+      ],
+      "work_hours": 8,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": "H2",
+      "fuel_heat_units": 10000,
+      "tool_condition_loss": 1,
+      "profile_ref": "process.resource_standard",
+      "noninventory_outputs": [
+        "7000g矿渣，非新矿藏"
+      ],
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.tool",
+      "name": "打造工具",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 1000
+        },
+        {
+          "resource_ref": "res.wood",
+          "quantity": 500
+        }
+      ],
+      "outputs": [],
+      "work_hours": 8,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": "H2",
+      "fuel_heat_units": 2000,
+      "tool_condition_loss": 1,
+      "profile_ref": "process.resource_standard",
+      "durable_output": "tool.general，一件，初始condition100，质量1500g",
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.repair",
+      "name": "工具修复",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 100
+        }
+      ],
+      "outputs": [],
+      "work_hours": 4,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": "H1",
+      "fuel_heat_units": 1000,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "repair": "目标condition+20，不超过目标历史耐久上限；每修一次永久上限-1，先扣上限再限幅；不可修0或有不可修裂纹物",
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.aid",
+      "name": "凝露丸",
+      "inputs": [
+        {
+          "resource_ref": "res.dew_herb",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.binder",
+          "quantity": 50
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.aid_pill",
+          "quantity": 10
+        }
+      ],
+      "work_hours": 4,
+      "skill_ref": "craft.alchemy",
+      "minimum_score": 30,
+      "heat_grade": "H1",
+      "fuel_heat_units": 2000,
+      "tool_condition_loss": 1,
+      "profile_ref": "process.resource_standard",
+      "minimum_heat_stability": 70,
+      "quality_requirements": [
+        {
+          "resource_ref": "res.dew_herb",
+          "freshness_min": 40,
+          "potency_min": 60
+        }
+      ],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.medium1",
+      "name": "一阶介质",
+      "inputs": [
+        {
+          "resource_ref": "res.dew_herb",
+          "quantity": 50
+        },
+        {
+          "resource_ref": "res.ash",
+          "quantity": 10
+        },
+        {
+          "resource_ref": "res.binder",
+          "quantity": 50
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.medium_g1",
+          "quantity": 1
+        }
+      ],
+      "work_hours": 4,
+      "skill_ref": "craft.alchemy",
+      "minimum_score": 60,
+      "heat_grade": "H1",
+      "fuel_heat_units": 2000,
+      "tool_condition_loss": 1,
+      "profile_ref": "process.resource_standard",
+      "minimum_heat_stability": 75,
+      "quality_requirements": [
+        {
+          "resource_ref": "res.dew_herb",
+          "freshness_min": 40,
+          "potency_min": 60
+        }
+      ],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.medium2",
+      "name": "二阶介质",
+      "inputs": [
+        {
+          "resource_ref": "res.red_root",
+          "quantity": 150
+        },
+        {
+          "resource_ref": "res.metal",
+          "quantity": 10
+        },
+        {
+          "resource_ref": "res.binder",
+          "quantity": 50
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.medium_g2",
+          "quantity": 1
+        }
+      ],
+      "work_hours": 12,
+      "skill_ref": "craft.alchemy",
+      "minimum_score": 80,
+      "heat_grade": "H2",
+      "fuel_heat_units": 6000,
+      "tool_condition_loss": 2,
+      "profile_ref": "process.resource_standard",
+      "minimum_heat_stability": 80,
+      "quality_requirements": [
+        {
+          "resource_ref": "res.red_root",
+          "freshness_min": 40,
+          "potency_min": 60
+        }
+      ],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.dry_herb",
+      "name": "鲜药干燥",
+      "inputs": [
+        {
+          "resource_ref": "res.dew_herb",
+          "quantity": 100
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.dew_herb",
+          "quantity": 40
+        }
+      ],
+      "work_hours": 4,
+      "skill_ref": "craft.herbalism",
+      "minimum_score": 30,
+      "heat_grade": "H1",
+      "fuel_heat_units": 1000,
+      "tool_condition_loss": 1,
+      "profile_ref": "process.resource_standard",
+      "output_variant": "dried potency_multiplier750, shelf_life90days; input equivalents by dry-mass conversion explicitly accepted by recipes; cannot treat40g as100g fresh without this conversion",
+      "fresh_equivalent_g_per_output_g": 2.5,
+      "quality_requirements": [
+        {
+          "resource_ref": "res.dew_herb",
+          "freshness_min": 40,
+          "potency_min": 60
+        }
+      ],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.array_train",
+      "name": "阵法布置练习",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.ink",
+          "quantity": 2
+        },
+        {
+          "resource_ref": "res.paper",
+          "quantity": 2
+        }
+      ],
+      "outputs": [],
+      "work_hours": 4,
+      "skill_ref": "craft.array_work",
+      "minimum_score": 30,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "practice_mode": "guided understood entry allowed per v0.6",
+      "result": "真实三节点测试回路，消耗1法力/小时，共4法力，持续期间控制负担1；只检测三节点连通，不授防御/储能/修炼加速；结束拆除无材料返还",
+      "instructor_or_calibrated_feedback_required": true,
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.talisman_train",
+      "name": "制符练习",
+      "inputs": [
+        {
+          "resource_ref": "res.paper",
+          "quantity": 1
+        },
+        {
+          "resource_ref": "res.ink",
+          "quantity": 1
+        }
+      ],
+      "outputs": [],
+      "work_hours": 1,
+      "skill_ref": "craft.talisman",
+      "minimum_score": 30,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "practice_mode": "guided understood entry allowed per v0.6",
+      "mana_at_start": 2,
+      "result": "一张演示显纹符，触发一次10秒可见标记，不释放战斗法术；30日失效；物品转售不复制施法能力",
+      "instructor_or_calibrated_feedback_required": true,
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.herb_test",
+      "name": "药植实操检验",
+      "inputs": [],
+      "outputs": [],
+      "work_hours": 1,
+      "skill_ref": "craft.herbalism",
+      "minimum_score": 30,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "target": "实际登记药株与已核定生长反馈；另消耗该株真实日常水肥及工时，不按练习次数重收一整天水肥",
+      "result": "只授符合条件的学习证据，不额外推进药龄或重复收获",
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.source_maintain",
+      "name": "环境设施维护",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 100
+        },
+        {
+          "resource_ref": "res.wood",
+          "quantity": 500
+        }
+      ],
+      "outputs": [],
+      "work_hours": 4,
+      "skill_ref": "craft.array_work",
+      "minimum_score": 30,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "target": "v0.7单个修行设施模块或地火工位",
+      "result": "恢复本次可恢复状态20，最高100，不重置其他模块或灵脉；维护不能新增自然容量",
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    },
+    {
+      "id": "proc.roadwork",
+      "name": "清理路障",
+      "inputs": [
+        {
+          "resource_ref": "res.wood",
+          "quantity": 1000
+        }
+      ],
+      "outputs": [],
+      "work_hours": 8,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": null,
+      "fuel_heat_units": 0,
+      "tool_condition_loss": 0,
+      "profile_ref": "process.resource_standard",
+      "target": "已勘察、不超过1000kg松散落石的一段道路；至少2名同意参与者各8h，工具2件",
+      "result": "只有现场石料确实移到安全位置才解除该阻碍；岩体未稳不能凭工时保证开通",
+      "tool_loss_per_operator": 1,
+      "quality_requirements": [],
+      "other_input_checks": "actual defined identity, storage suitability and recipe-specific purity/cleanliness; no medicinal potency test on water/metal/paper"
+    }
+  ],
+  "process_profiles": [
+    {
+      "id": "process.resource_standard",
+      "start": "commit listed real inputs and lock actual tools/workstation; no duplicate inventories",
+      "continuous_requirements": [
+        "learned exact recipe or bound guided practice",
+        "actual skill/source/body conditions",
+        "actual operator time",
+        "actual inputs required by the selected heat source scheme, including mana instead of HFU fuel for core flame",
+        "tool condition>=40 and no fatal crack"
+      ],
+      "pause": "retained only for explicit long growth/compost phases; hot manufacturing interruption yields identifiable spent waste and no planned product",
+      "completion": "deterministic when all declared real conditions hold; substandard inputs produce rejected/waste output, not automatic unknown-clean goods",
+      "tool_wear": "declared loss once per batch after heat starts; no double on resume",
+      "observation": "surface and actual scoped tests; failure does not reveal every hidden defect",
+      "quality_rule": "per-process input dimension requirements only; absent required actual field is authoring error; explicitly inapplicable potency/freshness is not0 or100; contamination persists unless a specific validated removal process applies",
+      "learning": "same real production and outputs; use practice.guided before30, no free inputs or extra product for training",
+      "heat_source_choices": {
+        "ordinary_stove": "H1 stability60, actual fuel, learned stove procedure and real furnace; no mana; actor time included once",
+        "controlled_flame": "v0.6 tech.tend_flame plus actual fuel; score and provider modify stability/upkeep",
+        "core_flame": "v0.6 cap.core_flame supplies H2 using actual mana; replaces process fuel HFU only; ingredient wood/charcoal still consumed",
+        "geothermal": "real slot, operator and condition, no process fuel HFU, agreed actual fee; ingredient fuel-class materials still consumed"
+      },
+      "continuous_heat": "source switch permitted only with verified no-gap actual overlap; no double process progress; pay each source actual start/upkeep/control; loss of required heat before completion gives interruption outcome"
+    }
+  ],
+  "fuel": {
+    "heat_unit": "HFU authoring industrial unit, not combat packet",
+    "per_g": {
+      "res.wood": 1,
+      "res.straw": 0.5,
+      "res.charcoal": 3
+    },
+    "quantity_rule": "ceil(required_HFU / fuel_HFU_per_g); excess heat lost",
+    "byproducts": "actual burnt mass gives floor(mass/20)g ash, rest smoke; never create ash twice"
+  },
+  "living": {
+    "id": "living.human_standard",
+    "per_actor_day": {
+      "rice_g": 600,
+      "clean_water_L": 3,
+      "fuel_HFU": 100,
+      "actual_preparation_work_hours": 0.1
+    },
+    "batching": "daily plan executes actual supplies and preparation once; do not require meal clicks; shared preparation needs actual consenting workers",
+    "shortage": "missing inputs create observed unmet needs; starvation/dehydration injury-death curve not bound, no pretend immortality or instant death",
+    "v06_link": "dep.life_supplies supplies side parameterized; full physiology still dependency"
+  },
+  "water": {
+    "river_location_ref": "loc.rice_village",
+    "season_days": 90,
+    "river_inflow_L_day": [
+      800000,
+      1200000,
+      800000,
+      600000
+    ],
+    "reservoir_capacity_L": 10000000,
+    "initial_reservoir_L": 8000000,
+    "reservoir_evaporation_L_day": 2000,
+    "field_gravity_canals": "only actual connected village plots; not instant delivery to other locations",
+    "irrigation_maintenance_work_hours_day": 4,
+    "local_wells": {
+      "per_inhabited_location_L_day": 1000,
+      "storage_L": 2000,
+      "initial_L": 1000,
+      "origin": "separate explicit local aquifer process with operating well, not material teleportation"
+    },
+    "valley_irrigation_spring_L_day": 5000,
+    "valley_irrigation_storage_L": 10000,
+    "natural_input_ledger": "withdraw only allocated flow; reservoir and direct irrigation cannot both claim same water; overflow returned downstream; dry empty storage cannot evaporate below0",
+    "truth_scope": "precise future modifiers and W water depths not actor knowledge; seasonal forecasts are estimates"
+  },
+  "wild_food": {
+    "grass": {
+      "location_ref": "loc.mist_marsh",
+      "resource_ref": "res.grass",
+      "capacity_g": 600000,
+      "potential_growth_g_day": 150000,
+      "origin": "explicit wetland primary production with actual water/light/area; no market money",
+      "initial_stock_g": 300000
+    },
+    "insects": {
+      "location_ref": "loc.red_quarry",
+      "resource_ref": "res.insects",
+      "capacity_g": 30000,
+      "potential_growth_g_day": 10000,
+      "origin": "local trophic input detritus provided by habitat process; disabled if substrate/water unavailable",
+      "initial_stock_g": 15000
+    },
+    "actual_growth": "min(capacity-stock, potential input while environmental conditions hold); no catch-up for missing conditions"
+  },
+  "mine": {
+    "location_ref": "loc.red_quarry",
+    "resource_ref": "res.ore",
+    "initial_reserve_g": 120000000,
+    "extraction_g_per_operator_8h": 20000,
+    "tool_wear_per_shift": 1,
+    "regeneration": false,
+    "requires": "actual vein access, stable working face, tools, labor; reserve exhausted => no output"
+  },
+  "tools": {
+    "id": "tool.general",
+    "initial_condition": 100,
+    "operating_min": 40,
+    "initial_lifetime_ceiling": 100,
+    "mass_g": 1500,
+    "repair_process_ref": "proc.repair",
+    "fatal_defect": "crack blocks hot/loaded work; inspection needed for K",
+    "mining_role": "one actual tool per operator",
+    "transport": "mass applies to v0.7 load; no free mule/cart"
+  },
+  "maintenance": {
+    "state_range": [
+      0,
+      100
+    ],
+    "initial_state": 100,
+    "modules": "each cultivation claim-room module or heat workstation has persistent module id; source allocations remain v0.7 totals",
+    "wear": "lose1 state per30 active calendar days; save fractional active time; unused does not wear",
+    "capacity_rule": "module state>=60 available, below60 unavailable until actual repair; source destroyed overrides all rooms",
+    "service_requires": "real operator where needed, real access, source exists, operating module and declared resources",
+    "process_ref": "proc.source_maintain",
+    "geothermal_operator_skill_ref": "craft.refining",
+    "geothermal_operator_score_min": 60,
+    "geothermal_operator_load": 1,
+    "geothermal_control_work": "attending entire active heat interval; cannot also run separate full-time job",
+    "natural_source_damage": "not healed by room maintenance; dedicated source repair remains dependency",
+    "module_bindings": [
+      {
+        "id": "module.academy_hall.1",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_hall.2",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_hall.3",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_hall.4",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_hall.5",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_hall.6",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_hall.7",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_hall.8",
+        "facility_ref": "facility.academy_hall",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_rooms.1",
+        "facility_ref": "facility.academy_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_rooms.2",
+        "facility_ref": "facility.academy_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_rooms.3",
+        "facility_ref": "facility.academy_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.academy_rooms.4",
+        "facility_ref": "facility.academy_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.family_rooms.1",
+        "facility_ref": "facility.family_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.family_rooms.2",
+        "facility_ref": "facility.family_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.family_rooms.3",
+        "facility_ref": "facility.family_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.family_rooms.4",
+        "facility_ref": "facility.family_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.valley_rental.1",
+        "facility_ref": "facility.valley_rental",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.valley_rental.2",
+        "facility_ref": "facility.valley_rental",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.guild_rooms.1",
+        "facility_ref": "facility.guild_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.guild_rooms.2",
+        "facility_ref": "facility.guild_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.guild_rooms.3",
+        "facility_ref": "facility.guild_rooms",
+        "capacity_claims": 10,
+        "initial_state": 100
+      },
+      {
+        "id": "module.public_caves.1",
+        "facility_ref": "facility.public_caves",
+        "capacity_claims": 9,
+        "initial_state": 100
+      },
+      {
+        "id": "module.private_caves.1",
+        "facility_ref": "facility.private_caves",
+        "capacity_claims": 3,
+        "initial_state": 100
+      },
+      {
+        "id": "module.heat.1",
+        "facility_ref": "facility.ground_fire",
+        "workstations": 1,
+        "initial_state": 100
+      },
+      {
+        "id": "module.heat.2",
+        "facility_ref": "facility.ground_fire",
+        "workstations": 1,
+        "initial_state": 100
+      }
+    ]
+  },
+  "growth_aid": {
+    "resource_ref": "res.aid_pill",
+    "eligible_realm_ref": "realm.qi",
+    "duration_days": 10,
+    "aid_factor_permille": 1200,
+    "stacking": "exclusive; only known method actual practice gets progress; no overflow",
+    "consumption": "one dose at cycle start, continues aging while interrupted; no refund or extension",
+    "not_effective_for": [
+      "foundation and higher",
+      "direct breakthrough odds",
+      "lifespan or injuries"
+    ]
+  },
+  "gate_material_bindings": [
+    {
+      "requirement_ref": "requirement.medium_g1",
+      "resource_ref": "res.medium_g1",
+      "quantity_per_required_portion": 1,
+      "gate_ref": "gate.foundation",
+      "total_portions": 4
+    },
+    {
+      "requirement_ref": "requirement.medium_g2",
+      "resource_ref": "res.medium_g2",
+      "quantity_per_required_portion": 1,
+      "gate_ref": "gate.core",
+      "total_portions": 6
+    }
+  ],
+  "initial_stock_contract": {
+    "reference_human_rice_g": 9720000,
+    "rice_days": 30,
+    "seed_grain_g": 700000,
+    "location_allocation": "rice and domestic supplies distributed once by actual reference population; seed and reservoir assigned village holders, no second personal copy",
+    "planted_inputs": "initial existing cohorts have explicit INITIAL_HISTORY costs separate from current seed/compost stocks",
+    "archives": "v0.7 complete26 units occupy260 real paper sheets; copying needs new paper/ink",
+    "other_initial_stocks": "generator must declare and fund water containers/tools/fuel/paper/ink/medicines per owner; no implied infinite stock"
+  },
+  "dependency_bindings": {
+    "parameterized": [
+      "basic material definitions",
+      "cultivated sources and finite mine",
+      "paper and ink quantities",
+      "five craft practice process entries",
+      "G1/G2 actual material choice",
+      "industrial heat/fuel and module maintenance",
+      "two animal life/feeding/breeding processes"
+    ],
+    "still_unbound": [
+      "full human deficit physiology",
+      "actual road flood water-depth mapping",
+      "animal combat/capture outcomes",
+      "natural spirit-source destruction/repair",
+      "higher G3-G7 inputs",
+      "entry process and high-stage trials",
+      "all remaining craft recipes and world generation implementation"
+    ]
+  },
+  "settlement_contract": {
+    "interval": "split at earliest depletion, maturity, spoilage, birth, death, condition threshold or interruption; retain rational remainders",
+    "scarcity_allocation": "actor decides funded recipients/cohorts, not automatic fair distribution; unallocated follow actual deficit rule",
+    "plant_deficit": "insufficient full input pauses progress; grace applies before damage; at listed continuous deprivation threshold plant dies; adequate provision resets continuous counter, elapsed world age retained",
+    "animal_birth": "check actual surviving parents and committed lifecycle inputs at event; if no habitat room, no successful birth automatically invented",
+    "death": "remove individual from active population, record carcass/location and discovery; no free commercial outputs before defined harvest process",
+    "K": "only actual observations, samples, statements and estimates; hidden quality and true stocks not automatic policy features"
+  },
+  "benchmarks": {
+    "rice_year_raw_g": 196000000,
+    "rice_year_seed_g": 2800000,
+    "rice_year_food_g": 135240000,
+    "human_rice_year_g": 116640000,
+    "rice_stock_to_first_harvest_g": 7290000,
+    "dry_season_reservoir_need_L": 9180000,
+    "copy_one_unit": {
+      "sheets": 10,
+      "ink_units": 10,
+      "hours": 2
+    },
+    "media_g1_herb_g_for_gate": 200,
+    "media_g2_root_g_for_gate": 900,
+    "deer_full_capacity_food_g_day": 120000,
+    "lizard_full_capacity_food_g_day": 6000,
+    "transport_example": {
+      "jar_water_L": 18,
+      "tare_mg": 1500000,
+      "total_mg": 19500000,
+      "limit_mg": 20000000
+    }
+  },
+  "field_dictionary": [
+    {
+      "field": "quantity/unit",
+      "type_unit_range": "nonnegative integer g,L,piece,sheet,unit,portion,dose",
+      "source_and_choice": "real source/process/transfer; limits use and trade"
+    },
+    {
+      "field": "shelf_life/freshness/potency",
+      "type_unit_range": "positive days or no decay; scores0..100",
+      "source_and_choice": "age/storage/process; separate scoped inspection and true defect"
+    },
+    {
+      "field": "growth/seed_route",
+      "type_unit_range": "positive seconds, real lineage and integer counts",
+      "source_and_choice": "actual funded biological process; harvest and breeding exclusive"
+    },
+    {
+      "field": "input_rate/remainder",
+      "type_unit_range": "typed rational quantity/second",
+      "source_and_choice": "actual recipients and time; no double counting or slicing exploit"
+    },
+    {
+      "field": "stock/capacity/source",
+      "type_unit_range": "nonnegative integer with unit and source ref",
+      "source_and_choice": "finite extraction or explicit environment input; never annual refill"
+    },
+    {
+      "field": "work/skill/heat/fuel",
+      "type_unit_range": "hours/score0..100/H1,H2/HFU",
+      "source_and_choice": "real worker and inputs; controls self-production vs rental/delegation"
+    },
+    {
+      "field": "condition/ceiling",
+      "type_unit_range": "integer0..100",
+      "source_and_choice": "wear/repair; irreversibility and service downtime"
+    },
+    {
+      "field": "food/water/gestation/age",
+      "type_unit_range": "g,L per day; nonnegative duration",
+      "source_and_choice": "actual animal needs and parents; changes forage, breeding, population"
+    },
+    {
+      "field": "quality/knowledge",
+      "type_unit_range": "W real field vs sourced K observation",
+      "source_and_choice": "tests may be incomplete; no hidden cause leaks"
+    },
+    {
+      "field": "status/binding/version",
+      "type_unit_range": "enum, refs,SemVer",
+      "source_and_choice": "authoring admission; parameter supply is not runtime implementation"
+    }
+  ],
+  "quality": {
+    "initial_freshness": 100,
+    "freshness_formula": "floor(100 * max(0, shelf_life_s - effective_storage_age_s) / shelf_life_s); storage age carries rational remainder",
+    "potency_range": [
+      0,
+      100
+    ],
+    "freshness_is_potency": false,
+    "freshness_40_cutoff": "applies to listed medicinal inputs in quality_requirements, not all materials",
+    "dry_storage": "drying changes variant/shelf interval once, retains lineage and applies potency*750/1000; repeated drying forbidden; no repeated freshness laundering",
+    "hidden_contaminants": "retained in output lineage and actual outcome; no universal detox or free true-quality feedback"
+  },
+  "transport": {
+    "mass_unit": "mg",
+    "base_mass": "sum(actual quantities * mass_mg_per_unit) plus every container/tool mass; dried fresh-equivalent ratio never inflates physical mass",
+    "water_transport": "only actual container with enough capacity and access; no container => no loose-liquid delivery",
+    "jar_variant": {
+      "capacity_L": 20,
+      "tare_mg": 1500000,
+      "reference_load_L_under20kg": 18
+    },
+    "container_generation": "variant of actual created tool; specified material/shape process and initial origin required, general hammer is not automatically a kettle/jar"
+  }
+}

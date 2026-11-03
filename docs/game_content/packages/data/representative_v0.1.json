@@ -1,0 +1,1874 @@
+{
+  "schema_version": "0.1.0",
+  "ruleset_version": "0.1.0",
+  "content_version": "0.1.0",
+  "artifact_kind": "representative_partial_domain_fixture",
+  "status": "design_example_not_runtime_save_not_training_labels",
+  "provenance": {
+    "kind": "ORIGINAL_EXAMPLE",
+    "date": "2026-10-29",
+    "scope": "仅验证本专题定义的低阶方法、资产、认识和时间连接；不声明实际运行结果"
+  },
+  "units": {
+    "time": "simulation_second",
+    "distance": "metre",
+    "currency": "currency.ls1",
+    "progress": "method.naxi.stage1_progress",
+    "mana": "game_mana_unit"
+  },
+  "calendar": {
+    "seconds_per_day": 86400,
+    "days_per_year": 360
+  },
+  "world": {
+    "id": "w001",
+    "seed": 20261029,
+    "now": 6220800000
+  },
+  "definitions": {
+    "realm.qi": {
+      "kind": "realm",
+      "source_kind": "NOVEL_RESEARCH_WITH_GAME_PARAMETERS",
+      "base_lifespan_s": 3732480000,
+      "lifespan_number_is_original_example": true
+    },
+    "method.naxi": {
+      "kind": "method",
+      "version": "0.1.0",
+      "source_kind": "ORIGINAL_EXAMPLE",
+      "requirements": {
+        "qi_sensing_min": 1,
+        "body_integrity_min": 60,
+        "environment": "suitable"
+      },
+      "stage1": {
+        "threshold": 100,
+        "steady_gain_per_day": 1,
+        "assisted_cycle": {
+          "item": "item.powder",
+          "consume_at": "start",
+          "duration_s": 172800,
+          "base_gain_per_day": 1,
+          "stacking": "exclusive",
+          "cancel": "keep_elapsed_base_gain_lose_completion_bonus",
+          "completion_bonus_by_quality": {
+            "low": 4,
+            "ordinary": 8,
+            "fine": 10
+          }
+        },
+        "consolidation_s": 172800,
+        "stage2_effect": {
+          "mana_capacity_floor": 18,
+          "refill_current_mana": false,
+          "realm_change": false,
+          "archive_stage1_progress": true,
+          "new_stage_accumulation": 0,
+          "grant_once_per_milestone": true
+        },
+        "consolidation_requires_continuous_interval": true,
+        "consolidation_cancel": "keep_accumulation_reset_consolidation_timer"
+      },
+      "recovery": {
+        "mana_per_rest_hour": 1,
+        "simultaneous_active_practice": false
+      },
+      "unconfigured_later_growth": "unsupported"
+    },
+    "tech.control_fire": {
+      "kind": "technique",
+      "version": "0.1.0",
+      "requirements": {
+        "learning_stage_min": "practiced",
+        "fuel_required": true
+      },
+      "effect": "provides_controlled_heat_for_registered_process"
+    },
+    "craft.herbal": {
+      "kind": "craft",
+      "version": "0.1.0",
+      "proficiency_range": [
+        0,
+        100
+      ]
+    },
+    "craft.appraisal": {
+      "kind": "craft",
+      "version": "0.1.0",
+      "inspection_scope": [
+        "quality_band",
+        "defect.mould"
+      ],
+      "required_proficiency": 60,
+      "requires_physical_access": true
+    },
+    "process.powder": {
+      "kind": "process",
+      "version": "0.1.0",
+      "inputs": [
+        {
+          "definition_id": "item.raw",
+          "quantity": 1
+        },
+        {
+          "definition_id": "item.fuel",
+          "quantity": 1
+        }
+      ],
+      "tools": [
+        {
+          "definition_id": "item.furnace",
+          "min_condition": 1
+        }
+      ],
+      "requirements": {
+        "control_fire": "practiced",
+        "herbal_proficiency_min": 30,
+        "mana_current_min": 4
+      },
+      "duration_s": 7200,
+      "preheat_s": 600,
+      "commit_at_start": {
+        "inputs": true,
+        "mana": 4
+      },
+      "success": {
+        "output": {
+          "definition_id": "item.powder",
+          "quantity": 1,
+          "quality": "inherit_raw"
+        },
+        "tool_condition_delta": -1
+      },
+      "failure_conditions": [
+        "raw_has_mould",
+        "furnace_has_crack"
+      ],
+      "failure": {
+        "output_quantity": 0,
+        "tool_condition_delta": -1,
+        "return_inputs": false
+      },
+      "cancel": {
+        "return_inputs": false,
+        "return_mana": false,
+        "output_quantity": 0,
+        "tool_condition_delta_after_preheat": -1,
+        "tool_condition_loss_max_per_attempt": 1
+      },
+      "result_rule": "deterministic"
+    },
+    "process.dry": {
+      "kind": "process",
+      "version": "0.1.0",
+      "inputs": [
+        {
+          "definition_id": "item.raw",
+          "quantity": 1
+        },
+        {
+          "definition_id": "item.fuel",
+          "quantity": 2
+        }
+      ],
+      "tools": [
+        {
+          "definition_id": "item.furnace",
+          "min_condition": 1
+        }
+      ],
+      "requirements": {
+        "control_fire": "practiced",
+        "herbal_proficiency_min": 30,
+        "mana_current_min": 14
+      },
+      "duration_s": 14400,
+      "commit_at_start": {
+        "inputs": true,
+        "mana": 14
+      },
+      "success": {
+        "output": {
+          "definition_id": "item.dry_raw",
+          "quantity": 1,
+          "quality": "one_band_lower_floor_low"
+        },
+        "tool_condition_delta": -1
+      },
+      "failure_conditions": [
+        "raw_has_mould",
+        "furnace_has_crack"
+      ],
+      "failure": {
+        "output_quantity": 0,
+        "tool_condition_delta": -1,
+        "return_inputs": false
+      },
+      "cancel": {
+        "return_inputs": false,
+        "return_mana": false,
+        "output_quantity": 0,
+        "tool_condition_delta_after_preheat": -1,
+        "tool_condition_loss_max_per_attempt": 1
+      },
+      "preheat_s": 600,
+      "result_rule": "deterministic"
+    },
+    "item.furnace": {
+      "kind": "item",
+      "version": "0.1.0",
+      "categories": [
+        "tool"
+      ],
+      "unit": "piece",
+      "stackable": false,
+      "quality_bands": [
+        "low",
+        "ordinary",
+        "fine"
+      ],
+      "condition_range": [
+        0,
+        100
+      ],
+      "registered_defects": [
+        "crack"
+      ]
+    },
+    "item.raw": {
+      "kind": "item",
+      "version": "0.1.0",
+      "categories": [
+        "material"
+      ],
+      "unit": "piece",
+      "stackable_if_homogeneous": true,
+      "quality_bands": [
+        "low",
+        "ordinary",
+        "fine"
+      ],
+      "fresh_lifetime_s": 1209600,
+      "registered_defects": [
+        "mould"
+      ],
+      "expiry_effect": "gain_defect_mould"
+    },
+    "item.fuel": {
+      "kind": "item",
+      "version": "0.1.0",
+      "categories": [
+        "material",
+        "fuel"
+      ],
+      "unit": "piece",
+      "stackable_if_homogeneous": true
+    },
+    "item.powder": {
+      "kind": "item",
+      "version": "0.1.0",
+      "categories": [
+        "consumable"
+      ],
+      "unit": "piece",
+      "stackable_if_homogeneous": true,
+      "lifetime_s": 2592000,
+      "expiry_effect": "unusable_for_assisted_cycle",
+      "supported_use": "method.naxi.stage1.assisted_cycle"
+    },
+    "item.dry_raw": {
+      "kind": "item",
+      "version": "0.1.0",
+      "categories": [
+        "material"
+      ],
+      "unit": "piece",
+      "stackable_if_homogeneous": true,
+      "lifetime_s": 2592000,
+      "expiry_effect": "gain_defect_mould",
+      "supported_uses": [
+        "store",
+        "trade"
+      ]
+    },
+    "currency.ls1": {
+      "kind": "currency_and_consumable_resource",
+      "version": "0.1.0",
+      "unit": "low_grade_spirit_stone",
+      "ledger_is_physical_quantity": true,
+      "fixed_exchange_rates": {}
+    }
+  },
+  "actors": [
+    {
+      "id": "e001",
+      "revision": 1,
+      "display_name": "玩家",
+      "controller": "PLAYER",
+      "birth_at": 4976640000,
+      "location_id": "e101",
+      "container_id": "c001",
+      "body": {
+        "integrity": {
+          "body": 100,
+          "meridians": 100,
+          "soul": 100
+        },
+        "conditions": []
+      },
+      "aptitude": {
+        "qi_sensing": 50
+      },
+      "life": {
+        "base_lifespan_s": 3732480000,
+        "life_debt_s": 0,
+        "life_extensions": []
+      },
+      "cultivation": {
+        "realm_id": "realm.qi",
+        "active_method": "method.naxi",
+        "method_stage": 1,
+        "accumulation": 80,
+        "stability": 100
+      },
+      "mana": {
+        "current": 10,
+        "capacity": 10
+      },
+      "learned_capabilities": [
+        {
+          "definition_id": "tech.control_fire",
+          "stage": "practiced",
+          "proficiency": 40
+        },
+        {
+          "definition_id": "craft.herbal",
+          "stage": "practiced",
+          "proficiency": 40
+        }
+      ],
+      "known_processes": [
+        "process.powder",
+        "process.dry"
+      ],
+      "memberships": [],
+      "goals": [
+        {
+          "id": "g001",
+          "kind": "advance_method",
+          "target": {
+            "definition_id": "method.naxi",
+            "stage": 2
+          },
+          "source_refs": [
+            "h001"
+          ],
+          "status": "active"
+        }
+      ],
+      "relationship_evidence": [],
+      "player_preferences_source": "explicit_user_choices_only"
+    },
+    {
+      "id": "e002",
+      "revision": 1,
+      "display_name": "林岚",
+      "controller": "NPC",
+      "birth_at": 4043520000,
+      "location_id": "e101",
+      "container_id": "c002",
+      "body": {
+        "integrity": {
+          "body": 100,
+          "meridians": 100,
+          "soul": 100
+        },
+        "conditions": []
+      },
+      "aptitude": {
+        "qi_sensing": 50
+      },
+      "life": {
+        "base_lifespan_s": 3732480000,
+        "life_debt_s": 0,
+        "life_extensions": []
+      },
+      "cultivation": {
+        "realm_id": "realm.qi",
+        "active_method": "method.naxi",
+        "method_stage": 2,
+        "accumulation": 0,
+        "stability": 100
+      },
+      "mana": {
+        "current": 18,
+        "capacity": 18
+      },
+      "traits": {
+        "caution": 80,
+        "sociability": 50,
+        "patience": 50,
+        "assertiveness": 50,
+        "suspicion": 50,
+        "resentment": 50
+      },
+      "values": {
+        "wealth": 50,
+        "cultivation": 50,
+        "integrity": 80,
+        "reciprocity": 50,
+        "autonomy": 50,
+        "reputation": 50,
+        "survival": 50,
+        "affiliation": 50
+      },
+      "learned_capabilities": [
+        {
+          "definition_id": "tech.control_fire",
+          "stage": "mastered",
+          "proficiency": 70
+        },
+        {
+          "definition_id": "craft.herbal",
+          "stage": "practiced",
+          "proficiency": 60
+        }
+      ],
+      "known_processes": [
+        "process.powder",
+        "process.dry"
+      ],
+      "memberships": [],
+      "goals": [
+        {
+          "id": "g002",
+          "kind": "start_processing",
+          "target": {
+            "definition_id": "process.powder"
+          },
+          "deadline": 6221001600,
+          "source_refs": [
+            "h002"
+          ],
+          "status": "active"
+        }
+      ],
+      "relationship_evidence": [],
+      "template_ref": "template.local_cultivator"
+    },
+    {
+      "id": "e003",
+      "revision": 1,
+      "display_name": "顾衍",
+      "controller": "NPC",
+      "birth_at": 5132160000,
+      "location_id": "e101",
+      "container_id": "c003",
+      "body": {
+        "integrity": {
+          "body": 100,
+          "meridians": 100,
+          "soul": 100
+        },
+        "conditions": []
+      },
+      "aptitude": {
+        "qi_sensing": 50
+      },
+      "life": {
+        "base_lifespan_s": 3732480000,
+        "life_debt_s": 0,
+        "life_extensions": []
+      },
+      "cultivation": {
+        "realm_id": "realm.qi",
+        "active_method": "method.naxi",
+        "method_stage": 1,
+        "accumulation": 60,
+        "stability": 100
+      },
+      "mana": {
+        "current": 10,
+        "capacity": 10
+      },
+      "traits": {
+        "caution": 50,
+        "sociability": 70,
+        "patience": 50,
+        "assertiveness": 50,
+        "suspicion": 50,
+        "resentment": 50
+      },
+      "values": {
+        "wealth": 90,
+        "cultivation": 50,
+        "integrity": 20,
+        "reciprocity": 50,
+        "autonomy": 50,
+        "reputation": 50,
+        "survival": 50,
+        "affiliation": 50
+      },
+      "learned_capabilities": [],
+      "known_processes": [],
+      "memberships": [],
+      "goals": [
+        {
+          "id": "g003",
+          "kind": "acquire_money",
+          "target": {
+            "currency_id": "currency.ls1",
+            "amount": 23
+          },
+          "source_refs": [
+            "h003"
+          ],
+          "status": "active"
+        }
+      ],
+      "relationship_evidence": [],
+      "template_ref": "template.local_cultivator"
+    },
+    {
+      "id": "e004",
+      "revision": 1,
+      "display_name": "温祁",
+      "controller": "NPC",
+      "birth_at": 2799360000,
+      "location_id": "e101",
+      "container_id": "c004",
+      "body": {
+        "integrity": {
+          "body": 100,
+          "meridians": 100,
+          "soul": 100
+        },
+        "conditions": []
+      },
+      "aptitude": {
+        "qi_sensing": 50
+      },
+      "life": {
+        "base_lifespan_s": 3732480000,
+        "life_debt_s": 0,
+        "life_extensions": []
+      },
+      "cultivation": {
+        "realm_id": "realm.qi",
+        "active_method": "method.naxi",
+        "method_stage": 1,
+        "accumulation": 60,
+        "stability": 100
+      },
+      "mana": {
+        "current": 10,
+        "capacity": 10
+      },
+      "traits": {
+        "caution": 30,
+        "sociability": 50,
+        "patience": 50,
+        "assertiveness": 50,
+        "suspicion": 50,
+        "resentment": 50
+      },
+      "values": {
+        "wealth": 50,
+        "cultivation": 95,
+        "integrity": 50,
+        "reciprocity": 50,
+        "autonomy": 50,
+        "reputation": 50,
+        "survival": 50,
+        "affiliation": 50
+      },
+      "learned_capabilities": [
+        {
+          "definition_id": "tech.control_fire",
+          "stage": "practiced",
+          "proficiency": 40
+        },
+        {
+          "definition_id": "craft.herbal",
+          "stage": "practiced",
+          "proficiency": 35
+        }
+      ],
+      "known_processes": [
+        "process.powder"
+      ],
+      "memberships": [],
+      "goals": [
+        {
+          "id": "g004",
+          "kind": "gain_accumulation",
+          "target": {
+            "amount": 10,
+            "method_id": "method.naxi"
+          },
+          "source_refs": [
+            "h004"
+          ],
+          "status": "active"
+        }
+      ],
+      "relationship_evidence": [],
+      "template_ref": "template.local_cultivator"
+    },
+    {
+      "id": "e005",
+      "revision": 1,
+      "display_name": "沈秋",
+      "controller": "NPC",
+      "birth_at": 3732480000,
+      "location_id": "e101",
+      "container_id": "c005",
+      "body": {
+        "integrity": {
+          "body": 100,
+          "meridians": 100,
+          "soul": 100
+        },
+        "conditions": []
+      },
+      "aptitude": {
+        "qi_sensing": 50
+      },
+      "life": {
+        "base_lifespan_s": 3732480000,
+        "life_debt_s": 0,
+        "life_extensions": []
+      },
+      "cultivation": {
+        "realm_id": "realm.qi",
+        "active_method": "method.naxi",
+        "method_stage": 1,
+        "accumulation": 60,
+        "stability": 100
+      },
+      "mana": {
+        "current": 10,
+        "capacity": 10
+      },
+      "traits": {
+        "caution": 70,
+        "sociability": 50,
+        "patience": 50,
+        "assertiveness": 50,
+        "suspicion": 50,
+        "resentment": 50
+      },
+      "values": {
+        "wealth": 60,
+        "cultivation": 50,
+        "integrity": 70,
+        "reciprocity": 50,
+        "autonomy": 50,
+        "reputation": 50,
+        "survival": 50,
+        "affiliation": 50
+      },
+      "learned_capabilities": [
+        {
+          "definition_id": "craft.appraisal",
+          "stage": "mastered",
+          "proficiency": 85
+        }
+      ],
+      "known_processes": [],
+      "memberships": [
+        "member001"
+      ],
+      "goals": [
+        {
+          "id": "g005",
+          "kind": "sell_surplus",
+          "target": {
+            "item_id": "e306"
+          },
+          "source_refs": [
+            "h005"
+          ],
+          "status": "active"
+        },
+        {
+          "id": "g006",
+          "kind": "schedule_harvest",
+          "target": {
+            "node_id": "e401"
+          },
+          "source_refs": [
+            "h006"
+          ],
+          "status": "active"
+        }
+      ],
+      "relationship_evidence": [],
+      "template_ref": "template.local_cultivator"
+    }
+  ],
+  "containers": [
+    {
+      "id": "c001",
+      "controller_id": "e001",
+      "location": "with_controller",
+      "currency": {
+        "currency.ls1": 20
+      }
+    },
+    {
+      "id": "c002",
+      "controller_id": "e002",
+      "location": "with_controller",
+      "currency": {
+        "currency.ls1": 10
+      }
+    },
+    {
+      "id": "c003",
+      "controller_id": "e003",
+      "location": "with_controller",
+      "currency": {
+        "currency.ls1": 15
+      }
+    },
+    {
+      "id": "c004",
+      "controller_id": "e004",
+      "location": "with_controller",
+      "currency": {
+        "currency.ls1": 10
+      }
+    },
+    {
+      "id": "c005",
+      "controller_id": "e005",
+      "location": "with_controller",
+      "currency": {
+        "currency.ls1": 20
+      }
+    },
+    {
+      "id": "c006",
+      "controller_id": "e201",
+      "location_id": "e101",
+      "currency": {
+        "currency.ls1": 30
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "e301",
+      "revision": 1,
+      "definition_id": "item.furnace",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e002",
+      "container_id": "c002",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ],
+      "condition": 100
+    },
+    {
+      "id": "e302",
+      "revision": 1,
+      "definition_id": "item.raw",
+      "definition_version": "0.1.0",
+      "quantity": 2,
+      "unit": "piece",
+      "recognized_owner_id": "e001",
+      "container_id": "c001",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ],
+      "harvested_at": 6220800000,
+      "expires_at": 6222009600
+    },
+    {
+      "id": "e303",
+      "revision": 1,
+      "definition_id": "item.fuel",
+      "definition_version": "0.1.0",
+      "quantity": 2,
+      "unit": "piece",
+      "recognized_owner_id": "e001",
+      "container_id": "c001",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ]
+    },
+    {
+      "id": "e304",
+      "revision": 1,
+      "definition_id": "item.raw",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e003",
+      "container_id": "c003",
+      "quality_band": "low",
+      "defects": [
+        "mould"
+      ],
+      "provenance_refs": [
+        "h000"
+      ],
+      "harvested_at": 6220368000,
+      "expires_at": 6221577600,
+      "defect_source_refs": [
+        "h008"
+      ]
+    },
+    {
+      "id": "e305",
+      "revision": 1,
+      "definition_id": "item.raw",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e003",
+      "container_id": "c003",
+      "quality_band": "fine",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ],
+      "harvested_at": 6220800000,
+      "expires_at": 6222009600
+    },
+    {
+      "id": "e306",
+      "revision": 1,
+      "definition_id": "item.powder",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e005",
+      "container_id": "c005",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ],
+      "produced_at": 6220800000,
+      "expires_at": 6223392000
+    },
+    {
+      "id": "e307",
+      "revision": 1,
+      "definition_id": "item.raw",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e002",
+      "container_id": "c002",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ],
+      "harvested_at": 6220800000,
+      "expires_at": 6222009600
+    },
+    {
+      "id": "e308",
+      "revision": 1,
+      "definition_id": "item.fuel",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e002",
+      "container_id": "c002",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ]
+    },
+    {
+      "id": "e309",
+      "revision": 1,
+      "definition_id": "item.raw",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e004",
+      "container_id": "c004",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ],
+      "harvested_at": 6220800000,
+      "expires_at": 6222009600
+    },
+    {
+      "id": "e310",
+      "revision": 1,
+      "definition_id": "item.fuel",
+      "definition_version": "0.1.0",
+      "quantity": 1,
+      "unit": "piece",
+      "recognized_owner_id": "e004",
+      "container_id": "c004",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ]
+    },
+    {
+      "id": "e311",
+      "revision": 1,
+      "definition_id": "item.fuel",
+      "definition_version": "0.1.0",
+      "quantity": 4,
+      "unit": "piece",
+      "recognized_owner_id": "e003",
+      "container_id": "c003",
+      "quality_band": "ordinary",
+      "defects": [],
+      "provenance_refs": [
+        "h000"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "e101",
+      "display_name": "青岑坊",
+      "environment": {
+        "cultivation": "unsuitable_for_long_retreat"
+      },
+      "resource_ids": [],
+      "facility_ids": [],
+      "information_channels": [
+        "visible_stalls",
+        "face_to_face"
+      ]
+    },
+    {
+      "id": "e102",
+      "display_name": "南坡药圃",
+      "controller_id": "e201",
+      "resource_ids": [
+        "e401",
+        "e402"
+      ],
+      "facility_ids": [],
+      "information_channels": [
+        "on_site_observation"
+      ]
+    },
+    {
+      "id": "e103",
+      "display_name": "石涧静室",
+      "controller_id": "e201",
+      "environment": {
+        "cultivation": "suitable"
+      },
+      "resource_ids": [],
+      "facility_ids": [
+        "e403"
+      ],
+      "information_channels": [
+        "entry_notes",
+        "in_person_at_stage_boundary"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "r001",
+      "endpoints": [
+        "e101",
+        "e102"
+      ],
+      "bidirectional": true,
+      "distance_m": 14400,
+      "walking_speed_m_per_s": 2,
+      "travel_seconds_each_way": 7200
+    },
+    {
+      "id": "r002",
+      "endpoints": [
+        "e101",
+        "e103"
+      ],
+      "bidirectional": true,
+      "distance_m": 43200,
+      "walking_speed_m_per_s": 2,
+      "travel_seconds_each_way": 21600
+    }
+  ],
+  "resources": [
+    {
+      "id": "e401",
+      "kind": "cultivated",
+      "location_id": "e102",
+      "recognized_owner_id": "e201",
+      "capacity_plants": 5,
+      "cohorts": [
+        {
+          "cohort_id": "co001",
+          "stage": "mature",
+          "count": 3,
+          "mature_at": 6220800000,
+          "wither_at": 6222009600
+        },
+        {
+          "cohort_id": "co002",
+          "stage": "growing",
+          "count": 2,
+          "growth_elapsed_s": 0,
+          "growth_required_s": 691200
+        }
+      ],
+      "growth_inputs": {
+        "water_node_id": "e402",
+        "whole_growing_cohort_water_per_day": 2,
+        "insufficient_water": "pause_growth",
+        "death_after_continuous_dry_s": 172800
+      },
+      "harvest": {
+        "seconds_per_plant": 3600,
+        "output_definition_id": "item.raw",
+        "quantity_per_plant": 1,
+        "removes_plant": true,
+        "regrows_without_planting": false,
+        "special_tool_required": false
+      }
+    },
+    {
+      "id": "e402",
+      "kind": "finite_stock",
+      "location_id": "e102",
+      "recognized_owner_id": "e201",
+      "unit": "water_unit",
+      "quantity": 16,
+      "automatic_replenishment": false
+    }
+  ],
+  "facilities": [
+    {
+      "id": "e403",
+      "location_id": "e103",
+      "recognized_owner_id": "e201",
+      "capabilities": [
+        "suitable_retreat_environment"
+      ],
+      "slots": 2,
+      "occupants": [],
+      "fee": 0,
+      "operating_inputs": [],
+      "access_rule": "guest_grant_or_authorized_member",
+      "grant_does_not_reserve_slot": true,
+      "mail_handling": "read_delivered_notes_at_phase_boundaries"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "e201",
+      "display_name": "青岑药社",
+      "kind": "local_cooperative",
+      "charter_version": "0.1.0",
+      "treasury_container_id": "c006",
+      "controlled_ids": [
+        "e102",
+        "e103",
+        "e401",
+        "e402",
+        "e403"
+      ],
+      "memberships": [
+        {
+          "id": "member001",
+          "actor_id": "e005",
+          "roles": [
+            "steward"
+          ],
+          "authority": [
+            "issue_guest_grant",
+            "organize_harvest",
+            "sell_org_harvest_with_payment_to_org",
+            "harvest_org_plants"
+          ],
+          "no_personal_appropriation": true
+        }
+      ],
+      "norms": [
+        {
+          "id": "norm001",
+          "scope_ids": [
+            "e102"
+          ],
+          "behavior": "harvest_requires_authorization",
+          "notice_channel": "on_site_notice",
+          "responses": [
+            "investigate",
+            "request_compensation",
+            "suspend_service"
+          ],
+          "automatic_fine": false,
+          "physical_barrier": false
+        }
+      ],
+      "succession": "members_appoint_replacement_after_actual_deliberation"
+    }
+  ],
+  "access_grants": [
+    {
+      "id": "grant001",
+      "grantor_id": "e201",
+      "issued_by": "e005",
+      "grantee_id": "e001",
+      "target_id": "e403",
+      "operation": "ordinary_retreat",
+      "starts_at": 6220800000,
+      "expires_at": 6223392000,
+      "reserves_slot": false,
+      "source_refs": [
+        "h006"
+      ]
+    }
+  ],
+  "initial_history": [
+    {
+      "id": "h000",
+      "kind": "INITIAL_HISTORY",
+      "meaning": "初始世界资源分配预算与物品来源记录，非运行中新增奖励"
+    },
+    {
+      "id": "h001",
+      "kind": "INITIAL_HISTORY",
+      "actor_id": "e001",
+      "meaning": "已有教材与练习，理解两工序；有效检查自有鲜药，知道两地点和静室许可"
+    },
+    {
+      "id": "h002",
+      "kind": "INITIAL_HISTORY",
+      "actor_id": "e002",
+      "meaning": "制药经历、自有炉与材料检查、本人排定近期加工"
+    },
+    {
+      "id": "h003",
+      "kind": "INITIAL_HISTORY",
+      "actor_id": "e003",
+      "meaning": "实际检查两份待售药材，产生筹款目标"
+    },
+    {
+      "id": "h004",
+      "kind": "INITIAL_HISTORY",
+      "actor_id": "e004",
+      "meaning": "具备基础工艺，已检查自己的材料并知道坊市交易入口"
+    },
+    {
+      "id": "h005",
+      "kind": "INITIAL_HISTORY",
+      "actor_id": "e005",
+      "meaning": "鉴别训练、自有成品检查与出售意向"
+    },
+    {
+      "id": "h006",
+      "kind": "INITIAL_HISTORY",
+      "actor_id": "e005",
+      "meaning": "药社任职、药圃与水槽检查、发放普通静室许可"
+    },
+    {
+      "id": "h007",
+      "kind": "INITIAL_OBSERVATION",
+      "recipients": [
+        "e001",
+        "e002",
+        "e003",
+        "e004",
+        "e005"
+      ],
+      "meaning": "现场看到公开展示的炉及售料、售药、鉴别摊牌；不公开品质、钱包与私有目标"
+    },
+    {
+      "id": "h008",
+      "kind": "INITIAL_HISTORY",
+      "meaning": "潮湿保存导致e304在正常期限前霉变；顾衍随后实际检查。对照变体不发生该保存损害，检查结果随之改变。"
+    }
+  ],
+  "private_view_bindings": {
+    "e001": {
+      "self": "e001",
+      "person_1": "e002",
+      "person_2": "e003",
+      "person_3": "e004",
+      "person_4": "e005",
+      "tool_1": "e301",
+      "own_raw": "e302",
+      "sale_raw_1": "e304",
+      "sale_raw_2": "e305",
+      "sale_powder": "e306",
+      "market": "e101",
+      "garden": "e102",
+      "retreat": "e103"
+    },
+    "e002": {
+      "self": "e002",
+      "borrower": "e001",
+      "own_tool": "e301"
+    },
+    "e003": {
+      "self": "e003",
+      "own_raw_1": "e304",
+      "own_raw_2": "e305"
+    },
+    "e004": {
+      "self": "e004",
+      "tool_holder": "e002",
+      "powder_seller": "e005",
+      "own_raw": "e309",
+      "sale_powder": "e306"
+    },
+    "e005": {
+      "self": "e005",
+      "organization": "e201",
+      "own_powder": "e306",
+      "garden": "e102",
+      "water": "e402",
+      "retreat": "e103"
+    }
+  },
+  "personal_views": {
+    "e001": {
+      "self": {
+        "money": {
+          "state": "known",
+          "value": 20,
+          "evidence_refs": [
+            "h001"
+          ],
+          "observed_at": 6220800000
+        },
+        "mana": {
+          "state": "known",
+          "value": {
+            "current": 10,
+            "capacity": 10
+          },
+          "evidence_refs": [
+            "h001"
+          ],
+          "observed_at": 6220800000
+        },
+        "accumulation": {
+          "state": "known",
+          "value": 80,
+          "evidence_refs": [
+            "h001"
+          ],
+          "observed_at": 6220800000
+        },
+        "remaining_life_s": {
+          "state": "estimated",
+          "range": [
+            2021760000,
+            2643840000
+          ],
+          "evidence_refs": [
+            "h001"
+          ]
+        }
+      },
+      "objects": {
+        "tool_1": {
+          "holder": "person_1",
+          "quality": {
+            "state": "unknown"
+          },
+          "defects": {
+            "state": "unknown"
+          },
+          "availability": {
+            "state": "unknown"
+          }
+        },
+        "own_raw": {
+          "quantity": {
+            "state": "known",
+            "value": 2,
+            "evidence_refs": [
+              "h001"
+            ],
+            "observed_at": 6220800000
+          },
+          "quality": {
+            "state": "known",
+            "value": "ordinary",
+            "evidence_refs": [
+              "h001"
+            ],
+            "observed_at": 6220800000
+          },
+          "mould": {
+            "state": "known",
+            "value": false,
+            "evidence_refs": [
+              "h001"
+            ],
+            "observed_at": 6220800000
+          }
+        },
+        "sale_raw_1": {
+          "quality": {
+            "state": "unknown"
+          },
+          "mould": {
+            "state": "unknown"
+          },
+          "price": {
+            "state": "unknown"
+          }
+        },
+        "sale_raw_2": {
+          "quality": {
+            "state": "unknown"
+          },
+          "mould": {
+            "state": "unknown"
+          },
+          "price": {
+            "state": "unknown"
+          }
+        },
+        "sale_powder": {
+          "quality": {
+            "state": "unknown"
+          },
+          "price": {
+            "state": "unknown"
+          }
+        }
+      },
+      "known_methods": [
+        "method.naxi"
+      ],
+      "known_processes": [
+        "process.powder",
+        "process.dry"
+      ],
+      "known_routes": [
+        "r001",
+        "r002"
+      ],
+      "statements": [],
+      "private_plans_of_others": "unknown"
+    },
+    "e002": {
+      "self": {
+        "money": {
+          "state": "known",
+          "value": 10,
+          "evidence_refs": [
+            "h002"
+          ],
+          "observed_at": 6220800000
+        },
+        "own_use_deadline": {
+          "state": "known",
+          "value": 6221001600,
+          "evidence_refs": [
+            "h002"
+          ],
+          "observed_at": 6220800000
+        }
+      },
+      "objects": {
+        "own_tool": {
+          "quality": {
+            "state": "known",
+            "value": "ordinary",
+            "evidence_refs": [
+              "h002"
+            ],
+            "observed_at": 6220800000
+          },
+          "condition": {
+            "state": "known",
+            "value": 100,
+            "evidence_refs": [
+              "h002"
+            ],
+            "observed_at": 6220800000
+          },
+          "crack": {
+            "state": "known",
+            "value": false,
+            "evidence_refs": [
+              "h002"
+            ],
+            "observed_at": 6220800000
+          }
+        }
+      },
+      "relations": {
+        "borrower": {
+          "fulfillment_evidence": [],
+          "trust_fulfillment": 0,
+          "knowledge_status": "no_prior_fulfillment_evidence"
+        }
+      },
+      "known_processes": [
+        "process.powder",
+        "process.dry"
+      ]
+    },
+    "e003": {
+      "self": {
+        "money": {
+          "state": "known",
+          "value": 15,
+          "evidence_refs": [
+            "h003"
+          ],
+          "observed_at": 6220800000
+        },
+        "target_money": {
+          "state": "known",
+          "value": 23,
+          "evidence_refs": [
+            "h003"
+          ],
+          "observed_at": 6220800000
+        }
+      },
+      "objects": {
+        "own_raw_1": {
+          "quality": {
+            "state": "known",
+            "value": "low",
+            "evidence_refs": [
+              "h003"
+            ],
+            "observed_at": 6220800000
+          },
+          "mould": {
+            "state": "known",
+            "value": true,
+            "evidence_refs": [
+              "h003"
+            ],
+            "observed_at": 6220800000
+          }
+        },
+        "own_raw_2": {
+          "quality": {
+            "state": "known",
+            "value": "fine",
+            "evidence_refs": [
+              "h003"
+            ],
+            "observed_at": 6220800000
+          },
+          "mould": {
+            "state": "known",
+            "value": false,
+            "evidence_refs": [
+              "h003"
+            ],
+            "observed_at": 6220800000
+          }
+        }
+      },
+      "possible_statements": [
+        {
+          "subject": "own_raw_1",
+          "predicate": "quality_band",
+          "value": "low",
+          "private_kind": "truthful"
+        },
+        {
+          "subject": "own_raw_1",
+          "predicate": "quality_band",
+          "value": "fine",
+          "private_kind": "deliberate_false_claim"
+        }
+      ],
+      "private_kinds_never_sent_to_recipients": true
+    },
+    "e004": {
+      "self": {
+        "money": {
+          "state": "known",
+          "value": 10,
+          "evidence_refs": [
+            "h004"
+          ],
+          "observed_at": 6220800000
+        },
+        "accumulation": {
+          "state": "known",
+          "value": 60,
+          "evidence_refs": [
+            "h004"
+          ],
+          "observed_at": 6220800000
+        }
+      },
+      "objects": {
+        "own_raw": {
+          "quantity": {
+            "state": "known",
+            "value": 1,
+            "evidence_refs": [
+              "h004"
+            ],
+            "observed_at": 6220800000
+          },
+          "quality": {
+            "state": "known",
+            "value": "ordinary",
+            "evidence_refs": [
+              "h004"
+            ],
+            "observed_at": 6220800000
+          }
+        },
+        "sale_powder": {
+          "quality": {
+            "state": "unknown"
+          },
+          "price": {
+            "state": "unknown"
+          }
+        }
+      },
+      "known_actions": [
+        "ask",
+        "propose_loan",
+        "propose_trade",
+        "steady_practice",
+        "wait"
+      ],
+      "others_private_plans": "unknown"
+    },
+    "e005": {
+      "self": {
+        "money": {
+          "state": "known",
+          "value": 20,
+          "evidence_refs": [
+            "h005"
+          ],
+          "observed_at": 6220800000
+        },
+        "role": {
+          "state": "known",
+          "value": "steward",
+          "evidence_refs": [
+            "h006"
+          ],
+          "observed_at": 6220800000
+        }
+      },
+      "objects": {
+        "own_powder": {
+          "quantity": {
+            "state": "known",
+            "value": 1,
+            "evidence_refs": [
+              "h005"
+            ],
+            "observed_at": 6220800000
+          },
+          "quality": {
+            "state": "known",
+            "value": "ordinary",
+            "evidence_refs": [
+              "h005"
+            ],
+            "observed_at": 6220800000
+          }
+        },
+        "garden": {
+          "mature_count": {
+            "state": "known",
+            "value": 3,
+            "evidence_refs": [
+              "h006"
+            ],
+            "observed_at": 6220800000
+          },
+          "growing_count": {
+            "state": "known",
+            "value": 2,
+            "evidence_refs": [
+              "h006"
+            ],
+            "observed_at": 6220800000
+          }
+        },
+        "water": {
+          "quantity": {
+            "state": "known",
+            "value": 16,
+            "evidence_refs": [
+              "h006"
+            ],
+            "observed_at": 6220800000
+          }
+        }
+      },
+      "organization_money": {
+        "state": "known",
+        "value": 30,
+        "evidence_refs": [
+          "h006"
+        ],
+        "observed_at": 6220800000
+      },
+      "seller_defects_before_inspection": "unknown"
+    }
+  },
+  "example_agreement_proposal": {
+    "id": "proposal001",
+    "revision": 1,
+    "kind": "tool_loan",
+    "proposer_id": "e001",
+    "recipient_id": "e002",
+    "accepted_by": [],
+    "effective_when": "actual_joint_delivery",
+    "terms": {
+      "item_id": "e301",
+      "fee": 2,
+      "deposit": 10,
+      "currency_id": "currency.ls1",
+      "duration_s": 28800,
+      "allowed_processes": [
+        "process.powder"
+      ],
+      "return_location_id": "e101",
+      "normal_wear_per_completed_batch": 1,
+      "normal_wear_refund": "full",
+      "refund_grace_s": 3600,
+      "escrow": false,
+      "unilateral_automatic_recovery": false
+    },
+    "creates_on_commit": [
+      {
+        "kind": "return_item",
+        "obligor": "e001",
+        "beneficiary": "e002"
+      },
+      {
+        "kind": "refund_deposit_after_normal_return",
+        "obligor": "e002",
+        "beneficiary": "e001"
+      }
+    ]
+  },
+  "expected_conditional_checks": {
+    "baseline_assumptions": [
+      "双方同意并完成该版交割",
+      "炉与玩家材料实际无缺陷",
+      "两次加工不中断",
+      "两份药正常使用",
+      "静室实际有可用席位",
+      "如数退押金"
+    ],
+    "after_two_batches_and_refund": {
+      "money": {
+        "e001": 18,
+        "e002": 12,
+        "e003": 15,
+        "e004": 10,
+        "e005": 20,
+        "e201": 30
+      },
+      "furnace_condition": 98,
+      "player_raw_quantity": 0,
+      "player_fuel_quantity": 0,
+      "player_powder_quantity": 2,
+      "player_mana_current": 2,
+      "elapsed_after_loan_delivery_s": 14640
+    },
+    "after_cultivation_and_return": {
+      "player_method_stage": 2,
+      "player_realm": "realm.qi",
+      "player_mana_capacity": 18,
+      "player_mana_current_without_rest": 2,
+      "player_powder_quantity": 0,
+      "elapsed_after_loan_delivery_s": 576240,
+      "rest_seconds_to_current_mana14": 43200,
+      "player_current_stage_accumulation": 0
+    },
+    "after_optional_npc_trace": {
+      "money": {
+        "e001": 18,
+        "e002": 12,
+        "e003": 15,
+        "e004": 2,
+        "e005": 28,
+        "e201": 30
+      },
+      "total_currency": 105,
+      "furnace_condition": 97,
+      "qi_accumulation": 70,
+      "lan_powder_quantity": 1,
+      "org_new_raw_quantity": 3,
+      "remaining_growing_plants": 2
+    },
+    "uninterrupted_growing_cohort_at_day8": {
+      "new_mature_count": 2,
+      "water_quantity": 0,
+      "removed_mature_plants_do_not_regrow": true
+    },
+    "hidden_truth_pair": {
+      "observer_id": "e001",
+      "bad_variant": {
+        "e304.defects": [
+          "mould"
+        ],
+        "storage_damage_history": true
+      },
+      "good_variant": {
+        "e304.defects": [],
+        "storage_damage_history": false
+      },
+      "both_variants_before_expiry": true,
+      "hold_observer_evidence_fixed": true,
+      "seller_initial_inspection_tracks_variant_truth": true,
+      "comparison_window": "before_new_observation_or_seller_statement",
+      "expected_observer_view_and_candidates": "identical",
+      "seller_decision_and_later_execution_may_differ": true
+    }
+  },
+  "conditional_trace_events": [
+    {
+      "relative_day": 1,
+      "kind": "trade_after_joint_consent",
+      "parties": [
+        "e004",
+        "e005"
+      ],
+      "transfers": [
+        {
+          "from": "e004",
+          "to": "e005",
+          "currency_id": "currency.ls1",
+          "amount": 8
+        },
+        {
+          "from": "e004",
+          "to": "e005",
+          "item_id": "e309",
+          "quantity": 1
+        },
+        {
+          "from": "e005",
+          "to": "e004",
+          "item_id": "e306",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "relative_day": 1,
+      "after": "trade",
+      "kind": "grant_access",
+      "issued_by": "e005",
+      "representing": "e201",
+      "grantee_id": "e004",
+      "target_id": "e403",
+      "valid_for_s": 2592000,
+      "reserves_slot": false
+    },
+    {
+      "relative_day": 1,
+      "after": "grant_access",
+      "kind": "travel_then_use_free_slot",
+      "actor_id": "e004",
+      "travel_s": 21600,
+      "duration_s": 172800,
+      "consumes_item_id": "e306"
+    },
+    {
+      "relative_day": 2,
+      "kind": "process_if_tool_returned",
+      "actor_id": "e002",
+      "process_id": "process.powder",
+      "input_ids": [
+        "e307",
+        "e308"
+      ],
+      "tool_id": "e301"
+    },
+    {
+      "relative_day": 4,
+      "kind": "travel_harvest_return_deposit",
+      "actor_id": "e005",
+      "representing": "e201",
+      "node_id": "e401",
+      "plants": 3,
+      "travel_each_way_s": 7200,
+      "work_s": 10800,
+      "destination_container_id": "c006",
+      "output_owner_id": "e201"
+    }
+  ],
+  "initial_allocation_budget": {
+    "source_ref": "h000",
+    "currency.ls1": 105,
+    "item_quantities": {
+      "item.furnace": 1,
+      "item.raw": 6,
+      "item.fuel": 8,
+      "item.powder": 1
+    },
+    "water_units": 16,
+    "mature_plants": 3,
+    "growing_plants": 2
+  },
+  "generation_templates": {
+    "template.local_cultivator": {
+      "version": "0.1.0",
+      "eligibility": {
+        "region_type": "low_realm_local_settlement",
+        "qi_sensing_min": 1
+      },
+      "age_year_range": [
+        20,
+        115
+      ],
+      "trait_defaults": {
+        "caution": 50,
+        "sociability": 50,
+        "patience": 50,
+        "assertiveness": 50,
+        "suspicion": 50,
+        "resentment": 50
+      },
+      "value_defaults": {
+        "wealth": 50,
+        "cultivation": 50,
+        "integrity": 50,
+        "reciprocity": 50,
+        "autonomy": 50,
+        "reputation": 50,
+        "survival": 50,
+        "affiliation": 50
+      },
+      "independent_runtime_state": true,
+      "history_requirements": [
+        "ability_from_learning_history",
+        "assets_from_world_budget",
+        "knowledge_from_initial_observations"
+      ],
+      "sample_actor_overrides_are_explicit": true
+    }
+  }
+}

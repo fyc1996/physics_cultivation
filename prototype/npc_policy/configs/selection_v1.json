@@ -1,0 +1,12 @@
+{
+  "criterion": "pass cause/evidence checks and individual preference probes; then smallest model within0.02 mean K-only heuristic regret of validation best; CPU/GPU costs measured separately",
+  "blinds_opened": false,
+  "quality_world": {
+    "seed": 1001,
+    "population": 128,
+    "scarcity": 4,
+    "preference_shift": -40,
+    "message_delay": 2,
+    "rounds": 24
+  }
+}

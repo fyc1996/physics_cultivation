@@ -1,0 +1,84 @@
+CULTIVATION_CORE 1
+5722321637732424509
+22 1 9 
+"ACTORS" 5 
+"lan" 22 0 0 80 1 0 0 
+"player" 8 -2 0 40 1 0 0 
+"qi" 10 0 0 35 1 0 0 
+"qiu" 20 6 6 0 0 0 0 
+"yan" 15 6 0 0 0 0 0 
+"CONTAINERS" 10 
+"bag_lan" "lan" 0 0 0 
+"bag_player" "player" 0 -4 0 
+"bag_qi" "qi" 0 0 6 
+"bag_qiu" "qiu" 0 6 6 
+"bag_yan" "yan" 0 6 0 
+"slot_lan" "lan" 1 0 1 
+"slot_player" "player" 1 -4 1 
+"slot_qi" "qi" 1 0 7 
+"slot_qiu" "qiu" 1 6 7 
+"slot_yan" "yan" 1 6 1 
+"ITEMS" 7 
+"furnace" "lan" "bag_player" 0 1 100 0 0 
+"powder_qiu" "qiu" "bag_qiu" 2 1 100 0 0 
+"raw_lan" "lan" "bag_lan" 1 1 100 0 0 
+"raw_player" "player" "bag_player" 1 1 100 0 0 
+"raw_qi" "qi" "bag_qi" 1 1 100 0 0 
+"raw_yan_bad" "yan" "bag_yan" 1 0 100 1 0 
+"raw_yan_fine" "yan" "bag_yan" 1 2 100 0 0 
+"OFFERS" 1 
+"o1" "player" "lan" "lan" "player" "furnace" 2 10 60 122 1 2 
+"LOANS" 1 
+"loan/o1" "lan" "player" "furnace" 10 0 4 64 -1 -1 100 0 0 0 0 
+"ACTIONS" 5 
+"action/accept1" 5 1 2 4 0 0 
+"accept1" "lan" 2 "" "" "" "o1" "" "" 0 2 10 60 1 0 0 0 
+2 
+"lan" 
+"player" 
+1 
+"furnace" 
+1 
+"player" 12 
+"action/approach" 1 1 0 1 -4 0 
+"approach" "player" 0 "" "" "" "" "" "" 0 2 10 60 1 -2 0 0 
+1 
+"player" 
+0 
+0 
+"action/noop" 7 1 4 7 0 6 
+"noop" "qi" 0 "" "" "" "" "" "" 0 2 10 60 1 0 0 0 
+1 
+"qi" 
+0 
+0 
+"action/offer1" 3 1 1 2 -2 0 
+"offer1" "player" 1 "furnace" "" "lan" "o1" "" "" 0 2 10 60 1 0 0 0 
+1 
+"player" 
+0 
+0 
+"action/process1" 9 0 7 37 -2 0 
+"process1" "player" 3 "furnace" "raw_player" "" "" "" "" 0 2 10 60 1 0 0 0 
+1 
+"player" 
+2 
+"furnace" 
+"raw_player" 
+0 
+"RECEIPTS" 5 
+"accept1" "action/accept1" 1 "" 
+"approach" "action/approach" 1 "" 
+"noop" "action/noop" 1 "" 
+"offer1" "action/offer1" 1 "" 
+"process1" "action/process1" 0 "" 
+"EVENTS" 9 
+1 0 "ACTION_STARTED" "action/approach" 
+2 1 "ACTION_SUCCEEDED" "action/approach" 
+3 1 "ACTION_STARTED" "action/offer1" 
+4 2 "ACTION_SUCCEEDED" "action/offer1" 
+5 2 "ACTION_STARTED" "action/accept1" 
+6 4 "ACTION_SUCCEEDED" "action/accept1" 
+7 4 "ACTION_STARTED" "action/noop" 
+8 7 "ACTION_SUCCEEDED" "action/noop" 
+9 7 "ACTION_STARTED" "action/process1" 

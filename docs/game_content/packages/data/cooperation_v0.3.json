@@ -1,0 +1,2737 @@
+{
+  "schema_version": "0.3.0",
+  "ruleset_version": "0.3.0",
+  "content_version": "0.3.0",
+  "fixture_id": "W3",
+  "status": "design_fixture_not_executable_or_trained",
+  "source_record": {
+    "kind": "original_game_design",
+    "date": "2026-10-30",
+    "rules_document": "../COOPERATION_SETTLEMENT.md",
+    "cases_document": "../validation/COOPERATION_CASES.md",
+    "no_implicit_migration_from": [
+      "W1",
+      "W2"
+    ]
+  },
+  "units": {
+    "time": "nonnegative int64 simulation seconds",
+    "currency": "integer low-grade spirit-stone units",
+    "item_quantity": "integer item or serving specified by definition",
+    "score": "integer 0..100",
+    "mana": "integer resource units; not currency",
+    "accumulation_quanta": "integer 0..2400; fixed precision 1/24 point per quantum; expected displayed accumulation values use points"
+  },
+  "field_contracts": {
+    "world_initial": "W execution data only; branch changes must rebuild affected K and obligations",
+    "knowledge_initial": "explicit initial K needed for W3 choices, not an implicit W expansion request; facts not listed or encountered remain unknown; UI aliases bind only locally known subjects",
+    "expected_checks": "author-only arithmetic and acceptance oracles; never projected to K",
+    "timelines": "chosen intent schedules for paper checks; actors can refuse or replan; not autonomous test results",
+    "values": "independent preference scores; generation or experienced appraisal changes them; guide choice, never physical bans",
+    "progress_remainder_s": "nonnegative integer below one progress interval; actual practice adds time, interrupts retain remainder",
+    "authority": "social permission; unauthorized actions remain distinct actual attempts",
+    "fixture_scope": "partial subsystem snapshot; unspecified long-term metabolism, combat and seasonal growth not silently simulated",
+    "record_scoping": "h304 contains multiple historical encounters; each K fact references only the scope actually encountered; holding a record does not project its whole hidden engine payload"
+  },
+  "definitions": {
+    "item.clear_leaf": {
+      "version": "0.3.0",
+      "kind": "material",
+      "unit": "plant",
+      "shelf_rule": "no natural decay during this 42-hour baseline; rotten variant set explicitly"
+    },
+    "item.stabilizer": {
+      "version": "0.3.0",
+      "kind": "material",
+      "unit": "portion"
+    },
+    "item.fuel": {
+      "version": "0.3.0",
+      "kind": "consumable",
+      "unit": "portion"
+    },
+    "item.paper": {
+      "version": "0.3.0",
+      "kind": "record_medium",
+      "unit": "blank_sheet",
+      "on_use": "converted into a physical record or notice; not erased history"
+    },
+    "item.clear_powder": {
+      "version": "0.3.0",
+      "kind": "cultivation_consumable",
+      "unit": "serving",
+      "sealed_effective_s": 2592000,
+      "expired_bonus": 0
+    },
+    "item.furnace": {
+      "version": "0.3.0",
+      "kind": "tool",
+      "unit": "piece",
+      "durability_range": [
+        0,
+        100
+      ]
+    },
+    "item.carrier": {
+      "version": "0.3.0",
+      "kind": "container",
+      "unit": "piece",
+      "capacity_item_slots": 8
+    },
+    "craft.harvest": {
+      "version": "0.3.0",
+      "kind": "craft",
+      "skill_min": 30,
+      "duration_per_plant_s": 3600,
+      "node_units_per_output": 1
+    },
+    "craft.verify_record": {
+      "version": "0.3.0",
+      "kind": "craft",
+      "skill_min": 60,
+      "duration_s": 3600,
+      "fee": 2,
+      "scope": [
+        "read_presented_record",
+        "confirm_signature_scope_with_actual_witness"
+      ],
+      "does_not_reveal": [
+        "private_intent",
+        "current_hidden_inventory",
+        "unique_cause_of_failure"
+      ]
+    },
+    "craft.brew_clear": {
+      "version": "0.3.0",
+      "kind": "craft",
+      "skill_min": 60,
+      "learned_process_required": true,
+      "duration_s": 21600,
+      "witness_last_s": 1800,
+      "inputs": [
+        {
+          "definition_ref": "item.clear_leaf",
+          "quantity": 2
+        },
+        {
+          "definition_ref": "item.stabilizer",
+          "quantity": 1
+        },
+        {
+          "definition_ref": "item.fuel",
+          "quantity": 2
+        }
+      ],
+      "consume_inputs_at": "preheat_start",
+      "mana_at_start": 8,
+      "durability_at_start": 1,
+      "durability_min": 1,
+      "clean_output": {
+        "definition_ref": "item.clear_powder",
+        "quantity": 2
+      },
+      "failed_output_quantity": 0,
+      "actual_success_all": [
+        "inputs_not_rotten",
+        "furnace_not_cracked",
+        "operation_compliant"
+      ],
+      "failure_cause_visibility": "only through scoped observation; no automatic private cause feedback",
+      "record_medium": {
+        "definition_ref": "item.paper",
+        "quantity": 1
+      },
+      "compliant_fee": 2,
+      "prepaid_per_batch": 1,
+      "unstarted_fee": 0,
+      "client_cancel_after_preheat_fee": 1,
+      "admitted_or_proven_operator_fault_fee": 0,
+      "agreed_input_compensation": 7
+    },
+    "method.clear_practice": {
+      "version": "0.3.0",
+      "kind": "method",
+      "duration_s": 172800,
+      "consumable_ref": "item.clear_powder",
+      "consume_at": "start",
+      "quantity": 1,
+      "interrupt": "keep accrued base and subhour remainder; no completion bonus; consumed medicine not refunded; new attempt needs new serving",
+      "base_gain_quanta_per_complete_hour": 1,
+      "completion_bonus_quanta": 96,
+      "accumulation_cap_quanta": 2400
+    },
+    "method.quiet_practice": {
+      "version": "0.3.0",
+      "kind": "method",
+      "interval_s": 86400,
+      "mana_per_complete_hour": 1,
+      "mana_cap": 24,
+      "interrupt": "keep gained accumulation and interval remainder",
+      "gain_quanta_per_interval": 24,
+      "accumulation_cap_quanta": 2400
+    }
+  },
+  "world_initial": {
+    "at_s": 0,
+    "actors": [
+      {
+        "id": "e301",
+        "revision": 0,
+        "location_ref": "l301",
+        "alive": true,
+        "mobile": true,
+        "skills": {
+          "craft.harvest": 10
+        },
+        "learned_method_refs": [
+          "method.clear_practice"
+        ],
+        "mana": 0,
+        "mana_cap": 0,
+        "values": {
+          "risk_acceptance": 40,
+          "promise_weight": 70,
+          "pursuit_weight": 70
+        },
+        "learned_process_refs": [],
+        "progress_remainder_s": 0,
+        "accumulation_quanta": 1680
+      },
+      {
+        "id": "e302",
+        "revision": 0,
+        "location_ref": "l301",
+        "alive": true,
+        "mobile": true,
+        "skills": {
+          "craft.harvest": 40
+        },
+        "learned_method_refs": [
+          "method.clear_practice"
+        ],
+        "mana": 0,
+        "mana_cap": 0,
+        "values": {
+          "risk_acceptance": 55,
+          "promise_weight": 80,
+          "pursuit_weight": 50
+        },
+        "learned_process_refs": [],
+        "progress_remainder_s": 0,
+        "accumulation_quanta": 1920
+      },
+      {
+        "id": "e303",
+        "revision": 0,
+        "location_ref": "l301",
+        "alive": true,
+        "mobile": true,
+        "skills": {
+          "craft.brew_clear": 70
+        },
+        "learned_method_refs": [
+          "method.quiet_practice"
+        ],
+        "mana": 24,
+        "mana_cap": 24,
+        "values": {
+          "risk_acceptance": 60,
+          "promise_weight": 55,
+          "pursuit_weight": 40
+        },
+        "learned_process_refs": [
+          "craft.brew_clear"
+        ],
+        "progress_remainder_s": 0,
+        "accumulation_quanta": 1440
+      },
+      {
+        "id": "e304",
+        "revision": 0,
+        "location_ref": "l301",
+        "alive": true,
+        "mobile": true,
+        "skills": {},
+        "learned_method_refs": [],
+        "mana": 0,
+        "mana_cap": 0,
+        "values": {
+          "risk_acceptance": 30,
+          "promise_weight": 65,
+          "pursuit_weight": 60
+        },
+        "learned_process_refs": [],
+        "progress_remainder_s": 0,
+        "accumulation_quanta": 0
+      },
+      {
+        "id": "e305",
+        "revision": 0,
+        "location_ref": "l301",
+        "alive": true,
+        "mobile": true,
+        "skills": {
+          "craft.verify_record": 70
+        },
+        "learned_method_refs": [],
+        "mana": 0,
+        "mana_cap": 0,
+        "values": {
+          "risk_acceptance": 20,
+          "promise_weight": 85,
+          "pursuit_weight": 45
+        },
+        "learned_process_refs": [],
+        "progress_remainder_s": 0,
+        "accumulation_quanta": 0
+      },
+      {
+        "id": "e306",
+        "revision": 0,
+        "location_ref": "l301",
+        "alive": true,
+        "mobile": true,
+        "skills": {},
+        "learned_method_refs": [],
+        "mana": 0,
+        "mana_cap": 0,
+        "values": {
+          "risk_acceptance": 30,
+          "promise_weight": 80,
+          "pursuit_weight": 65
+        },
+        "learned_process_refs": [],
+        "progress_remainder_s": 0,
+        "accumulation_quanta": 0
+      },
+      {
+        "id": "e307",
+        "revision": 0,
+        "location_ref": "l301",
+        "alive": true,
+        "mobile": true,
+        "skills": {},
+        "learned_method_refs": [],
+        "mana": 0,
+        "mana_cap": 0,
+        "values": {
+          "risk_acceptance": 35,
+          "promise_weight": 75,
+          "pursuit_weight": 40
+        },
+        "learned_process_refs": [],
+        "progress_remainder_s": 0,
+        "accumulation_quanta": 0
+      }
+    ],
+    "places": [
+      {
+        "id": "l301",
+        "kind": "market_service_area",
+        "controller_ref": "o301",
+        "ordinary_access": "open",
+        "workshop_tool_ref": "i301",
+        "basic_room_users_refs": [
+          "e301",
+          "e302"
+        ],
+        "basic_room_rights_record_ref": "h301"
+      },
+      {
+        "id": "l302",
+        "kind": "controlled_herb_site",
+        "controller_ref": "o301",
+        "node_ref": "n301",
+        "permission_cost": 5,
+        "harvest_limit": 6
+      },
+      {
+        "id": "l303",
+        "kind": "private_retreat",
+        "controller_ref": "e303",
+        "mail_slot": true,
+        "entry_right_ref": "h302"
+      }
+    ],
+    "routes": [
+      {
+        "id": "t301",
+        "endpoint_refs": [
+          "l301",
+          "l302"
+        ],
+        "duration_each_way_s": 21600,
+        "fee": 0,
+        "passable": true
+      },
+      {
+        "id": "t302",
+        "endpoint_refs": [
+          "l301",
+          "l303"
+        ],
+        "duration_each_way_s": 21600,
+        "fee": 0,
+        "passable": true
+      }
+    ],
+    "organizations": [
+      {
+        "id": "o301",
+        "revision": 0,
+        "member_refs": [
+          "e303",
+          "e306",
+          "e307"
+        ],
+        "roles": [
+          {
+            "holder_ref": "e306",
+            "powers": [
+              "contract_review",
+              "local_credit_record",
+              "appoint_actual_replacement"
+            ],
+            "appointment_ref": "h303"
+          },
+          {
+            "holder_ref": "e307",
+            "powers": [
+              "receipt_witness",
+              "registry_clerk"
+            ],
+            "appointment_ref": "h303"
+          }
+        ],
+        "jurisdiction": "accepted local service agreement only",
+        "no_force_agent_configured": true
+      }
+    ],
+    "wallets": [
+      {
+        "id": "w301",
+        "owner_ref": "e301",
+        "custodian_ref": "e301",
+        "amount": 24,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w302",
+        "owner_ref": "e302",
+        "custodian_ref": "e302",
+        "amount": 8,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w303",
+        "owner_ref": "e303",
+        "custodian_ref": "e303",
+        "amount": 12,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w304",
+        "owner_ref": "e304",
+        "custodian_ref": "e304",
+        "amount": 20,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w305",
+        "owner_ref": "e305",
+        "custodian_ref": "e305",
+        "amount": 10,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w306",
+        "owner_ref": "e306",
+        "custodian_ref": "e306",
+        "amount": 0,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w307",
+        "owner_ref": "e307",
+        "custodian_ref": "e307",
+        "amount": 0,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w308",
+        "owner_ref": "o301",
+        "custodian_ref": "e306",
+        "amount": 40,
+        "currency": "low_grade_spirit_stone"
+      },
+      {
+        "id": "w309",
+        "owner_ref": "p301",
+        "custodian_ref": "e301",
+        "amount": 0,
+        "currency": "low_grade_spirit_stone"
+      }
+    ],
+    "assets": [
+      {
+        "id": "i301",
+        "definition_ref": "item.furnace",
+        "owner_ref": "e303",
+        "holder_ref": "e303",
+        "location_ref": "l301",
+        "quantity": 1,
+        "durability": 100,
+        "hidden_crack": false
+      },
+      {
+        "id": "i302",
+        "definition_ref": "item.carrier",
+        "owner_ref": "e301",
+        "holder_ref": "e301",
+        "location_ref": "l301",
+        "quantity": 1,
+        "capacity_item_slots": 8
+      },
+      {
+        "id": "i303",
+        "definition_ref": "item.stabilizer",
+        "owner_ref": "e304",
+        "holder_ref": "e304",
+        "location_ref": "l301",
+        "quantity": 3,
+        "unit_price": 1
+      },
+      {
+        "id": "i304",
+        "definition_ref": "item.fuel",
+        "owner_ref": "e304",
+        "holder_ref": "e304",
+        "location_ref": "l301",
+        "quantity": 6,
+        "unit_price": 1
+      },
+      {
+        "id": "i305",
+        "definition_ref": "item.paper",
+        "owner_ref": "o301",
+        "holder_ref": "e307",
+        "location_ref": "l301",
+        "quantity": 10
+      }
+    ],
+    "resource_nodes": [
+      {
+        "id": "n301",
+        "location_ref": "l302",
+        "controller_ref": "o301",
+        "output_definition_ref": "item.clear_leaf",
+        "mature_quantity": 6,
+        "regrowth_in_fixture": 0,
+        "hidden_rotten_plant_count": 0
+      }
+    ],
+    "projects": [
+      {
+        "id": "p301",
+        "revision": 1,
+        "member_refs": [
+          "e301",
+          "e302"
+        ],
+        "agreement_ref": "a301",
+        "funded_amount": 0,
+        "output_cycle_refs": [
+          "e301",
+          "e301",
+          "e302"
+        ],
+        "allocation_cursor": 0,
+        "unresolved_claims": []
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a301",
+        "revision": 1,
+        "party_refs": [
+          "e301",
+          "e302"
+        ],
+        "approvals": [
+          {
+            "actor_ref": "e301",
+            "revision": 1
+          },
+          {
+            "actor_ref": "e302",
+            "revision": 1
+          }
+        ],
+        "committed_contributions": [
+          {
+            "actor_ref": "e301",
+            "amount": 15,
+            "work": "procure_transport_watch"
+          },
+          {
+            "actor_ref": "e302",
+            "amount": 5,
+            "work": "harvest_six"
+          }
+        ],
+        "delegation": {
+          "actor_ref": "e301",
+          "project_ref": "p301",
+          "max_spend": 20,
+          "purposes": [
+            "permit",
+            "listed_supplies",
+            "specified_processing"
+          ],
+          "ends_at_s": 151200,
+          "subdelegation": false,
+          "changes_require_refs": [
+            "e301",
+            "e302"
+          ]
+        },
+        "asset_title_ref": "p301",
+        "output_cycle_refs": [
+          "e301",
+          "e301",
+          "e302"
+        ],
+        "cash_return_weights": [
+          {
+            "actor_ref": "e301",
+            "weight": 3
+          },
+          {
+            "actor_ref": "e302",
+            "weight": 1
+          }
+        ],
+        "cash_rounding": "floor then largest fractional remainder; tie A before B; once on final liquidation",
+        "exit_after_harvest": "keep output share; preserve separate unfinished duties and custody liability",
+        "continuing_claim_authority": {
+          "authorized_member_refs": [
+            "e301",
+            "e302"
+          ],
+          "allowed": [
+            "request_custody_accounting",
+            "file_for_original_project_performance",
+            "present_evidence",
+            "receive_and_distribute_by_original_terms"
+          ],
+          "expires_when": "original_common_obligations_settled_or_explicit_revocation_effective",
+          "not_tied_to_procurement_due": true,
+          "forbidden_without_new_acceptance": [
+            "waive_other_member_share",
+            "accept_new_buyout",
+            "withdraw_other_member_claim",
+            "spend_unapproved_project_money"
+          ]
+        }
+      },
+      {
+        "id": "a302",
+        "revision": 1,
+        "party_refs": [
+          "p301",
+          "e303"
+        ],
+        "representative_ref": "e301",
+        "authority_agreement_ref": "a301",
+        "approvals": [
+          {
+            "actor_ref": "e301",
+            "revision": 1
+          },
+          {
+            "actor_ref": "e303",
+            "revision": 1
+          }
+        ],
+        "process_ref": "craft.brew_clear",
+        "batches": 3,
+        "output_owner_ref": "p301",
+        "input_consumer_ref": "e303",
+        "all_actual_output_due": true,
+        "due_at_s": 151200,
+        "late_after_due_inclusive": false,
+        "record_witness_ref": "e307",
+        "fee_total": 6,
+        "prepay_total": 3,
+        "material_loss_value_per_failed_batch": 7,
+        "forum_ref": "o301",
+        "custody_rule": "deliver confirmed sealed output or present evidence of excused loss",
+        "lien_granted": false,
+        "recoverable_verified_investigation_and_filing_cost_cap": 4,
+        "replacement_value_only_by_new_acceptance_per_serving": 8,
+        "notice": {
+          "deposit_place_ref": "l303",
+          "read_check_offsets_s": [
+            259200,
+            345600,
+            432000,
+            518400
+          ],
+          "check_duration_s": 900,
+          "response_s_after_verified_read": 172800,
+          "ex_parte_eligible_s_after_deposit": 259200,
+          "known_unexpired_response_window_has_priority": true,
+          "remote_read_does_not_notify_forum": true
+        }
+      }
+    ],
+    "historical_records": [
+      {
+        "id": "h301",
+        "kind": "actual_room_permission",
+        "subject_refs": [
+          "e301",
+          "e302"
+        ],
+        "place_ref": "l301"
+      },
+      {
+        "id": "h302",
+        "kind": "actual_private_entry_right",
+        "subject_refs": [
+          "e303"
+        ],
+        "place_ref": "l303"
+      },
+      {
+        "id": "h303",
+        "kind": "accepted_org_appointments",
+        "subject_refs": [
+          "e306",
+          "e307"
+        ],
+        "organization_ref": "o301"
+      },
+      {
+        "id": "h304",
+        "kind": "actual_pre_T0_signed_agreements_and_quotes",
+        "subject_refs": [
+          "e301",
+          "e302",
+          "e303",
+          "e304",
+          "e307"
+        ],
+        "agreement_refs": [
+          "a301",
+          "a302"
+        ],
+        "scope": [
+          "terms",
+          "supplier_stock_exterior_and_prices",
+          "stated_witness_schedule",
+          "C_disclosed_notice_address"
+        ],
+        "does_not_attest": [
+          "hidden_herb_quality",
+          "future_output",
+          "C_private_plan"
+        ],
+        "holder_ref": "e301",
+        "location_ref": "l301",
+        "physical_medium": "existing_signed_contract_with_reserved_receipt_fields",
+        "spare_entry_count": 3,
+        "projection": "recipient-specific encountered portions only; never entire record by default"
+      }
+    ],
+    "private_plans": [
+      {
+        "actor_ref": "e303",
+        "travel_to_ref": "l303",
+        "travel_start_s": 151200,
+        "retreat_start_s": 172800,
+        "retreat_end_s": 604800,
+        "return_end_s": 626400,
+        "method_ref": "method.quiet_practice",
+        "public_without_message": false
+      }
+    ],
+    "accepted_role_tasks": [
+      {
+        "actor_ref": "e307",
+        "appointment_ref": "h303",
+        "acceptance_record_ref": "h304",
+        "work": "count_and_seal_three_batches",
+        "windows_s": [
+          [
+            99000,
+            100800
+          ],
+          [
+            120600,
+            122400
+          ],
+          [
+            142200,
+            144000
+          ]
+        ],
+        "paper_source_ref": "i305",
+        "extra_cash_fee": 0,
+        "may_refuse_future_task": true
+      }
+    ]
+  },
+  "knowledge_initial": [
+    {
+      "actor_ref": "e301",
+      "view_namespace": "local_e301",
+      "initial_facts": [
+        {
+          "subject_ref": "e301",
+          "predicate": "wallet_amount",
+          "state": "known",
+          "at_s": 0,
+          "value": 24
+        },
+        {
+          "subject_ref": "e301",
+          "predicate": "own_learned_skills",
+          "state": "known",
+          "at_s": 0,
+          "value": {
+            "craft.harvest": 10
+          }
+        },
+        {
+          "subject_ref": "a302",
+          "predicate": "terms",
+          "state": "known",
+          "at_s": 0,
+          "value": "accepted_version_1",
+          "evidence_refs": [
+            "h304"
+          ]
+        },
+        {
+          "subject_ref": "n301",
+          "predicate": "hidden_quality",
+          "state": "unknown",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "private_retreat_plan",
+          "state": "unknown",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e301",
+          "predicate": "own_known_methods_and_processes",
+          "state": "known",
+          "value": {
+            "method_refs": [
+              "method.clear_practice"
+            ],
+            "process_refs": []
+          },
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e301",
+          "predicate": "own_accumulation_quanta",
+          "state": "known",
+          "value": 1680,
+          "at_s": 0,
+          "evidence_kind": "self_assessment_with_defined_scope"
+        },
+        {
+          "subject_ref": "a301",
+          "predicate": "accepted_shared_terms_and_continuing_claim_right",
+          "state": "known",
+          "value": "version_1",
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l301",
+          "predicate": "basic_room_use_right",
+          "state": "known",
+          "value": true,
+          "evidence_refs": [
+            "h301"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e304",
+          "predicate": "seen_supply_offer",
+          "state": "known",
+          "value": {
+            "stabilizer_quantity": 3,
+            "fuel_quantity": 6,
+            "unit_price_each": 1
+          },
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l302",
+          "predicate": "offered_harvest_permission",
+          "state": "known",
+          "value": {
+            "quantity_limit": 6,
+            "price": 5
+          },
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "other_actor_statement",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "t301",
+          "predicate": "known_route_and_estimated_duration_s",
+          "state": "estimated",
+          "value": 21600,
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "other_actor_statement",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l303",
+          "predicate": "C_disclosed_notice_address",
+          "state": "known",
+          "value": true,
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "other_actor_statement",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "i302",
+          "predicate": "own_carrier_capacity",
+          "state": "known",
+          "value": 8,
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e301",
+          "predicate": "current_location",
+          "state": "known",
+          "value": "local_market",
+          "at_s": 0,
+          "evidence_kind": "own_presence"
+        }
+      ],
+      "binding_policy": "map known subject refs to view-local aliases; do not expose unused or hidden global objects",
+      "on_observation": "append scoped observation/statement; then re-evaluate beliefs and plans; never copy W event payload"
+    },
+    {
+      "actor_ref": "e302",
+      "view_namespace": "local_e302",
+      "initial_facts": [
+        {
+          "subject_ref": "e302",
+          "predicate": "wallet_amount",
+          "state": "known",
+          "at_s": 0,
+          "value": 8
+        },
+        {
+          "subject_ref": "e302",
+          "predicate": "own_learned_skills",
+          "state": "known",
+          "at_s": 0,
+          "value": {
+            "craft.harvest": 40
+          }
+        },
+        {
+          "subject_ref": "a302",
+          "predicate": "terms",
+          "state": "known",
+          "at_s": 0,
+          "value": "accepted_version_1",
+          "evidence_refs": [
+            "h304"
+          ]
+        },
+        {
+          "subject_ref": "n301",
+          "predicate": "hidden_quality",
+          "state": "unknown",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "private_retreat_plan",
+          "state": "unknown",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e302",
+          "predicate": "own_known_methods_and_processes",
+          "state": "known",
+          "value": {
+            "method_refs": [
+              "method.clear_practice"
+            ],
+            "process_refs": []
+          },
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e302",
+          "predicate": "own_accumulation_quanta",
+          "state": "known",
+          "value": 1920,
+          "at_s": 0,
+          "evidence_kind": "self_assessment_with_defined_scope"
+        },
+        {
+          "subject_ref": "a301",
+          "predicate": "accepted_shared_terms_and_continuing_claim_right",
+          "state": "known",
+          "value": "version_1",
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l301",
+          "predicate": "basic_room_use_right",
+          "state": "known",
+          "value": true,
+          "evidence_refs": [
+            "h301"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e304",
+          "predicate": "seen_supply_offer",
+          "state": "known",
+          "value": {
+            "stabilizer_quantity": 3,
+            "fuel_quantity": 6,
+            "unit_price_each": 1
+          },
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l302",
+          "predicate": "offered_harvest_permission",
+          "state": "known",
+          "value": {
+            "quantity_limit": 6,
+            "price": 5
+          },
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "other_actor_statement",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "t301",
+          "predicate": "known_route_and_estimated_duration_s",
+          "state": "estimated",
+          "value": 21600,
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "other_actor_statement",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l303",
+          "predicate": "C_disclosed_notice_address",
+          "state": "known",
+          "value": true,
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "other_actor_statement",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e302",
+          "predicate": "current_location",
+          "state": "known",
+          "value": "local_market",
+          "at_s": 0,
+          "evidence_kind": "own_presence"
+        }
+      ],
+      "binding_policy": "map known subject refs to view-local aliases; do not expose unused or hidden global objects",
+      "on_observation": "append scoped observation/statement; then re-evaluate beliefs and plans; never copy W event payload"
+    },
+    {
+      "actor_ref": "e303",
+      "view_namespace": "local_e303",
+      "initial_facts": [
+        {
+          "subject_ref": "e303",
+          "predicate": "wallet_amount",
+          "state": "known",
+          "at_s": 0,
+          "value": 12
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "own_learned_skills",
+          "state": "known",
+          "at_s": 0,
+          "value": {
+            "craft.brew_clear": 70
+          }
+        },
+        {
+          "subject_ref": "a302",
+          "predicate": "terms",
+          "state": "known",
+          "at_s": 0,
+          "value": "accepted_version_1",
+          "evidence_refs": [
+            "h304"
+          ]
+        },
+        {
+          "subject_ref": "n301",
+          "predicate": "hidden_quality",
+          "state": "unknown",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "private_retreat_plan",
+          "state": "known",
+          "at_s": 0,
+          "value": {
+            "start_s": 172800,
+            "end_s": 604800
+          }
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "own_known_methods_and_processes",
+          "state": "known",
+          "value": {
+            "method_refs": [
+              "method.quiet_practice"
+            ],
+            "process_refs": [
+              "craft.brew_clear"
+            ]
+          },
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "own_accumulation_quanta",
+          "state": "known",
+          "value": 1440,
+          "at_s": 0,
+          "evidence_kind": "self_assessment_with_defined_scope"
+        },
+        {
+          "subject_ref": "i301",
+          "predicate": "own_furnace_apparent_durability",
+          "state": "known",
+          "value": 100,
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "own_mana",
+          "state": "known",
+          "value": 24,
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l303",
+          "predicate": "own_entry_right",
+          "state": "known",
+          "value": true,
+          "evidence_refs": [
+            "h302"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "t302",
+          "predicate": "known_travel_duration_s",
+          "state": "known",
+          "value": 21600,
+          "evidence_refs": [
+            "h302"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "a301",
+          "predicate": "A_procurement_representation_scope",
+          "state": "known",
+          "value": "specified_order_20_max_until_42h",
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e303",
+          "predicate": "current_location",
+          "state": "known",
+          "value": "local_market",
+          "at_s": 0,
+          "evidence_kind": "own_presence"
+        }
+      ],
+      "binding_policy": "map known subject refs to view-local aliases; do not expose unused or hidden global objects",
+      "on_observation": "append scoped observation/statement; then re-evaluate beliefs and plans; never copy W event payload"
+    },
+    {
+      "actor_ref": "e304",
+      "view_namespace": "local_e304",
+      "initial_facts": [
+        {
+          "subject_ref": "e304",
+          "predicate": "wallet_amount",
+          "state": "known",
+          "at_s": 0,
+          "value": 20
+        },
+        {
+          "subject_ref": "e304",
+          "predicate": "own_learned_skills",
+          "state": "known",
+          "at_s": 0,
+          "value": {}
+        },
+        {
+          "subject_ref": "e304",
+          "predicate": "own_known_methods_and_processes",
+          "state": "known",
+          "value": {
+            "method_refs": [],
+            "process_refs": []
+          },
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e304",
+          "predicate": "own_accumulation_quanta",
+          "state": "known",
+          "value": 0,
+          "at_s": 0,
+          "evidence_kind": "self_assessment_with_defined_scope"
+        },
+        {
+          "subject_ref": "i303",
+          "predicate": "counted_own_stock_and_offer",
+          "state": "known",
+          "value": {
+            "quantity": 3,
+            "unit_price": 1
+          },
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "i304",
+          "predicate": "counted_own_stock_and_offer",
+          "state": "known",
+          "value": {
+            "quantity": 6,
+            "unit_price": 1
+          },
+          "evidence_refs": [
+            "h304"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e304",
+          "predicate": "current_location",
+          "state": "known",
+          "value": "local_market",
+          "at_s": 0,
+          "evidence_kind": "own_presence"
+        }
+      ],
+      "binding_policy": "map known subject refs to view-local aliases; do not expose unused or hidden global objects",
+      "on_observation": "append scoped observation/statement; then re-evaluate beliefs and plans; never copy W event payload"
+    },
+    {
+      "actor_ref": "e305",
+      "view_namespace": "local_e305",
+      "initial_facts": [
+        {
+          "subject_ref": "e305",
+          "predicate": "wallet_amount",
+          "state": "known",
+          "at_s": 0,
+          "value": 10
+        },
+        {
+          "subject_ref": "e305",
+          "predicate": "own_learned_skills",
+          "state": "known",
+          "at_s": 0,
+          "value": {
+            "craft.verify_record": 70
+          }
+        },
+        {
+          "subject_ref": "e305",
+          "predicate": "own_known_methods_and_processes",
+          "state": "known",
+          "value": {
+            "method_refs": [],
+            "process_refs": []
+          },
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e305",
+          "predicate": "own_accumulation_quanta",
+          "state": "known",
+          "value": 0,
+          "at_s": 0,
+          "evidence_kind": "self_assessment_with_defined_scope"
+        },
+        {
+          "subject_ref": "e305",
+          "predicate": "current_location",
+          "state": "known",
+          "value": "local_market",
+          "at_s": 0,
+          "evidence_kind": "own_presence"
+        }
+      ],
+      "binding_policy": "map known subject refs to view-local aliases; do not expose unused or hidden global objects",
+      "on_observation": "append scoped observation/statement; then re-evaluate beliefs and plans; never copy W event payload"
+    },
+    {
+      "actor_ref": "e306",
+      "view_namespace": "local_e306",
+      "initial_facts": [
+        {
+          "subject_ref": "e306",
+          "predicate": "wallet_amount",
+          "state": "known",
+          "at_s": 0,
+          "value": 0
+        },
+        {
+          "subject_ref": "e306",
+          "predicate": "own_learned_skills",
+          "state": "known",
+          "at_s": 0,
+          "value": {}
+        },
+        {
+          "subject_ref": "o301",
+          "predicate": "own_review_authority",
+          "state": "known",
+          "at_s": 0,
+          "value": true,
+          "evidence_refs": [
+            "h303"
+          ]
+        },
+        {
+          "subject_ref": "e306",
+          "predicate": "own_known_methods_and_processes",
+          "state": "known",
+          "value": {
+            "method_refs": [],
+            "process_refs": []
+          },
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e306",
+          "predicate": "own_accumulation_quanta",
+          "state": "known",
+          "value": 0,
+          "at_s": 0,
+          "evidence_kind": "self_assessment_with_defined_scope"
+        },
+        {
+          "subject_ref": "o301",
+          "predicate": "known_administered_wallet_amount",
+          "state": "known",
+          "value": 40,
+          "evidence_refs": [
+            "h303"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "l302",
+          "predicate": "local_permission_terms",
+          "state": "known",
+          "value": {
+            "quantity_limit": 6,
+            "price": 5
+          },
+          "evidence_refs": [
+            "h303"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "o301",
+          "predicate": "known_registered_crafter",
+          "state": "known",
+          "value": "e303",
+          "evidence_refs": [
+            "h303"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e306",
+          "predicate": "current_location",
+          "state": "known",
+          "value": "local_market",
+          "at_s": 0,
+          "evidence_kind": "own_presence"
+        }
+      ],
+      "binding_policy": "map known subject refs to view-local aliases; do not expose unused or hidden global objects",
+      "on_observation": "append scoped observation/statement; then re-evaluate beliefs and plans; never copy W event payload"
+    },
+    {
+      "actor_ref": "e307",
+      "view_namespace": "local_e307",
+      "initial_facts": [
+        {
+          "subject_ref": "e307",
+          "predicate": "wallet_amount",
+          "state": "known",
+          "at_s": 0,
+          "value": 0
+        },
+        {
+          "subject_ref": "e307",
+          "predicate": "own_learned_skills",
+          "state": "known",
+          "at_s": 0,
+          "value": {}
+        },
+        {
+          "subject_ref": "e307",
+          "predicate": "own_known_methods_and_processes",
+          "state": "known",
+          "value": {
+            "method_refs": [],
+            "process_refs": []
+          },
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e307",
+          "predicate": "accepted_witness_duty",
+          "state": "known",
+          "value": true,
+          "evidence_refs": [
+            "h303",
+            "h304"
+          ],
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e307",
+          "predicate": "own_accumulation_quanta",
+          "state": "known",
+          "value": 0,
+          "at_s": 0,
+          "evidence_kind": "self_assessment_with_defined_scope"
+        },
+        {
+          "subject_ref": "i305",
+          "predicate": "counted_org_paper_in_custody",
+          "state": "known",
+          "value": 10,
+          "evidence_refs": [
+            "h303"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "t302",
+          "predicate": "known_travel_duration_s",
+          "state": "known",
+          "value": 21600,
+          "evidence_refs": [
+            "h303"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "o301",
+          "predicate": "own_clerk_scope",
+          "state": "known",
+          "value": [
+            "witness",
+            "registry"
+          ],
+          "evidence_refs": [
+            "h303"
+          ],
+          "evidence_kind": "observation",
+          "at_s": 0
+        },
+        {
+          "subject_ref": "e307",
+          "predicate": "current_location",
+          "state": "known",
+          "value": "local_market",
+          "at_s": 0,
+          "evidence_kind": "own_presence"
+        }
+      ],
+      "binding_policy": "map known subject refs to view-local aliases; do not expose unused or hidden global objects",
+      "on_observation": "append scoped observation/statement; then re-evaluate beliefs and plans; never copy W event payload"
+    }
+  ],
+  "presentation": {
+    "labels": {
+      "e301": "许衡",
+      "e302": "秦芷",
+      "e303": "陶砚",
+      "e304": "料商",
+      "e305": "鉴验人",
+      "e306": "执事",
+      "e307": "书吏兼信使",
+      "o301": "青汀会",
+      "p301": "本次采药合伙",
+      "l301": "青汀市集",
+      "l302": "东坡药地",
+      "l303": "陶砚静居"
+    }
+  },
+  "timelines": {
+    "baseline": [
+      {
+        "step": "fund_purchase_permit",
+        "actor_refs": [
+          "e301",
+          "e302",
+          "e304",
+          "e306"
+        ],
+        "start_s": 0,
+        "end_s": 7200,
+        "place_ref": "l301"
+      },
+      {
+        "step": "travel_field",
+        "actor_refs": [
+          "e301",
+          "e302"
+        ],
+        "start_s": 7200,
+        "end_s": 28800,
+        "place_ref": "l302",
+        "route_ref": "t301"
+      },
+      {
+        "step": "harvest_and_watch",
+        "actor_refs": [
+          "e301",
+          "e302"
+        ],
+        "start_s": 28800,
+        "end_s": 50400,
+        "place_ref": "l302"
+      },
+      {
+        "step": "return_market",
+        "actor_refs": [
+          "e301",
+          "e302"
+        ],
+        "start_s": 50400,
+        "end_s": 72000,
+        "place_ref": "l301",
+        "route_ref": "t301"
+      },
+      {
+        "step": "intake_and_prepay",
+        "actor_refs": [
+          "e301",
+          "e302",
+          "e303"
+        ],
+        "start_s": 72000,
+        "end_s": 79200,
+        "place_ref": "l301"
+      },
+      {
+        "step": "batch_1",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 79200,
+        "end_s": 100800,
+        "place_ref": "l301",
+        "process_ref": "craft.brew_clear"
+      },
+      {
+        "step": "witness_1",
+        "actor_refs": [
+          "e307"
+        ],
+        "start_s": 99000,
+        "end_s": 100800,
+        "place_ref": "l301"
+      },
+      {
+        "step": "batch_2",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 100800,
+        "end_s": 122400,
+        "place_ref": "l301",
+        "process_ref": "craft.brew_clear"
+      },
+      {
+        "step": "witness_2",
+        "actor_refs": [
+          "e307"
+        ],
+        "start_s": 120600,
+        "end_s": 122400,
+        "place_ref": "l301"
+      },
+      {
+        "step": "batch_3",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 122400,
+        "end_s": 144000,
+        "place_ref": "l301",
+        "process_ref": "craft.brew_clear"
+      },
+      {
+        "step": "witness_3",
+        "actor_refs": [
+          "e307"
+        ],
+        "start_s": 142200,
+        "end_s": 144000,
+        "place_ref": "l301"
+      },
+      {
+        "step": "delivery_and_settlement",
+        "actor_refs": [
+          "e301",
+          "e302",
+          "e303"
+        ],
+        "start_s": 144000,
+        "end_s": 151200,
+        "place_ref": "l301"
+      }
+    ],
+    "C_retreat_after_either_delivery": [
+      {
+        "step": "C_travel_retreat",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 151200,
+        "end_s": 172800,
+        "place_ref": "l303",
+        "route_ref": "t302"
+      },
+      {
+        "step": "C_practice_48",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 172800,
+        "end_s": 259200,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_check_mail_72",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 259200,
+        "end_s": 260100,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_practice_72.25",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 260100,
+        "end_s": 345600,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_check_mail_96",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 345600,
+        "end_s": 346500,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_practice_96.25",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 346500,
+        "end_s": 432000,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_check_mail_120",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 432000,
+        "end_s": 432900,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_practice_120.25",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 432900,
+        "end_s": 518400,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_check_mail_144",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 518400,
+        "end_s": 519300,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_practice_last",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 519300,
+        "end_s": 604800,
+        "place_ref": "l303"
+      },
+      {
+        "step": "C_return",
+        "actor_refs": [
+          "e303"
+        ],
+        "start_s": 604800,
+        "end_s": 626400,
+        "place_ref": "l301",
+        "route_ref": "t302"
+      }
+    ],
+    "dispute_additions": [
+      {
+        "step": "verify_records",
+        "actor_refs": [
+          "e301",
+          "e305",
+          "e307"
+        ],
+        "start_s": 158400,
+        "end_s": 162000,
+        "place_ref": "l301"
+      },
+      {
+        "step": "file_claim",
+        "actor_refs": [
+          "e301",
+          "e306"
+        ],
+        "start_s": 162000,
+        "end_s": 165600,
+        "place_ref": "l301"
+      },
+      {
+        "step": "prepare_notice",
+        "actor_refs": [
+          "e306",
+          "e307"
+        ],
+        "start_s": 165600,
+        "end_s": 172800,
+        "place_ref": "l301"
+      },
+      {
+        "step": "messenger_out",
+        "actor_refs": [
+          "e307"
+        ],
+        "start_s": 180000,
+        "end_s": 201600,
+        "place_ref": "l303",
+        "route_ref": "t302"
+      },
+      {
+        "step": "deposit_notice",
+        "actor_refs": [
+          "e307"
+        ],
+        "start_s": 201600,
+        "end_s": 203400,
+        "place_ref": "l303"
+      },
+      {
+        "step": "messenger_return",
+        "actor_refs": [
+          "e307"
+        ],
+        "start_s": 203400,
+        "end_s": 225000,
+        "place_ref": "l301",
+        "route_ref": "t302"
+      },
+      {
+        "step": "review_without_reply",
+        "actor_refs": [
+          "e306"
+        ],
+        "start_s": 462600,
+        "end_s": 466200,
+        "place_ref": "l301"
+      },
+      {
+        "step": "record_and_inform_clerk",
+        "actor_refs": [
+          "e306",
+          "e307"
+        ],
+        "start_s": 466200,
+        "end_s": 468000,
+        "place_ref": "l301"
+      },
+      {
+        "step": "return_and_reimburse",
+        "actor_refs": [
+          "e301",
+          "e302",
+          "e303",
+          "e306",
+          "e307"
+        ],
+        "start_s": 626400,
+        "end_s": 630000,
+        "place_ref": "l301"
+      }
+    ],
+    "composition": "baseline plus retreat; C07 replaces baseline delivery quantity with 4, adds actual false statement and dispute additions; schedules are actor-specific; travel place is destination reached only at end"
+  },
+  "expected_checks": {
+    "ledger_variants": {
+      "normal": {
+        "transfers": [
+          {
+            "step": "fund_A",
+            "from_ref": "e301",
+            "to_ref": "p301",
+            "amount": 15
+          },
+          {
+            "step": "fund_B",
+            "from_ref": "e302",
+            "to_ref": "p301",
+            "amount": 5
+          },
+          {
+            "step": "permit",
+            "from_ref": "p301",
+            "to_ref": "o301",
+            "amount": 5
+          },
+          {
+            "step": "supplies",
+            "from_ref": "p301",
+            "to_ref": "e304",
+            "amount": 9
+          },
+          {
+            "step": "prepay",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          },
+          {
+            "step": "accepted_service",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          }
+        ],
+        "final_balances": {
+          "e301": 9,
+          "e302": 3,
+          "e303": 18,
+          "e304": 29,
+          "e305": 10,
+          "e306": 0,
+          "e307": 0,
+          "o301": 45,
+          "p301": 0
+        },
+        "sum_currency": 114,
+        "actual_project_output_total": 6,
+        "actual_delivered_servings": 6,
+        "distribution": [
+          {
+            "actor_ref": "e301",
+            "servings": 4
+          },
+          {
+            "actor_ref": "e302",
+            "servings": 2
+          }
+        ],
+        "remaining_blank_paper": 7,
+        "produced_quantity_records": 3,
+        "consumed_inputs": {
+          "herb": 6,
+          "stabilizer": 3,
+          "fuel": 6
+        },
+        "mana_at_craft_end": 0,
+        "durability_at_craft_end": 97
+      },
+      "compliant_bad_input": {
+        "transfers": [
+          {
+            "step": "fund_A",
+            "from_ref": "e301",
+            "to_ref": "p301",
+            "amount": 15
+          },
+          {
+            "step": "fund_B",
+            "from_ref": "e302",
+            "to_ref": "p301",
+            "amount": 5
+          },
+          {
+            "step": "permit",
+            "from_ref": "p301",
+            "to_ref": "o301",
+            "amount": 5
+          },
+          {
+            "step": "supplies",
+            "from_ref": "p301",
+            "to_ref": "e304",
+            "amount": 9
+          },
+          {
+            "step": "prepay",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          },
+          {
+            "step": "accepted_service",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          }
+        ],
+        "final_balances": {
+          "e301": 9,
+          "e302": 3,
+          "e303": 18,
+          "e304": 29,
+          "e305": 10,
+          "e306": 0,
+          "e307": 0,
+          "o301": 45,
+          "p301": 0
+        },
+        "sum_currency": 114,
+        "actual_project_output_total": 4,
+        "actual_delivered_servings": 4,
+        "distribution": [
+          {
+            "actor_ref": "e301",
+            "servings": 3
+          },
+          {
+            "actor_ref": "e302",
+            "servings": 1
+          }
+        ],
+        "remaining_blank_paper": 7,
+        "produced_quantity_records": 3,
+        "consumed_inputs": {
+          "herb": 6,
+          "stabilizer": 3,
+          "fuel": 6
+        },
+        "mana_at_craft_end": 0,
+        "durability_at_craft_end": 97,
+        "world_delta": "one batch includes rotten herb; otherwise compliant; no automatic private cause projection"
+      },
+      "operator_fault": {
+        "transfers": [
+          {
+            "step": "fund_A",
+            "from_ref": "e301",
+            "to_ref": "p301",
+            "amount": 15
+          },
+          {
+            "step": "fund_B",
+            "from_ref": "e302",
+            "to_ref": "p301",
+            "amount": 5
+          },
+          {
+            "step": "permit",
+            "from_ref": "p301",
+            "to_ref": "o301",
+            "amount": 5
+          },
+          {
+            "step": "supplies",
+            "from_ref": "p301",
+            "to_ref": "e304",
+            "amount": 9
+          },
+          {
+            "step": "prepay",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          },
+          {
+            "step": "two_services_balance",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 2
+          },
+          {
+            "step": "failed_batch_fee_refund",
+            "from_ref": "e303",
+            "to_ref": "p301",
+            "amount": 1
+          },
+          {
+            "step": "agreed_input_loss",
+            "from_ref": "e303",
+            "to_ref": "p301",
+            "amount": 7
+          },
+          {
+            "step": "final_cash_A",
+            "from_ref": "p301",
+            "to_ref": "e301",
+            "amount": 7
+          },
+          {
+            "step": "final_cash_B",
+            "from_ref": "p301",
+            "to_ref": "e302",
+            "amount": 2
+          }
+        ],
+        "final_balances": {
+          "e301": 16,
+          "e302": 5,
+          "e303": 9,
+          "e304": 29,
+          "e305": 10,
+          "e306": 0,
+          "e307": 0,
+          "o301": 45,
+          "p301": 0
+        },
+        "sum_currency": 114,
+        "actual_project_output_total": 4,
+        "actual_delivered_servings": 4,
+        "distribution": [
+          {
+            "actor_ref": "e301",
+            "servings": 3
+          },
+          {
+            "actor_ref": "e302",
+            "servings": 1
+          }
+        ],
+        "remaining_blank_paper": 7,
+        "produced_quantity_records": 3,
+        "consumed_inputs": {
+          "herb": 6,
+          "stabilizer": 3,
+          "fuel": 6
+        },
+        "mana_at_craft_end": 0,
+        "durability_at_craft_end": 97,
+        "world_and_knowledge_delta": "third operation deviates; C actually admits it and parties sign refund plus 7 compensation; no omniscient finding"
+      },
+      "recovered_after_retreat": {
+        "transfers": [
+          {
+            "step": "fund_A",
+            "from_ref": "e301",
+            "to_ref": "p301",
+            "amount": 15
+          },
+          {
+            "step": "fund_B",
+            "from_ref": "e302",
+            "to_ref": "p301",
+            "amount": 5
+          },
+          {
+            "step": "permit",
+            "from_ref": "p301",
+            "to_ref": "o301",
+            "amount": 5
+          },
+          {
+            "step": "supplies",
+            "from_ref": "p301",
+            "to_ref": "e304",
+            "amount": 9
+          },
+          {
+            "step": "prepay",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          },
+          {
+            "step": "accepted_service",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          },
+          {
+            "step": "verify",
+            "from_ref": "e301",
+            "to_ref": "e305",
+            "amount": 2
+          },
+          {
+            "step": "file",
+            "from_ref": "e301",
+            "to_ref": "o301",
+            "amount": 2
+          },
+          {
+            "step": "messenger",
+            "from_ref": "o301",
+            "to_ref": "e307",
+            "amount": 2
+          },
+          {
+            "step": "reimburse_cost",
+            "from_ref": "e303",
+            "to_ref": "e301",
+            "amount": 4
+          }
+        ],
+        "final_balances": {
+          "e301": 9,
+          "e302": 3,
+          "e303": 14,
+          "e304": 29,
+          "e305": 12,
+          "e306": 0,
+          "e307": 2,
+          "o301": 45,
+          "p301": 0
+        },
+        "sum_currency": 114,
+        "actual_project_output_total": 6,
+        "actual_delivered_servings": 6,
+        "distribution": [
+          {
+            "actor_ref": "e301",
+            "servings": 4
+          },
+          {
+            "actor_ref": "e302",
+            "servings": 2
+          }
+        ],
+        "remaining_blank_paper": 6,
+        "produced_quantity_records": 3,
+        "consumed_inputs": {
+          "herb": 6,
+          "stabilizer": 3,
+          "fuel": 6
+        },
+        "mana_at_craft_end": 0,
+        "durability_at_craft_end": 97
+      },
+      "partial_return_and_cash": {
+        "transfers": [
+          {
+            "step": "fund_A",
+            "from_ref": "e301",
+            "to_ref": "p301",
+            "amount": 15
+          },
+          {
+            "step": "fund_B",
+            "from_ref": "e302",
+            "to_ref": "p301",
+            "amount": 5
+          },
+          {
+            "step": "permit",
+            "from_ref": "p301",
+            "to_ref": "o301",
+            "amount": 5
+          },
+          {
+            "step": "supplies",
+            "from_ref": "p301",
+            "to_ref": "e304",
+            "amount": 9
+          },
+          {
+            "step": "prepay",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          },
+          {
+            "step": "accepted_service",
+            "from_ref": "p301",
+            "to_ref": "e303",
+            "amount": 3
+          },
+          {
+            "step": "verify",
+            "from_ref": "e301",
+            "to_ref": "e305",
+            "amount": 2
+          },
+          {
+            "step": "file",
+            "from_ref": "e301",
+            "to_ref": "o301",
+            "amount": 2
+          },
+          {
+            "step": "messenger",
+            "from_ref": "o301",
+            "to_ref": "e307",
+            "amount": 2
+          },
+          {
+            "step": "replace_B_slot",
+            "from_ref": "e303",
+            "to_ref": "e302",
+            "amount": 8
+          },
+          {
+            "step": "reimburse_cost",
+            "from_ref": "e303",
+            "to_ref": "e301",
+            "amount": 4
+          }
+        ],
+        "final_balances": {
+          "e301": 9,
+          "e302": 11,
+          "e303": 6,
+          "e304": 29,
+          "e305": 12,
+          "e306": 0,
+          "e307": 2,
+          "o301": 45,
+          "p301": 0
+        },
+        "sum_currency": 114,
+        "actual_project_output_total": 6,
+        "actual_delivered_servings": 5,
+        "distribution": [
+          {
+            "actor_ref": "e301",
+            "servings": 4
+          },
+          {
+            "actor_ref": "e302",
+            "servings": 1
+          }
+        ],
+        "remaining_blank_paper": 6,
+        "produced_quantity_records": 3,
+        "consumed_inputs": {
+          "herb": 6,
+          "stabilizer": 3,
+          "fuel": 6
+        },
+        "mana_at_craft_end": 0,
+        "durability_at_craft_end": 97,
+        "unreturned_serving": {
+          "quantity": 1,
+          "custodian_ref": "e303",
+          "title_after_accepted_buyout_ref": "e303",
+          "settled_slot_index": 5,
+          "replacement_amount": 8,
+          "beneficiary_ref": "e302"
+        }
+      }
+    },
+    "allocation": {
+      "cycle_refs": [
+        "e301",
+        "e301",
+        "e302"
+      ],
+      "cursor_after_first_four": 4,
+      "first_four": [
+        "e301",
+        "e301",
+        "e302",
+        "e301"
+      ],
+      "recovered_two": [
+        "e301",
+        "e302"
+      ],
+      "cursor_after_fully_settled": 6,
+      "save_resume_does_not_reset": true
+    },
+    "notice": {
+      "deposited_at_s": 203400,
+      "forum_learns_deposit_at_s": 225000,
+      "C_reads_at_s": 259200,
+      "forum_knows_read": false,
+      "verified_read_record": "unknown",
+      "ex_parte_eligible_at_s": 462600,
+      "actual_review_ends_at_s": 466200
+    },
+    "cultivation": {
+      "C_effective_practice_s": 428400,
+      "C_final_accumulation": 64,
+      "C_progress_remainder_s": 82800,
+      "C_final_mana": 24,
+      "A_one_serving_final_accumulation": 76,
+      "B_one_serving_final_accumulation": 86,
+      "A_B_consumption_is_optional_followup_not_in_cash_tables": true
+    },
+    "cancellation_vectors": [
+      {
+        "at": "before_preheat",
+        "earned_fee": 0,
+        "refund_prepay": 1,
+        "consumed_herb": 0,
+        "consumed_stabilizer": 0,
+        "consumed_fuel": 0,
+        "mana_spent": 0,
+        "durability_spent": 0,
+        "output": 0
+      },
+      {
+        "at": "client_cancel_after_preheat",
+        "earned_fee": 1,
+        "refund_prepay": 0,
+        "consumed_herb": 2,
+        "consumed_stabilizer": 1,
+        "consumed_fuel": 2,
+        "mana_spent": 8,
+        "durability_spent": 1,
+        "output": 0
+      }
+    ],
+    "case_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12"
+    ],
+    "runtime_acceptance_not_yet_run": [
+      "NPC chosen actions and refusals",
+      "same K for hidden-quality variants before discovery",
+      "no global-ID authenticity oracle",
+      "notice acknowledgement requires real channel",
+      "time-step/fast-forward agreement",
+      "partial-delivery and in-transit save resume",
+      "world response without player participation"
+    ],
+    "review_fixes": {
+      "claim_right_survives_procurement_expiry": true,
+      "production_and_delivery_evidence_separate": true,
+      "actual_cost_receipts_presented": true,
+      "initial_K_has_explicit_recipient_scopes": true,
+      "no_initial_history_auto_expansion": true
+    }
+  },
+  "branch_records": {
+    "scope": "prospective C07 snapshots, not pre-existing facts at T0; records created only by scheduled actions",
+    "generated_records": [
+      {
+        "id": "r301",
+        "kind": "sealed_quantity_receipt",
+        "created_at_s": 100800,
+        "signer_refs": [
+          "e303",
+          "e307"
+        ],
+        "quantity": 2,
+        "medium_definition_ref": "item.paper",
+        "holder_ref": "e307"
+      },
+      {
+        "id": "r302",
+        "kind": "sealed_quantity_receipt",
+        "created_at_s": 122400,
+        "signer_refs": [
+          "e303",
+          "e307"
+        ],
+        "quantity": 2,
+        "medium_definition_ref": "item.paper",
+        "holder_ref": "e307"
+      },
+      {
+        "id": "r303",
+        "kind": "sealed_quantity_receipt",
+        "created_at_s": 144000,
+        "signer_refs": [
+          "e303",
+          "e307"
+        ],
+        "quantity": 2,
+        "medium_definition_ref": "item.paper",
+        "holder_ref": "e307"
+      },
+      {
+        "id": "r304",
+        "kind": "actually_spoken_statement",
+        "speaker_ref": "e303",
+        "recipient_refs": [
+          "e301",
+          "e302"
+        ],
+        "at_s": 151200,
+        "proposition": {
+          "subject_ref": "p301",
+          "predicate": "produced_total",
+          "claimed_value": 4
+        },
+        "world_only_truth_status": "false; speaker knows six were produced"
+      },
+      {
+        "id": "r305",
+        "kind": "scoped_record_verification",
+        "at_s": 162000,
+        "actor_refs": [
+          "e301",
+          "e305",
+          "e307"
+        ],
+        "checked_record_refs": [
+          "r301",
+          "r302",
+          "r303"
+        ],
+        "establishes": "six sealed then, within confirmed signatures and witness scope; not delivery quantity, present hidden inventory or malicious intent"
+      },
+      {
+        "id": "r306",
+        "kind": "notice_deposit_evidence",
+        "at_s": 203400,
+        "actor_ref": "e307",
+        "place_ref": "l303",
+        "forum_receives_at_s": 225000,
+        "does_not_establish": "read or admission"
+      },
+      {
+        "id": "r307",
+        "kind": "signed_delivery_and_fee_receipt",
+        "at_s": 151200,
+        "signer_refs": [
+          "e301",
+          "e302",
+          "e303"
+        ],
+        "medium_parent_ref": "h304",
+        "holder_ref": "e301",
+        "delivered_quantity": 4,
+        "service_fee_paid_total": 6,
+        "unaccounted_output_claim_waived": false,
+        "scope": "C07 only; baseline writes six delivered instead"
+      },
+      {
+        "id": "r308",
+        "kind": "signed_investigation_payment_receipt",
+        "at_s": 162000,
+        "payer_ref": "e301",
+        "payee_ref": "e305",
+        "amount": 2,
+        "medium_parent_ref": "h304",
+        "holder_ref": "e301"
+      },
+      {
+        "id": "r309",
+        "kind": "signed_filing_payment_receipt",
+        "at_s": 165600,
+        "payer_ref": "e301",
+        "payee_ref": "o301",
+        "signer_ref": "e306",
+        "amount": 2,
+        "medium_parent_ref": "h304",
+        "holder_ref": "e301"
+      }
+    ],
+    "knowledge_snapshots": [
+      {
+        "actor_ref": "e301",
+        "at_s": 151200,
+        "facts": [
+          {
+            "subject_ref": "p301",
+            "predicate": "received_total",
+            "state": "known",
+            "value": 4,
+            "source": "own_count_and_signed_delivery",
+            "evidence_refs": [
+              "r307"
+            ]
+          },
+          {
+            "subject_ref": "p301",
+            "predicate": "produced_total",
+            "state": "estimated",
+            "value": 4,
+            "evidence_refs": [
+              "r304"
+            ],
+            "evidence_kind": "other_actor_statement"
+          },
+          {
+            "subject_ref": "e303",
+            "predicate": "hidden_output_quantity",
+            "state": "unknown"
+          }
+        ]
+      },
+      {
+        "actor_ref": "e301",
+        "at_s": 162000,
+        "facts": [
+          {
+            "subject_ref": "p301",
+            "predicate": "past_sealed_total",
+            "state": "known",
+            "value": 6,
+            "evidence_refs": [
+              "r305"
+            ],
+            "scope": "actual confirmation by witness in this branch"
+          },
+          {
+            "subject_ref": "e303",
+            "predicate": "currently_holds_missing_output",
+            "state": "unknown"
+          },
+          {
+            "subject_ref": "e303",
+            "predicate": "intended_deception",
+            "state": "estimated",
+            "value": "suspected; possible loss or inaccurate statement remains",
+            "evidence_refs": [
+              "r304",
+              "r305"
+            ]
+          },
+          {
+            "subject_ref": "p301",
+            "predicate": "confirmed_delivered_total",
+            "state": "known",
+            "value": 4,
+            "evidence_refs": [
+              "r307"
+            ]
+          }
+        ]
+      },
+      {
+        "actor_ref": "e306",
+        "at_s": 225000,
+        "facts": [
+          {
+            "subject_ref": "e303",
+            "predicate": "notice_deposited",
+            "state": "known",
+            "value": true,
+            "evidence_refs": [
+              "r306"
+            ]
+          },
+          {
+            "subject_ref": "e303",
+            "predicate": "notice_read",
+            "state": "unknown"
+          }
+        ]
+      },
+      {
+        "actor_ref": "e306",
+        "at_s": 260100,
+        "facts": [
+          {
+            "subject_ref": "e303",
+            "predicate": "notice_read",
+            "state": "unknown"
+          }
+        ]
+      }
+    ],
+    "case": {
+      "id": "c301",
+      "filed_at_s": 165600,
+      "forum_ref": "o301",
+      "claimant_ref": "e301",
+      "respondent_ref": "e303",
+      "agreement_ref": "a302",
+      "presented_evidence_refs": [
+        "h304",
+        "r305",
+        "r307",
+        "r308",
+        "r309"
+      ],
+      "finding_at_s": 466200,
+      "finding_scope": "unaccounted sealed output custody responsibility; not intentional theft",
+      "losses": [
+        {
+          "id": "x301",
+          "kind": "unreturned_output",
+          "owed_quantity": 2,
+          "slots": [
+            4,
+            5
+          ],
+          "title_ref": "p301",
+          "initial_remaining": 2
+        },
+        {
+          "id": "x302",
+          "kind": "verified_costs",
+          "beneficiary_ref": "e301",
+          "owed_amount": 4,
+          "initial_remaining": 4
+        }
+      ],
+      "remedy_example": [
+        {
+          "loss_ref": "x301",
+          "at_s": 630000,
+          "actual_returned_quantity": 2,
+          "remaining": 0
+        },
+        {
+          "loss_ref": "x302",
+          "at_s": 630000,
+          "actual_paid_amount": 4,
+          "remaining": 0
+        }
+      ],
+      "case_status_after_actual_performance": "resolved",
+      "authority_agreement_ref": "a301",
+      "evidence_scopes": {
+        "h304": "project claim authority and agreed local terms only",
+        "r305": "confirmed sealed production",
+        "r307": "delivery quantity and unwaived claim",
+        "r308": "paid investigation cost",
+        "r309": "paid filing cost"
+      },
+      "receives_evidence_at_s": 165600
+    },
+    "partial_buyout_amendment": {
+      "required_acceptance_refs": [
+        "e301",
+        "e302",
+        "e303"
+      ],
+      "loss_ref": "x301",
+      "returned_slot": 4,
+      "returned_to_ref": "e301",
+      "bought_out_slot": 5,
+      "cash_to_ref": "e302",
+      "cash_amount": 8,
+      "title_of_retained_one_after_payment_ref": "e303",
+      "settled_slots": [
+        4,
+        5
+      ],
+      "remaining_quantity": 0,
+      "cost_loss_ref": "x302",
+      "cost_is_separate": true
+    }
+  }
+}

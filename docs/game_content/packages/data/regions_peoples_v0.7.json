@@ -1,0 +1,1711 @@
+{
+  "schema_version": "0.7.0",
+  "content_version": "0.7.0",
+  "ruleset_version": "0.7.0",
+  "artifact_kind": "region_generation_catalog_and_reference_layout_not_world_snapshot",
+  "status": "planning_content_with_explicit_unbound_processes",
+  "date": "2026-10-30",
+  "document": "../content/REGIONS_PEOPLES.md",
+  "dependencies": {
+    "growth": {
+      "document": "realm_lifespan_v0.5.json",
+      "version": "0.5.0"
+    },
+    "abilities": {
+      "document": "ability_library_v0.6.json",
+      "version": "0.6.0"
+    }
+  },
+  "source_notes": {
+    "novel_research": "../../../literature/fanren/WORLDVIEW.md",
+    "species_trial_limits": "../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md#rl-07",
+    "all_local_places_orgs_species_names_numbers": "original game proposals; no original novel locality claim",
+    "no_new_full_text_review": true
+  },
+  "region": {
+    "id": "region.lanchuan_valleys",
+    "name": "岚川诸谷",
+    "world_kind": "human_world_like",
+    "local_standard_growth_max_environment_tier": 2,
+    "beyond_local_scope": "higher environment and sapient species need their own actual content; no free promotion at outer station",
+    "is_only_game_world": false
+  },
+  "calendar": {
+    "seconds_per_day": 86400,
+    "days_per_year": 360,
+    "world_year_scale": "user_confirmed_novel_scale_separate_playback_speed"
+  },
+  "currencies": [
+    {
+      "id": "currency.copper_cash",
+      "unit": "copper_coin",
+      "smallest_quantity": 1
+    },
+    {
+      "id": "currency.low_spirit_stone",
+      "unit": "low_grade_spirit_stone",
+      "smallest_quantity": 1
+    }
+  ],
+  "travel_profiles": [
+    {
+      "id": "travel.human_foot",
+      "base_speed_m_per_s": 1,
+      "benchmark_carry_mass_kg_max": 20,
+      "terrain_multiplier_permille": {
+        "road": 1000,
+        "trail": 750,
+        "marsh_path": 500
+      },
+      "walk_limit_s": 28800,
+      "required_consecutive_rest_s": 57600,
+      "fatigue_cursor_scope": "actor; persists over edges, dates, commands and movement spells",
+      "effective_walk_s_rule": "ceil(length_m *1000 /(base_speed *terrain_permille))",
+      "fresh_actor_elapsed_rule": "s + (ceil(s/28800)-1)*57600 for s>0 else0",
+      "rest_incompatible_with": "other work, travel or active practice",
+      "actual_stricter_body_and_load_limits_apply": true,
+      "grants_other_modes": false
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc.willow_town",
+      "name": "柳渡镇",
+      "position_m": [
+        0,
+        0
+      ],
+      "kind": "settlement",
+      "primary_controller_ref": "org.willow_caravan",
+      "reference_population": {
+        "mortal": 60,
+        "qi": 54,
+        "foundation": 6,
+        "core": 0
+      },
+      "motives": [
+        "lodging",
+        "courier",
+        "ordinary_trade"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.twin_market",
+      "name": "双溪坊",
+      "position_m": [
+        24000,
+        0
+      ],
+      "kind": "market",
+      "primary_controller_ref": "org.valley_alliance",
+      "reference_population": {
+        "mortal": 20,
+        "qi": 57,
+        "foundation": 12,
+        "core": 1
+      },
+      "motives": [
+        "trade",
+        "notice",
+        "service_requests"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.rice_village",
+      "name": "水田村",
+      "position_m": [
+        0,
+        -12000
+      ],
+      "kind": "agricultural_settlement",
+      "primary_controller_ref": null,
+      "reference_population": {
+        "mortal": 50,
+        "qi": 20,
+        "foundation": 0,
+        "core": 0
+      },
+      "motives": [
+        "food_production",
+        "water_access",
+        "household_contacts"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.stone_academy",
+      "name": "青岩学舍",
+      "position_m": [
+        18000,
+        16000
+      ],
+      "kind": "academy",
+      "primary_controller_ref": "org.stone_academy",
+      "reference_population": {
+        "mortal": 10,
+        "qi": 50,
+        "foundation": 9,
+        "core": 1
+      },
+      "motives": [
+        "teaching",
+        "E1_cultivation",
+        "archives"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.herb_valley",
+      "name": "长汀药谷",
+      "position_m": [
+        40000,
+        16000
+      ],
+      "kind": "cultivated_valley",
+      "primary_controller_ref": "org.long_bank_family",
+      "reference_population": {
+        "mortal": 15,
+        "qi": 34,
+        "foundation": 6,
+        "core": 0
+      },
+      "motives": [
+        "herbs",
+        "E1_cultivation",
+        "teaching"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.red_quarry",
+      "name": "赤砾矿场",
+      "position_m": [
+        48000,
+        -8000
+      ],
+      "kind": "finite_mine",
+      "primary_controller_ref": "org.red_guild",
+      "reference_population": {
+        "mortal": 15,
+        "qi": 25,
+        "foundation": 5,
+        "core": 0
+      },
+      "motives": [
+        "mining",
+        "employment",
+        "prospecting"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.fire_workshops",
+      "name": "炎窟作坊",
+      "position_m": [
+        32000,
+        -20000
+      ],
+      "kind": "workshop",
+      "primary_controller_ref": "org.red_guild",
+      "reference_population": {
+        "mortal": 5,
+        "qi": 24,
+        "foundation": 5,
+        "core": 1
+      },
+      "motives": [
+        "heat_service",
+        "crafting",
+        "E1_cultivation",
+        "teaching"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.mist_marsh",
+      "name": "雾泽",
+      "position_m": [
+        56000,
+        24000
+      ],
+      "kind": "wild_habitat",
+      "primary_controller_ref": null,
+      "reference_population": {
+        "mortal": 0,
+        "qi": 0,
+        "foundation": 0,
+        "core": 0
+      },
+      "motives": [
+        "exploration",
+        "gathering_candidates"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.cloud_pass",
+      "name": "断云隘",
+      "position_m": [
+        72000,
+        0
+      ],
+      "kind": "controlled_pass",
+      "primary_controller_ref": "org.valley_alliance",
+      "reference_population": {
+        "mortal": 3,
+        "qi": 13,
+        "foundation": 4,
+        "core": 0
+      },
+      "motives": [
+        "outbound_travel",
+        "inspection",
+        "escort_requests"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.spring_caves",
+      "name": "听泉洞府",
+      "position_m": [
+        60000,
+        -24000
+      ],
+      "kind": "cultivation_caves",
+      "primary_controller_ref": null,
+      "reference_population": {
+        "mortal": 0,
+        "qi": 8,
+        "foundation": 4,
+        "core": 3
+      },
+      "motives": [
+        "E2_cultivation",
+        "private_teaching"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    },
+    {
+      "id": "loc.outer_station",
+      "name": "远津驿站",
+      "position_m": [
+        120000,
+        0
+      ],
+      "kind": "outer_route_station",
+      "primary_controller_ref": "org.willow_caravan",
+      "reference_population": {
+        "mortal": 2,
+        "qi": 15,
+        "foundation": 3,
+        "core": 0
+      },
+      "motives": [
+        "real_arrived_foreign_news",
+        "travel_arrangement",
+        "lodging"
+      ],
+      "truth_visibility": "author_W; actual observations and histories construct individual K",
+      "wild_stock_is_generated_here": false,
+      "world_binding": "generate distinct persistent opaque EntityId for this layout slot; never use slot semantics as numeric policy feature"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route.r01",
+      "endpoint_refs": [
+        "loc.willow_town",
+        "loc.twin_market"
+      ],
+      "length_m": 24000,
+      "bidirectional": true,
+      "terrain": "road",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r02",
+      "endpoint_refs": [
+        "loc.willow_town",
+        "loc.rice_village"
+      ],
+      "length_m": 12000,
+      "bidirectional": true,
+      "terrain": "road",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r03",
+      "endpoint_refs": [
+        "loc.twin_market",
+        "loc.stone_academy"
+      ],
+      "length_m": 20000,
+      "bidirectional": true,
+      "terrain": "trail",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r04",
+      "endpoint_refs": [
+        "loc.twin_market",
+        "loc.herb_valley"
+      ],
+      "length_m": 26000,
+      "bidirectional": true,
+      "terrain": "road",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r05",
+      "endpoint_refs": [
+        "loc.twin_market",
+        "loc.red_quarry"
+      ],
+      "length_m": 28000,
+      "bidirectional": true,
+      "terrain": "road",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r06",
+      "endpoint_refs": [
+        "loc.twin_market",
+        "loc.fire_workshops"
+      ],
+      "length_m": 24000,
+      "bidirectional": true,
+      "terrain": "road",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r07",
+      "endpoint_refs": [
+        "loc.herb_valley",
+        "loc.mist_marsh"
+      ],
+      "length_m": 20000,
+      "bidirectional": true,
+      "terrain": "marsh_path",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [
+        "obstruction.marsh_depth"
+      ],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r08",
+      "endpoint_refs": [
+        "loc.herb_valley",
+        "loc.cloud_pass"
+      ],
+      "length_m": 42000,
+      "bidirectional": true,
+      "terrain": "trail",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [
+        "obstruction.rockfall"
+      ],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r09",
+      "endpoint_refs": [
+        "loc.red_quarry",
+        "loc.cloud_pass"
+      ],
+      "length_m": 28000,
+      "bidirectional": true,
+      "terrain": "road",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r10",
+      "endpoint_refs": [
+        "loc.red_quarry",
+        "loc.fire_workshops"
+      ],
+      "length_m": 23000,
+      "bidirectional": true,
+      "terrain": "trail",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r11",
+      "endpoint_refs": [
+        "loc.fire_workshops",
+        "loc.spring_caves"
+      ],
+      "length_m": 33000,
+      "bidirectional": true,
+      "terrain": "trail",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r12",
+      "endpoint_refs": [
+        "loc.spring_caves",
+        "loc.cloud_pass"
+      ],
+      "length_m": 32000,
+      "bidirectional": true,
+      "terrain": "trail",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r13",
+      "endpoint_refs": [
+        "loc.cloud_pass",
+        "loc.outer_station"
+      ],
+      "length_m": 60000,
+      "bidirectional": true,
+      "terrain": "road",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves",
+      "norm_refs": [
+        "norm.pass_service_quotes"
+      ]
+    },
+    {
+      "id": "route.r14",
+      "endpoint_refs": [
+        "loc.stone_academy",
+        "loc.herb_valley"
+      ],
+      "length_m": 25000,
+      "bidirectional": true,
+      "terrain": "trail",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    },
+    {
+      "id": "route.r15",
+      "endpoint_refs": [
+        "loc.herb_valley",
+        "loc.spring_caves"
+      ],
+      "length_m": 48000,
+      "bidirectional": true,
+      "terrain": "trail",
+      "travel_profile_ref": "travel.human_foot",
+      "baseline_modes": [
+        "foot"
+      ],
+      "actual_obstruction_refs": [],
+      "social_permission_is_physical_wall": false,
+      "known_map_projection": "only learned/discovered route and known estimates; W changes do not silently reveal themselves"
+    }
+  ],
+  "environment_sources": [
+    {
+      "id": "source.academy_ridge",
+      "location_ref": "loc.stone_academy",
+      "kind": "environment_service",
+      "environment_tier_ref": "environment.E1",
+      "rated_capacity_units": 120,
+      "seed_capacity_range": [
+        96,
+        144
+      ],
+      "capacity_unit": "simultaneous_environment_claim",
+      "actual_capacity": "derived from source condition and bound maintenance process; never assume full rating while broken",
+      "material_output": "none_from_cultivation_service_itself",
+      "dependency_refs": [
+        "dep.region_maintenance",
+        "dep.region_environment"
+      ]
+    },
+    {
+      "id": "source.valley_spring",
+      "location_ref": "loc.herb_valley",
+      "kind": "environment_service",
+      "environment_tier_ref": "environment.E1",
+      "rated_capacity_units": 60,
+      "seed_capacity_range": [
+        48,
+        72
+      ],
+      "capacity_unit": "simultaneous_environment_claim",
+      "actual_capacity": "derived from source condition and bound maintenance process; never assume full rating while broken",
+      "material_output": "none_from_cultivation_service_itself",
+      "dependency_refs": [
+        "dep.region_maintenance",
+        "dep.region_environment"
+      ]
+    },
+    {
+      "id": "source.workshop_ridge",
+      "location_ref": "loc.fire_workshops",
+      "kind": "environment_service",
+      "environment_tier_ref": "environment.E1",
+      "rated_capacity_units": 30,
+      "seed_capacity_range": [
+        24,
+        36
+      ],
+      "capacity_unit": "simultaneous_environment_claim",
+      "actual_capacity": "derived from source condition and bound maintenance process; never assume full rating while broken",
+      "material_output": "none_from_cultivation_service_itself",
+      "dependency_refs": [
+        "dep.region_maintenance",
+        "dep.region_environment"
+      ]
+    },
+    {
+      "id": "source.cave_spring",
+      "location_ref": "loc.spring_caves",
+      "kind": "environment_service",
+      "environment_tier_ref": "environment.E2",
+      "rated_capacity_units": 12,
+      "seed_capacity_range": [
+        10,
+        14
+      ],
+      "capacity_unit": "simultaneous_environment_claim",
+      "actual_capacity": "derived from source condition and bound maintenance process; never assume full rating while broken",
+      "material_output": "none_from_cultivation_service_itself",
+      "dependency_refs": [
+        "dep.region_maintenance",
+        "dep.region_environment"
+      ]
+    },
+    {
+      "id": "source.geothermal",
+      "location_ref": "loc.fire_workshops",
+      "kind": "environmental_heat_service",
+      "simultaneous_workstation_cap": 2,
+      "allowed_grade_selection": [
+        "H1",
+        "H2"
+      ],
+      "one_output_per_workstation": true,
+      "rated_stability": 80,
+      "energy_origin": "explicit geothermal environment process, not fuel/material stock",
+      "dependency_refs": [
+        "dep.region_maintenance",
+        "dep.region_heat"
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "facility.academy_hall",
+      "location_ref": "loc.stone_academy",
+      "owner_ref": "org.stone_academy",
+      "kind": "cultivation",
+      "capacity": 80,
+      "capacity_unit": "environment_claim",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.academy_ridge"
+    },
+    {
+      "id": "facility.academy_rooms",
+      "location_ref": "loc.stone_academy",
+      "owner_ref": "org.stone_academy",
+      "kind": "cultivation",
+      "capacity": 40,
+      "capacity_unit": "environment_claim",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.academy_ridge"
+    },
+    {
+      "id": "facility.family_rooms",
+      "location_ref": "loc.herb_valley",
+      "owner_ref": "org.long_bank_family",
+      "kind": "cultivation",
+      "capacity": 40,
+      "capacity_unit": "environment_claim",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.valley_spring"
+    },
+    {
+      "id": "facility.valley_rental",
+      "location_ref": "loc.herb_valley",
+      "owner_ref": "org.long_bank_family",
+      "kind": "cultivation",
+      "capacity": 20,
+      "capacity_unit": "environment_claim",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.valley_spring"
+    },
+    {
+      "id": "facility.guild_rooms",
+      "location_ref": "loc.fire_workshops",
+      "owner_ref": "org.red_guild",
+      "kind": "cultivation",
+      "capacity": 30,
+      "capacity_unit": "environment_claim",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.workshop_ridge"
+    },
+    {
+      "id": "facility.public_caves",
+      "location_ref": "loc.spring_caves",
+      "owner_ref": "org.stone_academy",
+      "kind": "cultivation",
+      "capacity": 9,
+      "capacity_unit": "environment_claim",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.cave_spring"
+    },
+    {
+      "id": "facility.private_caves",
+      "location_ref": "loc.spring_caves",
+      "owner_ref": "role.private_core_teacher",
+      "kind": "cultivation",
+      "capacity": 3,
+      "capacity_unit": "environment_claim",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.cave_spring"
+    },
+    {
+      "id": "facility.ground_fire",
+      "location_ref": "loc.fire_workshops",
+      "owner_ref": "org.red_guild",
+      "kind": "heat",
+      "capacity": 2,
+      "capacity_unit": "workstation",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "source_ref": "source.geothermal",
+      "requires_bound_operator": true
+    },
+    {
+      "id": "facility.academy_classes",
+      "location_ref": "loc.stone_academy",
+      "owner_ref": "org.stone_academy",
+      "kind": "teaching",
+      "capacity": 3,
+      "capacity_unit": "simultaneous_class",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "max_students_per_class": 2,
+      "grants_environment_capacity": 0,
+      "practice_environment_claim": "separate actual cultivation slot if exercise requires E1"
+    },
+    {
+      "id": "facility.guild_classes",
+      "location_ref": "loc.fire_workshops",
+      "owner_ref": "org.red_guild",
+      "kind": "teaching",
+      "capacity": 3,
+      "capacity_unit": "simultaneous_class",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "max_students_per_class": 2,
+      "grants_environment_capacity": 0,
+      "practice_environment_claim": "separate actual cultivation slot if exercise requires E1"
+    },
+    {
+      "id": "facility.family_class",
+      "location_ref": "loc.herb_valley",
+      "owner_ref": "org.long_bank_family",
+      "kind": "teaching",
+      "capacity": 1,
+      "capacity_unit": "simultaneous_class",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "max_students_per_class": 2,
+      "grants_environment_capacity": 0,
+      "practice_environment_claim": "separate actual cultivation slot if exercise requires E1"
+    },
+    {
+      "id": "facility.private_class",
+      "location_ref": "loc.spring_caves",
+      "owner_ref": "role.private_core_teacher",
+      "kind": "teaching",
+      "capacity": 1,
+      "capacity_unit": "simultaneous_class",
+      "status": "rated_plan_not_running_service",
+      "actual_availability_requires": [
+        "real facility condition",
+        "actual access and occupancy",
+        "required staff and inputs"
+      ],
+      "dependency_refs": [
+        "dep.region_maintenance"
+      ],
+      "max_students_per_class": 2,
+      "grants_environment_capacity": 0,
+      "practice_environment_claim": "separate actual cultivation slot if exercise requires E1"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "org.valley_alliance",
+      "name": "岚川议事盟",
+      "kind": "alliance",
+      "member_org_refs": [
+        "org.stone_academy",
+        "org.red_guild",
+        "org.long_bank_family",
+        "org.willow_caravan"
+      ],
+      "governance": {
+        "voting_seats": 4,
+        "normal_votes_required": 3,
+        "emergency_votes_required": 2,
+        "emergency_max_days": 30
+      },
+      "income": "actual contributions, toll payments and agreed service revenue; no automatic treasury refill"
+    },
+    {
+      "id": "org.stone_academy",
+      "name": "青岩书院",
+      "kind": "teaching_sect",
+      "duty_for_supported_members": {
+        "per_days": 30,
+        "accepted_shifts": 4,
+        "hours_per_shift": 8
+      },
+      "rights": "agreed teaching/environment intervals subject to real staff, source and capacity",
+      "succession": "charter appointment and actual records/assets handover"
+    },
+    {
+      "id": "org.red_guild",
+      "name": "赤砾工盟",
+      "kind": "craft_guild",
+      "entry": "employment, craft qualification or membership by actual agreement",
+      "rights": "quotes, scheduling and contracts; no unlimited raw materials",
+      "succession": "authorized member procedure and actual workshop handover"
+    },
+    {
+      "id": "org.long_bank_family",
+      "name": "长汀沈氏",
+      "kind": "family",
+      "memberships": [
+        "blood",
+        "adoption",
+        "marriage",
+        "guest_contract"
+      ],
+      "private_property_is_family_stock": false,
+      "succession": "claims, estate inventory, debt and actual handover; no inherited private memories"
+    },
+    {
+      "id": "org.willow_caravan",
+      "name": "柳渡行会",
+      "kind": "merchant_association",
+      "services": [
+        "transport_arrangement",
+        "courier",
+        "lodging",
+        "market_access"
+      ],
+      "merchant_private_stock_is_org_stock": false,
+      "succession": "charter and actual account/assets handover"
+    }
+  ],
+  "archives": [
+    {
+      "id": "archive.academy",
+      "location_ref": "loc.stone_academy",
+      "owner_ref": "org.stone_academy",
+      "content_unit_refs": [
+        "unit.method.clear_balance.qi",
+        "unit.method.clear_balance.foundation",
+        "unit.method.clear_balance.core",
+        "unit.tech.regulate_breath",
+        "unit.tech.mend_channels",
+        "unit.tech.light_step",
+        "unit.tech.guided_tool",
+        "unit.tech.guard_screen",
+        "unit.cap.ordered_recovery",
+        "unit.craft.array_work"
+      ],
+      "reference_complete_copies_per_unit": 1,
+      "medium": "paper",
+      "initial_origin": "INITIAL_HISTORY; actual media EntityIds and containers allocated once",
+      "access": "public basic course application; later units separately agreed",
+      "teacher_presence_is_copy_presence": false,
+      "dependency_refs": [
+        "dep.region_paper_stock"
+      ]
+    },
+    {
+      "id": "archive.guild",
+      "location_ref": "loc.fire_workshops",
+      "owner_ref": "org.red_guild",
+      "content_unit_refs": [
+        "unit.method.red_furnace.qi",
+        "unit.method.red_furnace.foundation",
+        "unit.method.red_furnace.core",
+        "unit.tech.tend_flame",
+        "unit.tech.ember_bolt",
+        "unit.cap.steady_flame",
+        "unit.cap.core_flame",
+        "unit.craft.alchemy",
+        "unit.craft.refining",
+        "unit.craft.talisman"
+      ],
+      "reference_complete_copies_per_unit": 1,
+      "medium": "paper",
+      "initial_origin": "INITIAL_HISTORY; actual media EntityIds and containers allocated once",
+      "access": "actual membership, purchase or training agreement",
+      "teacher_presence_is_copy_presence": false,
+      "dependency_refs": [
+        "dep.region_paper_stock"
+      ]
+    },
+    {
+      "id": "archive.family",
+      "location_ref": "loc.herb_valley",
+      "owner_ref": "org.long_bank_family",
+      "content_unit_refs": [
+        "unit.method.hidden_return.qi",
+        "unit.method.hidden_return.foundation",
+        "unit.tech.inspect_herb",
+        "unit.tech.veil_aura",
+        "unit.craft.herbalism"
+      ],
+      "reference_complete_copies_per_unit": 1,
+      "medium": "paper",
+      "initial_origin": "INITIAL_HISTORY; actual media EntityIds and containers allocated once",
+      "access": "kinship does not imply access; actual agreement",
+      "teacher_presence_is_copy_presence": false,
+      "dependency_refs": [
+        "dep.region_paper_stock"
+      ]
+    },
+    {
+      "id": "archive.private",
+      "location_ref": "loc.spring_caves",
+      "owner_ref": "role.private_core_teacher",
+      "content_unit_refs": [
+        "unit.method.hidden_return.core"
+      ],
+      "reference_complete_copies_per_unit": 1,
+      "medium": "paper",
+      "initial_origin": "INITIAL_HISTORY; actual media EntityIds and containers allocated once",
+      "access": "private holder consent and actual encounter",
+      "teacher_presence_is_copy_presence": false,
+      "dependency_refs": [
+        "dep.region_paper_stock"
+      ]
+    }
+  ],
+  "teaching_roles": [
+    {
+      "id": "role.academy_foundation_teachers",
+      "location_ref": "loc.stone_academy",
+      "organization_ref": "org.stone_academy",
+      "count": 2,
+      "stable_realm_ref": "realm.foundation",
+      "teaching_unit_refs": [
+        "unit.method.clear_balance.qi",
+        "unit.method.clear_balance.foundation",
+        "unit.tech.regulate_breath",
+        "unit.tech.mend_channels",
+        "unit.tech.light_step",
+        "unit.tech.guided_tool",
+        "unit.tech.guard_screen",
+        "unit.cap.ordered_recovery",
+        "unit.craft.array_work"
+      ],
+      "minimum_unit_proficiency": 60,
+      "hours_per_day_cap": 8,
+      "students_per_class_cap": 2,
+      "is_subset_of_reference_population": true,
+      "generation_requires": [
+        "valid lifespan/age",
+        "paid actual learning and growth history",
+        "same-realm method control sufficient for taught exercise",
+        "actual source/provider requirements",
+        "individual consent and schedule"
+      ],
+      "service_not_automatic_from_role_name": true
+    },
+    {
+      "id": "role.academy_core_teacher",
+      "location_ref": "loc.stone_academy",
+      "organization_ref": "org.stone_academy",
+      "count": 1,
+      "stable_realm_ref": "realm.core",
+      "teaching_unit_refs": [
+        "unit.method.clear_balance.core"
+      ],
+      "minimum_unit_proficiency": 60,
+      "hours_per_day_cap": 8,
+      "students_per_class_cap": 2,
+      "is_subset_of_reference_population": true,
+      "generation_requires": [
+        "valid lifespan/age",
+        "paid actual learning and growth history",
+        "same-realm method control sufficient for taught exercise",
+        "actual source/provider requirements",
+        "individual consent and schedule"
+      ],
+      "service_not_automatic_from_role_name": true
+    },
+    {
+      "id": "role.guild_foundation_teachers",
+      "location_ref": "loc.fire_workshops",
+      "organization_ref": "org.red_guild",
+      "count": 2,
+      "stable_realm_ref": "realm.foundation",
+      "teaching_unit_refs": [
+        "unit.method.red_furnace.qi",
+        "unit.method.red_furnace.foundation",
+        "unit.tech.tend_flame",
+        "unit.tech.ember_bolt",
+        "unit.cap.steady_flame",
+        "unit.craft.alchemy",
+        "unit.craft.refining",
+        "unit.craft.talisman"
+      ],
+      "minimum_unit_proficiency": 60,
+      "hours_per_day_cap": 8,
+      "students_per_class_cap": 2,
+      "is_subset_of_reference_population": true,
+      "generation_requires": [
+        "valid lifespan/age",
+        "paid actual learning and growth history",
+        "same-realm method control sufficient for taught exercise",
+        "actual source/provider requirements",
+        "individual consent and schedule"
+      ],
+      "service_not_automatic_from_role_name": true
+    },
+    {
+      "id": "role.guild_core_teacher",
+      "location_ref": "loc.fire_workshops",
+      "organization_ref": "org.red_guild",
+      "count": 1,
+      "stable_realm_ref": "realm.core",
+      "teaching_unit_refs": [
+        "unit.method.red_furnace.core",
+        "unit.cap.core_flame"
+      ],
+      "minimum_unit_proficiency": 60,
+      "hours_per_day_cap": 8,
+      "students_per_class_cap": 2,
+      "is_subset_of_reference_population": true,
+      "generation_requires": [
+        "valid lifespan/age",
+        "paid actual learning and growth history",
+        "same-realm method control sufficient for taught exercise",
+        "actual source/provider requirements",
+        "individual consent and schedule"
+      ],
+      "service_not_automatic_from_role_name": true
+    },
+    {
+      "id": "role.family_foundation_teacher",
+      "location_ref": "loc.herb_valley",
+      "organization_ref": "org.long_bank_family",
+      "count": 1,
+      "stable_realm_ref": "realm.foundation",
+      "teaching_unit_refs": [
+        "unit.method.hidden_return.qi",
+        "unit.method.hidden_return.foundation",
+        "unit.tech.inspect_herb",
+        "unit.tech.veil_aura",
+        "unit.craft.herbalism"
+      ],
+      "minimum_unit_proficiency": 60,
+      "hours_per_day_cap": 8,
+      "students_per_class_cap": 2,
+      "is_subset_of_reference_population": true,
+      "generation_requires": [
+        "valid lifespan/age",
+        "paid actual learning and growth history",
+        "same-realm method control sufficient for taught exercise",
+        "actual source/provider requirements",
+        "individual consent and schedule"
+      ],
+      "service_not_automatic_from_role_name": true
+    },
+    {
+      "id": "role.private_core_teacher",
+      "location_ref": "loc.spring_caves",
+      "organization_ref": null,
+      "count": 1,
+      "stable_realm_ref": "realm.core",
+      "teaching_unit_refs": [
+        "unit.method.hidden_return.core"
+      ],
+      "minimum_unit_proficiency": 60,
+      "hours_per_day_cap": 8,
+      "students_per_class_cap": 2,
+      "is_subset_of_reference_population": true,
+      "generation_requires": [
+        "valid lifespan/age",
+        "paid actual learning and growth history",
+        "same-realm method control sufficient for taught exercise",
+        "actual source/provider requirements",
+        "individual consent and schedule"
+      ],
+      "service_not_automatic_from_role_name": true
+    }
+  ],
+  "species": [
+    {
+      "id": "species.human",
+      "name": "人族",
+      "kind": "sapient_person",
+      "life_profile_dependency": "realm_v0.5 ordinary human life modes",
+      "normal_cultivation_requires_actual_roots": true,
+      "population_target_member": true,
+      "moral_or_hostility_default": "none"
+    },
+    {
+      "id": "species.frost_deer",
+      "name": "霜纹泽鹿",
+      "origin": "original",
+      "kind": "wild_demonic_animal_candidate",
+      "habitat_refs": [
+        "loc.mist_marsh",
+        "loc.herb_valley"
+      ],
+      "needs": [
+        "food",
+        "water",
+        "shelter",
+        "offspring_safety"
+      ],
+      "population_target_member": false,
+      "moral_or_hostility_default": "none",
+      "life_growth_food_reproduction_status": "unbound; no runtime population admission",
+      "dependency_refs": [
+        "dep.region_animal_ecology"
+      ]
+    },
+    {
+      "id": "species.redback_lizard",
+      "name": "赤背岩蜥",
+      "origin": "original",
+      "kind": "wild_demonic_animal_candidate",
+      "habitat_refs": [
+        "loc.red_quarry",
+        "loc.fire_workshops"
+      ],
+      "needs": [
+        "heat_shelter",
+        "food",
+        "offspring_safety"
+      ],
+      "population_target_member": false,
+      "moral_or_hostility_default": "none",
+      "life_growth_food_reproduction_status": "unbound; no runtime population admission",
+      "dependency_refs": [
+        "dep.region_animal_ecology"
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "background.river_household",
+      "name": "河谷聚落出身",
+      "suggested_histories": [
+        "family household",
+        "field/water work",
+        "village-town travel"
+      ],
+      "species_ref": "species.human",
+      "history_must_be_validated": true,
+      "grants_actual_skills_or_inventory": false,
+      "moral_traits_implied": false,
+      "memberships_implied": false,
+      "K_projection": "only actual resulting experiences and observations"
+    },
+    {
+      "id": "background.ridge_workshop",
+      "name": "山岭工坊出身",
+      "suggested_histories": [
+        "guild employment",
+        "ore transport",
+        "apprenticeship"
+      ],
+      "species_ref": "species.human",
+      "history_must_be_validated": true,
+      "grants_actual_skills_or_inventory": false,
+      "moral_traits_implied": false,
+      "memberships_implied": false,
+      "K_projection": "only actual resulting experiences and observations"
+    },
+    {
+      "id": "background.wandering_lineage",
+      "name": "游居师承出身",
+      "suggested_histories": [
+        "migration",
+        "incomplete text",
+        "former teachers and contacts"
+      ],
+      "species_ref": "species.human",
+      "history_must_be_validated": true,
+      "grants_actual_skills_or_inventory": false,
+      "moral_traits_implied": false,
+      "memberships_implied": false,
+      "K_projection": "only actual resulting experiences and observations"
+    }
+  ],
+  "obstructions": [
+    {
+      "id": "obstruction.marsh_depth",
+      "actual_property": "route.local_water_depth_m",
+      "baseline_mode": "foot",
+      "applicable_if": "known terrain permits route; depth actual value bound by hydrology",
+      "required_depth_less_than_m": 0.6,
+      "other_modes": "need separately defined ability/process",
+      "unknown_actual_depth_is_K_fact": false,
+      "dependency_refs": [
+        "dep.region_hydrology"
+      ]
+    },
+    {
+      "id": "obstruction.rockfall",
+      "actual_property": "physical fallen rocks and free path",
+      "automatic_annual_occurrence": false,
+      "removal": "actual tools, labor or usable ability plus safe route validation; no command-only clear",
+      "dependency_refs": [
+        "dep.region_roadwork"
+      ]
+    }
+  ],
+  "norms": [
+    {
+      "id": "norm.pass_service_quotes",
+      "scope_location_ref": "loc.cloud_pass",
+      "issuer_ref": "org.valley_alliance",
+      "kind": "service_quote_not_hidden_realm_tax",
+      "offers": [
+        {
+          "service": "ordinary documented passage",
+          "currency_ref": "currency.copper_cash",
+          "amount": 5
+        },
+        {
+          "service": "requested special cultivator cargo inspection/escort channel",
+          "currency_ref": "currency.low_spirit_stone",
+          "amount": 1
+        }
+      ],
+      "required_for_actual_collection": [
+        "authorized real collector present",
+        "valid actual quote and selected service",
+        "real payment or explicit credit agreement",
+        "receipt event"
+      ],
+      "physical_block_requires_real_actor_or_barrier": true,
+      "no_auto_wallet_deduction": true,
+      "quote_revision_and_expiry_required": true
+    }
+  ],
+  "resource_niches": [
+    {
+      "id": "niche.village_water_food",
+      "location_ref": "loc.rice_village",
+      "kind": "environment_input_and_cultivated",
+      "planned_uses": [
+        "food",
+        "ordinary fibers",
+        "water"
+      ],
+      "dependency_refs": [
+        "dep.region_materials",
+        "dep.region_hydrology"
+      ]
+    },
+    {
+      "id": "niche.valley_herbs",
+      "location_ref": "loc.herb_valley",
+      "kind": "cultivated",
+      "planned_uses": [
+        "medicine",
+        "assay",
+        "teaching"
+      ],
+      "dependency_refs": [
+        "dep.region_materials"
+      ]
+    },
+    {
+      "id": "niche.quarry_ore",
+      "location_ref": "loc.red_quarry",
+      "kind": "finite_stock",
+      "short_term_regeneration": false,
+      "planned_uses": [
+        "refining",
+        "repair"
+      ],
+      "dependency_refs": [
+        "dep.region_materials"
+      ]
+    },
+    {
+      "id": "niche.marsh_plants",
+      "location_ref": "loc.mist_marsh",
+      "kind": "renewable_population",
+      "planned_uses": [
+        "gathering",
+        "fuel_candidates"
+      ],
+      "dependency_refs": [
+        "dep.region_materials"
+      ]
+    },
+    {
+      "id": "niche.workshop_heat",
+      "location_ref": "loc.fire_workshops",
+      "kind": "environment_service",
+      "source_ref": "source.geothermal",
+      "dependency_refs": [
+        "dep.region_heat"
+      ]
+    }
+  ],
+  "population_profile": {
+    "id": "population.lanchuan",
+    "reference_total": 540,
+    "reference_by_realm": {
+      "mortal": 180,
+      "qi": 300,
+      "foundation": 54,
+      "core": 6
+    },
+    "species_ref": "species.human",
+    "all_counted_people_are_individual_persistent_actors": true,
+    "seed_total_range": [
+      520,
+      580
+    ],
+    "seed_realm_ranges": {
+      "mortal": [
+        160,
+        200
+      ],
+      "qi": [
+        280,
+        330
+      ],
+      "foundation": [
+        40,
+        65
+      ],
+      "core": [
+        4,
+        8
+      ]
+    },
+    "sampling": "solve total, role, location and validated history constraints jointly; no independent sampling then clipping",
+    "animal_or_uninstantiated_population_counts_toward_target": false,
+    "runtime_capacity_verified": false,
+    "death_replacement": "actual demographic or boundary processes only; never automatic clone replacement"
+  },
+  "generation_contract": {
+    "layout_ids_are_entity_ids": false,
+    "location_axis_scale_permille_range": [
+      800,
+      1200
+    ],
+    "seed_may_change": [
+      "terrain",
+      "route geometry and optional alternatives",
+      "names",
+      "source capacity distribution",
+      "actual owners and staff",
+      "backgrounds",
+      "kinship",
+      "relations",
+      "validated asset and knowledge histories"
+    ],
+    "ordered_phases": [
+      "terrain, locations, routes and sources",
+      "ecology dependencies, facilities, control and asset ledger",
+      "population and validated role histories",
+      "actual archive media and asset allocations",
+      "relationships, obligations and individual K"
+    ],
+    "invariants": [
+      "all inhabited locations connected to willow_town/twin_market in baseline graph",
+      "at least two distinct inland paths from market to cloud_pass",
+      "length of each ground route >= endpoint straight-line distance",
+      "actual source claims <= actual usable capacity",
+      "at least one negotiable outsider E1 service",
+      "at least one actual E2 source",
+      "all26 ability units have real defined initial preservation sources",
+      "all actor ages compatible with real growth/learning history and life profile",
+      "no duplicate initial asset allocation",
+      "no full W map or archive list copied into all actor K"
+    ],
+    "initial_history_is_runtime_income": false,
+    "boundary_migration": "actual departure, source transfer, route and arrival; preserve people and assets in transit",
+    "world_changes": "real actor actions, physical processes and submitted events; no automatic annual political replacement"
+  },
+  "dependency_registry": [
+    {
+      "id": "dep.region_materials",
+      "meaning": "actual water/food/seeds/herbs/ore/fuel/paper/ink/tools and recipes",
+      "status": "must_bind_before_affected_process_runs"
+    },
+    {
+      "id": "dep.region_maintenance",
+      "meaning": "facility and source maintenance/repair inputs, time and loss",
+      "status": "must_bind_before_affected_process_runs"
+    },
+    {
+      "id": "dep.region_environment",
+      "meaning": "natural environment origin, service operating conditions and capacity changes",
+      "status": "must_bind_before_affected_process_runs"
+    },
+    {
+      "id": "dep.region_heat",
+      "meaning": "geothermal regulation, actual operator and safe industrial heat service",
+      "status": "must_bind_before_affected_process_runs"
+    },
+    {
+      "id": "dep.region_paper_stock",
+      "meaning": "initial real paper media and stored unit content; actual copying resources",
+      "status": "must_bind_before_affected_process_runs"
+    },
+    {
+      "id": "dep.region_animal_ecology",
+      "meaning": "two species body/life/growth/diet/reproduction/injury processes",
+      "status": "must_bind_before_affected_process_runs"
+    },
+    {
+      "id": "dep.region_hydrology",
+      "meaning": "actual rain, water input/storage/depth and flood changes",
+      "status": "must_bind_before_affected_process_runs"
+    },
+    {
+      "id": "dep.region_roadwork",
+      "meaning": "actual obstruction, repair tools/materials/work and route validation",
+      "status": "must_bind_before_affected_process_runs"
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "check.region_counts",
+      "locations": 11,
+      "routes": 15,
+      "organizations": 5,
+      "species_definitions": 3,
+      "backgrounds": 3,
+      "teaching_people": 8,
+      "initial_knowledge_units": 26
+    },
+    {
+      "id": "check.population_total",
+      "expected": 540,
+      "realm_expected": {
+        "mortal": 180,
+        "qi": 300,
+        "foundation": 54,
+        "core": 6
+      }
+    },
+    {
+      "id": "check.cultivation_capacity",
+      "E1": 210,
+      "E2": 12,
+      "total": 222
+    },
+    {
+      "id": "check.route_time",
+      "fresh_town_to_market_s": 24000,
+      "fresh_market_to_academy_s": 26667,
+      "combined_with_required_rest_s": 108267
+    },
+    {
+      "id": "check.market_pass_alternatives",
+      "via_valley_effective_walk_s": 82000,
+      "via_quarry_effective_walk_s": 56000
+    },
+    {
+      "id": "check.practice_occupancy",
+      "ordinary_share_permille": 650,
+      "qi_foundation_demand": {
+        "numerator": 2301,
+        "denominator": 10
+      },
+      "core_E2_demand": {
+        "numerator": 39,
+        "denominator": 10
+      },
+      "interpretation": "occupancy pressure only; no stable economy or universal optimal route claim"
+    },
+    {
+      "id": "check.teaching_upper_bound",
+      "simultaneous_students": 16,
+      "student_hours_per_day": 128
+    }
+  ],
+  "field_dictionary": [
+    {
+      "field": "slot/version/entity_binding",
+      "type_unit_range": "stable slot/SemVer/opaque EntityId",
+      "updated_by": "generation and explicit migration",
+      "affects": "binding layout and actual objects",
+      "projection": "slot semantics are not numeric policy feature"
+    },
+    {
+      "field": "position/length",
+      "type_unit_range": "meters; signed coordinates, positive lengths",
+      "updated_by": "terrain and road changes",
+      "affects": "distance and travel",
+      "projection": "observed map only"
+    },
+    {
+      "field": "mode/terrain/access",
+      "type_unit_range": "enum/permille/typed conditions",
+      "updated_by": "physical state, bodies and tools",
+      "affects": "actual traversability",
+      "projection": "unknown hazards do not reveal through candidates"
+    },
+    {
+      "field": "walked/rest cursor",
+      "type_unit_range": "nonnegative seconds",
+      "updated_by": "actual walking and uninterrupted rest",
+      "affects": "travel versus work",
+      "projection": "retained across commands and route boundaries"
+    },
+    {
+      "field": "source/rated/allocated_capacity",
+      "type_unit_range": "references/nonnegative integer claims",
+      "updated_by": "generation, damage, maintenance, actual occupancy",
+      "affects": "scarcity and service selection",
+      "projection": "K has sourced estimates only"
+    },
+    {
+      "field": "owner/controller/provider",
+      "type_unit_range": "separate refs",
+      "updated_by": "real transfer and actions",
+      "affects": "rights, physical access and services",
+      "projection": "one is not proof of others"
+    },
+    {
+      "field": "staff/requirements",
+      "type_unit_range": "role qualification refs and time intervals",
+      "updated_by": "actual histories and schedules",
+      "affects": "teaching, queues and breach",
+      "projection": "no virtual always-present employee"
+    },
+    {
+      "field": "charter/norm/quote",
+      "type_unit_range": "versioned scope/Amount+currency+expiry",
+      "updated_by": "authorized decisions and actual publication",
+      "affects": "agreement, sanctions and payment",
+      "projection": "social rule is not physical ban"
+    },
+    {
+      "field": "species/background/membership",
+      "type_unit_range": "independent references",
+      "updated_by": "birth, actual histories and membership changes",
+      "affects": "body, knowledge and responsibilities",
+      "projection": "no automatic morality or universal skill grant"
+    },
+    {
+      "field": "habitat/population_process",
+      "type_unit_range": "location/process refs",
+      "updated_by": "actual ecology and land use",
+      "affects": "gathering, avoidance and development",
+      "projection": "unbound population does not respawn"
+    },
+    {
+      "field": "population/role_history",
+      "type_unit_range": "joint integer constraints/source records",
+      "updated_by": "initial generation and validation",
+      "affects": "valid autonomous people and staff",
+      "projection": "not death-replacement quota"
+    },
+    {
+      "field": "knowledge_source/discovered_route",
+      "type_unit_range": "evidence with timestamps/personal view refs",
+      "updated_by": "travel, observation, statements and delivery",
+      "affects": "known map and investigation",
+      "projection": "never full W graph by default"
+    },
+    {
+      "field": "status/dependencies",
+      "type_unit_range": "explicit enum and dependency refs",
+      "updated_by": "content admission",
+      "affects": "prevents unsupported process execution",
+      "projection": "author metadata not actor input"
+    }
+  ]
+}

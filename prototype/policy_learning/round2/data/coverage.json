@@ -1,0 +1,71 @@
+{
+  "train": {
+    "worlds": 32768,
+    "families": {
+      "income": 3641,
+      "promise": 3641,
+      "history": 3641,
+      "false_budget": 3641,
+      "uncertain": 3641,
+      "competition": 3641,
+      "boundary": 3641,
+      "balanced": 3641,
+      "urgent": 3640
+    },
+    "teacher_kinds": {
+      "counter": 9185,
+      "decline": 12693,
+      "accept": 10890
+    },
+    "prior_experiences": 5516,
+    "actual_payment_failure_worlds": 10032,
+    "late_history_worlds": 2804,
+    "input_sha256": "1f20183a95ad1c93ef2f4c180f7058d4427da34cb7757876b4ace2cc6f0e1342"
+  },
+  "validation": {
+    "worlds": 1024,
+    "families": {
+      "history": 114,
+      "false_budget": 114,
+      "uncertain": 114,
+      "competition": 114,
+      "boundary": 114,
+      "balanced": 114,
+      "urgent": 114,
+      "income": 113,
+      "promise": 113
+    },
+    "teacher_kinds": {
+      "counter": 283,
+      "decline": 388,
+      "accept": 353
+    },
+    "prior_experiences": 167,
+    "actual_payment_failure_worlds": 303,
+    "late_history_worlds": 84,
+    "input_sha256": "3eab6c13eb3484aed350691cc3363e9a559ba321a2232156b20386992a178314"
+  },
+  "test": {
+    "worlds": 2048,
+    "families": {
+      "uncertain": 228,
+      "competition": 228,
+      "boundary": 228,
+      "balanced": 228,
+      "urgent": 228,
+      "income": 227,
+      "promise": 227,
+      "history": 227,
+      "false_budget": 227
+    },
+    "teacher_kinds": {
+      "decline": 794,
+      "counter": 581,
+      "accept": 673
+    },
+    "prior_experiences": 336,
+    "actual_payment_failure_worlds": 624,
+    "late_history_worlds": 175,
+    "input_sha256": "75a780ef5424acfda2c0e9cf92c0818b681d3bd3e4e4ab1395fa69cd232fbf5d"
+  }
+}

@@ -1,8 +1,2 @@
-* text=auto
-*.py text eol=lf
-*.js text eol=lf
-*.json text eol=lf
-*.html text eol=lf
-*.css text eol=lf
-*.md text eol=lf
-*.ps1 text eol=crlf
+# Source/data manifests hash raw bytes. Preserve recorded line endings.
+* -text

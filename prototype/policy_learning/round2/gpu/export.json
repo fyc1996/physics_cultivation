@@ -1,0 +1,6 @@
+{
+  "source": "actual DirectML-trained CPU-serialized checkpoint; exported in CPU torch2.5.1 env",
+  "max_abs_error": 8.58306884765625e-06,
+  "actions_identical": 2048,
+  "worlds": 2048
+}

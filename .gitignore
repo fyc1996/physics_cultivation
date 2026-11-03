@@ -1,33 +1,67 @@
-# Python generated files and environments
+# Local Python environments and caches
 __pycache__/
 *.py[cod]
-.venv/
+.venv*/
 venv/
 .pytest_cache/
+node_modules/
 
-# Credentials and machine-specific files
+# Credentials and machine-specific settings
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.pfx
 .aws/
 .codex/
-
-# Runtime data and local backups (not game configuration under data/)
-.backups/
-.worktrees/
-saves/
-logs/
-*.log
-
-# Build output
-build/
-dist/
-node_modules/
-
-# Editor and OS generated files
+.agents/
 .idea/
 .vscode/
 Thumbs.db
 .DS_Store
+
+# Rebuildable dependencies and compiled output
+build*/
+dist/
+wheels/
+*.whl
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Runtime logs, backups and complete simulation archives remain local
+*.log
+.backups/
+.worktrees/
+saves/
+logs/
+prototype/**/runs/**
+!prototype/**/runs/**/
+!prototype/**/runs/**/*.py
+!prototype/**/runs/**/*.md
+!prototype/**/runs/**/protocol.json
+!prototype/**/runs/**/*verification.json
+!prototype/**/runs/**/audit.json
+!prototype/**/runs/**/information-audit.json
+!prototype/**/runs/**/report.json
+!prototype/**/runs/**/*registration.json
+!prototype/**/runs/**/experiments.json
+!prototype/**/runs/**/run.json
+!prototype/**/runs/**/shortlist.json
+!prototype/**/runs/**/gpu_probe.json
+!prototype/**/runs/**/*.manifest.json
+!prototype/**/runs/**/*.pt
+!prototype/**/runs/**/*.onnx
+!prototype/**/runs/**/interruption-continuation.json
+!prototype/**/runs/**/observed*case*.json
+prototype/**/runs/**/source_snapshot/
+prototype/**/runs/**/__pycache__/
+prototype/**/datasets/**/episodes/
+prototype/**/datasets/**/archive/
+prototype/**/datasets/**/source_snapshot/
+
+# Reference novel text is local research input; publish research notes only
+/docs/*.txt

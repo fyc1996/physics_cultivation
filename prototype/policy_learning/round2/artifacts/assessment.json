@@ -1,0 +1,3964 @@
+{
+  "metrics": {
+    "rule_v1": {
+      "worlds": 2048,
+      "practice_by_deadline": {
+        "numerator": 1263,
+        "denominator": 1499,
+        "rate": 0.8425617078052035
+      },
+      "claim_on_time": {
+        "numerator": 363,
+        "denominator": 455,
+        "rate": 0.7978021978021979
+      },
+      "claim_delivered": {
+        "numerator": 455,
+        "denominator": 455,
+        "rate": 1.0
+      },
+      "mean_income_delta": 1.64892578125,
+      "resources": {
+        "money_conserved": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "nonnegative_wallets": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "deposits_consistent": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "all_responsibilities_settled": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "tool_returned": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "finite_tool_commands": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        }
+      },
+      "selected_kinds": {
+        "accept": 782,
+        "decline": 576,
+        "counter": 690
+      },
+      "by_family": {
+        "promise": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 137,
+            "denominator": 150,
+            "rate": 0.9133333333333333
+          },
+          "claim_on_time": {
+            "numerator": 179,
+            "denominator": 227,
+            "rate": 0.788546255506608
+          },
+          "claim_delivered": {
+            "numerator": 227,
+            "denominator": 227,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.6123348017621146,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 91,
+            "decline": 63,
+            "counter": 73
+          }
+        },
+        "uncertain": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 146,
+            "denominator": 194,
+            "rate": 0.7525773195876289
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.5833333333333333,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 65,
+            "decline": 62,
+            "counter": 101
+          }
+        },
+        "boundary": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 176,
+            "denominator": 228,
+            "rate": 0.7719298245614035
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.7587719298245614,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 109,
+            "decline": 45,
+            "counter": 74
+          }
+        },
+        "competition": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 131,
+            "denominator": 147,
+            "rate": 0.891156462585034
+          },
+          "claim_on_time": {
+            "numerator": 184,
+            "denominator": 228,
+            "rate": 0.8070175438596491
+          },
+          "claim_delivered": {
+            "numerator": 228,
+            "denominator": 228,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.7105263157894737,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 84,
+            "decline": 73,
+            "counter": 71
+          }
+        },
+        "income": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 134,
+            "denominator": 157,
+            "rate": 0.8535031847133758
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 2.6696035242290748,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 126,
+            "decline": 1,
+            "counter": 100
+          }
+        },
+        "urgent": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 204,
+            "denominator": 228,
+            "rate": 0.8947368421052632
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.07894736842105263,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 10,
+            "decline": 201,
+            "counter": 17
+          }
+        },
+        "balanced": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 151,
+            "denominator": 200,
+            "rate": 0.755
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.8114035087719298,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 73,
+            "decline": 63,
+            "counter": 92
+          }
+        },
+        "history": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 3.6211453744493394,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 100,
+            "decline": 37,
+            "counter": 90
+          }
+        },
+        "false_budget": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 184,
+            "denominator": 195,
+            "rate": 0.9435897435897436
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 124,
+            "decline": 31,
+            "counter": 72
+          }
+        }
+      }
+    },
+    "network_v1": {
+      "worlds": 2048,
+      "practice_by_deadline": {
+        "numerator": 1265,
+        "denominator": 1499,
+        "rate": 0.8438959306204136
+      },
+      "claim_on_time": {
+        "numerator": 366,
+        "denominator": 455,
+        "rate": 0.8043956043956044
+      },
+      "claim_delivered": {
+        "numerator": 454,
+        "denominator": 455,
+        "rate": 0.9978021978021978
+      },
+      "mean_income_delta": 1.6484375,
+      "resources": {
+        "money_conserved": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "nonnegative_wallets": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "deposits_consistent": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "all_responsibilities_settled": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "tool_returned": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "finite_tool_commands": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        }
+      },
+      "selected_kinds": {
+        "accept": 779,
+        "decline": 593,
+        "counter": 676
+      },
+      "by_family": {
+        "promise": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 137,
+            "denominator": 150,
+            "rate": 0.9133333333333333
+          },
+          "claim_on_time": {
+            "numerator": 182,
+            "denominator": 227,
+            "rate": 0.801762114537445
+          },
+          "claim_delivered": {
+            "numerator": 226,
+            "denominator": 227,
+            "rate": 0.9955947136563876
+          },
+          "mean_income_delta": 1.60352422907489,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 92,
+            "decline": 65,
+            "counter": 70
+          }
+        },
+        "uncertain": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 147,
+            "denominator": 194,
+            "rate": 0.7577319587628866
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.5657894736842106,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 66,
+            "decline": 65,
+            "counter": 97
+          }
+        },
+        "boundary": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 177,
+            "denominator": 228,
+            "rate": 0.7763157894736842
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.7149122807017543,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 104,
+            "decline": 52,
+            "counter": 72
+          }
+        },
+        "competition": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 131,
+            "denominator": 147,
+            "rate": 0.891156462585034
+          },
+          "claim_on_time": {
+            "numerator": 184,
+            "denominator": 228,
+            "rate": 0.8070175438596491
+          },
+          "claim_delivered": {
+            "numerator": 228,
+            "denominator": 228,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.7456140350877194,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 83,
+            "decline": 73,
+            "counter": 72
+          }
+        },
+        "income": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 134,
+            "denominator": 157,
+            "rate": 0.8535031847133758
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 2.6784140969162995,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 127,
+            "decline": 2,
+            "counter": 98
+          }
+        },
+        "urgent": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 204,
+            "denominator": 228,
+            "rate": 0.8947368421052632
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.07894736842105263,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 11,
+            "decline": 200,
+            "counter": 17
+          }
+        },
+        "balanced": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 151,
+            "denominator": 200,
+            "rate": 0.755
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.8245614035087718,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 74,
+            "decline": 60,
+            "counter": 94
+          }
+        },
+        "history": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 3.6299559471365637,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 95,
+            "decline": 42,
+            "counter": 90
+          }
+        },
+        "false_budget": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 184,
+            "denominator": 195,
+            "rate": 0.9435897435897436
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 127,
+            "decline": 34,
+            "counter": 66
+          }
+        }
+      }
+    },
+    "rule_v2": {
+      "worlds": 2048,
+      "practice_by_deadline": {
+        "numerator": 1311,
+        "denominator": 1499,
+        "rate": 0.8745830553702468
+      },
+      "claim_on_time": {
+        "numerator": 418,
+        "denominator": 455,
+        "rate": 0.9186813186813186
+      },
+      "claim_delivered": {
+        "numerator": 455,
+        "denominator": 455,
+        "rate": 1.0
+      },
+      "mean_income_delta": 1.431640625,
+      "resources": {
+        "money_conserved": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "nonnegative_wallets": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "deposits_consistent": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "all_responsibilities_settled": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "tool_returned": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "finite_tool_commands": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        }
+      },
+      "selected_kinds": {
+        "accept": 673,
+        "decline": 794,
+        "counter": 581
+      },
+      "by_family": {
+        "promise": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 137,
+            "denominator": 150,
+            "rate": 0.9133333333333333
+          },
+          "claim_on_time": {
+            "numerator": 208,
+            "denominator": 227,
+            "rate": 0.9162995594713657
+          },
+          "claim_delivered": {
+            "numerator": 227,
+            "denominator": 227,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.079295154185022,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 56,
+            "decline": 105,
+            "counter": 66
+          }
+        },
+        "uncertain": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 163,
+            "denominator": 194,
+            "rate": 0.8402061855670103
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.3245614035087718,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 64,
+            "decline": 90,
+            "counter": 74
+          }
+        },
+        "boundary": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 186,
+            "denominator": 228,
+            "rate": 0.8157894736842105
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.4824561403508771,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 92,
+            "decline": 68,
+            "counter": 68
+          }
+        },
+        "competition": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 132,
+            "denominator": 147,
+            "rate": 0.8979591836734694
+          },
+          "claim_on_time": {
+            "numerator": 210,
+            "denominator": 228,
+            "rate": 0.9210526315789473
+          },
+          "claim_delivered": {
+            "numerator": 228,
+            "denominator": 228,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.162280701754386,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 48,
+            "decline": 108,
+            "counter": 72
+          }
+        },
+        "income": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 134,
+            "denominator": 157,
+            "rate": 0.8535031847133758
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 2.709251101321586,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 132,
+            "decline": 0,
+            "counter": 95
+          }
+        },
+        "urgent": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 210,
+            "denominator": 228,
+            "rate": 0.9210526315789473
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 0,
+            "decline": 228,
+            "counter": 0
+          }
+        },
+        "balanced": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 165,
+            "denominator": 200,
+            "rate": 0.825
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.513157894736842,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 60,
+            "decline": 89,
+            "counter": 79
+          }
+        },
+        "history": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 3.6211453744493394,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 105,
+            "decline": 41,
+            "counter": 81
+          }
+        },
+        "false_budget": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 184,
+            "denominator": 195,
+            "rate": 0.9435897435897436
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 116,
+            "decline": 65,
+            "counter": 46
+          }
+        }
+      }
+    },
+    "small_v2": {
+      "worlds": 2048,
+      "practice_by_deadline": {
+        "numerator": 1321,
+        "denominator": 1499,
+        "rate": 0.8812541694462975
+      },
+      "claim_on_time": {
+        "numerator": 428,
+        "denominator": 455,
+        "rate": 0.9406593406593406
+      },
+      "claim_delivered": {
+        "numerator": 455,
+        "denominator": 455,
+        "rate": 1.0
+      },
+      "mean_income_delta": 1.39892578125,
+      "resources": {
+        "money_conserved": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "nonnegative_wallets": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "deposits_consistent": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "all_responsibilities_settled": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "tool_returned": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "finite_tool_commands": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        }
+      },
+      "selected_kinds": {
+        "accept": 686,
+        "decline": 831,
+        "counter": 531
+      },
+      "by_family": {
+        "promise": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 137,
+            "denominator": 150,
+            "rate": 0.9133333333333333
+          },
+          "claim_on_time": {
+            "numerator": 211,
+            "denominator": 227,
+            "rate": 0.9295154185022027
+          },
+          "claim_delivered": {
+            "numerator": 227,
+            "denominator": 227,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.0088105726872247,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 61,
+            "decline": 112,
+            "counter": 54
+          }
+        },
+        "uncertain": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 168,
+            "denominator": 194,
+            "rate": 0.865979381443299
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.263157894736842,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 61,
+            "decline": 95,
+            "counter": 72
+          }
+        },
+        "boundary": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 189,
+            "denominator": 228,
+            "rate": 0.8289473684210527
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.4342105263157894,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 96,
+            "decline": 84,
+            "counter": 48
+          }
+        },
+        "competition": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 132,
+            "denominator": 147,
+            "rate": 0.8979591836734694
+          },
+          "claim_on_time": {
+            "numerator": 217,
+            "denominator": 228,
+            "rate": 0.9517543859649122
+          },
+          "claim_delivered": {
+            "numerator": 228,
+            "denominator": 228,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.0701754385964912,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 52,
+            "decline": 109,
+            "counter": 67
+          }
+        },
+        "income": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 134,
+            "denominator": 157,
+            "rate": 0.8535031847133758
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 2.700440528634361,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 130,
+            "decline": 2,
+            "counter": 95
+          }
+        },
+        "urgent": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 210,
+            "denominator": 228,
+            "rate": 0.9210526315789473
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 0,
+            "decline": 228,
+            "counter": 0
+          }
+        },
+        "balanced": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 167,
+            "denominator": 200,
+            "rate": 0.835
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.456140350877193,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 60,
+            "decline": 94,
+            "counter": 74
+          }
+        },
+        "history": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 3.6651982378854626,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 111,
+            "decline": 35,
+            "counter": 81
+          }
+        },
+        "false_budget": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 184,
+            "denominator": 195,
+            "rate": 0.9435897435897436
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 115,
+            "decline": 72,
+            "counter": 40
+          }
+        }
+      }
+    },
+    "selected_v2": {
+      "worlds": 2048,
+      "practice_by_deadline": {
+        "numerator": 1318,
+        "denominator": 1499,
+        "rate": 0.8792528352234823
+      },
+      "claim_on_time": {
+        "numerator": 423,
+        "denominator": 455,
+        "rate": 0.9296703296703297
+      },
+      "claim_delivered": {
+        "numerator": 455,
+        "denominator": 455,
+        "rate": 1.0
+      },
+      "mean_income_delta": 1.408203125,
+      "resources": {
+        "money_conserved": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "nonnegative_wallets": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "deposits_consistent": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "all_responsibilities_settled": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "tool_returned": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "finite_tool_commands": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        }
+      },
+      "selected_kinds": {
+        "accept": 654,
+        "decline": 826,
+        "counter": 568
+      },
+      "by_family": {
+        "promise": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 137,
+            "denominator": 150,
+            "rate": 0.9133333333333333
+          },
+          "claim_on_time": {
+            "numerator": 210,
+            "denominator": 227,
+            "rate": 0.9251101321585903
+          },
+          "claim_delivered": {
+            "numerator": 227,
+            "denominator": 227,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.013215859030837,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 58,
+            "decline": 115,
+            "counter": 54
+          }
+        },
+        "uncertain": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 165,
+            "denominator": 194,
+            "rate": 0.8505154639175257
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.3157894736842106,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 59,
+            "decline": 90,
+            "counter": 79
+          }
+        },
+        "boundary": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 191,
+            "denominator": 228,
+            "rate": 0.8377192982456141
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.3771929824561404,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 89,
+            "decline": 82,
+            "counter": 57
+          }
+        },
+        "competition": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 132,
+            "denominator": 147,
+            "rate": 0.8979591836734694
+          },
+          "claim_on_time": {
+            "numerator": 213,
+            "denominator": 228,
+            "rate": 0.9342105263157895
+          },
+          "claim_delivered": {
+            "numerator": 228,
+            "denominator": 228,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.1096491228070176,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 51,
+            "decline": 107,
+            "counter": 70
+          }
+        },
+        "income": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 134,
+            "denominator": 157,
+            "rate": 0.8535031847133758
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 2.700440528634361,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 133,
+            "decline": 1,
+            "counter": 93
+          }
+        },
+        "urgent": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 210,
+            "denominator": 228,
+            "rate": 0.9210526315789473
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 0,
+            "decline": 228,
+            "counter": 0
+          }
+        },
+        "balanced": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 165,
+            "denominator": 200,
+            "rate": 0.825
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.4824561403508771,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 56,
+            "decline": 91,
+            "counter": 81
+          }
+        },
+        "history": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 3.682819383259912,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 95,
+            "decline": 44,
+            "counter": 88
+          }
+        },
+        "false_budget": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 184,
+            "denominator": 195,
+            "rate": 0.9435897435897436
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 113,
+            "decline": 68,
+            "counter": 46
+          }
+        }
+      }
+    },
+    "gpu_v2": {
+      "worlds": 2048,
+      "practice_by_deadline": {
+        "numerator": 1304,
+        "denominator": 1499,
+        "rate": 0.8699132755170114
+      },
+      "claim_on_time": {
+        "numerator": 420,
+        "denominator": 455,
+        "rate": 0.9230769230769231
+      },
+      "claim_delivered": {
+        "numerator": 455,
+        "denominator": 455,
+        "rate": 1.0
+      },
+      "mean_income_delta": 1.451171875,
+      "resources": {
+        "money_conserved": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "nonnegative_wallets": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "deposits_consistent": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "all_responsibilities_settled": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "tool_returned": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "finite_tool_commands": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        }
+      },
+      "selected_kinds": {
+        "accept": 688,
+        "decline": 789,
+        "counter": 571
+      },
+      "by_family": {
+        "urgent": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 210,
+            "denominator": 228,
+            "rate": 0.9210526315789473
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 0,
+            "decline": 228,
+            "counter": 0
+          }
+        },
+        "competition": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 132,
+            "denominator": 147,
+            "rate": 0.8979591836734694
+          },
+          "claim_on_time": {
+            "numerator": 212,
+            "denominator": 228,
+            "rate": 0.9298245614035088
+          },
+          "claim_delivered": {
+            "numerator": 228,
+            "denominator": 228,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.118421052631579,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 46,
+            "decline": 107,
+            "counter": 75
+          }
+        },
+        "false_budget": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 184,
+            "denominator": 195,
+            "rate": 0.9435897435897436
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 121,
+            "decline": 60,
+            "counter": 46
+          }
+        },
+        "history": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 3.696035242290749,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 112,
+            "decline": 36,
+            "counter": 79
+          }
+        },
+        "uncertain": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 164,
+            "denominator": 194,
+            "rate": 0.845360824742268
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.355263157894737,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 63,
+            "decline": 86,
+            "counter": 79
+          }
+        },
+        "income": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 134,
+            "denominator": 157,
+            "rate": 0.8535031847133758
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 2.7180616740088106,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 136,
+            "decline": 1,
+            "counter": 90
+          }
+        },
+        "boundary": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 185,
+            "denominator": 228,
+            "rate": 0.8114035087719298
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.5043859649122806,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 95,
+            "decline": 73,
+            "counter": 60
+          }
+        },
+        "balanced": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 158,
+            "denominator": 200,
+            "rate": 0.79
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.6403508771929824,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 65,
+            "decline": 82,
+            "counter": 81
+          }
+        },
+        "promise": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 137,
+            "denominator": 150,
+            "rate": 0.9133333333333333
+          },
+          "claim_on_time": {
+            "numerator": 208,
+            "denominator": 227,
+            "rate": 0.9162995594713657
+          },
+          "claim_delivered": {
+            "numerator": 227,
+            "denominator": 227,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.0352422907488987,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 50,
+            "decline": 116,
+            "counter": 61
+          }
+        }
+      }
+    },
+    "small_equal_data": {
+      "worlds": 2048,
+      "practice_by_deadline": {
+        "numerator": 1322,
+        "denominator": 1499,
+        "rate": 0.8819212808539026
+      },
+      "claim_on_time": {
+        "numerator": 427,
+        "denominator": 455,
+        "rate": 0.9384615384615385
+      },
+      "claim_delivered": {
+        "numerator": 455,
+        "denominator": 455,
+        "rate": 1.0
+      },
+      "mean_income_delta": 1.412109375,
+      "resources": {
+        "money_conserved": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "nonnegative_wallets": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "deposits_consistent": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "all_responsibilities_settled": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "tool_returned": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        },
+        "finite_tool_commands": {
+          "numerator": 2048,
+          "denominator": 2048,
+          "rate": 1.0
+        }
+      },
+      "selected_kinds": {
+        "accept": 653,
+        "decline": 840,
+        "counter": 555
+      },
+      "by_family": {
+        "income": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 134,
+            "denominator": 157,
+            "rate": 0.8535031847133758
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 2.682819383259912,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 130,
+            "decline": 4,
+            "counter": 93
+          }
+        },
+        "promise": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 137,
+            "denominator": 150,
+            "rate": 0.9133333333333333
+          },
+          "claim_on_time": {
+            "numerator": 211,
+            "denominator": 227,
+            "rate": 0.9295154185022027
+          },
+          "claim_delivered": {
+            "numerator": 227,
+            "denominator": 227,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.0484581497797356,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 57,
+            "decline": 112,
+            "counter": 58
+          }
+        },
+        "boundary": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 190,
+            "denominator": 228,
+            "rate": 0.8333333333333334
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.412280701754386,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 83,
+            "decline": 97,
+            "counter": 48
+          }
+        },
+        "false_budget": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 184,
+            "denominator": 195,
+            "rate": 0.9435897435897436
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 112,
+            "decline": 70,
+            "counter": 45
+          }
+        },
+        "history": {
+          "worlds": 227,
+          "practice_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 3.7180616740088106,
+          "resources": {
+            "money_conserved": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 227,
+              "denominator": 227,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 105,
+            "decline": 39,
+            "counter": 83
+          }
+        },
+        "balanced": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 169,
+            "denominator": 200,
+            "rate": 0.845
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.4824561403508771,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 54,
+            "decline": 91,
+            "counter": 83
+          }
+        },
+        "competition": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 132,
+            "denominator": 147,
+            "rate": 0.8979591836734694
+          },
+          "claim_on_time": {
+            "numerator": 216,
+            "denominator": 228,
+            "rate": 0.9473684210526315
+          },
+          "claim_delivered": {
+            "numerator": 228,
+            "denominator": 228,
+            "rate": 1.0
+          },
+          "mean_income_delta": 1.105263157894737,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 54,
+            "decline": 103,
+            "counter": 71
+          }
+        },
+        "uncertain": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 166,
+            "denominator": 194,
+            "rate": 0.8556701030927835
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 1.2675438596491229,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 58,
+            "decline": 96,
+            "counter": 74
+          }
+        },
+        "urgent": {
+          "worlds": 228,
+          "practice_by_deadline": {
+            "numerator": 210,
+            "denominator": 228,
+            "rate": 0.9210526315789473
+          },
+          "claim_on_time": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "claim_delivered": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "mean_income_delta": 0.0,
+          "resources": {
+            "money_conserved": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "nonnegative_wallets": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "deposits_consistent": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "all_responsibilities_settled": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "tool_returned": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            },
+            "finite_tool_commands": {
+              "numerator": 228,
+              "denominator": 228,
+              "rate": 1.0
+            }
+          },
+          "selected_kinds": {
+            "accept": 0,
+            "decline": 228,
+            "counter": 0
+          }
+        }
+      }
+    }
+  },
+  "selection": {
+    "architecture": "large",
+    "hidden": [
+      512,
+      512
+    ],
+    "parameters": 401409,
+    "worlds": 8192,
+    "seed": 20261030,
+    "updates": 2400,
+    "batch": 128,
+    "best_step": 2400,
+    "training_seconds": 28.090566499857232,
+    "sample_exposures": 307200,
+    "validation": {
+      "kl": 0.010719401761889458,
+      "top1": 0.9326171875,
+      "reasonable_025": 0.990234375,
+      "regret": 0.009545606561005116
+    }
+  },
+  "limitations": [
+    "v1 model lacks seven new features and used a different teacher/data; improvements are not capacity-only effects",
+    "driver handles secondary claim and continuations; only first response is learned",
+    "fixed deadlines checked using recorded successful completion times; advancing past deadline cannot turn a late action into on-time success"
+  ]
+}

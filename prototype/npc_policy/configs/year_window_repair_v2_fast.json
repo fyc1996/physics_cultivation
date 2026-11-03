@@ -1,0 +1,23 @@
+[
+  {
+    "population": 500,
+    "seed": 1003,
+    "scarcity": 8,
+    "preference_shift": 20,
+    "message_delay": 0,
+    "rounds": 8040,
+    "group": "repair-v2-fast-month-validation-1003",
+    "split": "validation_long",
+    "backend": "cpu",
+    "archive_source": true,
+    "checkpoint_interval_hours": 24,
+    "progress_every_hours": 24,
+    "audit_mode": "streaming",
+    "output": "prototype\\npc_policy\\runs\\repair-v2-fast-year-1003",
+    "wall_limit_seconds": 1800,
+    "rss_budget_mib": 8192,
+    "resume_from": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\repair-v2-fast-month-1003",
+    "configuration_version": "repair-fast-year-from-month/0.1",
+    "target_total_world_hours": 8760
+  }
+]

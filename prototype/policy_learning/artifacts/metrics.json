@@ -1,0 +1,20 @@
+{
+  "validation": {
+    "kl": 0.002814963459968567,
+    "top1": 0.951171875,
+    "reasonable_025": 0.998046875,
+    "regret": 0.002579021267592907
+  },
+  "test": {
+    "kl": 0.0027811082545667887,
+    "top1": 0.95703125,
+    "reasonable_025": 0.9973958134651184,
+    "regret": 0.004021001048386097
+  },
+  "export": {
+    "max_abs_error": 3.814697265625e-06,
+    "identical_action_count": 768,
+    "worlds": 768,
+    "native_runtime": "C++ ONNX Runtime CPU, intra/inter=1"
+  }
+}

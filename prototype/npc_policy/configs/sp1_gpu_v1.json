@@ -1,0 +1,33 @@
+{
+  "schema": "npc-policy-train-config/0.1",
+  "device_preference": "gpu",
+  "architectures": [
+    [
+      128,
+      64
+    ],
+    [
+      256,
+      128
+    ],
+    [
+      512,
+      256
+    ]
+  ],
+  "initialization_seeds": [
+    11,
+    23,
+    47
+  ],
+  "minibatch_seed": 311,
+  "updates": 1200,
+  "batch_size": 64,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "validate_every": 100,
+  "precision": "float32",
+  "cpu_full_training_required": false,
+  "fallback_policy": "explicit_only_no_silent_fallback",
+  "selection": "validation_metrics_shortlist_then_continuous_behavior_before_blind"
+}

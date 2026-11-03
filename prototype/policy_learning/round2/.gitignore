@@ -1,0 +1,6 @@
+.venv-gpu/
+build/
+__pycache__/
+gpu/wheels/
+gpu/downloads/
+*.pyc

@@ -1,0 +1,42 @@
+{
+  "rule": {
+    "worlds": 128,
+    "decisions": 207,
+    "owner_goal_completed": 102,
+    "delivered": 102,
+    "settled": 102,
+    "conservation_errors": 0,
+    "custody_errors": 0,
+    "failed_deliveries": 47,
+    "observed_overdue": 54,
+    "own_schedule_delays": 21,
+    "driver_stopped_after_no_delivery": 101,
+    "deterministic_repeat_flips": 0,
+    "agreement_with_teacher": 207,
+    "selected_kinds": {
+      "accept": 69,
+      "counter": 80,
+      "decline": 58
+    }
+  },
+  "network": {
+    "worlds": 128,
+    "decisions": 204,
+    "owner_goal_completed": 102,
+    "delivered": 97,
+    "settled": 97,
+    "conservation_errors": 0,
+    "custody_errors": 0,
+    "failed_deliveries": 44,
+    "observed_overdue": 56,
+    "own_schedule_delays": 20,
+    "driver_stopped_after_no_delivery": 103,
+    "deterministic_repeat_flips": 0,
+    "agreement_with_teacher": 188,
+    "selected_kinds": {
+      "accept": 63,
+      "counter": 78,
+      "decline": 63
+    }
+  }
+}

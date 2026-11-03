@@ -1,0 +1,167 @@
+{
+  "timestamp_utc": "2026-10-30T12:40:13.701634+00:00",
+  "python_executable": "D:\\AI\\physics_cultivation\\prototype\\policy_learning\\round2\\.venv-gpu\\Scripts\\python.exe",
+  "python_version": "3.12.4",
+  "torch_version": "2.4.1+cpu",
+  "torch_directml_version": "0.2.5.dev240914",
+  "numpy_version": "1.26.4",
+  "directml_devices": [
+    {
+      "index": 0,
+      "name": "AMD Radeon RX 6750 GRE 12GB\u0000"
+    }
+  ],
+  "selected_index": 0,
+  "configuration": {
+    "output": "D:\\AI\\physics_cultivation\\prototype\\policy_learning\\round2\\gpu\\probe.json",
+    "steps": 40,
+    "warmup": 5,
+    "batch": 128,
+    "dim": 220,
+    "widths": [
+      96,
+      48
+    ],
+    "threads": 4
+  },
+  "parameter_count": 25921,
+  "operator_scope": "float32 Linear/Tanh + bool mask + masked_fill/log_softmax/sum/mean backward + AdamW(foreach=False)",
+  "timing": "separate warmup; identical fresh state; boundary blocking copies of all parameters; no per-step item/logging; includes optimizer updates",
+  "runs": {
+    "1": {
+      "cpu": {
+        "device": "cpu",
+        "steps": 1,
+        "seconds": 0.001504099927842617,
+        "milliseconds_per_step": 1.504099927842617,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.846623420715332,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "cpu"
+        ],
+        "gradient_devices": [
+          "cpu"
+        ],
+        "input_devices": [
+          "cpu",
+          "cpu",
+          "cpu"
+        ],
+        "optimizer_state_devices": [
+          "cpu"
+        ],
+        "warnings": [],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": []
+      },
+      "gpu": {
+        "device": "privateuseone:0",
+        "steps": 1,
+        "seconds": 0.004992299946025014,
+        "milliseconds_per_step": 4.992299946025014,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.846623420715332,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "privateuseone:0"
+        ],
+        "gradient_devices": [
+          "privateuseone:0"
+        ],
+        "input_devices": [
+          "privateuseone:0",
+          "privateuseone:0",
+          "privateuseone:0"
+        ],
+        "optimizer_state_devices": [
+          "cpu",
+          "privateuseone:0"
+        ],
+        "warnings": [
+          "The operator 'aten::lerp.Scalar_out' is not currently supported on the DML backend and will fall back to run on the CPU. This may have performance implications. (Triggered internally at C:\\__w\\1\\s\\pytorch-directml-plugin\\torch_directml\\csrc\\dml\\dml_cpu_fallback.cpp:17.)"
+        ],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": [
+          "The operator 'aten::lerp.Scalar_out' is not currently supported on the DML backend and will fall back to run on the CPU. This may have performance implications. (Triggered internally at C:\\__w\\1\\s\\pytorch-directml-plugin\\torch_directml\\csrc\\dml\\dml_cpu_fallback.cpp:17.)"
+        ]
+      }
+    },
+    "40": {
+      "cpu": {
+        "device": "cpu",
+        "steps": 40,
+        "seconds": 0.05156890000216663,
+        "milliseconds_per_step": 1.2892225000541657,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.5347415208816528,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "cpu"
+        ],
+        "gradient_devices": [
+          "cpu"
+        ],
+        "input_devices": [
+          "cpu",
+          "cpu",
+          "cpu"
+        ],
+        "optimizer_state_devices": [
+          "cpu"
+        ],
+        "warnings": [],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": []
+      },
+      "gpu": {
+        "device": "privateuseone:0",
+        "steps": 40,
+        "seconds": 0.1509304998908192,
+        "milliseconds_per_step": 3.77326249727048,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.5347414016723633,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "privateuseone:0"
+        ],
+        "gradient_devices": [
+          "privateuseone:0"
+        ],
+        "input_devices": [
+          "privateuseone:0",
+          "privateuseone:0",
+          "privateuseone:0"
+        ],
+        "optimizer_state_devices": [
+          "cpu",
+          "privateuseone:0"
+        ],
+        "warnings": [],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": []
+      }
+    }
+  },
+  "comparisons": {
+    "1": {
+      "parameters_max_abs_error": 0.00144929438829422,
+      "gradients_max_abs_error": 7.264316082000732e-08,
+      "final_loss_abs_error": 0.0,
+      "parameters_allclose_atol_2e-4_rtol_2e-3": false,
+      "cpu_seconds_div_gpu_seconds": 0.3012839661287212
+    },
+    "40": {
+      "parameters_max_abs_error": 0.09495039284229279,
+      "gradients_max_abs_error": 3.93774826079607e-08,
+      "final_loss_abs_error": 1.1920928955078125e-07,
+      "parameters_allclose_atol_2e-4_rtol_2e-3": false,
+      "cpu_seconds_div_gpu_seconds": 0.3416731544616282
+    }
+  },
+  "gpu_training_verified": false
+}

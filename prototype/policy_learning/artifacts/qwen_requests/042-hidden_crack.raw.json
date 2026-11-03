@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"candidate_id\":2}"
+      }
+    }
+  ],
+  "created": 1793348239,
+  "model": "D:/AI/gpu_inference_validation/models/Qwen3-4B-Q4_K_M.gguf",
+  "system_fingerprint": "b11946-8ca4060b7",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 1290,
+    "total_tokens": 1297,
+    "prompt_tokens_details": {
+      "cached_tokens": 1289
+    }
+  },
+  "id": "chatcmpl-RK5lNrGKcjcZDYUsSt6cuL3rWNFGjXrp",
+  "timings": {
+    "cache_n": 1289,
+    "prompt_n": 1,
+    "prompt_ms": 10.724,
+    "prompt_per_token_ms": 10.724,
+    "prompt_per_second": 93.24878776575905,
+    "predicted_n": 7,
+    "predicted_ms": 61.341,
+    "predicted_per_token_ms": 10.2235,
+    "predicted_per_second": 97.81386022399374
+  }
+}

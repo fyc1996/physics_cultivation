@@ -1,0 +1,146 @@
+{
+  "version": "knowledge31x7+kind3-v1",
+  "dim": 220,
+  "prefix": [
+    "kind_decline",
+    "kind_accept",
+    "kind_counter"
+  ],
+  "fields": [
+    {
+      "name": "caution",
+      "scale": 100
+    },
+    {
+      "name": "patience",
+      "scale": 100
+    },
+    {
+      "name": "integrity",
+      "scale": 100
+    },
+    {
+      "name": "reciprocity",
+      "scale": 100
+    },
+    {
+      "name": "goal_income",
+      "scale": 100
+    },
+    {
+      "name": "goal_practice",
+      "scale": 100
+    },
+    {
+      "name": "goal_help",
+      "scale": 100
+    },
+    {
+      "name": "reserve_money",
+      "scale": 50
+    },
+    {
+      "name": "own_money",
+      "scale": 50
+    },
+    {
+      "name": "own_use_in",
+      "scale": 240
+    },
+    {
+      "name": "sessions",
+      "scale": 2
+    },
+    {
+      "name": "tool_held",
+      "scale": 1
+    },
+    {
+      "name": "condition_seen",
+      "scale": 100
+    },
+    {
+      "name": "trust",
+      "scale": 100
+    },
+    {
+      "name": "familiarity",
+      "scale": 100
+    },
+    {
+      "name": "return_estimate",
+      "scale": 120
+    },
+    {
+      "name": "borrower_budget",
+      "scale": 50
+    },
+    {
+      "name": "commitment_in",
+      "scale": 240
+    },
+    {
+      "name": "obligation_count",
+      "scale": 4
+    },
+    {
+      "name": "plan_remaining",
+      "scale": 2
+    },
+    {
+      "name": "requested_fee",
+      "scale": 10
+    },
+    {
+      "name": "requested_deposit",
+      "scale": 20
+    },
+    {
+      "name": "requested_duration",
+      "scale": 240
+    },
+    {
+      "name": "candidate_fee",
+      "scale": 10
+    },
+    {
+      "name": "candidate_deposit",
+      "scale": 20
+    },
+    {
+      "name": "candidate_duration",
+      "scale": 240
+    },
+    {
+      "name": "opportunity_delay",
+      "scale": 240
+    },
+    {
+      "name": "uncovered_risk",
+      "scale": 20
+    },
+    {
+      "name": "negotiation_cost",
+      "scale": 1
+    },
+    {
+      "name": "acceptance_estimate",
+      "scale": 1
+    },
+    {
+      "name": "candidate_target_known",
+      "scale": 1
+    }
+  ],
+  "per_field": [
+    "clamp(value/scale,-4,4)",
+    "unknown",
+    "known",
+    "estimated",
+    "conflicted",
+    "not_applicable",
+    "stale"
+  ],
+  "nonvalued_states_zero_payload": true,
+  "entities": "addressing only; excluded"
+}

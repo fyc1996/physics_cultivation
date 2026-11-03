@@ -1,0 +1,924 @@
+{
+  "schema_version": "0.12.0",
+  "ruleset_version": "0.12.0",
+  "content_version": "0.12.0",
+  "date": "2026-10-31",
+  "artifact_kind": "early_cultivation_and_G1_assistance_parameter_catalog_not_world_fixture",
+  "status": "draft_content_calibration_not_runtime_or_policy_labels",
+  "document": "../content/FOUNDATION_ROUTES.md",
+  "daily_life_scope_document": "../SIMULATION_SCOPE.md",
+  "dependencies": [
+    {
+      "document": "realm_lifespan_v0.5.json",
+      "version": "0.5.0",
+      "sha256": "3b5212c48a2cd9e7ca0f4bf3f0a5b844ad6cbc2fdb021e1aacfe5a0e7412a552"
+    },
+    {
+      "document": "ability_library_v0.6.json",
+      "version": "0.6.0",
+      "sha256": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b"
+    },
+    {
+      "document": "regions_peoples_v0.7.json",
+      "version": "0.7.0",
+      "sha256": "c910ee6db97a7204e50f90b78f5929b9ea7776b38e6b3a5239c6c912fab8114e"
+    },
+    {
+      "document": "resources_processes_v0.8.json",
+      "version": "0.8.0",
+      "sha256": "7256a566e095678a506f69fd5c877b512a86cc7b398b375df36e3f3f23c346fc"
+    }
+  ],
+  "provenance": {
+    "all_new_names_recipes_and_effect_values": "original_game_proposals",
+    "new_novel_fact_claims": false,
+    "reuse_research": "existing cultivation/ability/resource research, no new full text review"
+  },
+  "scope": {
+    "world_year_scale": "user_confirmed_original_scale",
+    "ordinary_food_water_and_daily_labor_are_growth_prerequisites": false,
+    "retains_theory_practice_control_proficiency": true,
+    "overrides_previous_json": false,
+    "does_not_migrate": [
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "new_fixed_character_scenarios": false
+  },
+  "materials": [
+    {
+      "id": "res.g1_focus_draught",
+      "name": "凝神引灵液",
+      "definition_version": "0.12.0",
+      "unit": "dose",
+      "mass_mg_per_unit": 15000,
+      "ideal_shelf_life_days": 180,
+      "storage": "sealed dry suitable container; actual age/conditions persist",
+      "required_W_effect_state": "effective or inert with actual provenance; missing is authoring error, not inferred from name",
+      "quality_dimensions": [
+        "actual_storage_age",
+        "storage_condition",
+        "contamination",
+        "actual_efficacy"
+      ],
+      "effect_profile_ref": "effect.g1_focus",
+      "use_at": "condensing_start,1actual controlled dose",
+      "K": "label and observed evidence only, hidden efficacy not auto projected"
+    },
+    {
+      "id": "res.g1_channel_guard",
+      "name": "养络护脉膏",
+      "definition_version": "0.12.0",
+      "unit": "dose",
+      "mass_mg_per_unit": 10000,
+      "ideal_shelf_life_days": 180,
+      "storage": "sealed dry suitable container; actual age/conditions persist",
+      "required_W_effect_state": "effective or inert with actual provenance; missing is authoring error, not inferred from name",
+      "quality_dimensions": [
+        "actual_storage_age",
+        "storage_condition",
+        "contamination",
+        "actual_efficacy"
+      ],
+      "effect_profile_ref": "effect.g1_channel_guard",
+      "use_at": "condensing_start,1actual controlled dose",
+      "K": "label and observed evidence only, hidden efficacy not auto projected"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "proc.g1_focus",
+      "definition_version": "0.12.0",
+      "knowledge_unit_ref": "unit.recipe.g1_focus",
+      "inputs": [
+        {
+          "resource_ref": "res.dew_herb",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "resource_ref": "res.red_root",
+          "quantity": 50,
+          "unit": "g"
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.g1_focus_draught",
+          "quantity": 1,
+          "unit": "dose"
+        }
+      ],
+      "noninventory_waste_g": 135,
+      "residue_mass_rule": "fresh baseline135g; actual dry-dew substitution gives75g; actual input mass minus15g output, never fresh-equivalent physical mass",
+      "waste": "spent identified residue, no automatically reusable potion/fertilizer/commercial output",
+      "work_hours": 4,
+      "skill_ref": "craft.alchemy",
+      "minimum_score": 60,
+      "heat_grade": "H1",
+      "minimum_heat_stability": 75,
+      "fuel_heat_units": 2000,
+      "tool_condition_loss": 1,
+      "profile_ref": "process.resource_standard",
+      "quality_requirements": [
+        {
+          "resource_ref": "res.dew_herb",
+          "freshness_min": 40,
+          "potency_min": 60
+        },
+        {
+          "resource_ref": "res.red_root",
+          "freshness_min": 40,
+          "potency_min": 60
+        }
+      ]
+    },
+    {
+      "id": "proc.g1_guard",
+      "definition_version": "0.12.0",
+      "knowledge_unit_ref": "unit.recipe.g1_guard",
+      "inputs": [
+        {
+          "resource_ref": "res.dew_herb",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "resource_ref": "res.ash",
+          "quantity": 10,
+          "unit": "g"
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.g1_channel_guard",
+          "quantity": 1,
+          "unit": "dose"
+        }
+      ],
+      "noninventory_waste_g": 100,
+      "residue_mass_rule": "fresh baseline100g; actual dry-dew substitution gives40g; actual input mass minus10g output, never fresh-equivalent physical mass",
+      "waste": "spent identified residue, no automatically reusable potion/fertilizer/commercial output",
+      "work_hours": 4,
+      "skill_ref": "craft.alchemy",
+      "minimum_score": 60,
+      "heat_grade": "H1",
+      "minimum_heat_stability": 75,
+      "fuel_heat_units": 2000,
+      "tool_condition_loss": 1,
+      "profile_ref": "process.resource_standard",
+      "quality_requirements": [
+        {
+          "resource_ref": "res.dew_herb",
+          "freshness_min": 40,
+          "potency_min": 60
+        }
+      ]
+    }
+  ],
+  "knowledge_units": [
+    {
+      "id": "unit.recipe.g1_focus",
+      "recipe_ref": "proc.g1_focus",
+      "source_slot_ref": "source.recipe.g1_focus",
+      "theory_hours": 4,
+      "actual_first_guided_batch_hours": 4,
+      "retained_evidence": "real reading/guidance and first valid batch event; no duplicate progress/output"
+    },
+    {
+      "id": "unit.recipe.g1_guard",
+      "recipe_ref": "proc.g1_guard",
+      "source_slot_ref": "source.recipe.g1_guard",
+      "theory_hours": 4,
+      "actual_first_guided_batch_hours": 4,
+      "retained_evidence": "real reading/guidance and first valid batch event; no duplicate progress/output"
+    }
+  ],
+  "source_slots": [
+    {
+      "id": "source.recipe.g1_focus",
+      "location_ref": "loc.fire_workshops",
+      "organization_ref": "org.red_guild",
+      "content_unit_ref": "unit.recipe.g1_focus",
+      "kind": "actual extra recipe manuscript or learned producer source to bind at generation",
+      "initial_origin": "INITIAL_HISTORY once if this optional package is enabled; does not mutate old26unit archive or grant actors knowledge",
+      "actual_carrier_and_holder_required": true,
+      "current_medicine_stock_generated_by_slot": 0
+    },
+    {
+      "id": "source.recipe.g1_guard",
+      "location_ref": "loc.fire_workshops",
+      "organization_ref": "org.red_guild",
+      "content_unit_ref": "unit.recipe.g1_guard",
+      "kind": "actual extra recipe manuscript or learned producer source to bind at generation",
+      "initial_origin": "INITIAL_HISTORY once if this optional package is enabled; does not mutate old26unit archive or grant actors knowledge",
+      "actual_carrier_and_holder_required": true,
+      "current_medicine_stock_generated_by_slot": 0
+    }
+  ],
+  "assistance_family": {
+    "id": "family.g1_condensing_assistance",
+    "stacking": "exclusive",
+    "selected_slots_per_attempt": 1,
+    "binding_at": "condensing_start",
+    "consumption_each_selected_dose": 1,
+    "committed_to_attempt": true,
+    "additional_use": "spent real dose but cannot change already snapshotted selected assistance or P",
+    "effect_activation": "actual selected dose effective, gate.foundation normal branch, meridians>=60 at binding",
+    "inapplicable_use": "physically attempting to consume is not forbidden by efficacy truth; spent inputs remain, this package gives0 benefit",
+    "normal_interruption": "guard modifies only this process backlash, not any concurrent external wound",
+    "success": "assistance protection ends after successful condensing; no protection for later stabilization collapse",
+    "stabilization_collapse": "original failure profile, no guard reduction",
+    "expired_or_inert": "no effect; no free substitute or refund; other harm only if explicitly defined on actual item",
+    "snapshot": "use source v0.5 actual P formula, clamp50..950, once at condensing start, one draw0..999 at completion",
+    "does_not_waive": [
+      "actual gate inputs",
+      "usable environment",
+      "known method and control requirements",
+      "actual mana",
+      "additional trials if required",
+      "stabilization",
+      "real recovery of actual damage"
+    ]
+  },
+  "effect_profiles": [
+    {
+      "id": "effect.g1_focus",
+      "material_ref": "res.g1_focus_draught",
+      "family_ref": "family.g1_condensing_assistance",
+      "gate_ref": "gate.foundation",
+      "branch": "normal",
+      "residual_bonus_permille": 100,
+      "normal_backlash_loss": 10,
+      "normal_recovery_full_loss_days": 14,
+      "no_effect_on": [
+        "cultivation_accumulation",
+        "lifespan",
+        "mana",
+        "progress_loss",
+        "forced_branch",
+        "gate.core_and_above",
+        "overall_survival"
+      ]
+    },
+    {
+      "id": "effect.g1_channel_guard",
+      "material_ref": "res.g1_channel_guard",
+      "family_ref": "family.g1_condensing_assistance",
+      "gate_ref": "gate.foundation",
+      "branch": "normal",
+      "residual_bonus_permille": 0,
+      "normal_backlash_loss": 5,
+      "normal_recovery_full_loss_days": 7,
+      "actual_loss": "min(current_meridian_integrity,5), record unique wound; no extra subtraction",
+      "healing_rate_integrity_per_day": {
+        "numerator": 5,
+        "denominator": 7
+      },
+      "healing_work_for_actual_loss_days": "actual_recorded_recoverable_loss *7/5; only while actual learned healing/body/environment conditions hold",
+      "normal_progress_loss_remains": 1000,
+      "no_effect_on": [
+        "forced_branch",
+        "gate.core_and_above",
+        "stabilization_collapse",
+        "external_damage",
+        "old_wounds",
+        "mana",
+        "cultivation_progress_recovery",
+        "lifespan"
+      ]
+    }
+  ],
+  "production_policy": {
+    "profile_ref": "process.resource_standard",
+    "same_valid_heat_and_real_operator_required": true,
+    "knowledge_does_not_grant_alchemy60": true,
+    "skill_does_not_grant_recipe": true,
+    "recipe_theory_hours": 4,
+    "first_guided_full_batch_required": true,
+    "first_batch_work_hours": 4,
+    "guidance": "same-recipe qualified teacher present OR acquired complete procedure with actual calibrated feedback tools; absent feedback remains unavailable",
+    "first_batch_time_and_output_count_once": true,
+    "recipe_independent_qualification_after_actual_valid_first_batch": true,
+    "alternative_routes": [
+      "buy actual medicine",
+      "commission real producer",
+      "learn and make",
+      "seek accepted organization support",
+      "attempt without medicine"
+    ],
+    "heat_choices": "v0.8 actual accepted source; H1 stability>=75; ordinary stove60 insufficient; source mana/service costs paid if replacing HFU",
+    "herb_quality": {
+      "freshness_min": 40,
+      "potency_min": 60
+    },
+    "ash_checks": "actual identity and recipe-suitable purity; no medicinal potency field required",
+    "dry_dew_substitution": {
+      "fresh_g": 100,
+      "dry_g": 40,
+      "one_legal_drying_only": true,
+      "potency_factor_permille": 750,
+      "lineage_and_contamination_retained": true
+    },
+    "dry_red_root_substitution": "not_defined_not_assumed",
+    "hot_interruption": "spent inputs and identified waste, no planned product; underlying v0.8 actual observation rules"
+  },
+  "knowledge_and_visibility": {
+    "source_slots_do_not_create_current_inventory": true,
+    "paper_sources": "bind distinct actual recipe carriers when package enabled, INITIAL_HISTORY once; no free personal knowledge",
+    "actual_efficacy": "required W effective/inert state with provenance, not revealed merely by label, seller claim or book",
+    "single_success_or_failure_proves_efficacy": false,
+    "inspect_herb_scope_expanded": false,
+    "policy_view": "personal observations, statements and sourced inference; no W preciseP, randomdraw, hidden efficacy or true wounds in candidate masking",
+    "prices": "actual negotiated quote in actual currency; no fixed price or automatic restock"
+  },
+  "method_benchmarks": {
+    "initial_age_years": 16,
+    "already_in_qi": true,
+    "control80_per_method_qi": 1280,
+    "extra_rest_and_mend_learning_h": 128,
+    "ordinary_practice_share": {
+      "numerator": 13,
+      "denominator": 20
+    },
+    "environment_permille": 1000,
+    "aid_permille": 1000,
+    "minor_transition_days": 120,
+    "G1_success_days": 125,
+    "formula": "16+29/(q*fit_factor)+(learning_days+120+125)/360",
+    "rows": [
+      {
+        "method_ref": "method.clear_balance",
+        "aptitude_case": "ordinary",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "learning_days": {
+          "numerator": 196,
+          "denominator": 1
+        },
+        "first_stable_foundation_age_years": {
+          "numerator": 32157,
+          "denominator": 520
+        }
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "high_fire",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "first_stable_foundation_age_years": {
+          "numerator": 219943,
+          "denominator": 4680
+        }
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "low_fire",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "first_stable_foundation_age_years": {
+          "numerator": 498343,
+          "denominator": 4680
+        }
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "high_water_wood",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "first_stable_foundation_age_years": {
+          "numerator": 109939,
+          "denominator": 2340
+        }
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "ordinary_water_wood",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "first_stable_foundation_age_years": {
+          "numerator": 144739,
+          "denominator": 2340
+        }
+      }
+    ],
+    "omits": [
+      "knowledge access wait",
+      "resources and service queues",
+      "travel",
+      "extra gate trials",
+      "repeat failure",
+      "mortality truncation"
+    ]
+  },
+  "capacity_check": {
+    "cultivators": 360,
+    "desired_share": {
+      "numerator": 13,
+      "denominator": 20
+    },
+    "mean_claims": 234,
+    "rated_claims": 222,
+    "food_labor_is_required_sink": false,
+    "actual_location_permissions_and_condition_still_required": true
+  },
+  "attempt_benchmarks": {
+    "initial_state": "same actor G1-ready, control40, meridians80, sufficient actual ordinary prerequisites; no new named world fixture",
+    "training_h_per_effective_day": 8,
+    "ordinary_practice_share": {
+      "numerator": 13,
+      "denominator": 20
+    },
+    "successful_gate_total_days": 125,
+    "retry_settle_condense_days": 35,
+    "lost_final_stage_effective_days": 180,
+    "base_probability_permille": 600,
+    "control_reference": 80,
+    "control_coefficient": 3,
+    "auxiliary_reference_effective": true,
+    "meridian_reference": 80,
+    "formula_days": "training_days+125+(1-P)/P*(180/q+35+recovery_days)",
+    "expected_attempts": "1/P, conditionally unbounded stock and survival; actual runtime uses integer attempts and actual stock",
+    "same_process_backlash_must_be_fully_recovered_before_retry": true,
+    "recovery_to80_is_table_initial_state_not_universal_threshold": true,
+    "all_unrelated_old_wounds_must_be_cleared_before_retry": false,
+    "mana": "actual learned regulate-breath work during allowed settling required; do not auto-refill mana",
+    "omits": [
+      "price and access wait",
+      "queue and travel",
+      "interruptions",
+      "stabilization collapse",
+      "other necessary trials",
+      "survival truncation",
+      "changing preferences"
+    ],
+    "interpretation": "uncensored fixedP work estimate, not mean survival time, advancement rate or unique policy labels",
+    "rows": [
+      {
+        "control": 40,
+        "assistance": "none",
+        "training_hours": 0,
+        "training_days": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 12,
+          "denominator": 25
+        },
+        "full_recorded_meridian_loss": 10,
+        "recovery_days": 14,
+        "first_success_stable_day": {
+          "numerator": 125,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 5737,
+          "denominator": 12
+        },
+        "conditional_expected_attempts": {
+          "numerator": 25,
+          "denominator": 12
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 25,
+          "denominator": 3
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 1250,
+          "denominator": 3
+        },
+        "conditional_expected_red_g": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      {
+        "control": 40,
+        "assistance": "focus",
+        "training_hours": 0,
+        "training_days": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 29,
+          "denominator": 50
+        },
+        "full_recorded_meridian_loss": 10,
+        "recovery_days": 14,
+        "first_success_stable_day": {
+          "numerator": 125,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 136102,
+          "denominator": 377
+        },
+        "conditional_expected_attempts": {
+          "numerator": 50,
+          "denominator": 29
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 200,
+          "denominator": 29
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 15000,
+          "denominator": 29
+        },
+        "conditional_expected_red_g": {
+          "numerator": 2500,
+          "denominator": 29
+        }
+      },
+      {
+        "control": 40,
+        "assistance": "guard",
+        "training_hours": 0,
+        "training_days": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 12,
+          "denominator": 25
+        },
+        "full_recorded_meridian_loss": 5,
+        "recovery_days": 7,
+        "first_success_stable_day": {
+          "numerator": 125,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 941,
+          "denominator": 2
+        },
+        "conditional_expected_attempts": {
+          "numerator": 25,
+          "denominator": 12
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 25,
+          "denominator": 3
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 625,
+          "denominator": 1
+        },
+        "conditional_expected_red_g": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      {
+        "control": 60,
+        "assistance": "none",
+        "training_hours": 480,
+        "training_days": {
+          "numerator": 60,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 27,
+          "denominator": 50
+        },
+        "full_recorded_meridian_loss": 10,
+        "recovery_days": 14,
+        "first_success_stable_day": {
+          "numerator": 185,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 162386,
+          "denominator": 351
+        },
+        "conditional_expected_attempts": {
+          "numerator": 50,
+          "denominator": 27
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 200,
+          "denominator": 27
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 10000,
+          "denominator": 27
+        },
+        "conditional_expected_red_g": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      {
+        "control": 80,
+        "assistance": "none",
+        "training_hours": 960,
+        "training_days": {
+          "numerator": 120,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "full_recorded_meridian_loss": 10,
+        "recovery_days": 14,
+        "first_success_stable_day": {
+          "numerator": 245,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 18029,
+          "denominator": 39
+        },
+        "conditional_expected_attempts": {
+          "numerator": 5,
+          "denominator": 3
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 20,
+          "denominator": 3
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 1000,
+          "denominator": 3
+        },
+        "conditional_expected_red_g": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      {
+        "control": 80,
+        "assistance": "focus",
+        "training_hours": 960,
+        "training_days": {
+          "numerator": 120,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 7,
+          "denominator": 10
+        },
+        "full_recorded_meridian_loss": 10,
+        "recovery_days": 14,
+        "first_success_stable_day": {
+          "numerator": 245,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 35006,
+          "denominator": 91
+        },
+        "conditional_expected_attempts": {
+          "numerator": 10,
+          "denominator": 7
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 40,
+          "denominator": 7
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 3000,
+          "denominator": 7
+        },
+        "conditional_expected_red_g": {
+          "numerator": 500,
+          "denominator": 7
+        }
+      },
+      {
+        "control": 80,
+        "assistance": "guard",
+        "training_hours": 960,
+        "training_days": {
+          "numerator": 120,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "full_recorded_meridian_loss": 5,
+        "recovery_days": 7,
+        "first_success_stable_day": {
+          "numerator": 245,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 5949,
+          "denominator": 13
+        },
+        "conditional_expected_attempts": {
+          "numerator": 5,
+          "denominator": 3
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 20,
+          "denominator": 3
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 500,
+          "denominator": 1
+        },
+        "conditional_expected_red_g": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      },
+      {
+        "control": 100,
+        "assistance": "none",
+        "training_hours": 2400,
+        "training_days": {
+          "numerator": 300,
+          "denominator": 1
+        },
+        "actual_residual_P": {
+          "numerator": 33,
+          "denominator": 50
+        },
+        "full_recorded_meridian_loss": 10,
+        "recovery_days": 14,
+        "first_success_stable_day": {
+          "numerator": 425,
+          "denominator": 1
+        },
+        "uncensored_fixedP_work_days": {
+          "numerator": 254354,
+          "denominator": 429
+        },
+        "conditional_expected_attempts": {
+          "numerator": 50,
+          "denominator": 33
+        },
+        "conditional_expected_media_portions": {
+          "numerator": 200,
+          "denominator": 33
+        },
+        "conditional_expected_dew_g": {
+          "numerator": 10000,
+          "denominator": 33
+        },
+        "conditional_expected_red_g": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      }
+    ]
+  },
+  "accumulation_aid_benchmark": {
+    "growth_aid_ref": "res.aid_pill",
+    "window_days": 300,
+    "ordinary_practice_share": {
+      "numerator": 13,
+      "denominator": 20
+    },
+    "aid_factor_permille": 1200,
+    "doses": 30,
+    "calendar_days_per_dose": 10,
+    "baseline_effective_days": 195,
+    "aided_equivalent_days": 234,
+    "extra_effective_days": 39,
+    "baseline_calendar_days_for_same_work": 360,
+    "calendar_days_saved": 60,
+    "recipe_ref": "proc.aid",
+    "batches": 3,
+    "dew_g": 300,
+    "other_recipe_inputs_and_work_paid": true,
+    "conditions": [
+      "no stage threshold/overflow in window",
+      "actual valid medicine arrives before each cycle",
+      "no stacking",
+      "medicine calendar continues on nonpractice days",
+      "shelf life and material access checked separately"
+    ],
+    "not_effective_for": [
+      "gate_probability",
+      "life",
+      "injury_recovery"
+    ]
+  },
+  "supply_frontier": {
+    "ideal_annual_dew_g": 30000,
+    "ideal_annual_red_g": 4000,
+    "variables": {
+      "a": "G1 attempts with actual4media each; integer>=0",
+      "f": "effective chosen focus doses made/consumed in same budget; integer>=0",
+      "h": "effective chosen guard doses made/consumed in same budget; integer>=0",
+      "d": "aid_pill doses made/consumed in same budget; integer>=0",
+      "c": "G2 attempts with actual6media each; integer>=0"
+    },
+    "dew_inequality": "200*a+100*f+100*h+10*d<=30000",
+    "red_inequality": "50*f+900*c<=4000",
+    "slot_inequality": "f+h<=a",
+    "conditions": "closed budget, zero relevant stock changes, all counted material/product produced and used in same period, qualified actual inputs; subtract other uses, failures and test samples",
+    "cross_period": "use actual batch stock changes, spoilage and arrivals, no spending future annual yield",
+    "no_focus_G2_upper": {
+      "numerator": 40,
+      "denominator": 9
+    },
+    "focus40_red_use_g": 2000,
+    "after_focus40_G2_upper": {
+      "numerator": 20,
+      "denominator": 9
+    },
+    "actual_seed_split_growth_ownership_and_refusal_still_apply": true
+  },
+  "validation_chain": [
+    "cultivation or risk need",
+    "actually acquire recipe/quote/evidence",
+    "choose training/medicine/cooperation/no assistance",
+    "commit actual time/materials/obligation",
+    "actual success/failure/interruption",
+    "update only personally observed beliefs, relation and plan"
+  ],
+  "remaining_dependencies": [
+    "real carriers, producer histories and first-batch feedback when generating runtime world",
+    "specific extra G1 trials if content declares any",
+    "entry cultivation process",
+    "full combat",
+    "higher G2+ aid content",
+    "runtime loading and policy decisions"
+  ],
+  "next_content": "foundation-stage method abilities/crafts and concrete exploration/refining opportunities; key-resource access and long-term costs, no ordinary food logistics",
+  "field_dictionary": [
+    {
+      "field": "definition_id/version/source_slot",
+      "type_unit_range": "stable ID/SemVer/real source ref",
+      "updated_by": "content and generation",
+      "affects": "medicine/recipe lookup and acquisition",
+      "projection": "author metadata is not personal knowledge"
+    },
+    {
+      "field": "quantity/mass/storage_age/actual_efficacy",
+      "type_unit_range": "integer dose/mg/rational seconds/effective-or-inert",
+      "updated_by": "production, use, storage, deception",
+      "affects": "true effect and stock",
+      "projection": "W; K observations/claims/inference separate"
+    },
+    {
+      "field": "recipe/input_requirements/production",
+      "type_unit_range": "refs; integer g; effective hours and source conditions",
+      "updated_by": "learning and actual craft",
+      "affects": "buy/commission/make options",
+      "projection": "unknown recipe not globally available"
+    },
+    {
+      "field": "assistance_family/attempt_binding",
+      "type_unit_range": "exclusive family/ref to one actual attempt",
+      "updated_by": "condensing-start consumption",
+      "affects": "no stacking or cross-attempt reuse",
+      "projection": "selection can rely on claims; actual effect hidden"
+    },
+    {
+      "field": "residual_bonus_permille",
+      "type_unit_range": "0or100 permille, bounded by original clamp",
+      "updated_by": "valid focus snapshot",
+      "affects": "normal residual chance, not overall success",
+      "projection": "W; no default exact-P feature"
+    },
+    {
+      "field": "backlash_loss/recovery_profile",
+      "type_unit_range": "10to5 integrity/14to7 full-loss work days",
+      "updated_by": "normal condensing failure or interrupt",
+      "affects": "less wound, no progress/mana/life refund",
+      "projection": "actual damage in W, symptoms/evidence in K"
+    },
+    {
+      "field": "learning_evidence/qualification",
+      "type_unit_range": "event refs and completion state",
+      "updated_by": "actual recipe study/first batch",
+      "affects": "independent recipe execution, not skill grant",
+      "projection": "source access and acquired knowledge separate"
+    }
+  ]
+}

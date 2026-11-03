@@ -1,0 +1,50 @@
+{
+  "train": {
+    "worlds": 8192,
+    "teacher_best_kind": {
+      "decline": 2537,
+      "counter": 3398,
+      "accept": 2257
+    },
+    "trust_states": {
+      "not_applicable": 1666,
+      "estimated": 1640,
+      "known": 1622,
+      "conflicted": 1621,
+      "unknown": 1643
+    },
+    "sha256_samples": "467cf294f80801a0e24cf348923f7d33fbfafd432779d8fdaad73981691a722f"
+  },
+  "validation": {
+    "worlds": 512,
+    "teacher_best_kind": {
+      "decline": 138,
+      "counter": 229,
+      "accept": 145
+    },
+    "trust_states": {
+      "estimated": 104,
+      "unknown": 92,
+      "known": 109,
+      "not_applicable": 114,
+      "conflicted": 93
+    },
+    "sha256_samples": "3fbdecf67f3b33f9c6896854c21ffed85605158a59d45c0f4b6970cb80ece152"
+  },
+  "test": {
+    "worlds": 768,
+    "teacher_best_kind": {
+      "decline": 228,
+      "accept": 234,
+      "counter": 306
+    },
+    "trust_states": {
+      "known": 156,
+      "conflicted": 154,
+      "not_applicable": 161,
+      "unknown": 135,
+      "estimated": 162
+    },
+    "sha256_samples": "c2dafa7abc203474a778b28ad42b561c55d2507737be7815e6753c2b6686c3cb"
+  }
+}

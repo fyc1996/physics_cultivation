@@ -1,0 +1,25 @@
+[
+  {
+    "population": 500,
+    "seed": 47401,
+    "scarcity": 4,
+    "rounds": 24,
+    "reevaluate_at": 12,
+    "group": "d1-native-sp1-day-47401",
+    "root_history": "d1-native-sp1-root-47401",
+    "split": "validation_runtime_regression",
+    "generation_profile": "independent-t0-v1",
+    "feedback_profile": "receipt-v1",
+    "candidate_profile": "legacy-v1",
+    "backend": "cpu",
+    "archive_source": true,
+    "record_candidate_context": true,
+    "checkpoint_interval_hours": 12,
+    "audit_mode": "streaming",
+    "wall_limit_seconds": 1800,
+    "rss_budget_mib": 8192,
+    "background_load": "independent read-only code review may run concurrently; no3D; not standalone performance acceptance",
+    "scope": "existing native SP1 regression only; new G1 reference component NOT loaded by this simulator",
+    "output": "prototype/npc_policy/runs/d1-native-day-v1/47401"
+  }
+]

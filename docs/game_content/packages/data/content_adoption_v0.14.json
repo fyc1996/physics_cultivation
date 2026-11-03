@@ -1,0 +1,2044 @@
+{
+  "schema_version": "0.14.0",
+  "ruleset_version": "0.14.0",
+  "content_version": "0.14.0",
+  "date": "2026-10-31",
+  "artifact_kind": "content_adoption_and_joint_calibration_closure_not_runtime_package_or_world_snapshot",
+  "status": "design_scope_closed_with_explicit_runtime_admission_conditions",
+  "document": "../content/JOINT_CALIBRATION_CLOSURE.md",
+  "source_policy": "all exact local numerical values remain original game drafts; no new novel factual claims; no global balanced/runtime claims",
+  "dependencies": [
+    {
+      "file": "realm_lifespan_v0.5.json",
+      "version": "0.5.0",
+      "sha256": "3b5212c48a2cd9e7ca0f4bf3f0a5b844ad6cbc2fdb021e1aacfe5a0e7412a552"
+    },
+    {
+      "file": "ability_library_v0.6.json",
+      "version": "0.6.0",
+      "sha256": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b"
+    },
+    {
+      "file": "regions_peoples_v0.7.json",
+      "version": "0.7.0",
+      "sha256": "c910ee6db97a7204e50f90b78f5929b9ea7776b38e6b3a5239c6c912fab8114e"
+    },
+    {
+      "file": "resources_processes_v0.8.json",
+      "version": "0.8.0",
+      "sha256": "7256a566e095678a506f69fd5c877b512a86cc7b398b375df36e3f3f23c346fc"
+    },
+    {
+      "file": "joint_calibration_v0.9.json",
+      "version": "0.9.0",
+      "sha256": "9da9ef8e67b6d1c9e00f2a318dd511c344bcb1852d2c06829aaa1112e351ef0e"
+    },
+    {
+      "file": "foundation_routes_v0.12.json",
+      "version": "0.12.0",
+      "sha256": "5faba1df060c00cadab6d8d56b0884d54b1c15a288087d1172f56b9e057de1b7"
+    },
+    {
+      "file": "foundation_applications_v0.13.json",
+      "version": "0.13.0",
+      "sha256": "35756f43b9cc3dca9f7eb261376d586b7edf260402e6120064261a02e7bbdee8"
+    }
+  ],
+  "ordinary_life_policy": {
+    "scope_document": "../SIMULATION_SCOPE.md",
+    "adoption_version": "0.11.1",
+    "ordinary_living_item_stock_gates": false,
+    "forced_daily_livelihood_work": false,
+    "background_services_create_tradable_assets": false,
+    "industrial_inputs_herbs_special_heat_and_E1_still_real": true
+  },
+  "adoption": [
+    {
+      "module": "growth_life",
+      "file": "realm_lifespan_v0.5.json",
+      "scope": "calendar, realm/life and growth/control/gate budgets for calibration; G1 first runtime candidate, G2 planning sensitivity, higher states reference only",
+      "status": "adopt_parameters_not_all_runtime_actions"
+    },
+    {
+      "module": "abilities_learning",
+      "file": "ability_library_v0.6.json",
+      "scope": "separate T/P/evidence/proficiency/control, primary-method sources, independent skills, per-action requirements; ordinary-life dependency overlaid by scope0.11.1",
+      "status": "adopt_parameters_with_dependency_table"
+    },
+    {
+      "module": "places_organizations",
+      "file": "regions_peoples_v0.7.json",
+      "scope": "reference11/15/5 layout, capacities, archives and population generation target; no assumption of generated viable population",
+      "status": "adopt_reference_definitions_not_actual_world"
+    },
+    {
+      "module": "cultivation_resources",
+      "file": "resources_processes_v0.8.json",
+      "scope": "spirit plants, finite ore, industrial/craft inputs, selected processes, G1/G2 and maintenance; ordinary food/water/daily workload inactive",
+      "status": "adopt_selected_modules"
+    },
+    {
+      "module": "prior_calibration",
+      "file": "joint_calibration_v0.9.json",
+      "scope": "growth learning arithmetic, scarce cultivation/service and plant continuity as conditional evidence only; no compulsory55/60 timetable or ordinary-life budget",
+      "status": "reference_selected_results"
+    },
+    {
+      "module": "G1_assistance",
+      "file": "foundation_routes_v0.12.json",
+      "scope": "two optional recipes/assists, G1 normal condensing branch exclusive; default is not automatically best or known",
+      "status": "adopt_optional_design_extension"
+    },
+    {
+      "module": "foundation_applications",
+      "file": "foundation_applications_v0.13.json",
+      "scope": "learning and resource comparisons, furnace recipe/limits and opportunity contracts; spatial/stealth runtime excluded until resolver exists",
+      "status": "adopt_optional_design_extension"
+    }
+  ],
+  "explicit_exclusions": {
+    "old_W1_W2_W3_auto_migration": false,
+    "old_SF0_or_PL1_PL2_parameter_replacement": false,
+    "v0_10_daily_life_logistics_adopted": false,
+    "increases_content_item_count_to_close_phase": false,
+    "v0_9_currency_prices_are_global": false,
+    "permanent_no_aging_high_realms_enabled": false
+  },
+  "dependency_resolution": [
+    {
+      "dependency_ref": "dep.world_sources",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json:archives/teaching_roles",
+        "foundation_routes_v0.12.json:source_slots",
+        "foundation_applications_v0.13.json:source_slots"
+      ],
+      "runtime_or_scope_condition": "real holders, access, initial histories and acquired content",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.training_assessment",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "ability_library_v0.6.json:practice_profiles",
+        "resources_processes_v0.8.json:five craft practice entries"
+      ],
+      "runtime_or_scope_condition": "per selected unit real feedback/calibration and successful assessment events",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.environment_service",
+      "status": "parameters_defined_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json:environment_sources/facilities",
+        "resources_processes_v0.8.json:maintenance"
+      ],
+      "runtime_or_scope_condition": "actual site, source/module condition, permissions and interval occupancy",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.life_supplies",
+      "status": "background_for_ordinary_living",
+      "parameter_evidence": [
+        "../SIMULATION_SCOPE.md:v0.11.1"
+      ],
+      "runtime_or_scope_condition": "ordinary eating, water and livelihood are not item-stock gates; E1 healing, real medicines and special hazards remain separately required",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.entry_process",
+      "status": "deferred_outside_first_runtime",
+      "parameter_evidence": [
+        "ability_library_v0.6.json:entry_process_contract"
+      ],
+      "runtime_or_scope_condition": "first runtime starts with already-Qi actors; no free mortal-to-Qi conversion",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.gate_processes",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "realm_lifespan_v0.5.json:gates",
+        "resources_processes_v0.8.json:gate_material_bindings",
+        "foundation_routes_v0.12.json:assistance_family"
+      ],
+      "runtime_or_scope_condition": "G1/G2 materials parameterized; exact chosen route body/source requirements and any declared extra tests still bind; G3+ deferred",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.paper_ink",
+      "status": "parameters_defined_runtime_pending",
+      "parameter_evidence": [
+        "resources_processes_v0.8.json:materials/processes",
+        "regions_peoples_v0.7.json:archives"
+      ],
+      "runtime_or_scope_condition": "actual paper/ink and carrier provenance; copying commits by page; no free book",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.fuel_furnace",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "resources_processes_v0.8.json:fuel/tools/process_profiles",
+        "foundation_applications_v0.13.json:workstations/recipes"
+      ],
+      "runtime_or_scope_condition": "actual compatible existing furnace/tools, real craft fuel, condition/wear; no universal free fixed furnace",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.herb_assay",
+      "status": "parameters_defined_runtime_pending",
+      "parameter_evidence": [
+        "resources_processes_v0.8.json:quality/materials",
+        "ability_library_v0.6.json:tech.inspect_herb"
+      ],
+      "runtime_or_scope_condition": "real homogeneous sample/reagent and known reference feedback; freshness scope only",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.movement",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json:routes/travel_profiles"
+      ],
+      "runtime_or_scope_condition": "known route travel and mass/rest parameterized; actual passage, position and unsupported terrain remain",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.object_physics",
+      "status": "deferred_outside_first_runtime",
+      "parameter_evidence": [
+        "foundation_applications_v0.13.json:retrieval_contract"
+      ],
+      "runtime_or_scope_condition": "safe-path author arithmetic is not free collision/fall/flight execution",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.perception",
+      "status": "deferred_outside_first_runtime",
+      "parameter_evidence": [
+        "ability_library_v0.6.json:tech.veil_aura"
+      ],
+      "runtime_or_scope_condition": "signal/costs parameterized; actual receivers/detection not yet complete",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.combat",
+      "status": "deferred_outside_first_runtime",
+      "parameter_evidence": [
+        "ability_library_v0.6.json:tech.ember_bolt/tech.guard_screen"
+      ],
+      "runtime_or_scope_condition": "no automatic combat resolution or safe hostile escape",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.craft_recipes",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "resources_processes_v0.8.json:processes",
+        "foundation_routes_v0.12.json:recipes",
+        "foundation_applications_v0.13.json:recipes"
+      ],
+      "runtime_or_scope_condition": "exact adopted recipe, independent qualification, actual input/procedure feedback and source access",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.heat_services",
+      "status": "parameters_defined_runtime_pending",
+      "parameter_evidence": [
+        "resources_processes_v0.8.json:process_profiles",
+        "regions_peoples_v0.7.json:source.geothermal",
+        "foundation_applications_v0.13.json:workstations"
+      ],
+      "runtime_or_scope_condition": "source vs process grade, real fuel/mana/operator, continuous heat and handover",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_materials",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "v0.8 real materials; ordinary-life consumption excluded, industrial ingredients have actual stock/provenance",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_maintenance",
+      "status": "parameters_defined_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "25 cultivation/heat modules and upkeep inputs; actual condition/intervals still execute",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_environment",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "registered E1/E2 sources/capacity; actual generation/condition/permissions, no natural-source auto-repair",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_heat",
+      "status": "parameters_defined_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "two geothermal slots, H1/H2 selection/stability80; real refining60 operators",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_paper_stock",
+      "status": "parameters_defined_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "26 old archive units plus3 optional new recipe units bound once, not free personal K/inventory",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_animal_ecology",
+      "status": "partial_parameters_outside_first_runtime",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "two species lifecycle parameters exist; hunting/capture/encounter does not",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_hydrology",
+      "status": "deferred_outside_first_runtime",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "depth obstruction threshold exists, actual rain/depth/flow mapping not fully bound; no free deep-water movement",
+      "grants_runtime_readiness": false
+    },
+    {
+      "dependency_ref": "dep.region_roadwork",
+      "status": "partial_parameters_runtime_pending",
+      "parameter_evidence": [
+        "regions_peoples_v0.7.json",
+        "resources_processes_v0.8.json"
+      ],
+      "runtime_or_scope_condition": "existing roadwork recipe and actual obstruction/validation; not every rockfall auto-cleared by elapsed hours",
+      "grants_runtime_readiness": false
+    }
+  ],
+  "growth_sensitivity": {
+    "initial": "alreadyQi at age16; initial Qi chapter/skills/control training charged in listed learning days; correct acquired content and feedback assumed available",
+    "models": "five existing method/aptitude cases by three equal Qi/foundation ordinary-growth shares; same fit in both realms, environment/aid1000; control80/body80; all actual gate conditions assumed satisfied",
+    "formula": "A1=16+29/(q*fit)+(Qi_learning_days+120+125)/360; A2=A1+80/(q*fit)+(foundation_learning_days+120+2340)/360; G1 life check at A1-90/360, G2 at A2-1",
+    "life_check": "strict before lifespan, world death at exact expiry cannot be bypassed by same-time successful condensation; failed earlier life screen means later arithmetic is unreachable",
+    "omits": [
+      "access/market/teacher/slot waits",
+      "travel and rest beyond committed learning/phase cycles",
+      "failed/interrupted gates",
+      "extra declared trials",
+      "dose and environment changes",
+      "actual interval concurrency and hidden constitution discovery"
+    ],
+    "rows": [
+      {
+        "method_ref": "method.clear_balance",
+        "aptitude_case": "ordinary",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "Qi_learning_days": {
+          "numerator": 196,
+          "denominator": 1
+        },
+        "foundation_learning_days": 240,
+        "first_G1_condensation_age_years": {
+          "numerator": 2999,
+          "denominator": 40
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 3009,
+          "denominator": 40
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 9669,
+          "denominator": 40
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 9709,
+          "denominator": 40
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 1321,
+              "denominator": 40
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -1029,
+              "denominator": 40
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 1801,
+              "denominator": 40
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -69,
+              "denominator": 40
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 2281,
+              "denominator": 40
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 891,
+              "denominator": 40
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.clear_balance",
+        "aptitude_case": "ordinary",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "Qi_learning_days": {
+          "numerator": 196,
+          "denominator": 1
+        },
+        "foundation_learning_days": 240,
+        "first_G1_condensation_age_years": {
+          "numerator": 32027,
+          "denominator": 520
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 32157,
+          "denominator": 520
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 99537,
+          "denominator": 520
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 100057,
+          "denominator": 520
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 24133,
+              "denominator": 520
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 12783,
+              "denominator": 520
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 30373,
+              "denominator": 520
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 25263,
+              "denominator": 520
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 36613,
+              "denominator": 520
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 37743,
+              "denominator": 520
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.clear_balance",
+        "aptitude_case": "ordinary",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "Qi_learning_days": {
+          "numerator": 196,
+          "denominator": 1
+        },
+        "foundation_learning_days": 240,
+        "first_G1_condensation_age_years": {
+          "numerator": 2129,
+          "denominator": 40
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 2139,
+          "denominator": 40
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 6399,
+          "denominator": 40
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 6439,
+          "denominator": 40
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 2191,
+              "denominator": 40
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 2241,
+              "denominator": 40
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 2671,
+              "denominator": 40
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 3201,
+              "denominator": 40
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 3151,
+              "denominator": 40
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 4161,
+              "denominator": 40
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "high_fire",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "Qi_learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "foundation_learning_days": 280,
+        "first_G1_condensation_age_years": {
+          "numerator": 20041,
+          "denominator": 360
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 20131,
+          "denominator": 360
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 60911,
+          "denominator": 360
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 61271,
+          "denominator": 360
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 18839,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 16849,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 23159,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 25489,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 27479,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 34129,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "high_fire",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "Qi_learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "foundation_learning_days": 280,
+        "first_G1_condensation_age_years": {
+          "numerator": 218773,
+          "denominator": 4680
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 219943,
+          "denominator": 4680
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 634883,
+          "denominator": 4680
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 639563,
+          "denominator": 4680
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 286667,
+              "denominator": 4680
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 375997,
+              "denominator": 4680
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 342827,
+              "denominator": 4680
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 488317,
+              "denominator": 4680
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 398987,
+              "denominator": 4680
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 600637,
+              "denominator": 4680
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "high_fire",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "Qi_learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "foundation_learning_days": 280,
+        "first_G1_condensation_age_years": {
+          "numerator": 14821,
+          "denominator": 360
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 14911,
+          "denominator": 360
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 41291,
+          "denominator": 360
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 41651,
+          "denominator": 360
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 24059,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 36469,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 28379,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 45109,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 32699,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 53749,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "low_fire",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "Qi_learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "foundation_learning_days": 280,
+        "first_G1_condensation_age_years": {
+          "numerator": 47881,
+          "denominator": 360
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 47971,
+          "denominator": 360
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 165551,
+          "denominator": 360
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 165911,
+          "denominator": 360
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": false,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": -9001,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -87791,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": false,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": -4681,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -79151,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": false,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": -361,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -70511,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": false
+          }
+        ]
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "low_fire",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "Qi_learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "foundation_learning_days": 280,
+        "first_G1_condensation_age_years": {
+          "numerator": 497173,
+          "denominator": 4680
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 498343,
+          "denominator": 4680
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 1681283,
+          "denominator": 4680
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 1685963,
+          "denominator": 4680
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 8267,
+              "denominator": 4680
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -670403,
+              "denominator": 4680
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 64427,
+              "denominator": 4680
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -558083,
+              "denominator": 4680
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 120587,
+              "denominator": 4680
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -445763,
+              "denominator": 4680
+            },
+            "G2_arithmetic_is_reachable": false
+          }
+        ]
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "aptitude_case": "low_fire",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "Qi_learning_days": {
+          "numerator": 206,
+          "denominator": 1
+        },
+        "foundation_learning_days": 280,
+        "first_G1_condensation_age_years": {
+          "numerator": 32221,
+          "denominator": 360
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 32311,
+          "denominator": 360
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 106691,
+          "denominator": 360
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 107051,
+          "denominator": 360
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 6659,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -28931,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 10979,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -20291,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 15299,
+              "denominator": 360
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -11651,
+              "denominator": 360
+            },
+            "G2_arithmetic_is_reachable": false
+          }
+        ]
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "high_water_wood",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "Qi_learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "foundation_learning_days": 260,
+        "first_G1_condensation_age_years": {
+          "numerator": 5009,
+          "denominator": 90
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 10063,
+          "denominator": 180
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 30443,
+          "denominator": 180
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 30623,
+          "denominator": 180
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 4711,
+              "denominator": 90
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 8437,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 5791,
+              "denominator": 90
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 12757,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 6871,
+              "denominator": 90
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 17077,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "high_water_wood",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "Qi_learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "foundation_learning_days": 260,
+        "first_G1_condensation_age_years": {
+          "numerator": 54677,
+          "denominator": 1170
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 109939,
+          "denominator": 2340
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 317279,
+          "denominator": 2340
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 319619,
+          "denominator": 2340
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 71683,
+              "denominator": 1170
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 188161,
+              "denominator": 2340
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 85723,
+              "denominator": 1170
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 244321,
+              "denominator": 2340
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 99763,
+              "denominator": 1170
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 300481,
+              "denominator": 2340
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "high_water_wood",
+        "fit_factor": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "Qi_learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "foundation_learning_days": 260,
+        "first_G1_condensation_age_years": {
+          "numerator": 1852,
+          "denominator": 45
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 7453,
+          "denominator": 180
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 20633,
+          "denominator": 180
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 20813,
+          "denominator": 180
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 3008,
+              "denominator": 45
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 18247,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 3548,
+              "denominator": 45
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 22567,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 4088,
+              "denominator": 45
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 26887,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "ordinary_water_wood",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "Qi_learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "foundation_learning_days": 260,
+        "first_G1_condensation_age_years": {
+          "numerator": 6749,
+          "denominator": 90
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 13543,
+          "denominator": 180
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 43523,
+          "denominator": 180
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 43703,
+          "denominator": 180
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 2971,
+              "denominator": 90
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -4643,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": false,
+            "G1_margin_years": {
+              "numerator": 4051,
+              "denominator": 90
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": -323,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": false
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 5131,
+              "denominator": 90
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 3997,
+              "denominator": 180
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "ordinary_water_wood",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "Qi_learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "foundation_learning_days": 260,
+        "first_G1_condensation_age_years": {
+          "numerator": 72077,
+          "denominator": 1170
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 144739,
+          "denominator": 2340
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 448079,
+          "denominator": 2340
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 450419,
+          "denominator": 2340
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 54283,
+              "denominator": 1170
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 57361,
+              "denominator": 2340
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 68323,
+              "denominator": 1170
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 113521,
+              "denominator": 2340
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 82363,
+              "denominator": 1170
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 169681,
+              "denominator": 2340
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "aptitude_case": "ordinary_water_wood",
+        "fit_factor": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "ordinary_practice_share_each_realm": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "Qi_learning_days": {
+          "numerator": 201,
+          "denominator": 1
+        },
+        "foundation_learning_days": 260,
+        "first_G1_condensation_age_years": {
+          "numerator": 9583,
+          "denominator": 180
+        },
+        "first_stable_foundation_age_years_arithmetic": {
+          "numerator": 2407,
+          "denominator": 45
+        },
+        "first_G2_condensation_age_years_arithmetic": {
+          "numerator": 7202,
+          "denominator": 45
+        },
+        "first_stable_core_age_years_arithmetic": {
+          "numerator": 7247,
+          "denominator": 45
+        },
+        "life_screen": [
+          {
+            "constitution_factor_permille": 900,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 9857,
+              "denominator": 180
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 2518,
+              "denominator": 45
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1000,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 12017,
+              "denominator": 180
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 3598,
+              "denominator": 45
+            },
+            "G2_arithmetic_is_reachable": true
+          },
+          {
+            "constitution_factor_permille": 1100,
+            "G1_condensation_before_Qi_life": true,
+            "G2_condensation_before_foundation_life": true,
+            "G1_margin_years": {
+              "numerator": 14177,
+              "denominator": 180
+            },
+            "G2_margin_years_arithmetic": {
+              "numerator": 4678,
+              "denominator": 45
+            },
+            "G2_arithmetic_is_reachable": true
+          }
+        ]
+      }
+    ],
+    "answers_and_constitution_factor_are_K_features": false,
+    "interpretation": "first-success conditional arithmetic and life-screen margins, never advancement rate or NPC policy labels"
+  },
+  "environment_capacity": {
+    "reference_cultivators": 360,
+    "Qi": 300,
+    "foundation": 54,
+    "core": 6,
+    "E1_nominal": 210,
+    "E2_nominal": 12,
+    "total_nominal": 222,
+    "equal_share_rows": [
+      {
+        "share": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "E1_growth_claims": {
+          "numerator": 177,
+          "denominator": 1
+        },
+        "E2_growth_claims": {
+          "numerator": 3,
+          "denominator": 1
+        },
+        "total_growth_claims": {
+          "numerator": 180,
+          "denominator": 1
+        },
+        "E1_headroom_before_support": {
+          "numerator": 33,
+          "denominator": 1
+        },
+        "E2_headroom_before_support": {
+          "numerator": 9,
+          "denominator": 1
+        },
+        "total_headroom_before_support": {
+          "numerator": 42,
+          "denominator": 1
+        },
+        "same_tier_growth_fits_nominal": true,
+        "all_growth_fits_total_nominal": true
+      },
+      {
+        "share": {
+          "numerator": 11,
+          "denominator": 20
+        },
+        "E1_growth_claims": {
+          "numerator": 1947,
+          "denominator": 10
+        },
+        "E2_growth_claims": {
+          "numerator": 33,
+          "denominator": 10
+        },
+        "total_growth_claims": {
+          "numerator": 198,
+          "denominator": 1
+        },
+        "E1_headroom_before_support": {
+          "numerator": 153,
+          "denominator": 10
+        },
+        "E2_headroom_before_support": {
+          "numerator": 87,
+          "denominator": 10
+        },
+        "total_headroom_before_support": {
+          "numerator": 24,
+          "denominator": 1
+        },
+        "same_tier_growth_fits_nominal": true,
+        "all_growth_fits_total_nominal": true
+      },
+      {
+        "share": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "E1_growth_claims": {
+          "numerator": 1062,
+          "denominator": 5
+        },
+        "E2_growth_claims": {
+          "numerator": 18,
+          "denominator": 5
+        },
+        "total_growth_claims": {
+          "numerator": 216,
+          "denominator": 1
+        },
+        "E1_headroom_before_support": {
+          "numerator": -12,
+          "denominator": 5
+        },
+        "E2_headroom_before_support": {
+          "numerator": 42,
+          "denominator": 5
+        },
+        "total_headroom_before_support": {
+          "numerator": 6,
+          "denominator": 1
+        },
+        "same_tier_growth_fits_nominal": false,
+        "all_growth_fits_total_nominal": true
+      },
+      {
+        "share": {
+          "numerator": 13,
+          "denominator": 20
+        },
+        "E1_growth_claims": {
+          "numerator": 2301,
+          "denominator": 10
+        },
+        "E2_growth_claims": {
+          "numerator": 39,
+          "denominator": 10
+        },
+        "total_growth_claims": {
+          "numerator": 234,
+          "denominator": 1
+        },
+        "E1_headroom_before_support": {
+          "numerator": -201,
+          "denominator": 10
+        },
+        "E2_headroom_before_support": {
+          "numerator": 81,
+          "denominator": 10
+        },
+        "total_headroom_before_support": {
+          "numerator": -12,
+          "denominator": 1
+        },
+        "same_tier_growth_fits_nominal": false,
+        "all_growth_fits_total_nominal": false
+      },
+      {
+        "share": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "E1_growth_claims": {
+          "numerator": 1416,
+          "denominator": 5
+        },
+        "E2_growth_claims": {
+          "numerator": 24,
+          "denominator": 5
+        },
+        "total_growth_claims": {
+          "numerator": 288,
+          "denominator": 1
+        },
+        "E1_headroom_before_support": {
+          "numerator": -366,
+          "denominator": 5
+        },
+        "E2_headroom_before_support": {
+          "numerator": 36,
+          "denominator": 5
+        },
+        "total_headroom_before_support": {
+          "numerator": -66,
+          "denominator": 1
+        },
+        "same_tier_growth_fits_nominal": false,
+        "all_growth_fits_total_nominal": false
+      }
+    ],
+    "total_average_growth_share_upper_before_any_support": {
+      "numerator": 37,
+      "denominator": 60
+    },
+    "same_tier_E1_share_upper_before_support": {
+      "numerator": 35,
+      "denominator": 59
+    },
+    "old_reference_55_60": {
+      "E1_growth_claims": {
+        "numerator": 987,
+        "denominator": 5
+      },
+      "E2_growth_claims": {
+        "numerator": 18,
+        "denominator": 5
+      },
+      "total_growth_claims": 201,
+      "E1_other_headroom": {
+        "numerator": 63,
+        "denominator": 5
+      },
+      "E2_other_headroom": {
+        "numerator": 42,
+        "denominator": 5
+      }
+    },
+    "E2_serves_lower": "only with real access/arrival/capacity; apply environment efficiency1250 in actual growth, not free E1 overflow with unchanged rate",
+    "support_competes": [
+      "learning/practice/control",
+      "mana recovery",
+      "healing",
+      "minor transitions",
+      "gates and stabilization"
+    ],
+    "not_proven": "all intervals/local access and actual support fit; environment nominal average is not a universal reservation",
+    "ordinary_life_removal_grants100pct_growth": false
+  },
+  "resource_frontier": {
+    "all_quantities": "integer real materials/doses/batches/attempts; budget upper bound under declared conditions, no automatic annual demand",
+    "ideal_qualified_annual_dew_g": 30000,
+    "ideal_qualified_annual_red_g": 4000,
+    "variables": {
+      "a": "G1 attempts",
+      "f": "focus doses",
+      "h": "guard doses",
+      "b": "10-dose proc.aid batches",
+      "c": "G2 attempts"
+    },
+    "constraints": [
+      "200a+100f+100h+100b<=30000",
+      "50f+900c<=4000",
+      "f+h<=a",
+      "aid_doses=10b for full within-period no-stock-change batches"
+    ],
+    "work_h": {
+      "H1_operator": "16a+4f+4h+4b",
+      "H2_workstation": "72c"
+    },
+    "heat_HFU_if_accepted_combustion_source_selected": {
+      "H1": "8000a+2000f+2000h+2000b",
+      "H2": "36000c"
+    },
+    "actual_H2_combustion_source_defined": false,
+    "H2_HFU_interpretation": "process nominal energy only; controlled-flame H1 cannot produce H2; use actual geothermal or valid real core-flame relay schemes, never invent mundane H2 source",
+    "wear": {
+      "H1": "4a+f+h+b",
+      "H2": "12c"
+    },
+    "reference_allocations": [
+      {
+        "id": "calibration.resource_budget.no_auxiliary",
+        "G1_attempts": 40,
+        "focus_doses": 0,
+        "guard_doses": 0,
+        "aid_batches": 100,
+        "aid_doses": 1000,
+        "G2_attempts": 4,
+        "dew_g": 18000,
+        "red_g": 3600,
+        "unused_dew_upper_g": 12000,
+        "unused_red_upper_g": 400,
+        "H1_operator_work_h_no_handover": 1040,
+        "H2_workstation_h": 288,
+        "H1_HFU_if_controlled_combustion": 520000,
+        "H2_HFU_if_an_accepted_combustion_H2_source_exists": 144000,
+        "H1_tool_condition_points": 260,
+        "H2_tool_condition_points": 48,
+        "reference_H2_four_role_h_with15min_handover": {
+          "numerator": 588,
+          "denominator": 1
+        },
+        "gross_material_budget_fits": true
+      },
+      {
+        "id": "calibration.resource_budget.focus",
+        "G1_attempts": 40,
+        "focus_doses": 40,
+        "guard_doses": 0,
+        "aid_batches": 100,
+        "aid_doses": 1000,
+        "G2_attempts": 2,
+        "dew_g": 22000,
+        "red_g": 3800,
+        "unused_dew_upper_g": 8000,
+        "unused_red_upper_g": 200,
+        "H1_operator_work_h_no_handover": 1200,
+        "H2_workstation_h": 144,
+        "H1_HFU_if_controlled_combustion": 600000,
+        "H2_HFU_if_an_accepted_combustion_H2_source_exists": 72000,
+        "H1_tool_condition_points": 300,
+        "H2_tool_condition_points": 24,
+        "reference_H2_four_role_h_with15min_handover": {
+          "numerator": 294,
+          "denominator": 1
+        },
+        "gross_material_budget_fits": true
+      },
+      {
+        "id": "calibration.resource_budget.guard",
+        "G1_attempts": 40,
+        "focus_doses": 0,
+        "guard_doses": 40,
+        "aid_batches": 100,
+        "aid_doses": 1000,
+        "G2_attempts": 4,
+        "dew_g": 22000,
+        "red_g": 3600,
+        "unused_dew_upper_g": 8000,
+        "unused_red_upper_g": 400,
+        "H1_operator_work_h_no_handover": 1200,
+        "H2_workstation_h": 288,
+        "H1_HFU_if_controlled_combustion": 600000,
+        "H2_HFU_if_an_accepted_combustion_H2_source_exists": 144000,
+        "H1_tool_condition_points": 300,
+        "H2_tool_condition_points": 48,
+        "reference_H2_four_role_h_with15min_handover": {
+          "numerator": 588,
+          "denominator": 1
+        },
+        "gross_material_budget_fits": true
+      }
+    ],
+    "conditions": [
+      "qualified inputs, declared complete batches, no changes of relevant fresh-equivalent/output stocks in budget",
+      "subtract real test samples, processing failures, other uses and spoilage",
+      "actual crops/seed/inputs/ownership and arrivals required; annual flow is not opening inventory",
+      "operators/furnaces/heat/learning/receipts remain real and individually accepted"
+    ],
+    "seed_net_per_ideal_year": {
+      "dew": 20,
+      "red": {
+        "numerator": 20,
+        "denominator": 7
+      }
+    },
+    "finite_mine": {
+      "initial_ore_kg": 120000,
+      "ore_per8h_kg": 20,
+      "mining_work_h_if_all_extracted": 48000,
+      "renewal_by_elapsed_time": false
+    },
+    "aid_scope": "only actual Qi growth and10calendar days/dose; no direct G1 probability/life/heal bonus"
+  },
+  "heat_and_service": {
+    "G1_media_per_attempt": 4,
+    "G1_media_work_h": 16,
+    "G1_hot_batch_h": 4,
+    "G2_media_per_attempt": 6,
+    "G2_hot_batch_h": 12,
+    "G2_workstation_h_per_attempt": 72,
+    "geothermal_slots": 2,
+    "geothermal_stability": 80,
+    "geothermal_operator_refining_min": 60,
+    "G2_alchemist_min": 80,
+    "controlled_flame_grade": "H1",
+    "controlled30_plus_steady30_stability": 70,
+    "G1_min_stability": 75,
+    "H1_even85_passes_G2": false,
+    "selected_H2_reference_handover": {
+      "historical_method_source": "INITIAL_SUPPLY_SCHEDULING.md section7 only, not its food logistics",
+      "two_actual_roles": "heat and alchemy",
+      "each_role_two_real_people": true,
+      "hot_batch_h": 12,
+      "overlap_min_each_role": 15,
+      "person_h_four_role_batch": {
+        "numerator": 49,
+        "denominator": 2
+      },
+      "person_h_per_G2_attempt": 147,
+      "no_extra_population_generated": true,
+      "requires_actual_skills_recipe_access_and_intervals": true
+    },
+    "teacher_reference": {
+      "count": 8,
+      "teaching_share": {
+        "numerator": 1,
+        "denominator": 5
+      },
+      "max_students": 2,
+      "effective_h_per_teaching_day": 8,
+      "student_h_year_upper": 9216,
+      "fully_guided_clearQi80_entries_year_upper": {
+        "numerator": 288,
+        "denominator": 49
+      },
+      "unit_and_control_matching_and_real_feedback_required": true,
+      "upper_bound_not_promised_service": true
+    },
+    "furnace_ref": "item.field_furnace",
+    "furnace_H1_only_processes_with_H2_source_adaptation": true,
+    "core_flame_continuous_min_limit": 60,
+    "same_actor_independent_rest_and_work": false,
+    "mana_restore_inside_settling": "only actual allowed regulate-breath suboperation using real E1 and elapsed time; never auto-refill",
+    "portable_drying": "freshness and potency per actual recipe input;40dry grams from100fresh is physical40g, potency*750/1000, cannot redry or clear contamination"
+  },
+  "information_and_responsibility_checks": [
+    {
+      "id": "check.opportunity_to_plan",
+      "existing_need": "G1 material/ability need",
+      "chain": [
+        "need from personally known growth/obligation",
+        "delivered quote/request or actual check",
+        "choose self-craft/buy/commission/wait/decline",
+        "pay actual time/resources/accepted terms",
+        "actual stock/source/condition execution",
+        "scoped feedback updates K, trust, balances and plan"
+      ],
+      "invariant": "same K + different unseen stock/defect/guard leaves personal candidates and estimates unchanged; execution may differ"
+    },
+    {
+      "id": "check.closed_seclusion",
+      "existing_need": "closed cultivation with existing promise",
+      "chain": [
+        "accept actual plan and known promise",
+        "actual opportunity/ownership/claim changes elsewhere",
+        "far actors use same real clocks/assets",
+        "only delivered messages can interrupt per actual stage",
+        "exit and receive scoped reports",
+        "renegotiate, verify or bear true delay and rebuild own plan"
+      ],
+      "invariant": "no omniscient expiry/removal of old opportunity or instant organization-wide news"
+    },
+    {
+      "id": "check.production_and_return",
+      "existing_need": "borrow/commission/cooperate from W1-W3 rule themes only",
+      "chain": [
+        "known input and agreed consumption/use",
+        "actual possession and occupancy",
+        "heat/quality change can interrupt with spent input",
+        "deliver/accept/return/refund separately",
+        "actual dispute evidence/remaining obligation",
+        "new known events update each private relationship"
+      ],
+      "invariant": "no automatic ownership on retrieval, no automatic refund/trust repair, no mutation or merging of old fixtures"
+    }
+  ],
+  "first_runtime_recommendation": {
+    "profile_id": "adoption.early_noncombat",
+    "start": "alreadyQi character with declared real learning/history/assets; no mortal entry conversion",
+    "endpoint": "G1 preparation/condensation/stabilization/recovery and continued foundation experience within adopted operations",
+    "include": [
+      "typed/versioned runtime subset and asset provenance",
+      "K projection/candidates/intents separate from W",
+      "real purchases, borrowing/returns/refunds, selected crafting, learning/control/growth/healing",
+      "known-route travel, actual environment/service occupancy and time",
+      "different preferences, refusal, accepted promises and interruption/replanning",
+      "save/load and equivalent stepped/fast-forward outcomes"
+    ],
+    "defer": [
+      "mortal entry",
+      "G2 actual breakthrough and high-stage survival",
+      "unbound combat/flight/free-space collision or stealth detection",
+      "all-population food/water livelihood",
+      "new global policy-network dimensions/training",
+      "shared500 capacity claim until full real load test"
+    ],
+    "small_test_population_is_final_target_reduction": false,
+    "turns_existing_SF0_or_PL2_into_this_world": false,
+    "before_enabling_each_action": [
+      "complete exact definition + current actual sources/inputs/objects",
+      "actual W actor body/control/learning/history",
+      "defined feedback/assessment if learning",
+      "real local access/occupancy and exclusive time",
+      "begin/sustain/interrupt/finish consequences and scoped observations",
+      "support flag cannot query unknown truth to filter K candidates"
+    ]
+  },
+  "closure": {
+    "A_adoption_dependencies": "complete_design_classification_runtime_admission_retained",
+    "B_growth_time_places": "complete_conditional_sensitivity_with_infeasible_routes_marked",
+    "C_resource_craft": "complete_gross_budget_and_real_source_constraints_no_supply_feasibility_claim",
+    "D_information_responsibility": "complete_rule_chain_review_runtime_counterfactual_tests_pending",
+    "E_scope_conclusion": "complete_finite_design_subset_and_deferred_boundaries",
+    "overall": "original_first_content_design_stage_closed_at_static_calibration_scope",
+    "whole_game_design_or_runtime_complete": false,
+    "next": "fix first runtime scope and implementation plan, then implement/verify domain core, autonomy and shared-population load in dependency order",
+    "requires_new_content_libraries_to_close": false
+  },
+  "field_dictionary": [
+    {
+      "field": "dependencies/file/version/sha256",
+      "type_unit_range": "existing catalog filename, exact SemVer,64hex digest",
+      "updated_by": "adoption release only",
+      "affects": "repeatable lookup and explicit migration/reject",
+      "projection": "author/runtime metadata, not K"
+    },
+    {
+      "field": "dependency_resolution.status",
+      "type_unit_range": "background_for_ordinary_living / parameters_defined_runtime_pending / partial_parameters_runtime_pending / deferred_outside_first_runtime / partial_parameters_outside_first_runtime",
+      "updated_by": "review plus explicit release",
+      "affects": "what still binds before affected execution",
+      "projection": "author admission only; not hidden-truth candidate mask"
+    },
+    {
+      "field": "growth_sensitivity.fit/share/age",
+      "type_unit_range": "rational500/1000/1500-derived fit;0<share<=1;nonnegative rational world years",
+      "updated_by": "derived calculation from pinned sources",
+      "affects": "author route/time comparison",
+      "projection": "expected author answer not actor knowledge"
+    },
+    {
+      "field": "life_screen.margin/reachable",
+      "type_unit_range": "signed rational years;bool per known author constitution900/1000/1100",
+      "updated_by": "condensation age vs source-life budget",
+      "affects": "mark unreachable arithmetic, no fictitious surviving later path",
+      "projection": "W/author only; actors retain evidence-based estimate"
+    },
+    {
+      "field": "capacity.claims/headroom",
+      "type_unit_range": "rational mean claim equivalents;headroom may be negative",
+      "updated_by": "conditional allocation arithmetic",
+      "affects": "identify resource conflicts/limits",
+      "projection": "not reservation or global K capacity oracle"
+    },
+    {
+      "field": "resource_budget.a/f/h/b/c",
+      "type_unit_range": "nonnegative integers attempts/doses/10-dose batches",
+      "updated_by": "conditional budget selection; actual runtime events separate",
+      "affects": "competing herbs, work, heat and wear",
+      "projection": "author scenario budget, not actual predicted demand"
+    },
+    {
+      "field": "work/heat/wear",
+      "type_unit_range": "rational effective hours / integerHFU / integercondition points",
+      "updated_by": "exact process counts and actual selected heat source",
+      "affects": "who/which facility can fulfill work",
+      "projection": "author nominal comparison vs actual scoped receipts"
+    },
+    {
+      "field": "first_runtime_recommendation/defer/admission",
+      "type_unit_range": "finite scope IDs/condition lists",
+      "updated_by": "explicit implementation scope release",
+      "affects": "supported actions and pending mechanisms",
+      "projection": "support availability never leaks secret W facts"
+    },
+    {
+      "field": "closure.A_to_E/overall",
+      "type_unit_range": "explicit design-only result enums",
+      "updated_by": "review and verified static calculation",
+      "affects": "end current content stage and advance to scoped implementation",
+      "projection": "project status, never NPC input"
+    }
+  ]
+}

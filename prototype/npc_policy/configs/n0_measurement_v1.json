@@ -1,0 +1,60 @@
+{
+  "schema": "npc-measurement-config/0.1",
+  "modes": {
+    "core": {
+      "new_world_execution": true,
+      "teacher_labels": false,
+      "trajectory_io": false,
+      "periodic_checkpoint": false,
+      "model_load": false,
+      "full_audit": false
+    },
+    "collect": {
+      "new_world_execution": true,
+      "teacher_labels": true,
+      "trajectory_io": true,
+      "periodic_checkpoint": true,
+      "model_load": false,
+      "full_audit": false
+    },
+    "restore": {
+      "new_world_execution": false,
+      "teacher_labels": false,
+      "trajectory_io": false,
+      "periodic_checkpoint": false,
+      "model_load": false,
+      "full_audit": false
+    },
+    "audit": {
+      "new_world_execution": false,
+      "teacher_labels": true,
+      "trajectory_io": false,
+      "periodic_checkpoint": false,
+      "model_load": true,
+      "full_audit": true
+    }
+  },
+  "population": 500,
+  "seed": 1003,
+  "scarcity": 8,
+  "native_dlls": [
+    "prototype/shared_world/build_n0/shared_world.dll",
+    "prototype/shared_world/build_n1/shared_world.dll"
+  ],
+  "checkpoints": [
+    null,
+    "prototype/npc_policy/runs/repair-v2-fast-month-1003",
+    "prototype/npc_policy/runs/repair-v3-year-1003"
+  ],
+  "operations_per_world": {
+    "state_queries": 16,
+    "cultivate_commands": 16
+  },
+  "advance_hours": 0,
+  "background_load": "not isolated; comparison is diagnostic only",
+  "rss_budget_mib": 8192,
+  "wall_budget_seconds": 1800,
+  "fixed_K_evidence": "prototype/npc_policy/runs/repair-observation-copy-benchmark.json",
+  "same_world_24h_evidence": "prototype/npc_policy/runs/repair-profile-large-day-v3.json",
+  "batch_interruption_test": "prototype.npc_policy.tests.test_recovery.RecoveryTests.test_all_computed_batch_choices_are_auditable_after_mid_execution_stop"
+}

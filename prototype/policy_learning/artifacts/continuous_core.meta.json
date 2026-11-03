@@ -1,0 +1,79 @@
+{
+  "version": "SF0-PL1.0.0",
+  "initialization": {
+    "seed": 900001,
+    "caution": 20,
+    "work_at": 240,
+    "own_money": 30,
+    "borrower_money": 50,
+    "hidden_crack": 0,
+    "return_delay": 0,
+    "fee": 4,
+    "deposit": 12,
+    "duration": 60,
+    "personal": {
+      "patience": {
+        "state": "known",
+        "stale": false,
+        "value": 60
+      },
+      "integrity": {
+        "state": "known",
+        "stale": false,
+        "value": 50
+      },
+      "reciprocity": {
+        "state": "known",
+        "stale": false,
+        "value": 60
+      },
+      "goal_income": {
+        "state": "known",
+        "stale": false,
+        "value": 80
+      },
+      "goal_practice": {
+        "state": "known",
+        "stale": false,
+        "value": 30
+      },
+      "goal_help": {
+        "state": "known",
+        "stale": false,
+        "value": 50
+      },
+      "reserve_money": {
+        "state": "known",
+        "stale": false,
+        "value": 0
+      },
+      "trust": {
+        "state": "known",
+        "stale": false,
+        "value": 80
+      },
+      "familiarity": {
+        "state": "known",
+        "stale": false,
+        "value": 30
+      },
+      "return_estimate": {
+        "state": "estimated",
+        "stale": false,
+        "value": 0
+      },
+      "borrower_budget": {
+        "state": "estimated",
+        "stale": false,
+        "value": 40
+      },
+      "commitment_in": {
+        "state": "not_applicable",
+        "stale": false
+      }
+    }
+  },
+  "source": "trained native ONNX replies; scripted continuation",
+  "replay": "continuous_trace.json; reinitialize from this scenario and submit recorded choices",
+  "note": "Core save contains W only; K sidecar is retained in trace/meta, no standalone full-agent restore API"
+}

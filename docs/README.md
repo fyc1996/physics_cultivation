@@ -1,31 +1,36 @@
-# 项目文档索引
+# 项目文档导航
 
-更新：2026-10-22，M110已登记用户对M108具体内容与M109数据库方案的整体批准，DESIGN-029/030完成设计审核层；43项CN及创建/占用配套内容已拆分为84个实体迁入SQLite。规则相对稳定，具体设计可频繁调整；工作修订、批准快照和规则基线分别保存。
+2026-11-04最新收口：[D6信息行动与真实材料投入实测](technical/validation/G1_INFORMATION_REPORT.md)。三次GPU训练、三组500人400日旧/新网配对及实际恢复均完成；下一包接SP1/G1单World多目标。下方旧日期的“进行中/下一步”保留历史语境。
 
-[仓库结构与迁移说明](project/REPOSITORY_LAYOUT.md)解释代码、原型资源与正式设计库的分工。
+2026-11-03最新执行：[D6材料认识与明确投入](technical/validation/G1_INFORMATION_REPORT.md)、[当前训练主计划§16](superpowers/plans/2026-11-01-npc-policy-training-master.md#16-d6当前执行与后续2026-11-03)。设计、实例内容和实际运行证据仍分别维护。
 
-## 从哪里开始
+**当前核心验证目标：**[同一世界中至少500名NPC的个人目标、自主计划与相互往来](technical/validation/SHARED_NPC_AUTONOMY.md)。已有[共享运行入口](../prototype/shared_world/README.md)和[首轮实测报告](technical/validation/SHARED_NPC_REPORT.md)；旧Qwen两组500人及新[GPU训练专网的三个未见500人日级实测](technical/validation/NPC_POLICY_REPORT.md)均有独立证据，长期有效行为与离线快进承载尚未整体通过，不以借炉或独立样本替代。
 
-- [内容库维护](../content/README.md)及[生成目录](../content/CATALOG.md)：当前84个具体实体，SQLite维护、SQL/阅读页生成；[结构与职责](design/CONTENT_DATABASE.md)说明三种版本。
-- [具体内容跨题解释](design/CONTENT_DESIGN.md)：原著取舍、跨题联系、未决范围与旧CN去向；[M110基线](design/baselines/CONTENT_CATALOG_REVIEW.md)登记整体通过。
-- [系统设计总览](design/systems/README.md)：10份已采用正文、原著对应、旧条款承接与变化；[M107基线](design/baselines/SYSTEM_DESIGN_REWRITE_REVIEW.md)登记本批批准范围。
-- [原著研究](literature/fanren/README.md)：规则精要、章节证据、实际覆盖与缺口；主文本为用户上传TXT，本传与仙界篇分开。
-- [世界规则总览](design/world/README.md)：五份正文、完整编号、术语和跨题联系。
-- [当前设计入口](design/README.md)：世界规则、联系说明、原著研究与其它游戏设计分流。
-- [游戏设计索引](design/GAME_DESIGN_INDEX.md)：M107现行系统、M101/M104世界规则与M049—M094批准历史，按唯一正文导航；旧推进语句不自动开工。
-- [产品定义](product/PRODUCT_DEFINITION.md)：3D开放世界沙盒修仙RPG定位与完整长期愿景，本轮取舍已结合，完整愿景不缩减。
-- 接续见[HANDOFF](HANDOFF.md)，状态见[BACKLOG](BACKLOG.md)，历史依据见[PROJECT_LOG](../PROJECT_LOG.md)。
+更新：2026-11-01。[内容联合校准v0.14](game_content/packages/content/JOINT_CALIBRATION_CLOSURE.md)已按生活背景化要求静态收尾；后续已进入[长期领域原型](technical/prototype/LONG_TERM_CORE_SCOPE.md)分段实现，M3a正常成长/在途恢复模块见[运行入口](../prototype/cultivation_core/README.md)。原计划、采用状态及下一任务统一见[阶段复盘](product/STAGE_REVIEW.md)；独立策略实验、当前领域实现与共享500人验证分别评价。
 
-## 分类与边界
+## 按问题找文档
 
-| 分类 | 内容与入口 | 使用边界 |
+| 分类 | 入口 | 负责什么／效力边界 |
 |---|---|---|
-| 原著研究 | [凡人原著规则](literature/fanren/README.md)及[上传TXT](《凡人修xian传》作者：忘语.txt) | 独立的小说资料和提炼；不把游戏/动画、旧规则或M109当原著事实 |
-| 产品 | [产品定义](product/PRODUCT_DEFINITION.md)、[产品补充](product/PRODUCT_BRIEF.md) | 定位和长期愿景保留，不反推小说设定 |
-| 游戏设计 | [世界规则总览](design/world/README.md)、[扩展基线](design/baselines/WORLD_RULE_EXTENSIONS_REVIEW.md)、[设计索引](design/GAME_DESIGN_INDEX.md) | GW-01—42已采用、细化唯一归并；旧批准与后置边界保持，旧推进语句不自动开工 |
-| 项目协作 | [项目资料](project/README.md) | 工作、保存和协作，不维护第二份规则正文 |
-| NPC研究 | [研究索引](research/README.md) | 候选和旧实验；当前不启动心理/规模研究 |
-| 原型历史 | [0.3资料](archive/README.md#cleanup-20261025) | 只保留已删除二维原型的规格与结果，不是当前运行时、原著证据或最终产品范围 |
-| 历史 | [历史目录](archive/README.md) | 过程全文固定到清理前Git版本，当前树只保留目录；不作推进或审核门槛 |
+| 当前进度与下一任务 | [阶段复盘与任务评估](product/STAGE_REVIEW.md) | 原计划五项、追加/历史分类、当前联合校准收尾条件、后续设计/实现/验证的依赖；唯一当前任务队列 |
+| 产品体验与范围 | [产品与设计导航](product/README.md)、[产品定义](product/PRODUCT_DEFINITION.md) | 单机离线、至少500名自主NPC、每局生成、3D探索、回合战斗、长期行动及低操作负担 |
+| 游戏世界规则 | [游戏世界观](product/GAME_WORLDVIEW.md) | 采用的原著基础、游戏取舍与原创边界；不存字段表和程序细节 |
+| 核心系统设计 | [系统索引](product/systems/README.md)、[原始清单审查](product/DESIGN_AUDIT.md) | 对象、属性、状态变化、行动、信息、资源、责任与时间；当前设计基线 |
+| 游戏具体内容与实例 | [独立内容入口](game_content/README.md)、[实例包](game_content/packages/README.md) | 具体功法/物品/地区参数、人物模板、W1—W3及校准；实际文件已与设计目录分开 |
+| 内容与参数 | [内容索引](game_content/packages/content/README.md) | 原计划首批配置与联合校准、追加能力/辅助成果及部分停用的生活排程；版本独立，不自动拼包 |
+| 代表情境与数据 | 系统目录的[验证资料](product/systems/README.md#3-代表验证与数据)、[数据说明](game_content/packages/data/README.md) | W1—W3纸面轨迹和核算、字段登记；不是完整存档或训练正确答案 |
+| 技术研究、原型与实测 | [技术资料导航](technical/README.md) | 研究提案、现有原型契约、接入方案和有边界的实测；不等于已实现全部长期设计 |
+| 原著研究 | [原著研究导航](literature/fanren/README.md) | 总纲、论证、证据与覆盖范围；原著事实和人物判断不由游戏样例改写 |
+| 实施计划与历史 | [计划记录导航](superpowers/plans/README.md)、[设计迭代记录](product/systems/DESIGN_HISTORY.md) | 保留当时范围及证据；不是自动生效的当前执行指令 |
 
-规则、证据、覆盖各有唯一职责；索引只导航，HANDOFF只写当前，PROJECT_LOG保存历史。新研究补入同一正文，不逐轮复制同权报告。原始小说不擅自校改；发现差异记录来源和定位，未核实的不补造解释。
+## 推荐阅读顺序
+
+先看阶段复盘确认当前任务，再看产品定义及系统索引中的相关专题；需要核算时查内容/验证资料，需要追溯原著时查研究。准备改程序时再读原型契约、独立实验及历史实施记录。不要把所有材料拼成一份无边界的“总设计”。
+
+## 本次目录整理
+
+设计与具体内容分开：`product/`保存产品/世界规则、系统契约、共用字段和阶段状态；`game_content/`保存具体内容条目、数值、地区/人物实例、独立情境和校准。核心专题原有W1数值、W2人物模板以及整篇W2/W3配置已迁入实例包，W3的通用字段则保留在设计。
+
+实例包保留原版JSON的内部相对层级，十三份JSON（含设计侧字段登记）均不改字节；文档链接及两个活跃原型内容输入路径同步更新。唯一生活边界仍在设计侧，实例包内只留一个引用兼容页，没有第二份规则。技术资料、原著研究和历史工程记录保持原分类。
+
+没有恢复此前删除的旧设计体系，也未修改原著正文、游戏数值或程序行为。

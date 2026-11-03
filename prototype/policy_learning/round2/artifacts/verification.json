@@ -1,0 +1,9 @@
+{
+  "v1_files_unchanged": 191,
+  "verified_decision_worlds": 35840,
+  "split_overlap": 0,
+  "duplicate_personal_states": 0,
+  "full_encoder_cache_match": true,
+  "exact_replays": 9,
+  "training_input_fingerprint_matches": true
+}

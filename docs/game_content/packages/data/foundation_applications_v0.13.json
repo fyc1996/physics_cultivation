@@ -1,0 +1,712 @@
+{
+  "schema_version": "0.13.0",
+  "ruleset_version": "0.13.0",
+  "content_version": "0.13.0",
+  "date": "2026-10-31",
+  "artifact_kind": "foundation_ability_combinations_workstation_and_opportunity_catalog_not_world_fixture",
+  "status": "draft_design_with_explicit_spatial_and_perception_dependencies_not_runtime_package",
+  "document": "../content/FOUNDATION_APPLICATIONS.md",
+  "daily_life_scope_document": "../SIMULATION_SCOPE.md",
+  "dependencies": [
+    {
+      "file": "realm_lifespan_v0.5.json",
+      "version": "0.5.0",
+      "sha256": "3b5212c48a2cd9e7ca0f4bf3f0a5b844ad6cbc2fdb021e1aacfe5a0e7412a552"
+    },
+    {
+      "file": "ability_library_v0.6.json",
+      "version": "0.6.0",
+      "sha256": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b"
+    },
+    {
+      "file": "regions_peoples_v0.7.json",
+      "version": "0.7.0",
+      "sha256": "c910ee6db97a7204e50f90b78f5929b9ea7776b38e6b3a5239c6c912fab8114e"
+    },
+    {
+      "file": "resources_processes_v0.8.json",
+      "version": "0.8.0",
+      "sha256": "7256a566e095678a506f69fd5c877b512a86cc7b398b375df36e3f3f23c346fc"
+    },
+    {
+      "file": "foundation_routes_v0.12.json",
+      "version": "0.12.0",
+      "sha256": "5faba1df060c00cadab6d8d56b0884d54b1c15a288087d1172f56b9e057de1b7"
+    }
+  ],
+  "provenance": {
+    "novel_mechanisms": "reuse ABILITY_LIBRARY.md linked local primary research; no new novel factual claim",
+    "numbers_and_content": "original_game_proposals",
+    "ordinary_life": "background; no free tradable fuel, ingredients, tools, cash or compulsory livelihood loop"
+  },
+  "scope": {
+    "new_active_abilities": 0,
+    "new_durable_definitions": 1,
+    "new_recipe_definitions": 1,
+    "new_recipe_units": 1,
+    "opportunity_templates": 3,
+    "new_fixed_characters_stories_or_world_snapshots": false,
+    "training_or_runtime_validation": false,
+    "old_catalogs_are_migrated": false
+  },
+  "workstations": [
+    {
+      "id": "item.field_furnace",
+      "name": "折装炼药炉",
+      "definition_version": "0.13.0",
+      "mass_g": 6000,
+      "quantity_unit": "piece",
+      "initial_condition": 100,
+      "minimum_operating_condition": 40,
+      "initial_lifetime_ceiling": 100,
+      "required_actual_fields": [
+        "condition",
+        "lifetime_ceiling",
+        "fatal_defect",
+        "owner_id",
+        "possessor_id",
+        "location_id",
+        "occupancy"
+      ],
+      "fatal_defect_absent_value": "explicit_none_not_missing",
+      "condition_missing": "authoring_error_not_healthy",
+      "batch_limits": {
+        "solid_mass_g": 500,
+        "liquid_L": 2,
+        "simultaneous_batches": 1,
+        "both_limits_checked_independently": true
+      },
+      "provides_heat_fuel_E1_or_recipe": false,
+      "higher_heat_does_not_authorize_H2_process": true,
+      "accepted_process_refs": [
+        "proc.dry_herb",
+        "proc.aid",
+        "proc.medium1",
+        "proc.g1_focus",
+        "proc.g1_guard"
+      ],
+      "wear": "declared process tool_condition_loss once at first actual heating on this furnace, not a duplicate portable surcharge; separately declared other tools remain separate",
+      "continuous_condition_rule": "condition>=40 and no fatal crack throughout; heating wear that drops below40 interrupts this batch with spent waste",
+      "repair": {
+        "process_ref": "proc.repair",
+        "explicit_target_extension": true,
+        "metal_g": 100,
+        "work_s": 14400,
+        "heat_grade": "H1",
+        "fuel_HFU_if_combustion": 1000,
+        "permanent_ceiling_loss": 1,
+        "restore_points_max": 20,
+        "order": "subtract historical ceiling1 then clamp current+20 to new ceiling",
+        "condition_zero_or_irreparable_crack_eligible": false,
+        "another_actual_usable_workstation_required": true
+      },
+      "storage": "no implicit refrigerated, hidden, cargo or E1 storage effect",
+      "ownership": "normal rights, possession, occupancy and actual movement remain separate",
+      "maximum_process_heat_grade": "H1",
+      "accepted_source_heat_grades": [
+        "H1",
+        "H2"
+      ],
+      "source_adaptation": {
+        "H1_sources": [
+          "ordinary_stove",
+          "controlled_flame"
+        ],
+        "H2_sources": [
+          "geothermal",
+          "core_flame"
+        ],
+        "procedure": "known furnace procedure includes physical fitting/regulated heat delivery for H1 recipes only; actual source stability and conditions remain",
+        "higher_grade_enables_H2_process": false,
+        "grants_source_operating_qualification": false,
+        "source_start_upkeep_control_duration_and_actual_slot_retained": true,
+        "unadapted_or_wrong_delivery": "condition failure or hot interruption; no temperature immunity or free source"
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "id": "proc.field_furnace",
+      "definition_version": "0.13.0",
+      "name": "制造折装炼药炉",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 4000,
+          "unit": "g"
+        },
+        {
+          "resource_ref": "res.wood",
+          "quantity": 2000,
+          "unit": "g"
+        }
+      ],
+      "outputs": [
+        {
+          "definition_ref": "item.field_furnace",
+          "quantity": 1,
+          "unit": "piece",
+          "mass_g_each": 6000
+        }
+      ],
+      "noninventory_outputs_mass_g": 0,
+      "wood_role": "retained structural ingredient, not simultaneously fuel",
+      "skill_ref": "craft.refining",
+      "minimum_score": 60,
+      "recipe_unit_ref": "unit.recipe.field_furnace",
+      "work_s": 28800,
+      "tool_ref": "tool.general",
+      "tool_condition_loss": 1,
+      "actual_existing_large_workstation_required": true,
+      "unfinished_output_can_serve_as_own_workstation": false,
+      "heat_grade": "H2",
+      "minimum_heat_stability": 75,
+      "fuel_HFU_if_combustion": 4000,
+      "geothermal_facility_ref": "facility.ground_fire",
+      "profile_ref": "process.resource_standard",
+      "geothermal": "real slot and refining60 flow operator load1 for full8h; same eligible actor can combine as parent/child once, subject to actual body/control budget",
+      "core_flame": "actual mana,60min source duration and30min restart persist; no unsupported single-actor8h continuous assumption",
+      "interruption": "hot interruption spends committed inputs and yields identifiable non-reusable waste, no planned furnace; tool wear once after heat begins",
+      "quality": "registered input identity/purity and continuous structural conditions; no medicinal freshness/potency test on metal/wood",
+      "completion": "only if actual inputs, exact procedure, skills, tools, continuous time and heat all hold; actual output EntityId and source events generated once"
+    }
+  ],
+  "knowledge_units": [
+    {
+      "id": "unit.recipe.field_furnace",
+      "definition_version": "0.13.0",
+      "theory_h": 8,
+      "guided_first_full_batch_h": 8,
+      "recipe_ref": "proc.field_furnace",
+      "craft_minimum_waived_by_guidance": false,
+      "feedback": "actual complete guided/calibrated eight-hour batch with declared mass/structural/tool-function checks; authentic instructions and real feedback required",
+      "independent_operation": "after understanding and one valid complete batch; prior craft.refining>=60 still required",
+      "production_time_and_output_count_once": true,
+      "copy_profile_ref": "copy.paper"
+    }
+  ],
+  "source_slots": [
+    {
+      "id": "source.recipe.field_furnace",
+      "definition_version": "0.13.0",
+      "location_ref": "loc.fire_workshops",
+      "organization_ref": "org.red_guild",
+      "unit_ref": "unit.recipe.field_furnace",
+      "initialization": "optional package creates real extra manuscript/qualified holder with declared INITIAL_HISTORY once; does not modify original26 unit archives",
+      "copy": "one real paper unit is10pages; provenance and paper/ink source history required",
+      "knows_recipe_from_membership_or_refining_score": false,
+      "grants_inventory_to_every_actor": false,
+      "access": "actual instruction, authorized acquisition/copy, commissioned production or explicit unauthorized act and resulting responsibility",
+      "teacher": "actual same recipe qualification, craft.refining>=60, accurate content and actual teaching time; never infer recipe knowledge from guild role alone"
+    }
+  ],
+  "learning_benchmarks": {
+    "assumptions": [
+      "stable foundation early",
+      "actual new-realm chapter not learned and control0",
+      "8 effective learning hours/day",
+      "chapter acquisition and real practice feedback available",
+      "all extra waits/resources/mana recovery excluded"
+    ],
+    "control_hours_to20": 160,
+    "control_is_actor_casting_load_budget": false,
+    "rows": [
+      {
+        "method_ref": "method.clear_balance",
+        "chapter_h": 640,
+        "control_h": 160,
+        "capability_ref": "cap.ordered_recovery",
+        "capability30_h": 80,
+        "total_effective_learning_days": 110,
+        "additional_existing_dependency": "tech.regulate_breath learned; not granted"
+      },
+      {
+        "method_ref": "method.red_furnace",
+        "chapter_h": 960,
+        "control_h": 160,
+        "capability_ref": "cap.steady_flame",
+        "capability30_h": 100,
+        "total_effective_learning_days": 152.5,
+        "additional_existing_dependency": "tech.tend_flame>=30; if absent add64h/8days"
+      },
+      {
+        "method_ref": "method.hidden_return",
+        "chapter_h": 800,
+        "control_h": 160,
+        "capability30_h": 0,
+        "total_effective_learning_days": 120,
+        "additional_existing_dependency": "tech.veil_aura learned to benefit; if absent add96h/12days"
+      }
+    ],
+    "flame30_to60_additional_h": 96,
+    "steady30_to60_additional_h": 160,
+    "new_realm_control_not_inherited": true,
+    "control20_only_for_regular_growth_not_new_universal_casting_gate": true
+  },
+  "retrieval_contract": {
+    "ability_ref": "tech.guided_tool",
+    "known_or_attemptable_target_required": true,
+    "actual_target": "detached nonliving one object, no active resistance; source mass/location/lineage persistent",
+    "actual_checks": [
+      "mass and sustained range at actual score",
+      "free geometric path",
+      "line of sight",
+      "actual usable body and sum of concurrent control loads",
+      "actual mana",
+      "stable landing when voluntarily releasing"
+    ],
+    "social_permission_is_physical_prohibition": false,
+    "ownership_transfers_on_movement": false,
+    "unknown_mass_or_attachment": "K may investigate/attempt; actual check or interruption yields only scoped observable feedback, never hidden-reason diagnostics",
+    "interruption": "actual gravity/collision at release; no automatic landing or refund; unresolved physical harm branches unsupported rather than task-auto-success",
+    "repeated_movement_creates_ore_or_reward": false,
+    "mining_detachment_or_flight_granted": false
+  },
+  "retrieval_benchmark": {
+    "score": 30,
+    "actual_mass_g": 2000,
+    "path_m": 4,
+    "continuous_LOS_free_path_and_landing_verified": true,
+    "speed_m_per_s": 1,
+    "preparation_s": 3,
+    "movement_s": 4,
+    "start_mana": 2,
+    "upkeep_mana_per_min": 1,
+    "mana_each": {
+      "numerator": 31,
+      "denominator": 15
+    },
+    "count_actual_operations": 30,
+    "mana_total": 62,
+    "elapsed_s_no_waits": 210,
+    "objects_are_hypothetical_existing_inputs_not_generated_inventory": true,
+    "deposited_mass_is_not_carried_cargo": true,
+    "realm_capacity": 80,
+    "mana_initial": 80,
+    "mana_after": 18,
+    "rest_ability_ref": "tech.regulate_breath",
+    "rest_score": 60,
+    "base_restoration_mana_per_h": 1,
+    "ordered30_restoration_mana_per_h": 1.25,
+    "base_restore_h": 62,
+    "ordered30_restore_h": 49.6,
+    "rest_preparation_s_extra_each": 60,
+    "rest_requires_real_E1_claim_and_exclusive_time": true,
+    "E0_worksite_auto_restoration": false,
+    "scoped_result": "unobstructed execution/resource arithmetic only; no general spatial, encounter, NPC efficiency or economic profitability claim"
+  },
+  "heat_benchmarks": {
+    "duration_h": 4,
+    "start_mana": 1,
+    "base_upkeep_mana_per_h": 2,
+    "rows": [
+      {
+        "flame_score": 30,
+        "steady_score": null,
+        "grade": "H1",
+        "stability": 60,
+        "upkeep_multiplier_permille": 1000,
+        "mana": 9,
+        "passes_drying": true,
+        "passes_aid": false,
+        "passes_G1": false,
+        "passes_G2": false
+      },
+      {
+        "flame_score": 30,
+        "steady_score": 30,
+        "grade": "H1",
+        "stability": 70,
+        "upkeep_multiplier_permille": 750,
+        "mana": 7,
+        "passes_drying": true,
+        "passes_aid": true,
+        "passes_G1": false,
+        "passes_G2": false
+      },
+      {
+        "flame_score": 30,
+        "steady_score": 60,
+        "grade": "H1",
+        "stability": 75,
+        "upkeep_multiplier_permille": 700,
+        "mana": 6.6,
+        "passes_drying": true,
+        "passes_aid": true,
+        "passes_G1": true,
+        "passes_G2": false
+      },
+      {
+        "flame_score": 60,
+        "steady_score": null,
+        "grade": "H1",
+        "stability": 75,
+        "upkeep_multiplier_permille": 1000,
+        "mana": 9,
+        "passes_drying": true,
+        "passes_aid": true,
+        "passes_G1": true,
+        "passes_G2": false
+      },
+      {
+        "flame_score": 60,
+        "steady_score": 30,
+        "grade": "H1",
+        "stability": 85,
+        "upkeep_multiplier_permille": 750,
+        "mana": 7,
+        "passes_drying": true,
+        "passes_aid": true,
+        "passes_G1": true,
+        "passes_G2": false
+      }
+    ],
+    "H1_stability_is_never_H2": true,
+    "fuel_ingredients_skill_recipe_and_actual_time_separate": true,
+    "geothermal_H2_stability": 80,
+    "geothermal_slots": 2,
+    "G2_work_h": 12,
+    "G2_alchemy_min": 80,
+    "geothermal_flow_refining_min": 60,
+    "actual_flow_control_load": 1,
+    "single_core_flame_source_continuous_limit_min": 60
+  },
+  "concealment_benchmark": {
+    "ability_ref": "tech.veil_aura",
+    "method_ref": "method.hidden_return",
+    "active_h": 6,
+    "start_mana": 1,
+    "normal_upkeep_mana_per_h": 1,
+    "hidden_upkeep_multiplier_permille": 500,
+    "normal_total_mana": 7,
+    "hidden_total_mana": 4,
+    "signal_multiplier_permille_by_score": {
+      "30": 700,
+      "60": 500,
+      "80": 400
+    },
+    "method_does_not_change_signal_tier": true,
+    "duration_limit_s": 21600,
+    "restart_delay_s": 1800,
+    "exclusive_other_active_casts": true,
+    "ground_speed_normal_cap": true,
+    "not_hidden": [
+      "sound",
+      "footprints",
+      "observer memories",
+      "true realm"
+    ],
+    "detection_probability_bound": false,
+    "actual_perception_dependency": "actual receiver senses, distance/occlusion and observation process required before any successful unnoticed-passage execution claim",
+    "hidden_guard_filters_personal_candidate": false
+  },
+  "portable_processing_benchmarks": {
+    "furnace_ref": "item.field_furnace",
+    "process_ref": "proc.dry_herb",
+    "fresh_input_g": 100,
+    "dry_output_g": 40,
+    "work_h": 4,
+    "fuel_HFU": 1000,
+    "potency_multiplier_permille": 750,
+    "required_potency_min": 60,
+    "potency_cases": [
+      {
+        "before": 80,
+        "after": 60,
+        "qualifies": true
+      },
+      {
+        "before": 60,
+        "after": 45,
+        "qualifies": false
+      }
+    ],
+    "freshness_input_min": 40,
+    "fresh_input_check_at": "real process input commitment/start per v0.8; cannot repair already-spoiled input",
+    "new_dry_storage_age_origin": "actual completed drying event; no storage output before completion; no repeated drying",
+    "carried_load_example_g": {
+      "furnace": 6000,
+      "actual_general_tool": 1500,
+      "dry_wood_for_4h_controlled_aid_batch": 2000,
+      "subtotal": 9500,
+      "foot_baseline_cap": 20000,
+      "unallocated_remaining_before_herbs_and_other_equipment": 10500
+    },
+    "fuel_example_is_for_2000HFU_aid_batch_not_1000HFU_drying": true,
+    "condition_cases": [
+      {
+        "before_heat": 41,
+        "wear": 1,
+        "after_heat": 40,
+        "can_continue": true
+      },
+      {
+        "before_heat": 40,
+        "wear": 1,
+        "after_heat": 39,
+        "can_continue": false
+      }
+    ],
+    "repair_example": {
+      "current": 40,
+      "ceiling": 100,
+      "ceiling_after": 99,
+      "current_after": 60,
+      "gain_actual": 20
+    },
+    "gives_extra_herb_capacity_seed_E1_or_wild_stock": false
+  },
+  "opportunity_templates": [
+    {
+      "id": "opportunity.visible_retrieval",
+      "definition_version": "0.13.0",
+      "kind": "retrieve_existing_object",
+      "suggested_location_refs": [
+        "loc.red_quarry"
+      ],
+      "need": "own material/lost object or actually accepted commission",
+      "discovery": [
+        "actual observation",
+        "delivered request",
+        "old memory or received location claim"
+      ],
+      "bindings_required": [
+        "actor",
+        "actual existing target",
+        "physical route and landing",
+        "origin events",
+        "actual ownership and possession",
+        "agreement only when acting for another"
+      ],
+      "phases": [
+        "investigate/agree",
+        "travel by actual supported route",
+        "attempt actual movement",
+        "deliver/reconcile"
+      ],
+      "costs": "travel and real tech start/upkeep/control, actual tools/helpers and agreed consideration",
+      "success": "actual object moved; acceptance and title separate",
+      "failure": "blocked or interrupted movement, actual fall/damage where physical resolver bound, otherwise unsupported branch",
+      "alternatives": [
+        "raise actual skill tier",
+        "actual physical access/tool",
+        "cooperate",
+        "decline/leave"
+      ],
+      "end": "actual delivery, withdrawn request, destroyed/unavailable target or voluntary abandonment; no template reward spawn"
+    },
+    {
+      "id": "opportunity.herb_processing",
+      "definition_version": "0.13.0",
+      "kind": "use_actual_herb_batch",
+      "suggested_location_refs": [
+        "loc.herb_valley",
+        "loc.fire_workshops"
+      ],
+      "need": "own cultivation/gate supplies or accepted processing commission",
+      "discovery": [
+        "real offer",
+        "actually held herbs",
+        "authorized existing cultivation cohort",
+        "delivered commission"
+      ],
+      "bindings_required": [
+        "actor",
+        "actual batch/cohort",
+        "actual rights/consumption authorization",
+        "exact process version",
+        "actual tools/heat/materials",
+        "origin events",
+        "agreement when applicable"
+      ],
+      "phases": [
+        "obtain or authorize actual inputs",
+        "scoped inspect or negotiate warranty",
+        "choose real process/source/workstation",
+        "continuous work",
+        "actual output/acceptance"
+      ],
+      "costs": "actual inputs, quantity/quality loss, process duration, heat fuel/mana and actual fees",
+      "success": "qualified actual dry material/medicine only within declared checks; no universal clean guarantee",
+      "failure": "real waste, spoiled or missing input, lost slot or heat interruption; only observed feedback",
+      "alternatives": [
+        "fresh sale",
+        "fixed workshop",
+        "commission",
+        "change real supplier",
+        "reject or wait"
+      ],
+      "end": "actual batch consumed/transferred/spoiled or real request terminated; no future yield prepayment as inventory"
+    },
+    {
+      "id": "opportunity.site_reconnaissance",
+      "definition_version": "0.13.0",
+      "kind": "investigate_known_site",
+      "suggested_location_refs": [
+        "loc.mist_marsh",
+        "loc.red_quarry"
+      ],
+      "need": "assess route, resource claim or counterpart before committing cultivation resources",
+      "discovery": [
+        "known public route",
+        "old actual memory",
+        "delivered rumor/request"
+      ],
+      "bindings_required": [
+        "actor",
+        "personally known site/route claim",
+        "actual route",
+        "actual scoped observation channels",
+        "origin events",
+        "agreement when sharing reports"
+      ],
+      "phases": [
+        "choose public/ordinary/concealed approach",
+        "travel actual supported path",
+        "make scoped observations",
+        "return/contact/plan next step"
+      ],
+      "costs": "actual travel/observation and chosen ability costs; no automatic report completion before observation process is bound",
+      "success": "delivered time-and-scope-tagged observations, including no detected resource rather than proof of absence",
+      "failure": "no useful evidence, blocked/deep route, actual discovery by others or voluntary retreat; unsupported encounter/combat remains unsupported",
+      "alternatives": [
+        "ask local guide",
+        "public negotiation",
+        "wait",
+        "supported detour",
+        "decline"
+      ],
+      "depth_m_must_be_less_than_for_current_foot_baseline": 0.6,
+      "abilities_granting_water_crossing": [],
+      "end": "actual report, abandonment, route/request change; unobserved W change leaves old K stale, not omnisciently removed"
+    }
+  ],
+  "opportunity_instance_contract": {
+    "stable_opaque_EntityId": true,
+    "required": [
+      "definition_version",
+      "actor_or_request_binding",
+      "real_object/site_bindings",
+      "origin_event_refs",
+      "actual_availability_window_or_explicit_none",
+      "actual_termination_event_or_none",
+      "separate_K_discovery_evidence"
+    ],
+    "hard_actual_window_vs_claim": "received deadline/stock statement remains a claim unless separately an actual time-conditioned process; unknown is not zero",
+    "candidate_source": "personal need and known messages/objects only; actual hidden availability, defects and guards cannot filter/rank candidates",
+    "creates_inventory_or_payment": false,
+    "due_consequence": "actual agreement terms and later evidence; no automatic payment or title change",
+    "replan_triggers": "actually delivered messages, visible obstacles, scoped outcome feedback, known deadline and preauthorized budget boundary",
+    "ordinary_living_drives_forced_tasks": false
+  },
+  "temporal_contract": {
+    "split_at": [
+      "mana depletion",
+      "actual sustained casting duration limit",
+      "heat loss",
+      "condition threshold",
+      "actual applicable quality change",
+      "travel arrival",
+      "external interruption",
+      "actual asset transfer",
+      "due_at+1 for overdue"
+    ],
+    "same_furnace_simultaneous_batches": 1,
+    "unfunded_reservation_locks_world_supply": false,
+    "rational_rates_and_remainders": true,
+    "rest_vs_active_work": "exclusive; E1 supply not implied by carried furnace or outdoor location",
+    "far_actors": "same real assets, timing, ownership, knowledge and execution contracts",
+    "summary_execution": "authorized repeated steps can batch display; no automatic new fee, risk acceptance or debt",
+    "observer_not_party_receives_result_instantly": false
+  },
+  "knowledge_boundary": {
+    "W": "actual body/control, source efficacy, stock/rights, geometry/obstacles, observers and secret plans",
+    "K": "scope-tagged observations, delivered claims, evidence-based estimates and conflicting/unknown values; stale retained",
+    "P": "names/descriptions/graphics only; no physical grants",
+    "counterfactual_invariant": "same K with different unseen guard/defect/stock truth must keep same personal view/candidates; execution may differ",
+    "benchmarks_hashes_and_expected_answers_are_policy_features": false,
+    "network_dimensions_assigned": false,
+    "item_or_source_definition_registration_grants_personal_knowledge": false
+  },
+  "remaining_dependencies": [
+    "actual world generator and asset ledger",
+    "actual geometry/collision/fall and body resolver beyond safe-path arithmetic",
+    "scoped terrain observation and sensory receiver processes",
+    "combat and forced hazardous escape where needed",
+    "actual offers/fees, teacher/tool/source access and long-run NPC behavior",
+    "play balance and500-person performance"
+  ],
+  "next_content": "qi-entry process and real learning/assessment entry of three methods; then expand core-stage resources and abilities without ordinary food logistics",
+  "field_dictionary": [
+    {
+      "field": "definition_id/version/source_binding",
+      "type_unit_range": "stable definition/opaque entity/event refs + exact SemVer",
+      "updated_by": "publication and actual generation/acquisition",
+      "affects": "content lookup and real acquisition",
+      "projection": "author metadata not automatic K"
+    },
+    {
+      "field": "learning_evidence/method_control",
+      "type_unit_range": "reuse v0.6 actor+unit+version hours/events and per-method-realm0..100",
+      "updated_by": "actual learning/control practice",
+      "affects": "operation, teaching and growth",
+      "projection": "actual feedback may enter own K; others not global"
+    },
+    {
+      "field": "mass/batch_limits/accepted_processes",
+      "type_unit_range": "integer g; solid<=500g/liquid<=2L; explicit reference set",
+      "updated_by": "real manufacture or explicit modification",
+      "affects": "carrying and eligible processing",
+      "projection": "observations/instructions; no hidden defects leak"
+    },
+    {
+      "field": "condition/lifetime_ceiling/fatal_defect",
+      "type_unit_range": "integers0..100/0..100 and defect or explicit none; required",
+      "updated_by": "wear, repair and damage",
+      "affects": "continue, repair, replace and risk",
+      "projection": "W; K scoped inspection only"
+    },
+    {
+      "field": "ownership/possession/occupancy",
+      "type_unit_range": "reuse rights/holder/location/action refs",
+      "updated_by": "actual movement, transfers, start/stop",
+      "affects": "retrieval, access, return and concurrency",
+      "projection": "statements, consent and actual control separate"
+    },
+    {
+      "field": "object_mass/path/landing",
+      "type_unit_range": "integer g; actual meter geometry, visibility and support state",
+      "updated_by": "movement, obstacles and observation",
+      "affects": "targeting and sustained cast",
+      "projection": "W checks; K may estimate/unknown; no default free path"
+    },
+    {
+      "field": "opportunity.bindings/origin_events/availability",
+      "type_unit_range": "entity/event refs; actual interval or none and end event",
+      "updated_by": "real resources, requests and actions",
+      "affects": "investigate, attempt, wait and replan",
+      "projection": "unobserved W expiry not automatically delivered"
+    },
+    {
+      "field": "report.scope/observed_at/claim/evidence",
+      "type_unit_range": "scope identifiers, nonnegative SimTime, evidence and assertion refs",
+      "updated_by": "actual checks, messages and inference",
+      "affects": "verification, trust and stale assessment",
+      "projection": "observed, declared, inferred, unknown distinct"
+    },
+    {
+      "field": "process/heat_binding/spent/progress",
+      "type_unit_range": "exact refs, integer material units, fixed-point mana and rational seconds",
+      "updated_by": "start, sustain, interrupt and complete",
+      "affects": "continue, handoff and committed costs",
+      "projection": "actual W ledger vs scoped personal receipts"
+    },
+    {
+      "field": "agreement/acceptance/remaining",
+      "type_unit_range": "reuse agreement/acceptance refs and typed obligation balances",
+      "updated_by": "actual consent, delivery, verification and dispute",
+      "affects": "cooperation, exit and pursuit",
+      "projection": "ruling/claim and objective events separate"
+    }
+  ]
+}

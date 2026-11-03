@@ -1,0 +1,2046 @@
+{
+  "schema_version": "0.6.0",
+  "content_version": "0.6.0",
+  "ruleset_version": "0.6.0",
+  "artifact_kind": "ability_parameter_catalog_not_world_fixture",
+  "status": "parameters_with_external_dependencies_not_runtime_enabled",
+  "date": "2026-10-30",
+  "document": "../content/ABILITY_LIBRARY.md",
+  "growth_dependency": {
+    "document": "realm_lifespan_v0.5.json",
+    "schema_version": "0.5.0",
+    "content_version": "0.5.0",
+    "ruleset_version": "0.5.0"
+  },
+  "scope": {
+    "ordinary_human_routes_through_core_accumulation": true,
+    "does_not_override": [
+      "W1",
+      "W2",
+      "W3",
+      "realm_v0.5"
+    ],
+    "world_year_choice": "user_confirmed_novel_scale_separate_real_time_speed",
+    "no_training_or_runtime_claim": true
+  },
+  "source_notes": {
+    "original_rules": "../../../literature/fanren/RULES.md",
+    "evidence_locations": "../../../literature/fanren/WORLDVIEW_RESEARCH.md",
+    "all_names_numbers_and_formulas": "original_game_proposals_not_novel_numeric_facts",
+    "no_new_full_text_review": true
+  },
+  "learning_profiles": [
+    {
+      "id": "learning.standard",
+      "theory_unit": "effective_hour",
+      "seconds_per_hour": 3600,
+      "effective_hours_per_day_cap": 8,
+      "stages": [
+        {
+          "score": 30,
+          "additional_practice_multiplier": 1,
+          "new_assessment_events": 3,
+          "state": "practiced"
+        },
+        {
+          "score": 60,
+          "additional_practice_multiplier": 2,
+          "new_assessment_events": 6,
+          "state": "practiced"
+        },
+        {
+          "score": 80,
+          "additional_practice_multiplier": 4,
+          "new_assessment_events": 12,
+          "state": "mastered"
+        }
+      ],
+      "theory_completion_state": "understood",
+      "assessments_require_actual_success": true,
+      "reused_event_credit": false,
+      "assessment_effective_time_can_count_toward_practice_once": true,
+      "recovery_travel_wait_not_effective_practice": true,
+      "interruption": "retain completed effective time and valid assessments; committed inputs remain spent",
+      "scores_above_80": "not_defined_in_this_catalog",
+      "no_unused_top_tier": "entry-specific supported_score_tiers limit standard stages; tiers lacking effect or teaching consumer not offered"
+    }
+  ],
+  "transmission_profiles": [
+    {
+      "id": "transmission.standard",
+      "teacher_score_min": 60,
+      "max_students": 2,
+      "teacher_and_student_time_both_occupied": true,
+      "teaching_ceiling": "teacher actual mastered tier and content units",
+      "social_restriction_is_physical_ban": false,
+      "fees": "actual service agreement not fixed world price",
+      "copy_profile_ref": "copy.paper",
+      "qualification_key": [
+        "teacher_actor_id",
+        "taught_content_unit_id",
+        "definition_version"
+      ]
+    }
+  ],
+  "copy_profiles": [
+    {
+      "id": "copy.paper",
+      "seconds_per_completed_page": 720,
+      "paper_sheets_per_page": 1,
+      "ink_units_per_page": 1,
+      "pages_per_unit": 10,
+      "interruption": "completed pages retained; started incomplete page remains invalid scrap; spent paper and ink not refunded; re-copy consumes new inputs",
+      "dependency_refs": [
+        "dep.paper_ink"
+      ],
+      "requires": "actual accurate reading and source access; no copying missing pages",
+      "input_commit_at": "each page start"
+    }
+  ],
+  "acquisition_profiles": [
+    {
+      "id": "acquisition.standard",
+      "routes": [
+        "public_instruction",
+        "private_teacher",
+        "organization_archive",
+        "traded_copy",
+        "incomplete_remains"
+      ],
+      "actual_world_holder_and_access_required": true,
+      "unbound_does_not_create_stock": true
+    }
+  ],
+  "execution_profiles": [
+    {
+      "id": "execution.standard",
+      "score_tiers": [
+        30,
+        60,
+        80
+      ],
+      "start_payment_at": "preparation_start",
+      "effect_start_at": "preparation_completion",
+      "preparation_interruption": "no effect; no refund",
+      "upkeep": "exact rational rate * actual sustained seconds; keep remainder; stop at inability to pay",
+      "zero_duration_upkeep": 0,
+      "resource_below_start_cost": "attempt cannot start; observation follows K scope",
+      "restart_delay_starts_at": "any stop after preparation including voluntary or resource interruption",
+      "parallel_rule": "sum all actual child loads once; require parent task compatibility; no duplicate actor-time",
+      "rest_while_sustaining": "forbidden",
+      "learning_does_not_grant_resources": true
+    }
+  ],
+  "control_training": {
+    "key": [
+      "method_ref",
+      "realm_ref"
+    ],
+    "initial_score": 0,
+    "range": [
+      0,
+      100
+    ],
+    "bands": [
+      {
+        "from": 0,
+        "to": 40,
+        "hours_per_point": 8
+      },
+      {
+        "from": 40,
+        "to": 80,
+        "hours_per_point": 24
+      },
+      {
+        "from": 80,
+        "to": 100,
+        "hours_per_point": 72
+      }
+    ],
+    "assessment_events_per_point": 1,
+    "new_realm_copies_old_control": false,
+    "normal_growth_min": 20,
+    "control80_implicit_in_old_benchmark": "learning time must be added when integrating this catalog",
+    "can_start_after": "understood current-realm chapter AND actor actually in that realm; guided entry starts at0",
+    "separate_from_practice_hours": true,
+    "teacher_must_have_target_control": true,
+    "mortal_actual_control_credit": false
+  },
+  "transfer_profiles": [
+    {
+      "id": "transfer.standard",
+      "days_by_realm": {
+        "realm.qi": 30,
+        "realm.foundation": 180,
+        "realm.core": 720
+      },
+      "requires": [
+        "target current-realm chapter learned",
+        "target method control at least20",
+        "usable realm environment",
+        "no active breakthrough or stabilization"
+      ],
+      "start": "suspend primary contributions and growth; retain source progress snapshot",
+      "completion": "floor(actual source progress * retention /1000); clear fraction; change active provider once",
+      "interruption": "restore source primary and progress; reset transition work; elapsed time not refunded",
+      "old_progress_history": "never reload old stock",
+      "life_bonus": 0
+    }
+  ],
+  "dependency_registry": [
+    {
+      "id": "dep.world_sources",
+      "meaning": "实际传承载体、教师、持有人与获取渠道",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.training_assessment",
+      "meaning": "真实练习工序、反馈、检验事件与投入",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.environment_service",
+      "meaning": "实际环境、容量、工位与供给",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.life_supplies",
+      "meaning": "人物真实生活与休养供给",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.entry_process",
+      "meaning": "凡俗到炼气的引气入门过程",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.gate_processes",
+      "meaning": "v0.5关口真实材料与额外考验",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.paper_ink",
+      "meaning": "实际纸墨定义、库存、访问及页级复制",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.fuel_furnace",
+      "meaning": "炉具、燃料、燃烧量及中断后的工艺后果",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.herb_assay",
+      "meaning": "同质样品、检验试剂、新鲜度真实字段和有效对照",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.movement",
+      "meaning": "通路、负重、体力与实际基础速度",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.object_physics",
+      "meaning": "物体质量、碰撞、视线与失控下落",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.perception",
+      "meaning": "信号测量、环境阻隔和观察者探查规则",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.combat",
+      "meaning": "战斗时序、命中、抵抗、热冲击到伤势的结算",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.craft_recipes",
+      "meaning": "各技艺实际练习与生产配方、原料、产量和损耗",
+      "status": "must_bind_before_affected_action_runs"
+    },
+    {
+      "id": "dep.heat_services",
+      "meaning": "H1/H2供热服务与工艺可接受条件",
+      "status": "must_bind_before_affected_action_runs"
+    }
+  ],
+  "content_units": [
+    {
+      "id": "unit.method.clear_balance.qi",
+      "entry_ref": "method.clear_balance",
+      "paper_pages": 10,
+      "scope": "qi_volume"
+    },
+    {
+      "id": "unit.method.clear_balance.foundation",
+      "entry_ref": "method.clear_balance",
+      "paper_pages": 10,
+      "scope": "foundation_volume"
+    },
+    {
+      "id": "unit.method.clear_balance.core",
+      "entry_ref": "method.clear_balance",
+      "paper_pages": 10,
+      "scope": "core_volume"
+    },
+    {
+      "id": "unit.method.red_furnace.qi",
+      "entry_ref": "method.red_furnace",
+      "paper_pages": 10,
+      "scope": "qi_volume"
+    },
+    {
+      "id": "unit.method.red_furnace.foundation",
+      "entry_ref": "method.red_furnace",
+      "paper_pages": 10,
+      "scope": "foundation_volume"
+    },
+    {
+      "id": "unit.method.red_furnace.core",
+      "entry_ref": "method.red_furnace",
+      "paper_pages": 10,
+      "scope": "core_volume"
+    },
+    {
+      "id": "unit.method.hidden_return.qi",
+      "entry_ref": "method.hidden_return",
+      "paper_pages": 10,
+      "scope": "qi_volume"
+    },
+    {
+      "id": "unit.method.hidden_return.foundation",
+      "entry_ref": "method.hidden_return",
+      "paper_pages": 10,
+      "scope": "foundation_volume"
+    },
+    {
+      "id": "unit.method.hidden_return.core",
+      "entry_ref": "method.hidden_return",
+      "paper_pages": 10,
+      "scope": "core_volume"
+    },
+    {
+      "id": "unit.tech.regulate_breath",
+      "entry_ref": "tech.regulate_breath",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.mend_channels",
+      "entry_ref": "tech.mend_channels",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.tend_flame",
+      "entry_ref": "tech.tend_flame",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.inspect_herb",
+      "entry_ref": "tech.inspect_herb",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.light_step",
+      "entry_ref": "tech.light_step",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.guided_tool",
+      "entry_ref": "tech.guided_tool",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.veil_aura",
+      "entry_ref": "tech.veil_aura",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.ember_bolt",
+      "entry_ref": "tech.ember_bolt",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.tech.guard_screen",
+      "entry_ref": "tech.guard_screen",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.cap.ordered_recovery",
+      "entry_ref": "cap.ordered_recovery",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.cap.steady_flame",
+      "entry_ref": "cap.steady_flame",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.cap.core_flame",
+      "entry_ref": "cap.core_flame",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.craft.herbalism",
+      "entry_ref": "craft.herbalism",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.craft.alchemy",
+      "entry_ref": "craft.alchemy",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.craft.refining",
+      "entry_ref": "craft.refining",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.craft.array_work",
+      "entry_ref": "craft.array_work",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    },
+    {
+      "id": "unit.craft.talisman",
+      "entry_ref": "craft.talisman",
+      "paper_pages": 10,
+      "scope": "one complete knowledge unit; actual copies can be incomplete"
+    }
+  ],
+  "entries": [
+    {
+      "id": "method.clear_balance",
+      "name": "清衡养元功",
+      "definition_version": "0.6.0",
+      "kind": "method",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.method.clear_balance.qi",
+        "unit.method.clear_balance.foundation",
+        "unit.method.clear_balance.core"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "完成对应境界卷的实际运功与控制检验",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.environment_service",
+        "dep.entry_process",
+        "dep.gate_processes"
+      ],
+      "chapters": [
+        {
+          "realm_ref": "realm.qi",
+          "content_unit_ref": "unit.method.clear_balance.qi",
+          "theory_hours": 40,
+          "practice_hours": 120
+        },
+        {
+          "realm_ref": "realm.foundation",
+          "content_unit_ref": "unit.method.clear_balance.foundation",
+          "theory_hours": 160,
+          "practice_hours": 480
+        },
+        {
+          "realm_ref": "realm.core",
+          "content_unit_ref": "unit.method.clear_balance.core",
+          "theory_hours": 320,
+          "practice_hours": 960
+        }
+      ],
+      "fit_rule": {
+        "mode": "constant_if_root_eligible",
+        "score": 60
+      },
+      "fit_factor_profile": "realm_v0.5.growth_policy.fit_bands",
+      "primary_method_family": "family.primary_method",
+      "stacking": "exclusive",
+      "normal_growth_control_min": 20,
+      "normal_growth_requirements": [
+        "learned current-realm chapter",
+        "root eligibility",
+        "actual usable environment",
+        "body capable of operating the method"
+      ],
+      "growth_budget_dependency": "realm_v0.5",
+      "capacity_or_life_bonus": 0,
+      "opens_learning_refs": [
+        "cap.ordered_recovery"
+      ],
+      "mastery_does_not_grant_opened_capabilities": true,
+      "primary_effects": [],
+      "loss_of_provider": "remove primary-dependent contributions only; independent learned knowledge retained"
+    },
+    {
+      "id": "method.red_furnace",
+      "name": "赤炉真诀",
+      "definition_version": "0.6.0",
+      "kind": "method",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.method.red_furnace.qi",
+        "unit.method.red_furnace.foundation",
+        "unit.method.red_furnace.core"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "完成对应境界卷的实际运功与控制检验",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.environment_service",
+        "dep.entry_process",
+        "dep.gate_processes"
+      ],
+      "chapters": [
+        {
+          "realm_ref": "realm.qi",
+          "content_unit_ref": "unit.method.red_furnace.qi",
+          "theory_hours": 60,
+          "practice_hours": 180
+        },
+        {
+          "realm_ref": "realm.foundation",
+          "content_unit_ref": "unit.method.red_furnace.foundation",
+          "theory_hours": 240,
+          "practice_hours": 720
+        },
+        {
+          "realm_ref": "realm.core",
+          "content_unit_ref": "unit.method.red_furnace.core",
+          "theory_hours": 480,
+          "practice_hours": 1440
+        }
+      ],
+      "fit_rule": {
+        "mode": "aptitude_channel",
+        "channel": "fire"
+      },
+      "fit_factor_profile": "realm_v0.5.growth_policy.fit_bands",
+      "primary_method_family": "family.primary_method",
+      "stacking": "exclusive",
+      "normal_growth_control_min": 20,
+      "normal_growth_requirements": [
+        "learned current-realm chapter",
+        "root eligibility",
+        "actual usable environment",
+        "body capable of operating the method"
+      ],
+      "growth_budget_dependency": "realm_v0.5",
+      "capacity_or_life_bonus": 0,
+      "opens_learning_refs": [
+        "cap.steady_flame"
+      ],
+      "mastery_does_not_grant_opened_capabilities": true,
+      "primary_effects": [],
+      "loss_of_provider": "remove primary-dependent contributions only; independent learned knowledge retained"
+    },
+    {
+      "id": "method.hidden_return",
+      "name": "藏息归元篇",
+      "definition_version": "0.6.0",
+      "kind": "method",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.method.hidden_return.qi",
+        "unit.method.hidden_return.foundation",
+        "unit.method.hidden_return.core"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "完成对应境界卷的实际运功与控制检验",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.environment_service",
+        "dep.entry_process",
+        "dep.gate_processes"
+      ],
+      "chapters": [
+        {
+          "realm_ref": "realm.qi",
+          "content_unit_ref": "unit.method.hidden_return.qi",
+          "theory_hours": 50,
+          "practice_hours": 150
+        },
+        {
+          "realm_ref": "realm.foundation",
+          "content_unit_ref": "unit.method.hidden_return.foundation",
+          "theory_hours": 200,
+          "practice_hours": 600
+        },
+        {
+          "realm_ref": "realm.core",
+          "content_unit_ref": "unit.method.hidden_return.core",
+          "theory_hours": 400,
+          "practice_hours": 1200
+        }
+      ],
+      "fit_rule": {
+        "mode": "floor_mean_channels",
+        "channels": [
+          "water",
+          "wood"
+        ]
+      },
+      "fit_factor_profile": "realm_v0.5.growth_policy.fit_bands",
+      "primary_method_family": "family.primary_method",
+      "stacking": "exclusive",
+      "normal_growth_control_min": 20,
+      "normal_growth_requirements": [
+        "learned current-realm chapter",
+        "root eligibility",
+        "actual usable environment",
+        "body capable of operating the method"
+      ],
+      "growth_budget_dependency": "realm_v0.5",
+      "capacity_or_life_bonus": 0,
+      "opens_learning_refs": [],
+      "mastery_does_not_grant_opened_capabilities": true,
+      "primary_effects": [
+        {
+          "target_ref": "tech.veil_aura",
+          "property": "upkeep_rate",
+          "multiplier_permille": 500,
+          "start_cost_unchanged": true
+        }
+      ],
+      "loss_of_provider": "remove primary-dependent contributions only; independent learned knowledge retained"
+    },
+    {
+      "id": "tech.regulate_breath",
+      "name": "调息诀",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.regulate_breath"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 8,
+        "practice_hours": 24,
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "实际恢复法力且不超容量",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.environment_service"
+      ],
+      "operation": {
+        "preparation_s": 60,
+        "start_mana": 0,
+        "upkeep_mana_rate": {
+          "numerator": 0,
+          "denominator_s": 1
+        },
+        "control_load": 0,
+        "duration_limit_s": null,
+        "restart_delay_s": 0,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.regulate_breath",
+        "stacking": "exclusive",
+        "interruption": "stop own contribution; spent costs remain; delivered real effects retained",
+        "min_environment_tier": 1,
+        "exclusive_body_cycle": true,
+        "incompatible_with": [
+          "sustained_casting",
+          "travel",
+          "production",
+          "growth"
+        ],
+        "effects": [
+          {
+            "operation": "restore_mana_fraction_of_capacity_per_hour",
+            "score_values": {
+              "30": {
+                "numerator": 10,
+                "denominator": 1000
+              },
+              "60": {
+                "numerator": 125,
+                "denominator": 10000
+              },
+              "80": {
+                "numerator": 15,
+                "denominator": 1000
+              }
+            },
+            "keep_remainder": true,
+            "growth_gain": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tech.mend_channels",
+      "name": "养脉息法",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.mend_channels"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 24,
+        "practice_hours": 72,
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "实际完成有反馈息法动作，并通过已核定教材的适用病例辨认和疗养排程；健康者不生成治疗收益",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60
+        ],
+        "practice_entry_profile_ref": "practice.guided",
+        "healthy_practice": true,
+        "practice_restores_health": false
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.environment_service"
+      ],
+      "operation": {
+        "preparation_s": 600,
+        "start_mana": 0,
+        "upkeep_mana_rate": {
+          "numerator": 0,
+          "denominator_s": 1
+        },
+        "control_load": 0,
+        "duration_limit_s": null,
+        "restart_delay_s": 0,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.mend_channels",
+        "stacking": "exclusive",
+        "interruption": "retain healed amount and completed effective treatment time; do not heal unrelated or ongoing pathology",
+        "meridians_min": 1,
+        "exclusive_body_cycle": true,
+        "injury_scope": "realm_v0.5_breakthrough_backlash_only",
+        "treatment_work_days": "source_gate.normal_recovery_days * (3 if forced else 1)",
+        "effects": [
+          {
+            "operation": "restore_recorded_recoverable_loss_proportionally",
+            "per_effective_day_fraction": "1 / treatment_work_days",
+            "cap": "unrecovered actual loss on bound injury only",
+            "keep_remainder": true
+          }
+        ],
+        "target": "self only",
+        "min_environment_tier": 1,
+        "qualified_recovery_place_required": true
+      }
+    },
+    {
+      "id": "tech.tend_flame",
+      "name": "控焰诀",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.tend_flame"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 16,
+        "practice_hours": 48,
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "真实燃料支持连续10分钟规定稳定度热源",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.fuel_furnace",
+        "dep.heat_services"
+      ],
+      "operation": {
+        "preparation_s": 10,
+        "start_mana": 1,
+        "upkeep_mana_rate": {
+          "numerator": 2,
+          "denominator_s": 3600
+        },
+        "control_load": 1,
+        "duration_limit_s": null,
+        "restart_delay_s": 0,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.tend_flame",
+        "stacking": "exclusive",
+        "interruption": "stop own contribution; spent costs remain; delivered real effects retained",
+        "range_m": 2,
+        "target": "one furnace opening",
+        "fuel_required": true,
+        "effects": [
+          {
+            "operation": "provide_heat_service",
+            "grade": "H1",
+            "stability_by_score": {
+              "30": 60,
+              "60": 75,
+              "80": 85
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tech.inspect_herb",
+      "name": "察药术",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.inspect_herb"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 24,
+        "practice_hours": 72,
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "对已知对照材料完成指定新鲜度检验",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.herb_assay"
+      ],
+      "operation": {
+        "preparation_s": 60,
+        "start_mana": 1,
+        "upkeep_mana_rate": {
+          "numerator": 0,
+          "denominator_s": 1
+        },
+        "control_load": 0,
+        "duration_limit_s": null,
+        "restart_delay_s": 0,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.inspect_herb",
+        "stacking": "exclusive",
+        "interruption": "stop own contribution; spent costs remain; delivered real effects retained",
+        "evaluation_s": 600,
+        "target": "one homogeneous accessible sample",
+        "contact_required": true,
+        "consumed_at_start": [
+          {
+            "resource": "sample",
+            "quantity": 1,
+            "unit": "gram"
+          },
+          {
+            "resource": "assay_reagent",
+            "quantity": 1,
+            "unit": "portion"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "observe_sample_property",
+            "property": "freshness",
+            "bands": [
+              {
+                "min": 0,
+                "max": 39,
+                "label": "失鲜"
+              },
+              {
+                "min": 40,
+                "max": 69,
+                "label": "可用"
+              },
+              {
+                "min": 70,
+                "max": 100,
+                "label": "鲜好"
+              }
+            ],
+            "unsupported_or_heterogeneous": "indeterminate"
+          }
+        ],
+        "excluded_inference": [
+          "entire batch certified",
+          "all toxins absent",
+          "seller intentions"
+        ]
+      }
+    },
+    {
+      "id": "tech.light_step",
+      "name": "轻身诀",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.light_step"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 12,
+        "practice_hours": 36,
+        "minimum_operation_stage_ref": "realm.qi.layer_01",
+        "assessment_goal": "在真实通路体力约束下到达既定路段终点",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.movement"
+      ],
+      "operation": {
+        "preparation_s": 3,
+        "start_mana": 1,
+        "upkeep_mana_rate": {
+          "numerator": 1,
+          "denominator_s": 3600
+        },
+        "control_load": 1,
+        "duration_limit_s": 7200,
+        "restart_delay_s": 600,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.light_step",
+        "stacking": "exclusive",
+        "interruption": "stop own contribution; spent costs remain; delivered real effects retained",
+        "target": "self ground movement",
+        "effects": [
+          {
+            "operation": "modify_ground_speed_limit",
+            "multiplier_permille_by_score": {
+              "30": 1200,
+              "60": 1300,
+              "80": 1400
+            }
+          }
+        ],
+        "does_not_grant": [
+          "flight",
+          "extra stamina",
+          "wall passage"
+        ]
+      }
+    },
+    {
+      "id": "tech.guided_tool",
+      "name": "御物诀",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.guided_tool"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 24,
+        "practice_hours": 96,
+        "minimum_operation_stage_ref": "realm.qi.layer_04",
+        "assessment_goal": "安全移置规定质量物体且正确结束控制",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.object_physics"
+      ],
+      "operation": {
+        "preparation_s": 3,
+        "start_mana": 2,
+        "upkeep_mana_rate": {
+          "numerator": 1,
+          "denominator_s": 60
+        },
+        "control_load": 2,
+        "duration_limit_s": null,
+        "restart_delay_s": 0,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.guided_tool",
+        "stacking": "exclusive",
+        "interruption": "release; actual gravity and collisions apply; no automatic safe landing",
+        "range_m_by_score": {
+          "30": 5,
+          "60": 10,
+          "80": 15
+        },
+        "mass_kg_by_score": {
+          "30": 2,
+          "60": 5,
+          "80": 10
+        },
+        "max_speed_m_per_s": 1,
+        "target_count": 1,
+        "target": "nonliving object without active resistance; line of sight and free path maintained",
+        "effects": [
+          {
+            "operation": "move_bound_object_under_limits"
+          }
+        ],
+        "excluded": [
+          "self flight",
+          "disarm resisting carrier",
+          "artifact attunement"
+        ]
+      }
+    },
+    {
+      "id": "tech.veil_aura",
+      "name": "敛息诀",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.veil_aura"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 24,
+        "practice_hours": 72,
+        "minimum_operation_stage_ref": "realm.qi.layer_04",
+        "assessment_goal": "真实测量自身指定外泄信号的变化",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.perception"
+      ],
+      "operation": {
+        "preparation_s": 10,
+        "start_mana": 1,
+        "upkeep_mana_rate": {
+          "numerator": 1,
+          "denominator_s": 3600
+        },
+        "control_load": 1,
+        "duration_limit_s": 21600,
+        "restart_delay_s": 1800,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.veil_aura",
+        "stacking": "exclusive",
+        "interruption": "stop own contribution; spent costs remain; delivered real effects retained",
+        "target": "self emitted spiritual aura",
+        "other_active_casting": "exclusive",
+        "movement_limit": "normal unboosted ground speed",
+        "effects": [
+          {
+            "operation": "modify_emitted_signal",
+            "multiplier_permille_by_score": {
+              "30": 700,
+              "60": 500,
+              "80": 400
+            }
+          }
+        ],
+        "does_not_hide": [
+          "footprints",
+          "sound",
+          "existing observer knowledge",
+          "actual realm"
+        ]
+      }
+    },
+    {
+      "id": "tech.ember_bolt",
+      "name": "赤焰弹",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.ember_bolt"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 24,
+        "practice_hours": 96,
+        "minimum_operation_stage_ref": "realm.qi.layer_04",
+        "assessment_goal": "真实靶上产生并测得一次规定热冲击",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.combat"
+      ],
+      "operation": {
+        "preparation_s": {
+          "30": 3,
+          "60": 2,
+          "80": 1
+        },
+        "start_mana": {
+          "30": 3,
+          "60": 4,
+          "80": 5
+        },
+        "upkeep_mana_rate": {
+          "numerator": 0,
+          "denominator_s": 1
+        },
+        "control_load": 2,
+        "duration_limit_s": null,
+        "restart_delay_s": 0,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.ember_bolt",
+        "stacking": "exclusive",
+        "interruption": "stop own contribution; spent costs remain; delivered real effects retained",
+        "range_m_by_score": {
+          "30": 10,
+          "60": 15,
+          "80": 20
+        },
+        "target": "one visible target",
+        "effects": [
+          {
+            "operation": "emit_combat_packet",
+            "packet_type": "thermal_impact",
+            "units_by_score": {
+              "30": 8,
+              "60": 12,
+              "80": 18
+            },
+            "count": 1
+          }
+        ],
+        "does_not_directly_apply_hp_damage": true,
+        "after_release_cancel": "cannot refund or recall emitted packet"
+      }
+    },
+    {
+      "id": "tech.guard_screen",
+      "name": "避焰幕",
+      "definition_version": "0.6.0",
+      "kind": "technique",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.tech.guard_screen"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 24,
+        "practice_hours": 96,
+        "minimum_operation_stage_ref": "realm.qi.layer_04",
+        "assessment_goal": "真实热冲击靶测得护层预算消耗",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.combat"
+      ],
+      "operation": {
+        "preparation_s": 3,
+        "start_mana": 3,
+        "upkeep_mana_rate": {
+          "numerator": 1,
+          "denominator_s": 60
+        },
+        "control_load": 2,
+        "duration_limit_s": 600,
+        "restart_delay_s": 0,
+        "common_profile_ref": "execution.standard",
+        "active_effect_family": "family.guard_screen",
+        "stacking": "exclusive",
+        "interruption": "stop own contribution; spent costs remain; delivered real effects retained",
+        "target": "self",
+        "effects": [
+          {
+            "operation": "intercept_compatible_packet",
+            "packet_type": "thermal_impact",
+            "budget_by_score": {
+              "30": 10,
+              "60": 16,
+              "80": 24
+            },
+            "consume_formula": "min(remaining_budget, packet_units)",
+            "when_exhausted": "end screen"
+          }
+        ],
+        "excludes": [
+          "poison",
+          "unconverted furnace heat",
+          "other packet types"
+        ],
+        "reactivation": "new cast with full costs; no stacking"
+      }
+    },
+    {
+      "id": "cap.ordered_recovery",
+      "name": "有序回气",
+      "definition_version": "0.6.0",
+      "kind": "capability",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.cap.ordered_recovery"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 20,
+        "practice_hours": 60,
+        "minimum_operation_stage_ref": "realm.foundation.early",
+        "assessment_goal": "实际调息恢复量与来源条件相符",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.environment_service"
+      ],
+      "provider_requirements": {
+        "active_primary_method_ref": "method.clear_balance",
+        "learned_unit_ref": "unit.method.clear_balance.foundation",
+        "stable_realm_min_ref": "realm.foundation"
+      },
+      "effects": [
+        {
+          "target_ref": "tech.regulate_breath",
+          "operation": "multiply_restoration_rate",
+          "multiplier_permille_by_score": {
+            "30": 1250,
+            "60": 1400,
+            "80": 1500
+          },
+          "family": "family.restoration_bonus",
+          "stacking": "max",
+          "final_capacity_fraction_per_hour_cap": {
+            "numerator": 20,
+            "denominator": 1000
+          }
+        }
+      ],
+      "activation": "passive_while_actual_target_operation",
+      "extra_mana_cost": 0,
+      "provider_loss": "remove own bonus; learned knowledge retained"
+    },
+    {
+      "id": "cap.steady_flame",
+      "name": "稳焰",
+      "definition_version": "0.6.0",
+      "kind": "capability",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.cap.steady_flame"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 20,
+        "practice_hours": 80,
+        "minimum_operation_stage_ref": "realm.foundation.early",
+        "assessment_goal": "按真实燃料和法力账完成连续热源检验",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.fuel_furnace",
+        "dep.heat_services"
+      ],
+      "provider_requirements": {
+        "active_primary_method_ref": "method.red_furnace",
+        "learned_unit_ref": "unit.method.red_furnace.foundation",
+        "stable_realm_min_ref": "realm.foundation",
+        "learned_ability_ref": "tech.tend_flame",
+        "learned_ability_score_min": 30
+      },
+      "effects": [
+        {
+          "target_ref": "tech.tend_flame",
+          "operation": "add_stability",
+          "value_by_score": {
+            "30": 10,
+            "60": 15,
+            "80": 20
+          },
+          "cap": 100,
+          "family": "family.flame_stability",
+          "stacking": "max"
+        },
+        {
+          "target_ref": "tech.tend_flame",
+          "operation": "multiply_upkeep",
+          "multiplier_permille_by_score": {
+            "30": 750,
+            "60": 700,
+            "80": 650
+          },
+          "start_cost_unchanged": true,
+          "family": "family.flame_efficiency",
+          "stacking": "max",
+          "stacking_value": "discount amount = 1000 - multiplier_permille; choose greatest discount, do not multiply discounts"
+        }
+      ],
+      "activation": "passive_while_actual_target_operation",
+      "extra_mana_cost": 0,
+      "provider_loss": "remove own bonus; learned knowledge retained"
+    },
+    {
+      "id": "cap.core_flame",
+      "name": "丹火运用",
+      "definition_version": "0.6.0",
+      "kind": "capability",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.cap.core_flame"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 40,
+        "practice_hours": 160,
+        "minimum_operation_stage_ref": "realm.core.early",
+        "assessment_goal": "以实际法力形成H2热源并安全停用",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.heat_services"
+      ],
+      "provider_requirements": {
+        "stable_realm_min_ref": "realm.core",
+        "learned_ability_ref": "tech.tend_flame",
+        "learned_ability_score_min": 60,
+        "actual_core_carrier_required": true
+      },
+      "activation": "active",
+      "operation": {
+        "common_profile_ref": "execution.standard",
+        "preparation_s": 30,
+        "start_mana": 6,
+        "upkeep_mana_rate": {
+          "numerator": 2,
+          "denominator_s": 60
+        },
+        "control_load": 2,
+        "range_m": 2,
+        "duration_limit_s": 3600,
+        "restart_delay_s": 1800,
+        "target": "one workstation",
+        "active_effect_family": "family.core_flame",
+        "stacking": "exclusive",
+        "effects": [
+          {
+            "operation": "provide_heat_service",
+            "grade": "H2",
+            "stability_by_score": {
+              "30": 60,
+              "60": 75,
+              "80": 85
+            },
+            "energy_source": "actual consumed mana",
+            "creates_materials": false
+          }
+        ],
+        "interruption": "stop own heat source; process handles loss; no refund"
+      },
+      "provider_loss": "stop active heat if realm or actual carrier requirement fails"
+    },
+    {
+      "id": "craft.herbalism",
+      "name": "药植与药材处理",
+      "definition_version": "0.6.0",
+      "kind": "craft",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.craft.herbalism"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 80,
+        "practice_hours": 240,
+        "minimum_operation_stage_ref": "process_specific_not_global_realm_gate",
+        "assessment_goal": "实际处理或养护结果",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.craft_recipes"
+      ],
+      "scope_by_score": {
+        "30": "常规养护与干燥",
+        "60": "识别已知生长胁迫",
+        "80": "按已知规程育种试验"
+      },
+      "requires_known_recipe": true,
+      "practice_and_production_costs": "bound actual process inputs, tools, energy, time and losses; never free from craft score",
+      "grant_rule": "open eligible recipe entry only; never grant all recipes or manufactured objects"
+    },
+    {
+      "id": "craft.alchemy",
+      "name": "炼丹",
+      "definition_version": "0.6.0",
+      "kind": "craft",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.craft.alchemy"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 160,
+        "practice_hours": 720,
+        "minimum_operation_stage_ref": "process_specific_not_global_realm_gate",
+        "assessment_goal": "可鉴定的实际炼制批次",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.craft_recipes"
+      ],
+      "scope_by_score": {
+        "30": "入门药物",
+        "60": "标准低阶丹",
+        "80": "复杂低阶丹"
+      },
+      "requires_known_recipe": true,
+      "practice_and_production_costs": "bound actual process inputs, tools, energy, time and losses; never free from craft score",
+      "grant_rule": "open eligible recipe entry only; never grant all recipes or manufactured objects"
+    },
+    {
+      "id": "craft.refining",
+      "name": "炼器",
+      "definition_version": "0.6.0",
+      "kind": "craft",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.craft.refining"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 160,
+        "practice_hours": 720,
+        "minimum_operation_stage_ref": "process_specific_not_global_realm_gate",
+        "assessment_goal": "实际构件与性能",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.craft_recipes"
+      ],
+      "scope_by_score": {
+        "30": "简单加工修补",
+        "60": "常规法器工艺",
+        "80": "复杂法器工艺"
+      },
+      "requires_known_recipe": true,
+      "practice_and_production_costs": "bound actual process inputs, tools, energy, time and losses; never free from craft score",
+      "grant_rule": "open eligible recipe entry only; never grant all recipes or manufactured objects"
+    },
+    {
+      "id": "craft.array_work",
+      "name": "阵法",
+      "definition_version": "0.6.0",
+      "kind": "craft",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.craft.array_work"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 240,
+        "practice_hours": 960,
+        "minimum_operation_stage_ref": "process_specific_not_global_realm_gate",
+        "assessment_goal": "实际节点作用与耗能",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.craft_recipes"
+      ],
+      "scope_by_score": {
+        "30": "按图部署成套器具",
+        "60": "调试已知结构",
+        "80": "按已有规则改型研究"
+      },
+      "requires_known_recipe": true,
+      "practice_and_production_costs": "bound actual process inputs, tools, energy, time and losses; never free from craft score",
+      "grant_rule": "open eligible recipe entry only; never grant all recipes or manufactured objects"
+    },
+    {
+      "id": "craft.talisman",
+      "name": "制符",
+      "definition_version": "0.6.0",
+      "kind": "craft",
+      "origin": "original_game_proposal",
+      "status": "parameters_with_external_dependencies_not_runtime_enabled",
+      "content_unit_refs": [
+        "unit.craft.talisman"
+      ],
+      "learning": {
+        "profile_ref": "learning.standard",
+        "theory_hours": 120,
+        "practice_hours": 480,
+        "minimum_operation_stage_ref": "process_specific_not_global_realm_gate",
+        "assessment_goal": "实际成符与封入能量",
+        "state_key": [
+          "actor_id",
+          "content_unit_id",
+          "definition_version"
+        ],
+        "supported_score_tiers": [
+          30,
+          60,
+          80
+        ],
+        "practice_entry_profile_ref": "practice.guided"
+      },
+      "acquisition_profile_ref": "acquisition.standard",
+      "transmission_profile_ref": "transmission.standard",
+      "dependency_refs": [
+        "dep.world_sources",
+        "dep.training_assessment",
+        "dep.life_supplies",
+        "dep.craft_recipes"
+      ],
+      "scope_by_score": {
+        "30": "已知基础符",
+        "60": "多步骤基础符",
+        "80": "复杂低阶符"
+      },
+      "requires_known_recipe": true,
+      "practice_and_production_costs": "bound actual process inputs, tools, energy, time and losses; never free from craft score",
+      "grant_rule": "open eligible recipe entry only; never grant all recipes or manufactured objects"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "transfer.clear_balance.red_furnace",
+      "source_ref": "method.clear_balance",
+      "target_ref": "method.red_furnace",
+      "retention_permille": 750,
+      "profile_ref": "transfer.standard"
+    },
+    {
+      "id": "transfer.red_furnace.clear_balance",
+      "source_ref": "method.red_furnace",
+      "target_ref": "method.clear_balance",
+      "retention_permille": 850,
+      "profile_ref": "transfer.standard"
+    },
+    {
+      "id": "transfer.clear_balance.hidden_return",
+      "source_ref": "method.clear_balance",
+      "target_ref": "method.hidden_return",
+      "retention_permille": 850,
+      "profile_ref": "transfer.standard"
+    },
+    {
+      "id": "transfer.hidden_return.clear_balance",
+      "source_ref": "method.hidden_return",
+      "target_ref": "method.clear_balance",
+      "retention_permille": 900,
+      "profile_ref": "transfer.standard"
+    },
+    {
+      "id": "transfer.red_furnace.hidden_return",
+      "source_ref": "method.red_furnace",
+      "target_ref": "method.hidden_return",
+      "retention_permille": 500,
+      "profile_ref": "transfer.standard"
+    },
+    {
+      "id": "transfer.hidden_return.red_furnace",
+      "source_ref": "method.hidden_return",
+      "target_ref": "method.red_furnace",
+      "retention_permille": 600,
+      "profile_ref": "transfer.standard"
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "check.entry_learning_days",
+      "expected": {
+        "clear_balance": 40,
+        "red_furnace": 50,
+        "hidden_return": 45
+      },
+      "basis": "(qi theory + practice + control0to20*8h)/8; excludes supply wait"
+    },
+    {
+      "id": "check.qi_work_years",
+      "fit_factors_permille": [
+        500,
+        1000,
+        1500
+      ],
+      "expected_years": [
+        58,
+        29,
+        {
+          "numerator": 58,
+          "denominator": 3
+        }
+      ],
+      "basis": "29 standard effective years / fit multiplier"
+    },
+    {
+      "id": "check.guided_tool_minutes",
+      "mana_capacity": 19,
+      "score": 30,
+      "expected_minutes": 17
+    },
+    {
+      "id": "check.rest_hours",
+      "mana_capacity": 80,
+      "rest_score": 60,
+      "capability_score": 30,
+      "expected_mana_per_hour": {
+        "numerator": 5,
+        "denominator": 4
+      },
+      "expected_hours_empty_to_full": 64
+    },
+    {
+      "id": "check.flame_4h",
+      "spell_score": 30,
+      "capability_score": 30,
+      "expected_mana": 7,
+      "expected_stability": 70,
+      "fuel_still_required": true
+    },
+    {
+      "id": "check.veil_6h",
+      "primary_method_ref": "method.hidden_return",
+      "score": 30,
+      "expected_mana": 4,
+      "signal_multiplier_permille": 700
+    },
+    {
+      "id": "check.transfer_roundtrip",
+      "source_progress": 8000,
+      "first_retention_permille": 850,
+      "second_retention_permille": 750,
+      "expected_first": 6800,
+      "expected_second": 5100
+    },
+    {
+      "id": "check.control_budget",
+      "budget": 3,
+      "flame_plus_tool": true,
+      "two_tools": false
+    }
+  ],
+  "field_dictionary": [
+    {
+      "field": "definition_id/version",
+      "type_unit_range": "stable string/SemVer",
+      "updated_by": "content publication",
+      "affects": "binding and migration",
+      "projection": "authoring metadata; ID not numeric feature"
+    },
+    {
+      "field": "content_units/minimum_stage",
+      "type_unit_range": "references",
+      "updated_by": "actual learning and realm events",
+      "affects": "access versus operation",
+      "projection": "K only acquired content"
+    },
+    {
+      "field": "theory_hours/practice_hours/assessments",
+      "type_unit_range": "positive hours/unique EventIds",
+      "updated_by": "effective work and real tests",
+      "affects": "learning time and duplicate credit",
+      "projection": "evidence-based own progress"
+    },
+    {
+      "field": "proficiency/method_control",
+      "type_unit_range": "integer0..100; ability content30/60/80",
+      "updated_by": "actual learning and training",
+      "affects": "effects and gates",
+      "projection": "no universal enemy-stat visibility"
+    },
+    {
+      "field": "fit_score",
+      "type_unit_range": "integer0..100",
+      "updated_by": "actual aptitude plus active method",
+      "affects": "growth factor",
+      "projection": "unknown aptitude stays unknown"
+    },
+    {
+      "field": "preparation/duration/restart",
+      "type_unit_range": "nonnegative seconds or explicit no limit",
+      "updated_by": "action phases and stop events",
+      "affects": "timing and repetition",
+      "projection": "known rule estimates only"
+    },
+    {
+      "field": "start_mana/upkeep/remainder",
+      "type_unit_range": "nonnegative rational mana and mana/second",
+      "updated_by": "real phase execution",
+      "affects": "frequency and duration",
+      "projection": "actual hidden enemy mana not exposed"
+    },
+    {
+      "field": "range/mass/control_load",
+      "type_unit_range": "meters/kg/nonnegative integer load",
+      "updated_by": "bound target and actor state",
+      "affects": "target and parallelism",
+      "projection": "personal known target refs"
+    },
+    {
+      "field": "heat_grade/stability/thermal_units",
+      "type_unit_range": "H1,H2/0..100/nonnegative integer",
+      "updated_by": "actual ability effect",
+      "affects": "typed process compatibility",
+      "projection": "only valid observed service"
+    },
+    {
+      "field": "signal_multiplier/observation_scope",
+      "type_unit_range": "0..1000/property set",
+      "updated_by": "emission and actual sensing",
+      "affects": "detection and investigation",
+      "projection": "no direct forced belief update"
+    },
+    {
+      "field": "provider/effect_family",
+      "type_unit_range": "typed references",
+      "updated_by": "source activation or loss",
+      "affects": "remove own contributions and prevent stacking",
+      "projection": "knowledge retained separately"
+    },
+    {
+      "field": "retention/transfer_days",
+      "type_unit_range": "permille0..1000/positive days",
+      "updated_by": "actual method transition",
+      "affects": "loss versus new route",
+      "projection": "estimated from learned process"
+    },
+    {
+      "field": "transmission/copy",
+      "type_unit_range": "profile refs",
+      "updated_by": "actual teaching/copying",
+      "affects": "time, materials and obligations",
+      "projection": "social rules not physical bans"
+    },
+    {
+      "field": "status/dependencies",
+      "type_unit_range": "explicit enum/reference list",
+      "updated_by": "authoring admission",
+      "affects": "prevent unsupported execution",
+      "projection": "not policy input"
+    }
+  ],
+  "practice_profiles": [
+    {
+      "id": "practice.guided",
+      "entry_state": "understood",
+      "does_not_require_score30": true,
+      "feedback_source": "actual qualified teacher present OR acquired complete self-study procedure plus real calibration tools",
+      "physics_parameter_tier": 30,
+      "does_not_waive": [
+        "realm",
+        "body",
+        "environment",
+        "tools",
+        "materials",
+        "actual target",
+        "other learned prerequisites"
+      ],
+      "guided_execution": "stepwise instructions and actual checks; credit only correct steps with valid real conditions and observed results",
+      "costs_and_effects": "same real start/upkeep/material/time/effect rules as tier30; injury learning uses its explicit healthy exercise instead",
+      "unbound_feedback_or_failure_rules": "practice unavailable until bound; never assume success",
+      "interruption": "retain spent inputs and delivered effects; apply bound failure/safe exit procedure",
+      "ordinary_independent_operation": "requires completed T/P and assessments for score30",
+      "dependency_refs": [
+        "dep.training_assessment"
+      ]
+    }
+  ],
+  "entry_process_contract": {
+    "requires": [
+      "understood qi volume",
+      "actual root eligibility",
+      "bound guidance and environment"
+    ],
+    "must_not_require": [
+      "already qi",
+      "already independent score30"
+    ],
+    "status": "dep.entry_process remains unbound; no pretend implementation"
+  }
+}

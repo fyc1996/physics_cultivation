@@ -1,0 +1,161 @@
+{
+  "timestamp_utc": "2026-10-30T12:41:56.375693+00:00",
+  "python_executable": "D:\\AI\\physics_cultivation\\prototype\\policy_learning\\round2\\.venv-gpu\\Scripts\\python.exe",
+  "python_version": "3.12.4",
+  "torch_version": "2.4.1+cpu",
+  "torch_directml_version": "0.2.5.dev240914",
+  "numpy_version": "1.26.4",
+  "directml_devices": [
+    {
+      "index": 0,
+      "name": "AMD Radeon RX 6750 GRE 12GB\u0000"
+    }
+  ],
+  "selected_index": 0,
+  "configuration": {
+    "output": "D:\\AI\\physics_cultivation\\prototype\\policy_learning\\round2\\gpu\\probe.json",
+    "steps": 40,
+    "warmup": 5,
+    "batch": 128,
+    "dim": 220,
+    "widths": [
+      96,
+      48
+    ],
+    "threads": 4
+  },
+  "parameter_count": 25921,
+  "operator_scope": "float32 Linear/Tanh + bool mask + masked_fill/log_softmax/sum/mean backward + tensor-equivalent AdamW; final shared scalar bias fixed on both backends",
+  "timing": "separate warmup; identical fresh state; boundary blocking copies of all parameters; no per-step item/logging; includes optimizer updates",
+  "runs": {
+    "1": {
+      "cpu": {
+        "device": "cpu",
+        "steps": 1,
+        "seconds": 0.0012069998774677515,
+        "milliseconds_per_step": 1.2069998774677515,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.846623420715332,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "cpu"
+        ],
+        "gradient_devices": [
+          "cpu"
+        ],
+        "input_devices": [
+          "cpu",
+          "cpu",
+          "cpu"
+        ],
+        "optimizer_state_devices": [
+          "cpu"
+        ],
+        "warnings": [],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": []
+      },
+      "gpu": {
+        "device": "privateuseone:0",
+        "steps": 1,
+        "seconds": 0.002230500103905797,
+        "milliseconds_per_step": 2.230500103905797,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.846623420715332,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "privateuseone:0"
+        ],
+        "gradient_devices": [
+          "privateuseone:0"
+        ],
+        "input_devices": [
+          "privateuseone:0",
+          "privateuseone:0",
+          "privateuseone:0"
+        ],
+        "optimizer_state_devices": [
+          "privateuseone:0"
+        ],
+        "warnings": [],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": []
+      }
+    },
+    "40": {
+      "cpu": {
+        "device": "cpu",
+        "steps": 40,
+        "seconds": 0.04567219992168248,
+        "milliseconds_per_step": 1.141804998042062,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.5347416400909424,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "cpu"
+        ],
+        "gradient_devices": [
+          "cpu"
+        ],
+        "input_devices": [
+          "cpu",
+          "cpu",
+          "cpu"
+        ],
+        "optimizer_state_devices": [
+          "cpu"
+        ],
+        "warnings": [],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": []
+      },
+      "gpu": {
+        "device": "privateuseone:0",
+        "steps": 40,
+        "seconds": 0.07435870007611811,
+        "milliseconds_per_step": 1.8589675019029528,
+        "initial_loss": 1.9027791023254395,
+        "final_loss": 1.5347414016723633,
+        "loss_decreased": true,
+        "parameter_devices": [
+          "privateuseone:0"
+        ],
+        "gradient_devices": [
+          "privateuseone:0"
+        ],
+        "input_devices": [
+          "privateuseone:0",
+          "privateuseone:0",
+          "privateuseone:0"
+        ],
+        "optimizer_state_devices": [
+          "privateuseone:0"
+        ],
+        "warnings": [],
+        "parameters_finite": true,
+        "gradients_finite": true,
+        "fallback_warnings": []
+      }
+    }
+  },
+  "comparisons": {
+    "1": {
+      "parameters_max_abs_error": 2.2485852241516113e-05,
+      "gradients_max_abs_error": 4.842877388000488e-08,
+      "final_loss_abs_error": 0.0,
+      "parameters_allclose_atol_2e-4_rtol_2e-3": true,
+      "cpu_seconds_div_gpu_seconds": 0.5411341946831525
+    },
+    "40": {
+      "parameters_max_abs_error": 2.3770146071910858e-05,
+      "gradients_max_abs_error": 1.8355422071181238e-08,
+      "final_loss_abs_error": 2.384185791015625e-07,
+      "parameters_allclose_atol_2e-4_rtol_2e-3": true,
+      "cpu_seconds_div_gpu_seconds": 0.6142146093857157
+    }
+  },
+  "gpu_training_verified": true
+}

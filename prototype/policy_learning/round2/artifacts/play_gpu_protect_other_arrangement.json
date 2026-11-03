@@ -1,0 +1,1358 @@
+{
+  "initialization": {
+    "seed": 99000001,
+    "caution": 20,
+    "work_at": -1,
+    "own_money": 30,
+    "borrower_money": 100,
+    "hidden_crack": 0,
+    "return_delay": 0,
+    "fee": 4,
+    "deposit": 12,
+    "duration": 180,
+    "personal": {
+      "patience": {
+        "state": "known",
+        "stale": false,
+        "value": 60
+      },
+      "integrity": {
+        "state": "known",
+        "stale": false,
+        "value": 100
+      },
+      "reciprocity": {
+        "state": "known",
+        "stale": false,
+        "value": 60
+      },
+      "goal_income": {
+        "state": "known",
+        "stale": false,
+        "value": 50
+      },
+      "goal_practice": {
+        "state": "known",
+        "stale": false,
+        "value": 30
+      },
+      "goal_help": {
+        "state": "known",
+        "stale": false,
+        "value": 0
+      },
+      "reserve_money": {
+        "state": "known",
+        "stale": false,
+        "value": 0
+      },
+      "trust": {
+        "state": "known",
+        "stale": false,
+        "value": 80
+      },
+      "familiarity": {
+        "state": "known",
+        "stale": false,
+        "value": 0
+      },
+      "return_estimate": {
+        "state": "estimated",
+        "stale": false,
+        "value": 0
+      },
+      "borrower_budget": {
+        "state": "estimated",
+        "stale": false,
+        "value": 100
+      },
+      "commitment_in": {
+        "state": "known",
+        "stale": false,
+        "value": 29
+      }
+    },
+    "family": "balanced",
+    "other_claim_at": 30,
+    "other_claim_duration": 60,
+    "prior_loans": 0,
+    "practice_deadline": 240
+  },
+  "prior_experiences": [],
+  "trace": [
+    {
+      "seed": 99000001,
+      "version": "SF0-PL2.0.0",
+      "source": "gpu_trained_native_ONNX",
+      "turn": 0,
+      "view": {
+        "version": "SF0-PL2.0.0",
+        "view_revision": 1,
+        "actor_ref": "self",
+        "target_ref": "requester",
+        "tool_ref": "known_tool",
+        "now": 1,
+        "knowledge": {
+          "patience": {
+            "state": "known",
+            "stale": false,
+            "value": 60,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "integrity": {
+            "state": "known",
+            "stale": false,
+            "value": 100,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "reciprocity": {
+            "state": "known",
+            "stale": false,
+            "value": 60,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "goal_income": {
+            "state": "known",
+            "stale": false,
+            "value": 50,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "goal_practice": {
+            "state": "known",
+            "stale": false,
+            "value": 30,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "goal_help": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "reserve_money": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "trust": {
+            "state": "known",
+            "stale": false,
+            "value": 80,
+            "observed_at": 1,
+            "evidence_refs": [
+              "personal_relationship_memory"
+            ]
+          },
+          "familiarity": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "personal_relationship_memory"
+            ]
+          },
+          "return_estimate": {
+            "state": "estimated",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "personal_relationship_memory"
+            ]
+          },
+          "borrower_budget": {
+            "state": "estimated",
+            "stale": false,
+            "value": 100,
+            "observed_at": 1,
+            "evidence_refs": [
+              "received_budget_declaration"
+            ]
+          },
+          "commitment_in": {
+            "state": "known",
+            "stale": false,
+            "value": 29,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "caution": {
+            "state": "known",
+            "stale": false,
+            "value": 20,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "own_money": {
+            "state": "known",
+            "stale": false,
+            "value": 30,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "sessions": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "tool_held": {
+            "state": "known",
+            "stale": false,
+            "value": 1,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "condition_seen": {
+            "state": "known",
+            "stale": false,
+            "value": 100,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "own_use_in": {
+            "state": "not_applicable",
+            "stale": false,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "obligation_count": {
+            "state": "known",
+            "stale": false,
+            "value": 1,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "plan_remaining": {
+            "state": "known",
+            "stale": false,
+            "value": 1,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "requested_fee": {
+            "state": "known",
+            "stale": false,
+            "value": 4,
+            "observed_at": 1,
+            "evidence_refs": [
+              "received_request"
+            ]
+          },
+          "requested_deposit": {
+            "state": "known",
+            "stale": false,
+            "value": 12,
+            "observed_at": 1,
+            "evidence_refs": [
+              "received_request"
+            ]
+          },
+          "requested_duration": {
+            "state": "known",
+            "stale": false,
+            "value": 180,
+            "observed_at": 1,
+            "evidence_refs": [
+              "received_request"
+            ]
+          },
+          "observed_late_count": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "own_completed_loan_observation"
+            ]
+          },
+          "observed_on_time_count": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "own_completed_loan_observation"
+            ]
+          },
+          "observed_payment_failure": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "own_completed_loan_observation"
+            ]
+          },
+          "known_other_claim_in": {
+            "state": "known",
+            "stale": false,
+            "value": 29,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          },
+          "known_other_claim_duration": {
+            "state": "known",
+            "stale": false,
+            "value": 60,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          },
+          "practice_deadline_in": {
+            "state": "not_applicable",
+            "stale": false,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          },
+          "knowledge_age": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          }
+        },
+        "feedback": "request_received"
+      },
+      "candidates": [
+        {
+          "kind": "counter",
+          "fee": 2,
+          "deposit": 12,
+          "duration": 120,
+          "target": "requester",
+          "tool": "known_tool",
+          "view_revision": 1
+        },
+        {
+          "kind": "counter",
+          "fee": 4,
+          "deposit": 14,
+          "duration": 60,
+          "target": "requester",
+          "tool": "known_tool",
+          "view_revision": 1
+        },
+        {
+          "kind": "counter",
+          "fee": 1,
+          "deposit": 0,
+          "duration": 40,
+          "target": "requester",
+          "tool": "known_tool",
+          "view_revision": 1
+        },
+        {
+          "kind": "counter",
+          "fee": 2,
+          "deposit": 8,
+          "duration": 40,
+          "target": "requester",
+          "tool": "known_tool",
+          "view_revision": 1
+        },
+        {
+          "kind": "counter",
+          "fee": 4,
+          "deposit": 6,
+          "duration": 180,
+          "target": "requester",
+          "tool": "known_tool",
+          "view_revision": 1
+        },
+        {
+          "kind": "decline",
+          "fee": 4,
+          "deposit": 12,
+          "duration": 180,
+          "target": "requester",
+          "tool": "known_tool",
+          "view_revision": 1
+        },
+        {
+          "kind": "accept",
+          "fee": 4,
+          "deposit": 12,
+          "duration": 180,
+          "target": "requester",
+          "tool": "known_tool",
+          "view_revision": 1
+        }
+      ],
+      "scores": [
+        -4.824169158935547,
+        0.10790404677391052,
+        1.9763844013214111,
+        2.3901352882385254,
+        -7.0126142501831055,
+        6.744316101074219,
+        -6.061122417449951
+      ],
+      "selected": 5,
+      "observed_after": {
+        "version": "SF0-PL2.0.0",
+        "view_revision": 2,
+        "actor_ref": "self",
+        "target_ref": "requester",
+        "tool_ref": "known_tool",
+        "now": 2,
+        "knowledge": {
+          "patience": {
+            "state": "known",
+            "stale": false,
+            "value": 60,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "integrity": {
+            "state": "known",
+            "stale": false,
+            "value": 100,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "reciprocity": {
+            "state": "known",
+            "stale": false,
+            "value": 60,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "goal_income": {
+            "state": "known",
+            "stale": false,
+            "value": 50,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "goal_practice": {
+            "state": "known",
+            "stale": false,
+            "value": 30,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "goal_help": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "reserve_money": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "trust": {
+            "state": "known",
+            "stale": false,
+            "value": 80,
+            "observed_at": 1,
+            "evidence_refs": [
+              "personal_relationship_memory"
+            ]
+          },
+          "familiarity": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "personal_relationship_memory"
+            ]
+          },
+          "return_estimate": {
+            "state": "estimated",
+            "stale": false,
+            "value": 0,
+            "observed_at": 1,
+            "evidence_refs": [
+              "personal_relationship_memory"
+            ]
+          },
+          "borrower_budget": {
+            "state": "estimated",
+            "stale": false,
+            "value": 100,
+            "observed_at": 1,
+            "evidence_refs": [
+              "received_budget_declaration"
+            ]
+          },
+          "commitment_in": {
+            "state": "known",
+            "stale": false,
+            "value": 28,
+            "observed_at": 1,
+            "evidence_refs": [
+              "self_reported_initial_preferences_or_appointment"
+            ]
+          },
+          "caution": {
+            "state": "known",
+            "stale": false,
+            "value": 20,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "own_money": {
+            "state": "known",
+            "stale": false,
+            "value": 30,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "sessions": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "tool_held": {
+            "state": "known",
+            "stale": false,
+            "value": 1,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "condition_seen": {
+            "state": "known",
+            "stale": false,
+            "value": 100,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "own_use_in": {
+            "state": "not_applicable",
+            "stale": false,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "obligation_count": {
+            "state": "known",
+            "stale": false,
+            "value": 1,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "plan_remaining": {
+            "state": "known",
+            "stale": false,
+            "value": 1,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_observation"
+            ]
+          },
+          "requested_fee": {
+            "state": "known",
+            "stale": false,
+            "value": 4,
+            "observed_at": 2,
+            "evidence_refs": [
+              "received_request"
+            ]
+          },
+          "requested_deposit": {
+            "state": "known",
+            "stale": false,
+            "value": 12,
+            "observed_at": 2,
+            "evidence_refs": [
+              "received_request"
+            ]
+          },
+          "requested_duration": {
+            "state": "known",
+            "stale": false,
+            "value": 180,
+            "observed_at": 2,
+            "evidence_refs": [
+              "received_request"
+            ]
+          },
+          "observed_late_count": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 2,
+            "evidence_refs": [
+              "own_completed_loan_observation"
+            ]
+          },
+          "observed_on_time_count": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 2,
+            "evidence_refs": [
+              "own_completed_loan_observation"
+            ]
+          },
+          "observed_payment_failure": {
+            "state": "known",
+            "stale": false,
+            "value": 0,
+            "observed_at": 2,
+            "evidence_refs": [
+              "own_completed_loan_observation"
+            ]
+          },
+          "known_other_claim_in": {
+            "state": "known",
+            "stale": false,
+            "value": 28,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          },
+          "known_other_claim_duration": {
+            "state": "known",
+            "stale": false,
+            "value": 60,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          },
+          "practice_deadline_in": {
+            "state": "not_applicable",
+            "stale": false,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          },
+          "knowledge_age": {
+            "state": "known",
+            "stale": false,
+            "value": 1,
+            "observed_at": 2,
+            "evidence_refs": [
+              "self_known_schedule"
+            ]
+          }
+        },
+        "feedback": "no_delivery"
+      },
+      "outcome": {
+        "practice_applicable": false,
+        "practice_by_deadline": false,
+        "own_work_delay": null,
+        "claim_applicable": true,
+        "claim_delivered": true,
+        "claim_on_time": true,
+        "money_conserved": true,
+        "settled": 1,
+        "loans": 1,
+        "tool_returned": true
+      },
+      "execution_debug": {
+        "now": 240,
+        "initial_money_total": 175,
+        "money_total": 175,
+        "owner_money": 30,
+        "borrower_money": 100,
+        "owner_sessions": 0,
+        "borrower_sessions": 0,
+        "condition": 99,
+        "tool_container": "bag_lan",
+        "loans": [
+          {
+            "complete": true,
+            "overdue": false,
+            "due_at": 93,
+            "returned_at": 93,
+            "deposit": 0,
+            "refunded": 0
+          }
+        ],
+        "ledger": [
+          {
+            "at": 0,
+            "action": "reset",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 100,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_qi": {
+                "kind": 1,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 1,
+            "action": "pl-1",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 100,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_qi": {
+                "kind": 1,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 2,
+            "action": "pl-2",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 100,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_qi": {
+                "kind": 1,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 2,
+            "action": "owner_review",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 100,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_qi": {
+                "kind": 1,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 31,
+            "action": "pl-3",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 100,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_qi": {
+                "kind": 1,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 33,
+            "action": "pl-4",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_qi",
+            "condition": 100,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_qi": {
+                "kind": 1,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 63,
+            "action": "pl-5",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_qi",
+            "condition": 99,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_qi",
+                "condition": 99
+              },
+              "powder/pl-5": {
+                "kind": 2,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 93,
+            "action": "pl-6",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 99,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 99
+              },
+              "powder/pl-5": {
+                "kind": 2,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 93,
+            "action": "claim_return",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 99,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 99
+              },
+              "powder/pl-5": {
+                "kind": 2,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          },
+          {
+            "at": 240,
+            "action": "advance",
+            "status": 1,
+            "owner_money": 30,
+            "borrower_money": 100,
+            "tool_container": "bag_lan",
+            "condition": 99,
+            "items": 7,
+            "owner_sessions": 0,
+            "inventory": {
+              "furnace": {
+                "kind": 0,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 99
+              },
+              "powder/pl-5": {
+                "kind": 2,
+                "owner": "qi",
+                "container": "bag_qi",
+                "condition": 100
+              },
+              "powder_qiu": {
+                "kind": 2,
+                "owner": "qiu",
+                "container": "bag_qiu",
+                "condition": 100
+              },
+              "raw_lan": {
+                "kind": 1,
+                "owner": "lan",
+                "container": "bag_lan",
+                "condition": 100
+              },
+              "raw_player": {
+                "kind": 1,
+                "owner": "player",
+                "container": "bag_player",
+                "condition": 100
+              },
+              "raw_yan_bad": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              },
+              "raw_yan_fine": {
+                "kind": 1,
+                "owner": "yan",
+                "container": "bag_yan",
+                "condition": 100
+              }
+            }
+          }
+        ],
+        "commands": [
+          {
+            "id": "action/pl-1",
+            "actor": "player",
+            "kind": 1,
+            "start": 0,
+            "end": 1,
+            "status": 1
+          },
+          {
+            "id": "action/pl-2",
+            "actor": "lan",
+            "kind": 9,
+            "start": 1,
+            "end": 2,
+            "status": 1
+          },
+          {
+            "id": "action/pl-3",
+            "actor": "qi",
+            "kind": 1,
+            "start": 30,
+            "end": 31,
+            "status": 1
+          },
+          {
+            "id": "action/pl-4",
+            "actor": "lan",
+            "kind": 2,
+            "start": 31,
+            "end": 33,
+            "status": 1
+          },
+          {
+            "id": "action/pl-5",
+            "actor": "qi",
+            "kind": 3,
+            "start": 33,
+            "end": 63,
+            "status": 1
+          },
+          {
+            "id": "action/pl-6",
+            "actor": "qi",
+            "kind": 4,
+            "start": 91,
+            "end": 93,
+            "status": 1
+          }
+        ]
+      }
+    }
+  ]
+}

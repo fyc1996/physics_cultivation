@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-10-30T12:42:54.022589+00:00",
+  "python": "D:\\AI\\physics_cultivation\\prototype\\policy_learning\\round2\\.venv-gpu\\Scripts\\python.exe",
+  "torch": "2.4.1+cpu",
+  "threads": 4,
+  "hidden": [
+    512,
+    512
+  ],
+  "input_dim": 269,
+  "batch": 128,
+  "fixed_batches": 16,
+  "initialization": "identical CPU state_dict for both timed models",
+  "data": "identical pre-generated CPU batches; copied to each device before timing; 16 resident batches reused in fixed cycle; input transfers excluded",
+  "timing": "separate disposable warmup models, no per-update item/logging; blocking copies of all parameters at boundaries; final copy included",
+  "optimizer": "tensor-equivalent AdamW lr=.002 weight_decay=.0001 float32; redundant shared output bias fixed",
+  "cpu": {
+    "device": "cpu",
+    "steps": 512,
+    "warmup": 20,
+    "seconds": 5.6795814000070095,
+    "milliseconds_per_update": 11.09293242188869,
+    "initial_loss": 1.9396677017211914,
+    "final_loss": 1.0556272268295288,
+    "parameter_devices": [
+      "cpu"
+    ],
+    "gradient_devices": [
+      "cpu"
+    ],
+    "warnings": [],
+    "fallback_warnings": []
+  },
+  "gpu": {
+    "device": "privateuseone:0",
+    "steps": 512,
+    "warmup": 20,
+    "seconds": 0.8501687999814749,
+    "milliseconds_per_update": 1.6604859374638181,
+    "initial_loss": 1.9396677017211914,
+    "final_loss": 1.05574369430542,
+    "parameter_devices": [
+      "privateuseone:0"
+    ],
+    "gradient_devices": [
+      "privateuseone:0"
+    ],
+    "warnings": [],
+    "fallback_warnings": []
+  },
+  "speedup_cpu_div_gpu": 6.680533795324843,
+  "final_parameters_max_abs_error": 0.07343390583992004,
+  "final_loss_abs_error": 0.00011646747589111328,
+  "same_torch_build_for_cpu_and_gpu": true,
+  "optimizer_implementation": "optimizer.py; CPU parity tested against stock AdamW on random and zero gradients"
+}

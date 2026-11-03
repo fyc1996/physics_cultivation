@@ -1,0 +1,19 @@
+{
+  "criterion": "causal and personal-preference pass; no more than5 percentage points loss of people with growth/trade/learning/process relative to v1 under same validation; smallest within0.02 mean automaticK regret of best; repeated blocks/waiting and true outcomes reported separately",
+  "validation": {
+    "population": 128,
+    "seed": 1001,
+    "scarcity": 4,
+    "preference_shift": -40,
+    "message_delay": 2,
+    "rounds": 24
+  },
+  "blind_seeds": [
+    19001,
+    19002,
+    19003
+  ],
+  "blind_opened": false,
+  "rubric": "npc-policy-rubric/0.3",
+  "human_gold": false
+}

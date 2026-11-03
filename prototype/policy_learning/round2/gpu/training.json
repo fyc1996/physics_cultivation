@@ -1,0 +1,287 @@
+{
+  "timestamp_utc": "2026-10-30T12:42:59.902230+00:00",
+  "python": "D:\\AI\\physics_cultivation\\prototype\\policy_learning\\round2\\.venv-gpu\\Scripts\\python.exe",
+  "torch": "2.4.1+cpu",
+  "version": "SF0-PL2.0.0",
+  "hidden": [
+    512,
+    512
+  ],
+  "worlds": 8192,
+  "seed": 20261030,
+  "updates": 2400,
+  "batch": 128,
+  "sample_exposures": 307200,
+  "parameters": 401409,
+  "device": "privateuseone:0",
+  "parameter_devices": [
+    "privateuseone:0"
+  ],
+  "gradient_devices": [
+    "privateuseone:0"
+  ],
+  "best_step": 1900,
+  "validation": {
+    "kl": 0.011908991262316704,
+    "top1": 0.9365234375,
+    "reasonable_025": 0.9921875,
+    "regret": 0.008817528374493122
+  },
+  "test": {
+    "kl": 0.012768947519361973,
+    "top1": 0.93701171875,
+    "reasonable_025": 0.9873046875,
+    "regret": 0.009294064715504646
+  },
+  "training_seconds": 5.754665799904615,
+  "training_timing": "includes CPU sampling/permutation, per-batch host-to-device transfers, GPU updates, CPU validation every100 and boundary sync; excludes loading datasets, final test and checkpoint writing",
+  "optimizer": "tensor-equivalent AdamW lr=.002 weight_decay=.0001 float32; redundant shared output bias fixed",
+  "checkpoint": "D:\\AI\\physics_cultivation\\prototype\\policy_learning\\round2\\gpu\\selected.pt",
+  "checkpoint_tensor_device": "cpu",
+  "selection": "architecture/worlds from prior CPU validation experiment; GPU checkpoint selected by validation KL every100; test only after selection",
+  "log": [
+    {
+      "step": 100,
+      "train_cross_entropy": 1.2594223022460938,
+      "validation": {
+        "kl": 0.21419522166252136,
+        "top1": 0.7197265625,
+        "reasonable_025": 0.80078125,
+        "regret": 0.22867652773857117
+      }
+    },
+    {
+      "step": 200,
+      "train_cross_entropy": 1.14935302734375,
+      "validation": {
+        "kl": 0.10811664909124374,
+        "top1": 0.8271484375,
+        "reasonable_025": 0.908203125,
+        "regret": 0.0872882604598999
+      }
+    },
+    {
+      "step": 300,
+      "train_cross_entropy": 1.1561033725738525,
+      "validation": {
+        "kl": 0.08555565029382706,
+        "top1": 0.8310546875,
+        "reasonable_025": 0.9169921875,
+        "regret": 0.05552417039871216
+      }
+    },
+    {
+      "step": 400,
+      "train_cross_entropy": 1.1709942817687988,
+      "validation": {
+        "kl": 0.061896126717329025,
+        "top1": 0.8623046875,
+        "reasonable_025": 0.94140625,
+        "regret": 0.048710547387599945
+      }
+    },
+    {
+      "step": 500,
+      "train_cross_entropy": 1.088846206665039,
+      "validation": {
+        "kl": 0.06109228730201721,
+        "top1": 0.857421875,
+        "reasonable_025": 0.9375,
+        "regret": 0.04962751269340515
+      }
+    },
+    {
+      "step": 600,
+      "train_cross_entropy": 1.1742844581604004,
+      "validation": {
+        "kl": 0.05333967134356499,
+        "top1": 0.865234375,
+        "reasonable_025": 0.94140625,
+        "regret": 0.04050230234861374
+      }
+    },
+    {
+      "step": 700,
+      "train_cross_entropy": 1.064222812652588,
+      "validation": {
+        "kl": 0.042945291846990585,
+        "top1": 0.88671875,
+        "reasonable_025": 0.9609375,
+        "regret": 0.030403710901737213
+      }
+    },
+    {
+      "step": 800,
+      "train_cross_entropy": 1.060070276260376,
+      "validation": {
+        "kl": 0.0393507294356823,
+        "top1": 0.888671875,
+        "reasonable_025": 0.962890625,
+        "regret": 0.029834020882844925
+      }
+    },
+    {
+      "step": 900,
+      "train_cross_entropy": 1.1105345487594604,
+      "validation": {
+        "kl": 0.03851136937737465,
+        "top1": 0.890625,
+        "reasonable_025": 0.96484375,
+        "regret": 0.027503330260515213
+      }
+    },
+    {
+      "step": 1000,
+      "train_cross_entropy": 1.1708464622497559,
+      "validation": {
+        "kl": 0.029428165405988693,
+        "top1": 0.8935546875,
+        "reasonable_025": 0.962890625,
+        "regret": 0.02683032490313053
+      }
+    },
+    {
+      "step": 1100,
+      "train_cross_entropy": 1.044113039970398,
+      "validation": {
+        "kl": 0.024779973551630974,
+        "top1": 0.912109375,
+        "reasonable_025": 0.9794921875,
+        "regret": 0.016515742987394333
+      }
+    },
+    {
+      "step": 1200,
+      "train_cross_entropy": 1.1337860822677612,
+      "validation": {
+        "kl": 0.026056760922074318,
+        "top1": 0.908203125,
+        "reasonable_025": 0.9775390625,
+        "regret": 0.018774211406707764
+      }
+    },
+    {
+      "step": 1300,
+      "train_cross_entropy": 1.0241367816925049,
+      "validation": {
+        "kl": 0.021649517118930817,
+        "top1": 0.9130859375,
+        "reasonable_025": 0.9755859375,
+        "regret": 0.02044733054935932
+      }
+    },
+    {
+      "step": 1400,
+      "train_cross_entropy": 1.018721342086792,
+      "validation": {
+        "kl": 0.02140897512435913,
+        "top1": 0.919921875,
+        "reasonable_025": 0.9765625,
+        "regret": 0.017803382128477097
+      }
+    },
+    {
+      "step": 1500,
+      "train_cross_entropy": 0.9762598872184753,
+      "validation": {
+        "kl": 0.022743510082364082,
+        "top1": 0.90625,
+        "reasonable_025": 0.9716796875,
+        "regret": 0.02060951292514801
+      }
+    },
+    {
+      "step": 1600,
+      "train_cross_entropy": 1.118853211402893,
+      "validation": {
+        "kl": 0.01488586887717247,
+        "top1": 0.931640625,
+        "reasonable_025": 0.986328125,
+        "regret": 0.011864101514220238
+      }
+    },
+    {
+      "step": 1700,
+      "train_cross_entropy": 1.0977678298950195,
+      "validation": {
+        "kl": 0.014748997986316681,
+        "top1": 0.9267578125,
+        "reasonable_025": 0.9892578125,
+        "regret": 0.011462181806564331
+      }
+    },
+    {
+      "step": 1800,
+      "train_cross_entropy": 1.064090371131897,
+      "validation": {
+        "kl": 0.019841551780700684,
+        "top1": 0.923828125,
+        "reasonable_025": 0.9833984375,
+        "regret": 0.013684368692338467
+      }
+    },
+    {
+      "step": 1900,
+      "train_cross_entropy": 1.058693766593933,
+      "validation": {
+        "kl": 0.011908991262316704,
+        "top1": 0.9365234375,
+        "reasonable_025": 0.9921875,
+        "regret": 0.008817528374493122
+      }
+    },
+    {
+      "step": 2000,
+      "train_cross_entropy": 0.985883355140686,
+      "validation": {
+        "kl": 0.013203981332480907,
+        "top1": 0.9228515625,
+        "reasonable_025": 0.986328125,
+        "regret": 0.012926017865538597
+      }
+    },
+    {
+      "step": 2100,
+      "train_cross_entropy": 1.0434352159500122,
+      "validation": {
+        "kl": 0.013111586682498455,
+        "top1": 0.9326171875,
+        "reasonable_025": 0.9892578125,
+        "regret": 0.010501943528652191
+      }
+    },
+    {
+      "step": 2200,
+      "train_cross_entropy": 1.0444716215133667,
+      "validation": {
+        "kl": 0.012083187699317932,
+        "top1": 0.94921875,
+        "reasonable_025": 0.990234375,
+        "regret": 0.00785497110337019
+      }
+    },
+    {
+      "step": 2300,
+      "train_cross_entropy": 1.1323497295379639,
+      "validation": {
+        "kl": 0.012019704096019268,
+        "top1": 0.9443359375,
+        "reasonable_025": 0.9931640625,
+        "regret": 0.007805480621755123
+      }
+    },
+    {
+      "step": 2400,
+      "train_cross_entropy": 1.0839813947677612,
+      "validation": {
+        "kl": 0.014162495732307434,
+        "top1": 0.9365234375,
+        "reasonable_025": 0.9873046875,
+        "regret": 0.010588106699287891
+      }
+    }
+  ],
+  "warnings": [],
+  "fallback_warnings": [],
+  "optimizer_implementation": "optimizer.py; CPU parity tested against stock AdamW on random and zero gradients"
+}

@@ -1,0 +1,1314 @@
+{
+  "schema_version": "0.10.0",
+  "content_version": "0.10.0",
+  "ruleset_version": "0.10.0",
+  "date": "2026-10-31",
+  "artifact_kind": "bootstrap_inventory_and_interval_schedule_catalog_not_world_snapshot",
+  "status": "design_parameters_and_conditional_schedules_not_runtime",
+  "document": "../content/INITIAL_SUPPLY_SCHEDULING.md",
+  "dependencies": [
+    {
+      "document": "realm_lifespan_v0.5.json",
+      "version": "0.5.0",
+      "sha256": "3b5212c48a2cd9e7ca0f4bf3f0a5b844ad6cbc2fdb021e1aacfe5a0e7412a552"
+    },
+    {
+      "document": "ability_library_v0.6.json",
+      "version": "0.6.0",
+      "sha256": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b"
+    },
+    {
+      "document": "regions_peoples_v0.7.json",
+      "version": "0.7.0",
+      "sha256": "c910ee6db97a7204e50f90b78f5929b9ea7776b38e6b3a5239c6c912fab8114e"
+    },
+    {
+      "document": "resources_processes_v0.8.json",
+      "version": "0.8.0",
+      "sha256": "7256a566e095678a506f69fd5c877b512a86cc7b398b375df36e3f3f23c346fc"
+    },
+    {
+      "document": "joint_calibration_v0.9.json",
+      "version": "0.9.0",
+      "sha256": "9da9ef8e67b6d1c9e00f2a318dd511c344bcb1852d2c06829aaa1112e351ef0e"
+    }
+  ],
+  "origin": "all new material, equipment, storage and scheduling numbers are original game proposals; no new novel fact claim",
+  "scope": {
+    "checked_spine_route_ref": "route.r02",
+    "does_not_prove_whole_region_delivery": true,
+    "does_not_mutate_previous_json": true,
+    "no_new_named_character_story": true,
+    "no_training_or_code_change": true
+  },
+  "calendar": {
+    "seconds_per_day": 86400,
+    "days_per_year": 360
+  },
+  "initialization": {
+    "slot_is_entity_id": false,
+    "each_slot_binds_fresh_opaque_entity": true,
+    "origin": "INITIAL_HISTORY once only",
+    "existing_stock_is_reallocated_not_duplicated": [
+      "v0.8 rice9720000g",
+      "v0.8 seed_grain700000g",
+      "v0.8 reservoir/well raw water",
+      "v0.9 herb seeds20/red seeds5",
+      "v0.7 original archive media"
+    ],
+    "unowned_or_unknown_means": "authoring error for real stock, never unlimited or zero in personal K",
+    "private_stock_becomes_organization_property": false,
+    "historical_material_accounting": "record all object recipe inputs times initial count once in INITIAL_HISTORY;120000kg mine reserve is current remaining geology, historical extraction belongs to before-start balance, not a second current deduction"
+  },
+  "densities_kg_per_L": {
+    "res.rice": {
+      "numerator": 4,
+      "denominator": 5
+    },
+    "res.grain": {
+      "numerator": 13,
+      "denominator": 20
+    },
+    "res.seed_grain": {
+      "numerator": 13,
+      "denominator": 20
+    },
+    "res.straw": {
+      "numerator": 1,
+      "denominator": 20
+    },
+    "res.compost": {
+      "numerator": 1,
+      "denominator": 2
+    }
+  },
+  "new_materials": [
+    {
+      "id": "res.field_ration",
+      "name": "携行干粮",
+      "unit": "portion",
+      "mass_mg_per_unit": 570000,
+      "rice_input_equivalent_g_per_portion": 600,
+      "ideal_shelf_life_days": 2,
+      "storage": "clean built-in dry food compartment; actual age retained",
+      "satisfies": "one actor daily600g rice requirement in lieu of, not plus, rice consumed",
+      "water_is_separate": true
+    }
+  ],
+  "equipment": [
+    {
+      "id": "equip.carry_basket",
+      "empty_mass_g": 1500,
+      "capacity_L": 100,
+      "capacity_applicability": "physical vessel",
+      "condition_range": [
+        0,
+        100
+      ],
+      "definition_version": "0.10.0"
+    },
+    {
+      "id": "equip.water_jar",
+      "empty_mass_g": 1500,
+      "capacity_L": 20,
+      "capacity_applicability": "physical vessel",
+      "condition_range": [
+        0,
+        100
+      ],
+      "definition_version": "0.10.0"
+    },
+    {
+      "id": "equip.water_boiler",
+      "empty_mass_g": 12000,
+      "capacity_L": 100,
+      "capacity_applicability": "physical vessel",
+      "condition_range": [
+        0,
+        100
+      ],
+      "definition_version": "0.10.0"
+    },
+    {
+      "id": "equip.clean_vat",
+      "empty_mass_g": 8000,
+      "capacity_L": 100,
+      "capacity_applicability": "physical vessel",
+      "condition_range": [
+        0,
+        100
+      ],
+      "definition_version": "0.10.0"
+    },
+    {
+      "id": "equip.field_tool",
+      "empty_mass_g": 1500,
+      "capacity_L": null,
+      "capacity_applicability": "not_applicable_not_zero",
+      "condition_range": [
+        0,
+        100
+      ],
+      "definition_version": "0.10.0"
+    },
+    {
+      "id": "equip.grain_mill",
+      "empty_mass_g": 100000,
+      "capacity_L": null,
+      "capacity_applicability": "not_applicable_not_zero",
+      "condition_range": [
+        0,
+        100
+      ],
+      "definition_version": "0.10.0"
+    }
+  ],
+  "bootstrap_locations": [
+    {
+      "id": "bootstrap.willow_town",
+      "location_ref": "loc.willow_town",
+      "reference_people": 120,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 2160000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 960000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 360,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 50000,
+      "warehouse_mass_kg": 7000,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 22,
+        "equip.clean_vat": 5,
+        "equip.carry_basket": 16,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.twin_market",
+      "location_ref": "loc.twin_market",
+      "reference_people": 90,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 1620000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 720000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 270,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 22500,
+      "warehouse_mass_kg": 3600,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 4,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.rice_village",
+      "location_ref": "loc.rice_village",
+      "reference_people": 70,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 1260000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 560000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 210,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 60000,
+      "warehouse_mass_kg": 30000,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 22,
+        "equip.clean_vat": 3,
+        "equip.carry_basket": 16,
+        "equip.field_tool": 40,
+        "equip.grain_mill": 3
+      }
+    },
+    {
+      "id": "bootstrap.stone_academy",
+      "location_ref": "loc.stone_academy",
+      "reference_people": 70,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 1260000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 560000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 210,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 17500,
+      "warehouse_mass_kg": 2800,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 3,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.herb_valley",
+      "location_ref": "loc.herb_valley",
+      "reference_people": 55,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 990000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 440000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 165,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 13750,
+      "warehouse_mass_kg": 2200,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 3,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.red_quarry",
+      "location_ref": "loc.red_quarry",
+      "reference_people": 45,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 810000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 360000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 135,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 11250,
+      "warehouse_mass_kg": 1800,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 3,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.fire_workshops",
+      "location_ref": "loc.fire_workshops",
+      "reference_people": 35,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 630000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 280000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 105,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 8750,
+      "warehouse_mass_kg": 1400,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 2,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.cloud_pass",
+      "location_ref": "loc.cloud_pass",
+      "reference_people": 20,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 360000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 160000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 60,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 5000,
+      "warehouse_mass_kg": 800,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 2,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.spring_caves",
+      "location_ref": "loc.spring_caves",
+      "reference_people": 15,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 270000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 120000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 45,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 3750,
+      "warehouse_mass_kg": 600,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 2,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    },
+    {
+      "id": "bootstrap.outer_station",
+      "location_ref": "loc.outer_station",
+      "reference_people": 20,
+      "stocks": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 360000,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": true
+        },
+        {
+          "resource_ref": "res.straw",
+          "quantity": 160000,
+          "actual_age_days": 30,
+          "reuses_previous_allocation": false
+        },
+        {
+          "resource_ref": "res.clean_water",
+          "quantity": 60,
+          "actual_age_days": 0,
+          "reuses_previous_allocation": false
+        }
+      ],
+      "warehouse_volume_L": 5000,
+      "warehouse_mass_kg": 800,
+      "stored_goods_ownership": "private households/actual warehouse-receipt holders; real custodian separate",
+      "equipment_counts": {
+        "equip.water_boiler": 1,
+        "equip.water_jar": 6,
+        "equip.clean_vat": 2,
+        "equip.carry_basket": 0,
+        "equip.field_tool": 0,
+        "equip.grain_mill": 0
+      }
+    }
+  ],
+  "extra_stocks": [
+    {
+      "id": "stockslot.village.reserve_grain",
+      "location_ref": "loc.rice_village",
+      "resource_ref": "res.grain",
+      "quantity": 6000000,
+      "unit": "g",
+      "actual_age_days": 30,
+      "owner_binding": "actual village granary/household warehouse-receipt holders",
+      "holder_binding": "actual authorized warehouse custodian"
+    },
+    {
+      "id": "stockslot.village.compost",
+      "location_ref": "loc.rice_village",
+      "resource_ref": "res.compost",
+      "quantity": 1500000,
+      "unit": "g",
+      "actual_age_days": 5,
+      "owner_binding": "actual farmer holders",
+      "holder_binding": "actual farmer warehouse"
+    },
+    {
+      "id": "stockslot.valley.compost",
+      "location_ref": "loc.herb_valley",
+      "resource_ref": "res.compost",
+      "quantity": 120000,
+      "unit": "g",
+      "actual_age_days": 5,
+      "owner_binding": "actual herb plot holders",
+      "holder_binding": "actual valley warehouse"
+    }
+  ],
+  "equipment_processes": [
+    {
+      "id": "proc.make_carry_basket",
+      "output_equipment_ref": "equip.carry_basket",
+      "inputs": [
+        {
+          "resource_ref": "res.straw",
+          "quantity": 3000
+        },
+        {
+          "resource_ref": "res.wood",
+          "quantity": 500
+        }
+      ],
+      "work_h": 8,
+      "skill_ref": null,
+      "minimum_score": 0,
+      "heat_grade": null,
+      "fuel_HFU": 0,
+      "noninventory_or_bound_byproducts": {
+        "identified_nonfertilizer_scrap_g": 2000
+      },
+      "pause": "retain actual intermediate parts for cold assembly; hot work failure under v0.8",
+      "actual_complete_learned_program_required": true,
+      "initial_source": "paid historical production not new runtime output"
+    },
+    {
+      "id": "proc.make_water_jar",
+      "output_equipment_ref": "equip.water_jar",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 1000
+        },
+        {
+          "resource_ref": "res.wood",
+          "quantity": 500
+        },
+        {
+          "resource_ref": "res.raw_water",
+          "quantity": 20
+        }
+      ],
+      "work_h": 8,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": "H2",
+      "fuel_HFU": 2000,
+      "noninventory_or_bound_byproducts": {
+        "leak_test_wastewater_L": 20
+      },
+      "pause": "retain actual intermediate parts for cold assembly; hot work failure under v0.8",
+      "actual_complete_learned_program_required": true,
+      "initial_source": "paid historical production not new runtime output"
+    },
+    {
+      "id": "proc.make_water_boiler",
+      "output_equipment_ref": "equip.water_boiler",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 12000
+        }
+      ],
+      "work_h": 8,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": "H2",
+      "fuel_HFU": 12000,
+      "noninventory_or_bound_byproducts": {},
+      "pause": "retain actual intermediate parts for cold assembly; hot work failure under v0.8",
+      "actual_complete_learned_program_required": true,
+      "initial_source": "paid historical production not new runtime output"
+    },
+    {
+      "id": "proc.make_clean_vat",
+      "output_equipment_ref": "equip.clean_vat",
+      "inputs": [
+        {
+          "resource_ref": "res.wood",
+          "quantity": 10000
+        }
+      ],
+      "work_h": 8,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": null,
+      "fuel_HFU": 0,
+      "noninventory_or_bound_byproducts": {},
+      "pause": "retain actual intermediate parts for cold assembly; hot work failure under v0.8",
+      "actual_complete_learned_program_required": true,
+      "initial_source": "paid historical production not new runtime output",
+      "inventory_byproducts": [
+        {
+          "resource_ref": "res.wood",
+          "quantity": 2000,
+          "variant": "identified_offcuts_for_fuel"
+        }
+      ]
+    },
+    {
+      "id": "proc.make_field_tool",
+      "output_equipment_ref": "equip.field_tool",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 1000
+        },
+        {
+          "resource_ref": "res.wood",
+          "quantity": 500
+        }
+      ],
+      "work_h": 8,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": "H2",
+      "fuel_HFU": 2000,
+      "noninventory_or_bound_byproducts": {},
+      "pause": "retain actual intermediate parts for cold assembly; hot work failure under v0.8",
+      "actual_complete_learned_program_required": true,
+      "initial_source": "paid historical production not new runtime output"
+    },
+    {
+      "id": "proc.make_grain_mill",
+      "output_equipment_ref": "equip.grain_mill",
+      "inputs": [
+        {
+          "resource_ref": "res.metal",
+          "quantity": 10000
+        },
+        {
+          "resource_ref": "res.wood",
+          "quantity": 90000
+        }
+      ],
+      "work_h": 24,
+      "skill_ref": "craft.refining",
+      "minimum_score": 30,
+      "heat_grade": null,
+      "fuel_HFU": 0,
+      "noninventory_or_bound_byproducts": {},
+      "pause": "retain actual intermediate parts for cold assembly; hot work failure under v0.8",
+      "actual_complete_learned_program_required": true,
+      "initial_source": "paid historical production not new runtime output"
+    },
+    {
+      "id": "proc.field_ration",
+      "inputs": [
+        {
+          "resource_ref": "res.rice",
+          "quantity": 600
+        }
+      ],
+      "outputs": [
+        {
+          "resource_ref": "res.field_ration",
+          "quantity": 1
+        }
+      ],
+      "work_h": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "fuel_HFU": 100,
+      "noninventory_vapor_g": 30,
+      "heat_grade": "H1",
+      "charges": "one original daily preparation and fuel allocation, no double meal",
+      "complete_learned_food_program_required": true
+    }
+  ],
+  "equipment_wear": {
+    "initial_condition": 100,
+    "minimum_operating": 40,
+    "fatal_defect_separate": true,
+    "field_tool_loss_per8h": 1,
+    "other_equipment_loss_per30active_days": 1,
+    "fractional_time_retained": true,
+    "existing_process_wear": "additional declared batch wear once, not again on resume",
+    "metal_repairs_ref": "proc.repair",
+    "repair_ceiling_loss": 1,
+    "repair_restoration_max": 20,
+    "basket_repair": {
+      "straw_g": 500,
+      "wood_g": 100,
+      "work_h": 2
+    },
+    "vat_repair": {
+      "wood_g": 1000,
+      "work_h": 4
+    },
+    "zero_or_fatal_defect_repair_allowed": false
+  },
+  "local_water": {
+    "id": "supply.local_water",
+    "one_way_path_m_max": 150,
+    "base_speed_m_s": 1,
+    "loaded_water_L": 18,
+    "jar_mass_g": 1500,
+    "loaded_mass_g": 19500,
+    "trip_s": 600,
+    "trip_breakdown_s": {
+      "walk_roundtrip": 300,
+      "fill": 180,
+      "decant": 120
+    },
+    "boil_process_ref": "proc.boil",
+    "raw_L_batch": 100,
+    "clean_L_batch": 90,
+    "vapor_L_batch": 10,
+    "boil_s_batch": 1200,
+    "worst_reference_people": 120,
+    "daily_clean_L": 360,
+    "daily_batches": 4,
+    "raw_L": 400,
+    "trips_per_batch": 6,
+    "daily_trips_upper": 24,
+    "worker_s_upper": 19200,
+    "meal_prep_h_separate": 12,
+    "clean_inventory_policy": "run whole batch only for near demand and actual90L vacant safe container; FIFO by usable expiry, no fixed ceil top-up per day",
+    "last_mile": "reference shared meal/water point; household distribution beyond this path must add real labor before claimed coverage"
+  },
+  "interval_contract": {
+    "kind": "half_open_start_inclusive_end_exclusive",
+    "independent_work_h_day_cap": 8,
+    "rest_between_job_days_h_min": 16,
+    "walking_fatigue": "v0.7 cursor persists across edges/dates/tasks",
+    "daily_work_must_not_overlap_full_cultivation": true,
+    "parent_child_time_count_once": true,
+    "completed_event_cursor": "persist unique event IDs and rational remainders"
+  },
+  "spine": {
+    "id": "supply.spine.village_town",
+    "route_ref": "route.r02",
+    "endpoint_refs": [
+      "loc.rice_village",
+      "loc.willow_town"
+    ],
+    "length_m": 12000,
+    "walking_one_way_s": 12000,
+    "existing_actor_workers": 32,
+    "village_based": 16,
+    "town_based": 16,
+    "added_population": 0,
+    "per_trip_cargo": [
+      {
+        "resource_ref": "res.rice",
+        "quantity": 9000,
+        "unit": "g"
+      },
+      {
+        "resource_ref": "res.straw",
+        "quantity": 4000,
+        "unit": "g"
+      }
+    ],
+    "load_components_mg": {
+      "rice": 9000000,
+      "straw": 4000000,
+      "basket": 1500000,
+      "jar": 1500000,
+      "drinking_water": 3000000,
+      "personal_ration": 570000
+    },
+    "total_load_mg": 19570000,
+    "load_limit_mg": 20000000,
+    "cargo_volume_L": {
+      "numerator": 365,
+      "denominator": 4
+    },
+    "cargo_capacity_L": 100,
+    "daily_dispatch_capacity_g": {
+      "rice": 288000,
+      "straw": 128000
+    },
+    "reference_nonvillage_people": 470,
+    "daily_requirement_g": {
+      "rice": 282000,
+      "straw": {
+        "numerator": 376000,
+        "denominator": 3
+      }
+    },
+    "per_actor_work_s": 27960,
+    "walk_s": 24000,
+    "load_unload_s": 3600,
+    "stop_s": 360,
+    "next_day_rest_s": 58440,
+    "village_intervals_s": [
+      {
+        "activity": "load",
+        "start": 28800,
+        "end": 30600,
+        "location_ref": "loc.rice_village"
+      },
+      {
+        "activity": "walk_loaded",
+        "start": 30600,
+        "end": 42600
+      },
+      {
+        "activity": "unload",
+        "start": 42600,
+        "end": 44400,
+        "location_ref": "loc.willow_town"
+      },
+      {
+        "activity": "water_and_check",
+        "start": 44400,
+        "end": 44760,
+        "location_ref": "loc.willow_town"
+      },
+      {
+        "activity": "walk_empty",
+        "start": 44760,
+        "end": 56760
+      }
+    ],
+    "town_intervals_s": [
+      {
+        "activity": "walk_empty",
+        "start": 28800,
+        "end": 40800
+      },
+      {
+        "activity": "load",
+        "start": 40800,
+        "end": 42600,
+        "location_ref": "loc.rice_village"
+      },
+      {
+        "activity": "water_and_check",
+        "start": 42600,
+        "end": 42960,
+        "location_ref": "loc.rice_village"
+      },
+      {
+        "activity": "walk_loaded",
+        "start": 42960,
+        "end": 54960
+      },
+      {
+        "activity": "unload",
+        "start": 54960,
+        "end": 56760,
+        "location_ref": "loc.willow_town"
+      }
+    ],
+    "actual_job_acceptance_required": true,
+    "per_30day_wages_copper_at3_per_shift": 2796,
+    "dispatch": "reorder and actual accepted goods only; capacity is not compulsory repeated delivery",
+    "village_peak_roles": {
+      "field_harvest": 16,
+      "field_sow": 16,
+      "village_based_carriers": 16,
+      "millers": 3,
+      "water": 1,
+      "meal_prep": 1,
+      "canal": 1,
+      "warehouse_assistants": 2,
+      "flex": 3
+    },
+    "village_peak_able_adults_required": 59,
+    "worker_roles_bind_subset_of_population": true,
+    "known_limitations": [
+      "reference healthy foot profile and weather only",
+      "no delayed or rejected unload",
+      "ordinary node-local food/water claims once per actual actor",
+      "global relay, stay and return routes still need schedules"
+    ],
+    "basket_volume_including_clean_food_compartment_L": {
+      "numerator": 369,
+      "denominator": 4
+    },
+    "food_packaging": "clean built-in1L compartment included in actual basket mass; no extra disposable wrapper; retain actual ration and water age"
+  },
+  "budget_pressure": {
+    "kind": "conditional plan minimum retaining32full spine trips, not global mathematical optimum",
+    "previous_caravan_wage_cap_copper": 6600,
+    "old_spine_walk_h_day": {
+      "numerator": 1222,
+      "denominator": 9
+    },
+    "actual_spine_h_day": {
+      "numerator": 3728,
+      "denominator": 15
+    },
+    "other_edges_optimistic_walk_h_day": {
+      "numerator": 71201,
+      "denominator": 162
+    },
+    "updated_plan_h_day": {
+      "numerator": 557317,
+      "denominator": 810
+    },
+    "updated_plan_h_30days": {
+      "numerator": 557317,
+      "denominator": 27
+    },
+    "copper_for_actual_h_at3_per8": {
+      "numerator": 557317,
+      "denominator": 72
+    },
+    "rounded_copper_amount_to_fund_full_bound": 7741,
+    "cap_not_automatically_increased": true,
+    "responses": [
+      "real re-quote and accepted funding",
+      "buyer pickup",
+      "reduced service scope",
+      "other actual transport design after explicit content work"
+    ]
+  },
+  "grain_operations": {
+    "id": "supply.grain_windows",
+    "milling_process_ref": "proc.mill",
+    "mills": 3,
+    "batch_grain_g": 100000,
+    "batch_rice_g": 70000,
+    "batch_compost_g": 30000,
+    "work_h_batch": 4,
+    "max_batches_day": 6,
+    "max_rice_g_day": 420000,
+    "village_rice_g_day": 42000,
+    "max_rice_dispatch_g_day": 288000,
+    "five_batches_rice_g": 350000,
+    "reserve_grain_g": 6000000,
+    "reserve_if_milled_rice_g": 4200000,
+    "reserve_if_milled_compost_g": 1800000,
+    "full_region_reserve_food_days": {
+      "numerator": 350,
+      "denominator": 27
+    },
+    "full_dispatch_days_for_reserve_rice": {
+      "numerator": 175,
+      "denominator": 12
+    },
+    "first_dispatch_priority": "mill and send replenishment from opening reserve in first week, before initial remote stock depletion",
+    "harvest_h_per_plot": 4,
+    "sow_h_per_plot": 4,
+    "harvest_workers": 16,
+    "sow_workers": 16,
+    "harvest_receipt_after_actual_work": true,
+    "next_growth_origin": "actual sowing complete",
+    "first_cohort_plots": 350,
+    "mature_at_days": {
+      "numerator": 45,
+      "denominator": 2
+    },
+    "first_day_harvested_plots": 16,
+    "following_full_days": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "plots_per_full_day": 32,
+    "last_harvest_day": 33,
+    "last_morning_plots": 14,
+    "last_sowing_completion_days": {
+      "numerator": 101,
+      "denominator": 3
+    },
+    "initial_seed_g": 700000,
+    "first_full_replant_needs_seed_g": 700000,
+    "future_seed_source": "actual seed selection from harvest; current seeds not duplicate crop input history",
+    "ideal_annual_yield_not_claimed_after_real_gaps": true
+  },
+  "teacher_schedule": {
+    "id": "supply.teachers",
+    "role_refs": [
+      "role.academy_foundation_teachers",
+      "role.academy_core_teacher",
+      "role.guild_foundation_teachers",
+      "role.guild_core_teacher",
+      "role.family_foundation_teacher",
+      "role.private_core_teacher"
+    ],
+    "people": 8,
+    "cycle_days": 10,
+    "teaching_residues": [
+      0,
+      5
+    ],
+    "start_s": 28800,
+    "end_s": 57600,
+    "students_per_teacher_max": 2,
+    "other_full_cultivation_days_max_per_cycle": 6,
+    "other_unallocated_days_per_cycle": 2,
+    "actual_unit_control_and_environment_checked": true,
+    "theory_class_grants_growth": false
+  },
+  "heated_batch": {
+    "id": "supply.heat_handover",
+    "process_ref": "proc.medium2",
+    "facility_ref": "facility.ground_fire",
+    "batch_s": 43200,
+    "shiftA": {
+      "start_s": 28800,
+      "end_s": 50400
+    },
+    "shiftB": {
+      "start_s": 49500,
+      "end_s": 72000
+    },
+    "overlap_s": 900,
+    "operator_work_s_per_role_pair": 44100,
+    "separate_heat_and_alchemy_people": 4,
+    "separate_role_work_s_batch": 88200,
+    "heat_people_binding": "two existing role.guild_foundation_teachers actors; actual craft.refining>=60",
+    "alchemy_people_binding": "two distinct other existing foundation actors at fire_workshops; actual craft.alchemy>=80 and proc.medium2 knowledge",
+    "alchemy80_learning_h_min": 5200,
+    "refining60_learning_h_min": 2320,
+    "allowed_start_day_residues_mod10": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+    ],
+    "one_actor_double_roles_default": false,
+    "continuous_heat_checked_at_handover": true,
+    "interruption": "v0.8 hot-batch failure with spent inputs, no free paused product"
+  },
+  "medicine_schedule": {
+    "id": "supply.red_material_flow",
+    "plant_ref": "plant.red",
+    "harvest_days": [
+      18,
+      36,
+      54,
+      72,
+      90,
+      108
+    ],
+    "harvest_h": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "harvest_g_each": 200,
+    "optional_sample_g_each": 1,
+    "medium_root_input_g_each": 150,
+    "leftover_g_if_sampled": 49,
+    "route_refs": [
+      "route.r04",
+      "route.r06"
+    ],
+    "travel_via_location_ref": "loc.twin_market",
+    "courier_day1": {
+      "start_s": 30600,
+      "handoff_s": 1800,
+      "walking_s": 26000,
+      "end_s": 58400
+    },
+    "courier_day2": {
+      "start_s": 30600,
+      "walking_s": 24000,
+      "unload_s": 1800,
+      "end_s": 56400
+    },
+    "overnight_rest_s": 58600,
+    "actual_inn_water_meals_and_return_plan_required": true,
+    "batch_start_days": [
+      21,
+      41,
+      57,
+      76,
+      93,
+      111
+    ],
+    "root_valid_input_age_days_max": 18,
+    "medium_shelf_life_days": 360,
+    "final_first_medium_age_days": 90,
+    "fresh_dew_deadline_days": {
+      "numerator": 42,
+      "denominator": 5
+    },
+    "input_commit_checks_quality_not_arrival": true,
+    "samples_not_refunded": true,
+    "schedule_is_unique_policy_label": false
+  },
+  "obligation_contract": {
+    "accepted_job_is_not_completed_delivery": true,
+    "payment_is_not_stock": true,
+    "custody_is_not_ownership": true,
+    "risk_allocation": "explicit agreement; no universal theft/weather liability",
+    "handover_requires": "actual presence, work record and evidence scope; no private memory copying",
+    "K": "personal observations, received statements, known contracts and explicit inference; author schedule and hidden quality excluded"
+  },
+  "field_dictionary": [
+    {
+      "field": "bootstrap_slot/entity",
+      "type_unit_range": "stable slot/opaque EntityId",
+      "updated_by": "initialization once or explicit migration",
+      "affects": "prevent duplicate initial stock",
+      "projection": "author metadata, not numeric K"
+    },
+    {
+      "field": "stock_batch/owner/holder",
+      "type_unit_range": "resource and entity refs; integer minimal units",
+      "updated_by": "actual creation/transfer/loss",
+      "affects": "availability, custody and claims",
+      "projection": "W; K observations/statements separately"
+    },
+    {
+      "field": "storage_age/quality",
+      "type_unit_range": "rational seconds; relevant0..100 dimensions",
+      "updated_by": "actual time/conditions/process",
+      "affects": "FIFO and choice of fresh/dry/decline",
+      "projection": "hidden unless observed"
+    },
+    {
+      "field": "mass/volume/capacity",
+      "type_unit_range": "integer mg/rational L/nonnegative capacity",
+      "updated_by": "packing, vessel and moisture change",
+      "affects": "two independent load constraints",
+      "projection": "K estimates retain source"
+    },
+    {
+      "field": "work/rest_interval",
+      "type_unit_range": "integer seconds [start,end)",
+      "updated_by": "actual accepted schedule",
+      "affects": "presence, conflicts and fatigue",
+      "projection": "personal known duties only"
+    },
+    {
+      "field": "plot_work/next_growth_origin",
+      "type_unit_range": "effective seconds/actual event time",
+      "updated_by": "harvest/sowing/deficit",
+      "affects": "no free instant harvest or90day cycle",
+      "projection": "W; observations project results"
+    },
+    {
+      "field": "handover/cursor",
+      "type_unit_range": "actor refs, overlap seconds, unique event",
+      "updated_by": "actual work record and settlement",
+      "affects": "continuous heat and exactly-once output",
+      "projection": "K only communicated/observed state"
+    },
+    {
+      "field": "qualification/role_binding",
+      "type_unit_range": "actual proficiency and existing actor ref",
+      "updated_by": "learning, contract, resignation",
+      "affects": "no title-granted skills or added population",
+      "projection": "others know only evidence"
+    },
+    {
+      "field": "arrival/deadline/slack",
+      "type_unit_range": "seconds and evidence tagged estimate",
+      "updated_by": "travel, queues, stored age",
+      "affects": "whether to accept, reroute or renegotiate",
+      "projection": "estimate not future W"
+    },
+    {
+      "field": "cash_coverage/liability",
+      "type_unit_range": "integer by configured currency/obligation ref",
+      "updated_by": "receipt, payment, accepted promises",
+      "affects": "funded work or refusal/default",
+      "projection": "no receivable as cash"
+    }
+  ],
+  "remaining_dependencies": [
+    "whole-region transport intervals, real stays and return routes",
+    "private household final distribution outside shared point",
+    "actual actor ages and physical capabilities",
+    "human childhood/fertility/deficit numerical processes",
+    "complete building expansion and warehouse damage parameters",
+    "all product feedback, recipes and tools bound to real holders before runtime"
+  ],
+  "program_sources": [
+    {
+      "id": "unit.program.make_carry_basket",
+      "process_ref": "proc.make_carry_basket",
+      "pages": 10,
+      "initial_complete_copies": 1,
+      "historical_paper_sheets": 10,
+      "historical_ink_units": 10,
+      "organization_ref": "org.willow_caravan",
+      "location_ref": "loc.willow_town",
+      "origin": "INITIAL_HISTORY separate real manuscript; actual source access required; no free proficiency or feedback tools"
+    },
+    {
+      "id": "unit.program.make_water_jar",
+      "process_ref": "proc.make_water_jar",
+      "pages": 10,
+      "initial_complete_copies": 1,
+      "historical_paper_sheets": 10,
+      "historical_ink_units": 10,
+      "organization_ref": "org.red_guild",
+      "location_ref": "loc.fire_workshops",
+      "origin": "INITIAL_HISTORY separate real manuscript; actual source access required; no free proficiency or feedback tools"
+    },
+    {
+      "id": "unit.program.make_water_boiler",
+      "process_ref": "proc.make_water_boiler",
+      "pages": 10,
+      "initial_complete_copies": 1,
+      "historical_paper_sheets": 10,
+      "historical_ink_units": 10,
+      "organization_ref": "org.red_guild",
+      "location_ref": "loc.fire_workshops",
+      "origin": "INITIAL_HISTORY separate real manuscript; actual source access required; no free proficiency or feedback tools"
+    },
+    {
+      "id": "unit.program.make_clean_vat",
+      "process_ref": "proc.make_clean_vat",
+      "pages": 10,
+      "initial_complete_copies": 1,
+      "historical_paper_sheets": 10,
+      "historical_ink_units": 10,
+      "organization_ref": "org.red_guild",
+      "location_ref": "loc.fire_workshops",
+      "origin": "INITIAL_HISTORY separate real manuscript; actual source access required; no free proficiency or feedback tools"
+    },
+    {
+      "id": "unit.program.make_field_tool",
+      "process_ref": "proc.make_field_tool",
+      "pages": 10,
+      "initial_complete_copies": 1,
+      "historical_paper_sheets": 10,
+      "historical_ink_units": 10,
+      "organization_ref": "org.red_guild",
+      "location_ref": "loc.fire_workshops",
+      "origin": "INITIAL_HISTORY separate real manuscript; actual source access required; no free proficiency or feedback tools"
+    },
+    {
+      "id": "unit.program.make_grain_mill",
+      "process_ref": "proc.make_grain_mill",
+      "pages": 10,
+      "initial_complete_copies": 1,
+      "historical_paper_sheets": 10,
+      "historical_ink_units": 10,
+      "organization_ref": "org.red_guild",
+      "location_ref": "loc.fire_workshops",
+      "origin": "INITIAL_HISTORY separate real manuscript; actual source access required; no free proficiency or feedback tools"
+    },
+    {
+      "id": "unit.program.field_ration",
+      "process_ref": "proc.field_ration",
+      "pages": 10,
+      "initial_complete_copies": 1,
+      "historical_paper_sheets": 10,
+      "historical_ink_units": 10,
+      "organization_ref": "org.willow_caravan",
+      "location_ref": "loc.willow_town",
+      "origin": "INITIAL_HISTORY separate real manuscript; actual source access required; no free proficiency or feedback tools"
+    }
+  ]
+}

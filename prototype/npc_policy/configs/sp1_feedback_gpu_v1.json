@@ -1,0 +1,13 @@
+{
+  "device_preference": "gpu",
+  "architectures": [[128, 64]],
+  "initialization_seeds": [61, 67, 71],
+  "minibatch_seed": 311,
+  "updates": 600,
+  "batch_size": 128,
+  "validate_every": 100,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "purpose": "v1.4 C first bounded529 feedback correction; automatic K-only proposals, not human gold",
+  "selection": "validation KL shortlist, then actual500 continuous behavior; no automatic default adoption"
+}
