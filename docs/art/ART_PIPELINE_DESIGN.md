@@ -1,0 +1,173 @@
+# AI 3D 游戏资产自动化生产线设计
+
+**版本：** v1.0  
+**状态：** 基础架构首轮实施  
+**关联规范：** [美术风格规范](STYLE_GUIDE.md)、[第一批场景资产清单](ENVIRONMENT_ASSETS.md)
+
+## 1. 目标与边界
+
+建立可追踪、可替换、逐步自动化的生产链：资产需求登记 → AI 概念设计 → AI 3D 初稿 → Blender 自动加工 → 质量检查 → 人工审核 → UE5 导入 → 游戏内验证。
+
+这是开发期内容生产工具，不是游戏运行时依赖。游戏保持离线；外部 AI 服务仅在开发阶段生成素材，审核后进入本地资源库。
+
+原则：
+- 生成服务与后处理解耦，允许替换供应商。
+- 每款资产有唯一 ID、风格版本、来源记录和状态历史。
+- 原始生成结果不被加工结果覆盖。
+- 自动检查只判断机器可验证的问题；风格与游戏内效果仍由人工确认。
+- 先验证山石和模块化商铺，再批量生产 40 款 P0 资产。
+- 不将未验证的脚本或引擎接口标记为端到端完成。
+
+## 2. 仓库现状与技术边界
+
+现有 UE 接入设计说明明确记录：正式 UE 工程尚未建立。因此首轮先实现独立 Python 注册表与 Blender 处理器；UE5 侧只定义导入契约，待工程与版本锁定后实现和验证。AI 服务仅用于开发期，不成为游戏运行时依赖。API 凭据不能进入 Git。
+
+## 3. 架构
+
+```text
+STYLE_GUIDE + 基准图 + ENVIRONMENT_ASSETS
+                  |
+          Asset Manager / Registry
+                  |
+          AI Concept Generator
+                  |
+             人工概念审核
+                  |
+          3D Provider Adapter
+                  |
+           Raw Model Workspace
+                  |
+        Blender Static Processor
+                  |
+           QA Report + Preview
+                  |
+              人工审核
+                  |
+           Approved FBX
+                  |
+        Unreal Editor Importer
+                  |
+          In-game Verification
+```
+
+| 模块 | v1 状态 |
+|---|---|
+| Asset Manager | 已实现基础 CLI、JSONL 注册表和状态迁移 |
+| Concept Generator | 由现有图像工具人工生成，自动接口待接入 |
+| 3D Provider Adapter | 定义接口要求，尚未选定供应商 |
+| Blender Processor | 脚本已提交，待 Blender 实机验证 |
+| QA | 已实现基础几何检查与报告 |
+| Human Review | 状态机支持 |
+| Unreal Integrator | 仅定义边界；当前没有正式 UE 工程 |
+
+## 4. 目录、命名与资产登记
+
+建议目录：
+
+```text
+art/
+├── references/
+├── generated/concepts/
+├── generated/raw_3d/
+├── source/blender/
+├── export/
+├── previews/
+├── reports/
+└── manifests/asset_registry.jsonl
+tools/art_pipeline/
+├── cli.py
+├── config/
+├── providers/
+├── blender/
+├── unreal/
+└── tests/
+```
+
+ID 格式为 DOMAIN_TYPE_VARIANT_NNN，使用大写字母、数字、下划线和连字符，长度 3–64。示例：ENV_ROCK_LARGE_A001、ARCH_MARKET_SHOP_A001。ID 创建后不因文件改名而改变；UE 静态网格可加 SM_ 前缀。
+
+注册表路径：art/manifests/asset_registry.jsonl。每行是一份完整快照；创建和状态变化均追加，不回写旧记录。相同 asset_id 最后一行是当前状态。核心字段包括 schema_version、asset_id、category、asset_type、style_version、status、revision、dimensions_cm、references、source、output、review 和 history。
+
+仓库 .gitignore 已排除部分模型格式；确定 Git LFS 或外部资源存储前，不应把大量原始网格、BLEND 和 FBX 直接写入普通 Git 历史。小型参考图、提示词、manifest 和必要报告可以版本管理。
+
+## 5. 状态机与人工审核
+
+```text
+REQUESTED -> CONCEPT_READY -> CONCEPT_APPROVED
+                                  |
+                                  v
+MODEL_READY -> PROCESSING -> QA_PASSED -> HUMAN_APPROVED
+                                              |
+                                              v
+                                      UE_IMPORTED -> IN_GAME_VERIFIED
+```
+
+异常/返工状态：NEEDS_REVISION、FAILED、REJECTED。CLI 拒绝未定义的跨级跳转。REJECTED 为终态；重新制作时建立新资产版本或新 ID。
+
+| 状态 | 含义 |
+|---|---|
+| REQUESTED | 需求登记 |
+| CONCEPT_READY | 概念产物生成 |
+| CONCEPT_APPROVED | 人工确认概念 |
+| MODEL_READY | AI 3D 初稿就绪 |
+| PROCESSING | Blender 加工中 |
+| QA_PASSED | 机器检查无阻断项，仍待人工审核 |
+| HUMAN_APPROVED | 人工批准进入引擎 |
+| UE_IMPORTED | 已导入目标 UE 工程 |
+| IN_GAME_VERIFIED | 已通过游戏内验证 |
+
+审核点：概念图、3D 模型、UE 场景内效果。机器 QA 通过不能代替人工批准。
+
+## 6. 分类生产策略
+
+| 类型 | 生产方式 |
+|---|---|
+| 岩石、碎石、灵草、简单摆件 | AI 图片/文本转 3D + Blender 清理 |
+| 商铺、民居、亭台 | AI 概念/多视图 + Blender 模块化组合 |
+| 松树、竹、草丛 | AI 设计形态 + Blender/Geometry Nodes 变体，UE 使用实例化 |
+| 地形、溪流、雾气 | UE Landscape、水体和环境系统，不强行转成独立 AI 网格 |
+| 洞府、修炼平台 | AI 概念 + 模块化建模与结构修整 |
+
+## 7. Blender 静态资产处理器
+
+入口：tools/art_pipeline/blender/process_static_asset.py。支持 GLB、GLTF、FBX、OBJ（取决于 Blender 安装的 importer）。流程：检查文件；导入并拒绝骨架/非网格对象；应用旋转和缩放、合并静态网格；按目标最长轴等比缩放并保留比例；原点设为底面中心；合并极近顶点并重算法线；缺 UV 时 Smart UV Project；缺材质时创建中性占位材质；可选生成包围盒碰撞代理；渲染预览、导出 FBX、保存 BLEND 和 JSON 报告。
+
+单位约定：处理器将源坐标解释为米，默认 FBX 几何缩放 100 倍以厘米交付 UE。提供目标尺寸时只按最长轴匹配，不做非等比拉伸。**批量使用前必须在目标 UE 版本中通过 100 cm 校准立方体验证。**
+
+限制：不支持骨骼、动画和复杂多部件装配；自动 UV 仅是初稿；盒状碰撞是粗略代理；v1 不生成 LOD、不烘焙贴图、不自动修复严重拓扑问题；脚本尚未在指定 Blender 版本实机验证。
+
+## 8. 质量检查
+
+自动检查：输入文件和格式、网格存在、尺寸非零、顶点/边/面数量、UV 层、材质槽、非流形边、碰撞代理和输出文件。
+
+人工检查：风格一致性、造型比例、UV 接缝与贴图拉伸、材质观感、碰撞对玩法的影响、UE 光照和性能。
+
+报告状态为 PASS 或 REVIEW_REQUIRED。有警告时仍可导出供审查，但不得视为已批准资产。
+
+## 9. AI Provider 接口
+
+v1 不绑定 Meshy、Tripo、Hunyuan3D 或其他供应商。未来适配器应提供概念生成、3D 生成、异步任务查询，并记录 provider/model、参数、提示词、文件路径、时间和许可信息。选型需比较商业授权、导出格式、纹理能力、限额、数据保留政策和 API 稳定性。
+
+凭据仅从环境变量或本机密钥管理读取，不进入配置、manifest、日志或 Git。游戏运行时不调用这些服务。接口细则见 tools/art_pipeline/providers/README.md。
+
+## 10. UE5 集成边界
+
+当前没有正式 .uproject，v1 不提交未经验证的 UE Python 导入脚本。待工程和版本锁定后，使用 Editor Asset Import Task / Asset Tools 实现。首次验证必须包括 100 cm 校准立方体和带碰撞代理的静态网格，核对尺寸、材质、碰撞后再开放批量导入。细则见 tools/art_pipeline/unreal/README.md。
+
+## 11. 两个试点
+
+**A：大型山石**，ID：ENV_ROCK_LARGE_A001。验证 AI 单体网格、Blender 导入、尺寸归一、法线、UV、碰撞、预览和 FBX 导出。
+
+**B：坊市商铺**，ID：ARCH_MARKET_SHOP_A001。先生成整体概念和正/侧/背视图，再拆屋顶、墙体、柱梁、门窗等模块；使用 Blender 组合，不直接把单张图转换成最终建筑。
+
+两个试点通过风格审核、Blender 检查和 UE 校准后，才批量生产 P0 资产。
+
+## 12. 本地入口与完成边界
+
+从仓库根目录运行：
+
+```bash
+python tools/art_pipeline/cli.py --help
+python -m unittest discover -s tools/art_pipeline/tests -v
+```
+
+Blender 命令见 tools/art_pipeline/README.md。v1 基础交付为资产注册 CLI、状态机、标准库测试、Blender 静态网格处理脚本。AI provider 待选型接入；UE importer 待正式工程和引擎版本确定后实现。不得将接口设计误报为端到端完成。
