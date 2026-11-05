@@ -8,6 +8,15 @@
 
 更新：2026-11-01。[内容联合校准v0.14](game_content/packages/content/JOINT_CALIBRATION_CLOSURE.md)已按生活背景化要求静态收尾；后续已进入[长期领域原型](technical/prototype/LONG_TERM_CORE_SCOPE.md)分段实现，M3a正常成长/在途恢复模块见[运行入口](../prototype/cultivation_core/README.md)。原计划、采用状态及下一任务统一见[阶段复盘](product/STAGE_REVIEW.md)；独立策略实验、当前领域实现与共享500人验证分别评价。
 
+## 美术资产生产
+
+| 入口 | 负责什么／效力边界 |
+|---|---|
+| [美术风格规范](art/STYLE_GUIDE.md) | 所有游戏美术共同遵守的视觉基线 |
+| [第一批场景资产清单](art/ENVIRONMENT_ASSETS.md) | 山谷坊市首批资产范围与制作优先级 |
+| [AI 3D 资产生产线设计](art/ART_PIPELINE_DESIGN.md) | 资产登记、Blender 自动处理、质量门禁、AI provider 与 UE5 集成边界 |
+| [生产线工具入口](../tools/art_pipeline/README.md) | 本地 CLI、Blender 处理器、测试与运行方式 |
+
 ## 按问题找文档
 
 | 分类 | 入口 | 负责什么／效力边界 |
