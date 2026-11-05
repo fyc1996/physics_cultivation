@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project_style_version": "PC-XIANXIA-SEMI-REALISTIC-V1",
+  "units": {
+    "source_mesh": "meters",
+    "unreal_static_mesh": "centimeters",
+    "fbx_export_scale": 100.0,
+    "calibration_required": true
+  },
+  "blender": {
+    "executable": "blender",
+    "processor_script": "tools/art_pipeline/blender/process_static_asset.py",
+    "default_collision": "box",
+    "preview_resolution": 768
+  },
+  "quality_gates": {
+    "max_faces_warning": 200000,
+    "require_uv": true,
+    "require_material": true,
+    "non_manifold_edges_are_warning": true,
+    "human_review_required": true
+  },
+  "providers": {
+    "concept_image": null,
+    "image_to_3d": null,
+    "note": "No external provider is selected. Provider credentials must be supplied via environment variables or a local secret manager, never committed here."
+  },
+  "unreal": {
+    "project_file": null,
+    "content_root": "/Game/Art/Environment",
+    "integration_status": "interface_only_until_a_ue_project_exists"
+  }
+}
