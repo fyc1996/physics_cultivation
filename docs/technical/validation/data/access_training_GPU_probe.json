@@ -1,0 +1,28 @@
+{
+  "actual_device": "privateuseone:0",
+  "steps": 40,
+  "initial_loss_after_one_step": 1.2952146530151367,
+  "final_loss": 1.0133754014968872,
+  "max_parameter_difference": 1.0110437870025635e-05,
+  "warnings": [],
+  "fallback_warnings": [],
+  "relative_parameter_l2": 2.5886824914778117e-06,
+  "max_policy_probability_difference": 5.364418029785156e-07,
+  "final_loss_difference": 0.0,
+  "numerical_limits": {
+    "parameter_max_abs": 0.001,
+    "relative_parameter_l2": 0.001,
+    "policy_probability_max_abs": 0.0002,
+    "loss_abs": 0.0001
+  },
+  "parameter_devices": [
+    "privateuseone:0"
+  ],
+  "gradient_devices": [
+    "privateuseone:0"
+  ],
+  "optimizer_tensor_devices": [
+    "privateuseone:0"
+  ],
+  "pass": true
+}

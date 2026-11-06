@@ -2,14 +2,21 @@
 
 完全离线的单机修仙沙盒开发项目。目标为同一世界至少500名具有独立状态、认识、目标和自主行动的NPC；第三人称探索、回合制战斗和长期行动分阶段实现。
 
-- [文档导航](docs/README.md)：产品定义、世界规则、系统设计与具体内容分开维护。
-- [当前阶段与后续任务](docs/product/STAGE_REVIEW.md)。
-- [共享世界原型与运行入口](prototype/shared_world/README.md)。
-- [专用决策网络与GPU训练](prototype/npc_policy/README.md)。
-- [最新D6信息行动验证](docs/technical/validation/G1_INFORMATION_REPORT.md)：三组500人400日配对及实际恢复；属于有界课程验证，完整游戏仍在开发。
+2026-11-05：**模型训练已按用户要求暂停，先完善游戏其他方面。** [模型阶段总结与恢复训练说明](docs/technical/models/NPC_POLICY_MODEL_SUMMARY.md)是当前模型入口；[分类实测记录](docs/technical/validation/README.md)保存各版本证据。旧计划中的“下一步”保留历史语境，不自动继续训练。
 
-## 仓库同步范围
+| 阅读目的 | 入口 |
+|---|---|
+| 查文档、区分设计与具体内容 | [文档总导航](docs/README.md) |
+| 了解游戏整体进度与范围 | [阶段复盘](docs/product/STAGE_REVIEW.md) |
+| 继续完善世界与人物机制 | [系统设计](docs/product/systems/README.md)、[具体内容与实例](docs/game_content/README.md) |
+| 制作场景和美术资产 | [美术规范与生产管线](docs/art/README.md) |
+| 了解当前决策模型与以后恢复训练 | [模型阶段总结](docs/technical/models/NPC_POLICY_MODEL_SUMMARY.md) |
+| 查看不同版本的行为、性能和失败记录 | [分类实测索引](docs/technical/validation/README.md) |
+| 查现有原型的使用方法 | [共享世界](prototype/shared_world/README.md)、[策略网络与历史SP1入口](prototype/npc_policy/README.md) |
+| 追溯当时的实施路线 | [计划与账本索引](docs/superpowers/plans/README.md) |
 
-本仓库保存源码、设计/内容配置、测试、模型权重、训练数据摘要/紧凑数据以及轻量验证报告。虚拟环境、依赖安装包、编译目录、完整模拟轨迹/世界存档与本地日志由`.gitignore`排除，仍保留于开发机器。原著全文是本地研究输入，不上传；研究摘录与归纳见文献目录。
+## 仓库与本机原件
 
-历史报告内的哈希对应当时本地原件；仓库中缺少完整轨迹或构建产物时，不能仅凭报告重新执行完整历史审计。新机器须按对应原型README安装依赖并构建原生组件，既有模型的严格来源校验仍然生效。
+仓库保存源码、设计/内容配置、测试、版本化摘要和轻量报告。最新511的完整权重、课程、模拟轨迹/存档和日志在本机npc_policy的checkpoints/datasets/runs目录，按现有规则忽略；不能仅凭克隆仓库复现完整历史训练。保存位置、摘要与恢复条件统一见模型阶段总结。
+
+虚拟环境、依赖安装包、编译产物与原著全文也不随此次整理上传。原著研究保留于文献目录；跨机器恢复须安装依赖、准备原生组件，并通过相应版本的严格来源检查。

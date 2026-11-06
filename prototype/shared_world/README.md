@@ -1,5 +1,15 @@
 # 共享世界自主NPC验证原型
 
+2026-11-05：**模型训练已按用户要求暂停，先完善游戏其他方面。** [模型阶段总结与恢复训练说明](../../docs/technical/models/NPC_POLICY_MODEL_SUMMARY.md)是当前模型入口；[分类实测记录](../../docs/technical/validation/README.md)保存各版本证据。旧计划中的“下一步”保留历史语境，不自动继续训练。
+
+最新模型的执行入口为access_runtime/access_experiment，见模型总结。下方各D阶段命令保留对应版本范围，属于历史运行资料，不是暂停期间的任务；旧模型/规则/原生子集不能合并成完整产品验收。
+
+D7.3统一网络有界入口：[实测报告](../../docs/technical/validation/UNIFIED_POLICY_REPORT.md)。纠错v2实际权重支持4/16/32人回放，保留个人K、候选选择、命令/回执、计划与续跑审计。这里还不是统一网络500人验收，运行及恢复方式见报告。
+
+D7.2A入口：从仓库根使用既定GPU虚拟环境Python运行`python -X utf8 -m prototype.shared_world.tools.validate_responsive_continuation --output <全新目录> --count 16 --seed 57116 --days 400 --mode notice --delay 300`。`polling`为相同行动/资源的每日检查对照，`notice`只对本人目标相关且已送达通知重评；可选count32/seed57132。`--days 230 --cut-after 100`在100日后首次真实阅读的中途保存，再同mode/count/seed/delay、`--days 400 --resume <断点目录>`及新输出目录接续。输出含真实邮箱、游标、K/计划/模型与规则选择/实际钱物/原件回放，参见[契约](../../docs/technical/prototype/RESPONSIVE_CONTINUATION_CONTRACT.md)和[实测](../../docs/technical/validation/RESPONSIVE_CONTINUATION_REPORT.md)。新目标神经选择0，现有D6网只覆盖已有G1/生产段。
+
+D7.1单World突破后接续入口：使用既定GPU虚拟环境Python，从仓库根目录运行`python -X utf8 -m prototype.shared_world.tools.validate_continuation --output <全新结果目录> --count 16 --seed 56116 --days 400`。可选count32；`--days 230 --cut-on-reading-after-day 220`在220日之后遇到真实借阅时于其中途保存，另一进程用同seed/count、`--days 400 --resume <断点目录>`和新output继续。旧D6模型只负责已支持的G1/生产选择，新借阅/理论目标明确为规则来源，非统一新网络。见[契约](../../docs/technical/prototype/CONTINUATION_CONTRACT.md)与[实测](../../docs/technical/validation/CONTINUATION_REPORT.md)。
+
 D6真实信息网络入口（从仓库根目录，使用既定GPU虚拟环境的Python）：
 
 ```powershell
@@ -85,3 +95,16 @@ personal-view/0.2包括本人在途事项、剩余期限、中断后果、已接
 G1领域参考执行器另见[首片报告](../../docs/technical/validation/G1_EXECUTION_REPORT.md)；入口python -X utf8 -m prototype.shared_world.tools.validate_g1。它直接读取已采用的v0.5/v0.8/v0.12参数，独立验证共享领域因果，尚未成为本原生500人入口或旧策略网络支持的动作，不转换早期修为、不更换默认模型。
 
 D2已在同一权威状态接原生无状态成长、控制练习与调息，见[准备课程报告](../../docs/technical/validation/G1_PREPARATION_REPORT.md)。新DLL由build_growth_math.ps1构建到build_g1math；课程入口为python -X utf8 -m prototype.shared_world.tools.validate_preparation --root 一个尚未存在的结果目录，拒绝覆盖已冻结证据。规则16/32/500及恢复通过，未调用旧策略网做G1，也没有将整个状态迁进C++；新鲜材料供应与持续重试仍待下一包。
+
+
+## D7.2B 完整筑基卷实践入口
+
+[契约](../../docs/technical/prototype/FOUNDATION_PRACTICE_CONTRACT.md)、[报告](../../docs/technical/validation/FOUNDATION_PRACTICE_REPORT.md)。继承D7.2A，不改旧运行入口和默认网络。使用既有GPU虚拟环境（此处载入旧网络推理，没有新训练）：
+
+```powershell
+./prototype/policy_learning/round2/.venv-gpu/Scripts/python.exe -X utf8 -m prototype.shared_world.tools.validate_foundation_practice --output prototype/npc_policy/runs/MY-NEW-WORLD --count 16 --seed 58216 --days 400 --access-mode standing --practice-source
+```
+
+输出目录必须不存在。省略`--practice-source`保留原缺实操来源分支；此开关是有限配套来源夹具，不能当免费获得配套的游戏动作。`--access-mode segment`使用逐段授权参考策略。所有新增目标明确规则来源，旧D6网络选择单列。
+
+实际练习在途恢复：首进程指定`--cut-after 100`，找到100日后的首次实际练习并在中途停止；另一个新进程用相同配置、全新输出目录和`--resume 原目录`接到400日，第二次不加cut参数。若找不到实际在途则不能声称恢复验收通过。保存World、K、个人计划/订阅/邮箱游标和旧选择前缀，重放不算新自主。

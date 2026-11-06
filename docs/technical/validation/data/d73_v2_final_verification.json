@@ -1,0 +1,687 @@
+{
+  "status": "PASS",
+  "schema": "unified-final/0.2",
+  "integrity_status": "PASS",
+  "behavior_status": "BOUNDED_LOOP_PASS_WITH_DEFECTS",
+  "sources": {
+    "prototype/shared_world/g1_rules.py": "3b13f4309027dc9ceb30e2d44923f98a101c05b08a4c98107fa16a35a343e91f",
+    "prototype/shared_world/g1_execution.py": "4f08a8e51dd20ff1279f7a1eb50f6765565d2acbbb002c1a289aa69f0298edfe",
+    "prototype/shared_world/g1_preparation.py": "bb2e874b3969d9caa1eb4b47d657c794931ee299ba0bc691377fe58340691345",
+    "prototype/shared_world/preparation_rules.py": "41c047128ccda0080a9a021c9ad9014a3a906012646187c0eae44f95daa2fefc",
+    "prototype/shared_world/native_growth.py": "167fbef702b22bbdb94b2ee2a4ab9be0e24db41f606660faf06c05f56327cb46",
+    "prototype/shared_world/g1_supply.py": "da8dce24b5a343451944b08f8192db5f7a1d3ace5aadeaf3d18180e89f20585f",
+    "prototype/shared_world/supply_rules.py": "edc65d7957a0576d57cb7e1f936f3e0a72f18853629bd6e360175a8fb78e3d18",
+    "prototype/shared_world/g1_procurement.py": "f8727ba8057c009def339f1e31a43477173b1ac399e055ed9c1caa70e3070217",
+    "prototype/shared_world/procurement_policy.py": "eb6b43802a25fe87d4728118d815737b771886314a312f8a9c5e04420041a932",
+    "prototype/shared_world/tools/validate_supply.py": "f9b2ccd212a1043609741d901bb609cbd737427dbab97dc54cfe99d95dab6de1",
+    "prototype/shared_world/build_g1math/growth_math.dll": "0b1bee2993fa26dc927b76ede56d9f2251308a59b1210a68c2a2dc3062655fbf",
+    "prototype/shared_world/build_g1math/manifest.json": "64d334d845b21b56a697bf80aafdbb661939a9c284f6217119aaea559d8510bd",
+    "prototype/npc_policy/g1_contract.py": "4adc94798d34aa36a4be6ce2f5c898d40923d29b7593d6c4670ebb1de1a8b98c",
+    "prototype/npc_policy/g1_labels.py": "7d0c081a02f8e361f5ae5e1f90caf6b1cea267e935175b95610be542a4f6cd1d",
+    "prototype/npc_policy/g1_dataset.py": "2996ce79011fdf90af648fadc96c14bee00963c855023b02bf81feae5e17026c",
+    "prototype/npc_policy/g1_backend.py": "d0cc4eab2f6cff793610753070cbc61da4615a99da270494faf99756815016aa",
+    "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_g1_policy.py": "2e3b3cfb909bb097d8e2719914a4d07ef26c3271648efcd81c53656bc2878730",
+    "prototype/shared_world/metrics.py": "00f9fa5662674db95f5e7657312a5fb314cebdffcb186df0f4473e93f8e86266",
+    "prototype/shared_world/g1_information.py": "e6c8f076628ab7040923409a0c6643ed63b4dd5b35ced2e6e4eea9f72b1861b9",
+    "prototype/shared_world/information_profile.json": "3392ffb9ffceb5c5510a8c41fdd04ce91b92507d8d1789c3c388a29061b8ff34",
+    "prototype/npc_policy/g1_information_policy.py": "7cc7a09dbdd53d340ebb7150a19fc3d1356c64ed013c3638677e047242ecc5d4",
+    "prototype/npc_policy/g1_information_dataset.py": "23bf7e66e86ef87d9140f1362aff999662b8cf37b556be82b23e6fa8cafa8799",
+    "prototype/npc_policy/g1_information_backend.py": "1c67404137f94f57984a545daa96459429418852e4f1bbd299afee44b9ff78aa",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_information_policy.py": "6a0ec06fafcd392a138e5eed040ce3b0984f127784c0e1feca1069fd527fc962",
+    "prototype/shared_world/continuation.py": "b371960afb1c9f3657951e968071f7b9c8087f4e8c04aa68b1736a0141a17514",
+    "prototype/npc_policy/continuation_policy.py": "1219a4b8afb2e4536972a95af70a087a79617f1ba6e414470353bea7edf8fe76",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_continuation.py": "509db447351924550aed4f136061808008df720be61440eef31d414c1a20285d",
+    "prototype/shared_world/responsive_continuation.py": "af2f9d9ebd7bc7197b0e7a5f6eb54608f886ec63c57cc0596813c853aaac2bc3",
+    "prototype/npc_policy/responsive_policy.py": "2e89fbf19e6cc6c8c3e70789d33d05d6b974b716dccb116ba7fda483b0698798",
+    "prototype/shared_world/foundation_practice.py": "4d3d9ff3c0b08bdd2211ece96476e9bc0645143510f30f8e2dd43c686447b12b",
+    "prototype/shared_world/foundation_preparation_validation.py": "4b2c2b6899771d4fec15ccc8ad04816b57cb149ac693aaefa5d86b9545b866c9",
+    "prototype/npc_policy/foundation_policy.py": "8acd115511654b306a97eefc6058ab7970f413bf6fa25a110da55525017b98cc",
+    "D:\\AI\\physics_cultivation\\docs\\game_content\\packages\\data\\foundation_practice_v0.1.json": "ccadebd0d6a5094d178b6aacd91f7b746c944976cac9a9c80d47dc67f942fbc5",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_foundation_practice.py": "c6b5b624aac5b90501153105d32511d3d7b6316f96a5b660e2ce0f8f4ca42990",
+    "prototype/npc_policy/unified_policy.py": "11b9d43d40604426f0ae533dac8d9affdf8b9ccf1856fbd2676859a0f2a80e1a",
+    "prototype/npc_policy/unified_rubric.py": "3a8e9fe29fb73df51eb0a2e0a50b69412906af42644e4b2b328bcd55eda4ee08",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset.py": "029486e9af4d0222919835e198d9004c73ed8f53e2bffa7fc108446dd999a610",
+    "prototype/npc_policy/unified_policy_v2.py": "01937b0c969253e7158562ec2fcf27988c2796beb47a2940eb124ce478348ecd",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset_v2.py": "117b45688880e087294364a6c8486d0c1610c232316c020d096b30d0069f8caf",
+    "docs\\game_content\\packages\\data\\ability_library_v0.6.json": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b",
+    "prototype/npc_policy/unified_backend_v2.py": "b9513dc5fbd8648147b46559b69520ea027b4e6174970986a3026abff5b04526",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_unified_policy_v2.py": "347936de61c83ad64222f368bc9c1fa55d400880fa6cdf2f5b8d95fe90c84a72"
+  },
+  "protocol_sha256": "78372dc638af3049f7f95a3892dd4a1d3570ccfaafcb582ba42bff8110ce8f35",
+  "checks": [
+    {
+      "id": "4-neural",
+      "artifacts": {
+        "protocol.json": "ad158278837c60679201b3a34f3f3c8711c3e835bdc355b8958be3fae78cfd4e",
+        "initial.json": "aa0fd5590045e938a5bb5c27ce3c95b5af6adbbbb11d0ffa13400454e9dee4d7",
+        "trace.jsonl.gz": "178ed519b118750c794f50ffbbbf65df60c9e843807847548fd718e4837b3b18",
+        "checkpoint.json": "1824ed2f3009667df323796520e76c7e3828109096585e51440001647a30f26e",
+        "final.json": "ce7d311ccfdadb971ea492d5de501e4babe5a7b075c3c6aff5ec154297f2e90f",
+        "verification.json": "f6ce62d0a440c1a68089ad2a883ee99eb24eb309b6fc826badd9c82925566948"
+      }
+    },
+    {
+      "id": "4-rule",
+      "artifacts": {
+        "protocol.json": "5375e4f24ff1eae39cd0ad5e8f6204e4e6aadeac5c398c1f6aa6333e66a5cc2a",
+        "initial.json": "aa0fd5590045e938a5bb5c27ce3c95b5af6adbbbb11d0ffa13400454e9dee4d7",
+        "trace.jsonl.gz": "b5bce5b0b16d036866aae64d1f59dd6478b154aa68c6e9a1ed0217e6af0aa92c",
+        "checkpoint.json": "f11356c7f39559edc3106082b1ee6c6f6335d609bdc0588ed1fa87d8ea7a4213",
+        "final.json": "7f6bd8e9c987d7d997d213e655377ff6694b8803aea567ff2156a5ea9c7122d4",
+        "verification.json": "0f2b9c1252733436401d536719382ec440c2a7ed02bb9b2e4986972e4f72ee11"
+      }
+    },
+    {
+      "id": "4-absent",
+      "artifacts": {
+        "protocol.json": "1295ed01065e217a1729c60915c653d5a98919c929b014c0a88228b4d8a772be",
+        "initial.json": "7e0a27b904be837a57f931a4cdcc8acef27ddcc6d574a55619a212ad0bbc429b",
+        "trace.jsonl.gz": "68d835213abff338cf56a4ea57d8cfe268970f10da9db6e5379646b6ad03bde8",
+        "checkpoint.json": "b3f55adcb1a3177b73d205da4aa9f89b9bfb3b2dc97220cf6e9b14144f6c4ba3",
+        "final.json": "79062513c25373149799dee3878b519c831a8f70488e87e7991181289dd0c5ed",
+        "verification.json": "c13824fcd6fcf49355754afa7cac2396c3ff6ccafc09691990b38929222fbc70"
+      }
+    },
+    {
+      "id": "16-neural",
+      "artifacts": {
+        "protocol.json": "efa766fab70778644441acbed3def7495ef21d163383464fe31085e9393fed84",
+        "initial.json": "2105f4e4026a7bf33644b69f355b72302c45407bee9146baf1b552f5ce7edab2",
+        "trace.jsonl.gz": "cb19cd09bdb99c6504a39e9559ebd627740429c0945e77f16d097037e35cc9ea",
+        "checkpoint.json": "d4b5a46eaa9252f564540524f27132fb5eda4f26528d3eba52c068364120cc4d",
+        "final.json": "a513b17a34447b9a3491528b46a62083137b83002096502c66bc03917277d8cb",
+        "verification.json": "7cb22d28214d14e4e5826e22af061709136c214200fb20260d730dccd84a0b3a"
+      }
+    },
+    {
+      "id": "4-cut",
+      "artifacts": {
+        "protocol.json": "0949de2e5589987fe448a44587da44375e2d3304a99a5fc6be7606851bcd523d",
+        "initial.json": "aa0fd5590045e938a5bb5c27ce3c95b5af6adbbbb11d0ffa13400454e9dee4d7",
+        "trace.jsonl.gz": "97a13227b55ac09ff6149820099ec72a6f52f23602321e56e275c5f152548d0b",
+        "checkpoint.json": "10b19d499fe9ec04a2982cda95638784aa7a584ea4bbeabbf0febc8cbd61cb74",
+        "final.json": "ced70b959c764fd40db537e07388bcbfb3cfc8339b8498e60ebdf5ccf3f3e97f",
+        "verification.json": "11cacca17c5ee7c9ec4ea6d1ee02eed064421ccbee0847fe153b24551dac23f2"
+      }
+    },
+    {
+      "id": "4-resumed",
+      "artifacts": {
+        "protocol.json": "919cfb5ae02c0db24eec046f699be13e701a9cba321a24b6908b64a0f404a96d",
+        "initial.json": "aa0fd5590045e938a5bb5c27ce3c95b5af6adbbbb11d0ffa13400454e9dee4d7",
+        "trace.jsonl.gz": "0b585fa5394f53b2f0337e6fa8391b201d4835499b082a481db28b5ef8e7e364",
+        "checkpoint.json": "1824ed2f3009667df323796520e76c7e3828109096585e51440001647a30f26e",
+        "final.json": "64edb4643fad20d42da2e989fd2f148645b019342c86b6b3419f1313095632fe",
+        "verification.json": "3ca72c55bdd266e49373e7912cbba1434081d24cff1e247d91b8be8e39f56b41"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "4-neural",
+      "stable": 3,
+      "theory_complete": 3,
+      "practice_hours": 1440.0,
+      "proficient": 3,
+      "growing": 2,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V2": 1570
+      },
+      "new_target_neural_choices": 1047,
+      "model_calls": 1570,
+      "model_inference_seconds": 0.22852459976274986,
+      "generation_seconds": 91.42502819999936,
+      "replay_seconds": 89.03779190000205,
+      "phase_seconds": {
+        "delivery_seconds": 0.12277879993780516,
+        "record_seconds": 4.042808999729459,
+        "observe_choose_execute_seconds": 54.41908139936277,
+        "advance_seconds": 32.54393110019737
+      },
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.1",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 216,
+          "money": 0
+        },
+        {
+          "actor": "actor.2",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 1,
+          "learned": true,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.3",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 138,
+          "money": 120
+        }
+      ]
+    },
+    {
+      "id": "4-rule",
+      "stable": 3,
+      "theory_complete": 3,
+      "practice_hours": 960.0,
+      "proficient": 2,
+      "growing": 2,
+      "new_choices": {
+        "RULE_UNIFIED_RUBRIC_V2": 1380
+      },
+      "new_target_neural_choices": 0,
+      "model_calls": 0,
+      "model_inference_seconds": 0,
+      "generation_seconds": 56.382305799997994,
+      "replay_seconds": 55.88209970000025,
+      "phase_seconds": {
+        "delivery_seconds": 0.0870201001962414,
+        "record_seconds": 2.987342099804664,
+        "observe_choose_execute_seconds": 32.21717289957451,
+        "advance_seconds": 20.8664593998692
+      },
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.1",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 232,
+          "money": 0
+        },
+        {
+          "actor": "actor.2",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.3",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 216,
+          "money": 120
+        }
+      ]
+    },
+    {
+      "id": "4-absent",
+      "stable": 3,
+      "theory_complete": 3,
+      "practice_hours": 0.0,
+      "proficient": 0,
+      "growing": 0,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V2": 1398
+      },
+      "new_target_neural_choices": 875,
+      "model_calls": 1398,
+      "model_inference_seconds": 0.16591220040572807,
+      "generation_seconds": 26.283139199993457,
+      "replay_seconds": 26.665202200005297,
+      "phase_seconds": {
+        "delivery_seconds": 0.03283040023234207,
+        "record_seconds": 2.515432999920449,
+        "observe_choose_execute_seconds": 18.144950100278948,
+        "advance_seconds": 5.47644050004601
+      },
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.1",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.2",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.3",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 120
+        }
+      ]
+    },
+    {
+      "id": "16-neural",
+      "stable": 9,
+      "theory_complete": 2,
+      "practice_hours": 960.0,
+      "proficient": 2,
+      "growing": 2,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V2": 5707
+      },
+      "new_target_neural_choices": 4226,
+      "model_calls": 5707,
+      "model_inference_seconds": 0.7157895996497246,
+      "generation_seconds": 159.7831761999987,
+      "replay_seconds": 155.20966690000205,
+      "phase_seconds": {
+        "delivery_seconds": 0.6590759998507565,
+        "record_seconds": 12.118626999581465,
+        "observe_choose_execute_seconds": 107.58522589948552,
+        "advance_seconds": 37.80243700022402
+      },
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.1",
+          "stage": "realm.foundation.early",
+          "theory_h": 158.83333333333334,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.2",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.3",
+          "stage": "realm.foundation.early",
+          "theory_h": 158.66666666666666,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.4",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.5",
+          "stage": "realm.foundation.early",
+          "theory_h": 159.33333333333334,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.6",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 70,
+          "money": 0
+        },
+        {
+          "actor": "actor.7",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 184,
+          "money": 360
+        },
+        {
+          "actor": "actor.8",
+          "stage": "realm.foundation.early",
+          "theory_h": 159.16666666666666,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.9",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.10",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.11",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.12",
+          "stage": "realm.foundation.early",
+          "theory_h": 158.66666666666666,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.13",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.14",
+          "stage": "realm.foundation.early",
+          "theory_h": 159.16666666666666,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.15",
+          "stage": "realm.foundation.early",
+          "theory_h": 158.83333333333334,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        }
+      ]
+    },
+    {
+      "id": "4-cut",
+      "stable": 2,
+      "theory_complete": 2,
+      "practice_hours": 0.0,
+      "proficient": 0,
+      "growing": 0,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V2": 495
+      },
+      "new_target_neural_choices": 154,
+      "model_calls": 495,
+      "model_inference_seconds": 0.06368060002569109,
+      "generation_seconds": 7.537963700000546,
+      "replay_seconds": 7.954800099993008,
+      "phase_seconds": {
+        "delivery_seconds": 0.007060599979013205,
+        "record_seconds": 0.5137163000908913,
+        "observe_choose_execute_seconds": 5.533902600087458,
+        "advance_seconds": 1.4383885999995982
+      },
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.1",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.2",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.3",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "learned": false,
+          "progress": 0,
+          "money": 80
+        }
+      ]
+    },
+    {
+      "id": "4-resumed",
+      "stable": 3,
+      "theory_complete": 3,
+      "practice_hours": 1440.0,
+      "proficient": 3,
+      "growing": 2,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V2": 1075
+      },
+      "new_target_neural_choices": 893,
+      "model_calls": 1075,
+      "model_inference_seconds": 0.18499220005469397,
+      "generation_seconds": 90.27114379999693,
+      "replay_seconds": 94.5231849999982,
+      "phase_seconds": {
+        "delivery_seconds": 0.14441209992219228,
+        "record_seconds": 3.573581399716204,
+        "advance_seconds": 33.923501600074815,
+        "observe_choose_execute_seconds": 51.949581099965144
+      },
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "stage": "realm.qi.layer_13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "learned": true,
+          "progress": 10000,
+          "money": 40
+        },
+        {
+          "actor": "actor.1",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 216,
+          "money": 0
+        },
+        {
+          "actor": "actor.2",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 1,
+          "learned": true,
+          "progress": 0,
+          "money": 0
+        },
+        {
+          "actor": "actor.3",
+          "stage": "realm.foundation.early",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "learned": true,
+          "progress": 138,
+          "money": 120
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "policy": {
+      "count": 290,
+      "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\d73-policy-correction-final.log",
+      "sha256": "d686786a6c5acb79d541e3163b61df14490b6951483e5d1bed6e54f0a547935d"
+    },
+    "shared": {
+      "count": 172,
+      "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\d73-shared-correction-final.log",
+      "sha256": "828aa34c56cc47a0a368a15067639ddc0919e9e85de2c28d5e62b47f76ce630d"
+    }
+  },
+  "actual_OS_paths": 6,
+  "actual_practice_resume_exact": true,
+  "new_choices": {
+    "UNIFIED_NEURAL_POLICY_V2": 10245,
+    "RULE_UNIFIED_RUBRIC_V2": 1380
+  },
+  "new_target_neural_choices": 7195,
+  "model_fallback": 0,
+  "formal_GPU_training_count": 3,
+  "total_this_task_GPU_training_count": 6,
+  "checkpoint_bindings": {
+    "311": {
+      "manifest_sha256": "607b3b97c1ce7a1b7b7495525965e1d86b64f7b10a356523d5c7a7a32a99c3c1",
+      "checkpoint_sha256": "37fd0c13bfc334d7c330d28ee6b7f1a0a057549a74372a2114102298d6a13c48"
+    },
+    "313": {
+      "manifest_sha256": "55d4981142719f34a28e3999ed118f3cc3984726637427522369c412ac6c5184",
+      "checkpoint_sha256": "eccb385132cf558f1580e5566e74f793ab5ac3d664004403b24ab1c668f29bd3"
+    },
+    "317": {
+      "manifest_sha256": "5ad9b75fb8a0d32a102c9608836ce40fe6fc90d7b3052aa77a884eb8cb004f19",
+      "checkpoint_sha256": "7b3343f84471df09ed3f26b3c5c2e7728c81af5c706da2e62210bcbb53cb7c05"
+    }
+  },
+  "registration_sha256": "7b46dbe9a8b7ae163bfb844362bdf300ebac826258d15f1d65c702945c1378eb",
+  "corpus_manifest_sha256": "2e3ab0e1ed5b68342761a8631931e8a70f0661669a5699ae6c9f167039172b12",
+  "independent_admission_sha256": "51f6ad4ca14a20246c6781b081bc6e33d0b9b5015d0dc6687f060d1591dcc4df",
+  "offline_stage_audit_sha256": "f5c085043892c7a3c3a7289a4a4d0f9ca6f9a770cee0372afe7ca047184b1786",
+  "actual_case_extract_sha256": "591ecd28fe3178e6a60a2fd15c0124af540ec9bbb0f7ad29552d84926899473c",
+  "first_negative_cohort_sha256": "cb67c0be8fa3bd82c812ecc950e173064b665a1535b4d4839641588e8dc01b31",
+  "independent_reviews": 1,
+  "review_scope": "v1 interface and admission; v2 correction verified by tests and full replay, no second independent review",
+  "important_review_fixed": 3,
+  "old_B_and_v1_sources_unchanged": true,
+  "protected_original_artifacts_unchanged": {
+    "prototype/npc_policy/checkpoints/sp1-v2/manifest.json": "465c94772eb72020979cc458f16dfcbe273c9d7e9f8dee36b9237e32560893fd",
+    "prototype/npc_policy/datasets/sp1-feedback-c1-v1/manifest.json": "e00f63fdc0aa43076e14ebc236f130f5eb7cb2527d60740a8655b3a92e830890",
+    "prototype/shared_world/build/shared_world.dll": "df887b041e209615961bc08fd60c67db497576a208ead8525e7be9de4562675c"
+  },
+  "old_default_replaced": false,
+  "behavior_defects": [
+    "fixed first seed311 consent acceptable1/4 in development; other seeds not substituted",
+    "some actual paid short sessions exhaust finite learning budget before160h",
+    "500 state handling performance not yet budgeted"
+  ],
+  "new_500_validated": false,
+  "full_product_acceptance": false,
+  "earlier_summary_revision_sha256": "d27c48c2bcb080163ced542826e4d2150458797afde1547855e678c4f657c0ee",
+  "summary_correction": "relative elapsed days and settled foundation only in observed journey; simulation, replay, weights and counters unchanged"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_kind": "original_bounded_operational_procedure_not_free_world_stock",
+  "unit": "unit.method.clear_balance.foundation",
+  "catalog": "ability_library_v0.6.json",
+  "theory_hours": 160,
+  "practice_hours": 480,
+  "effective_hours_per_day": 8,
+  "minimum_assessment_seconds": 3600,
+  "start_mana": 1,
+  "unsafe_exit_extra_mana": 2,
+  "minimum_meridians": 40,
+  "measurement_threshold_permille": 900,
+  "exercises": {
+    "gentle": {"pulse": 1, "route": ["gather", "cycle", "release"]},
+    "steady": {"pulse": 2, "route": ["gather", "cycle", "release"]},
+    "strong": {"pulse": 3, "route": ["gather", "cycle", "release"]}
+  },
+  "sensor_rule": "max(0,1000-500*abs(actual_pulse-target_pulse)); wrong route or unsafe vent measures0; body below minimum safely rejects before commitment",
+  "scope": "finite calibrated fixture, 30-tier only; no invented teacher, herbs, injury cure or world source production"
+}

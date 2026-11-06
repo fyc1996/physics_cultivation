@@ -1,0 +1,13 @@
+{
+  "device_preference": "gpu",
+  "architectures": [[64, 32]],
+  "initialization_seeds": [411, 419, 421],
+  "minibatch_seed": 953,
+  "updates": 1500,
+  "batch_size": 128,
+  "validate_every": 100,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "purpose": "K-only budget and consent correction; engineering labels, not human gold",
+  "selection": "first initialization411 fixed before61504/61516 worlds; old default unchanged"
+}

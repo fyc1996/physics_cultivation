@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "clone-only hidden-quality counterfactual of declared initial500 state; no new autonomous decisions",
+  "initial_sha256": "898370b489cbe16ee35281f4b6aef9a9cda0861a72b5eac3669c4e00340397bc",
+  "actor": "actor.2",
+  "changed_only_hidden_medium_effectiveness": true,
+  "personal_K_candidates_features_equal": true,
+  "new_autonomous_choices": 0,
+  "model_calls": 0,
+  "actual_consumed_medium": 1000,
+  "actual_trade_events": 0,
+  "cancel_events": 0
+}

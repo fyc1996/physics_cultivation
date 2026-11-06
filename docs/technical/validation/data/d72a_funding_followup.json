@@ -1,0 +1,1136 @@
+{
+  "source_trace_sha256": "a5848e1df80e27bc24f705b1889ae4a3e0ba0dc200114c557d8ec757f6e8ce44",
+  "actor": "actor.6",
+  "trade": {
+    "sequence": 668,
+    "at": 31124145602,
+    "kind": "Traded",
+    "actor": "actor.2",
+    "other": "actor.6",
+    "offer": "offer.22",
+    "item": "res.g1_focus_draught",
+    "quantity": 1,
+    "money": 2
+  },
+  "first_personal_decision_after_trade": {
+    "op": "decision",
+    "actor": "actor.6",
+    "view": {
+      "schema": "g1-informed-personal-view/0.1",
+      "actor": "actor.6",
+      "at": 31124145902,
+      "version": 120,
+      "self": {
+        "id": "actor.6",
+        "stage": "realm.foundation.early",
+        "method": "method.clear_balance",
+        "progress": 0,
+        "control": 0,
+        "mana": 9,
+        "mana_capacity": 80,
+        "alive": true,
+        "money": 42,
+        "chapter_learned": false,
+        "recovery_learned": true
+      },
+      "inventory": [
+        {
+          "id": "medium.6",
+          "item": "res.medium_g1",
+          "quantity": 0,
+          "label_made_at": 31104000000,
+          "label_evidence": "initial_declaration"
+        }
+      ],
+      "attempt": null,
+      "backlash_present": false,
+      "rooms": {
+        "capacity": 8,
+        "occupied": 3
+      },
+      "offers": [
+        {
+          "id": "offer.1",
+          "maker": "actor.0",
+          "lot": "supply-lot.112",
+          "item": "res.dew_herb",
+          "quantity": 100,
+          "price": 1,
+          "status": "done",
+          "taker": "actor.1",
+          "label_claim": 31109184000,
+          "label_made_at": 31109184000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.10",
+          "maker": "actor.1",
+          "lot": "supply-lot.203",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.3",
+          "label_claim": 31109753424,
+          "label_made_at": 31109753424,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.11",
+          "maker": "actor.1",
+          "lot": "supply-lot.210",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.2",
+          "label_claim": 31109767836,
+          "label_made_at": 31109767836,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.12",
+          "maker": "actor.1",
+          "lot": "supply-lot.216",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.2",
+          "label_claim": 31109782247,
+          "label_made_at": 31109782247,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.13",
+          "maker": "actor.0",
+          "lot": "supply-lot.222",
+          "item": "res.dew_herb",
+          "quantity": 100,
+          "price": 1,
+          "status": "done",
+          "taker": "actor.1",
+          "label_claim": 31109796004,
+          "label_made_at": 31109796004,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.14",
+          "maker": "actor.1",
+          "lot": "supply-lot.238",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31109814615,
+          "label_made_at": 31109814615,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.15",
+          "maker": "actor.1",
+          "lot": "supply-lot.244",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31109829026,
+          "label_made_at": 31109829026,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.16",
+          "maker": "actor.0",
+          "lot": "supply-lot.251",
+          "item": "res.dew_herb",
+          "quantity": 100,
+          "price": 1,
+          "status": "done",
+          "taker": "actor.1",
+          "label_claim": 31109884205,
+          "label_made_at": 31109884205,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.17",
+          "maker": "actor.1",
+          "lot": "supply-lot.271",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31110203438,
+          "label_made_at": 31110203438,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.18",
+          "maker": "actor.1",
+          "lot": "supply-lot.277",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31110217849,
+          "label_made_at": 31110217849,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.19",
+          "maker": "actor.0",
+          "lot": "supply-lot.283",
+          "item": "res.dew_herb",
+          "quantity": 100,
+          "price": 1,
+          "status": "done",
+          "taker": "actor.1",
+          "label_claim": 31110231606,
+          "label_made_at": 31110231606,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.2",
+          "maker": "actor.1",
+          "lot": "supply-lot.129",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.3",
+          "label_claim": 31109202611,
+          "label_made_at": 31109202611,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.20",
+          "maker": "actor.1",
+          "lot": "supply-lot.299",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31110250217,
+          "label_made_at": 31110250217,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.21",
+          "maker": "actor.1",
+          "lot": "supply-lot.305",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31110264628,
+          "label_made_at": 31110264628,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.22",
+          "maker": "actor.6",
+          "lot": "focus.6",
+          "item": "res.g1_focus_draught",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.2",
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.23",
+          "maker": "actor.13",
+          "lot": "guard.12",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.24",
+          "maker": "actor.12",
+          "lot": "focus.12",
+          "item": "res.g1_focus_draught",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.25",
+          "maker": "actor.8",
+          "lot": "focus.8",
+          "item": "res.g1_focus_draught",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.26",
+          "maker": "actor.9",
+          "lot": "guard.8",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.27",
+          "maker": "actor.15",
+          "lot": "guard.14",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.28",
+          "maker": "actor.13",
+          "lot": "guard.13",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.29",
+          "maker": "actor.9",
+          "lot": "guard.9",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.3",
+          "maker": "actor.1",
+          "lot": "supply-lot.135",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.3",
+          "label_claim": 31109217022,
+          "label_made_at": 31109217022,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.30",
+          "maker": "actor.15",
+          "lot": "guard.15",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.31",
+          "maker": "actor.5",
+          "lot": "focus.5",
+          "item": "res.g1_focus_draught",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.32",
+          "maker": "actor.5",
+          "lot": "guard.4",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.33",
+          "maker": "actor.5",
+          "lot": "guard.5",
+          "item": "res.g1_channel_guard",
+          "quantity": 1,
+          "price": 2,
+          "status": "open",
+          "taker": null,
+          "label_claim": 31104000000,
+          "label_made_at": 31104000000,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.4",
+          "maker": "actor.0",
+          "lot": "supply-lot.141",
+          "item": "res.dew_herb",
+          "quantity": 100,
+          "price": 1,
+          "status": "done",
+          "taker": "actor.1",
+          "label_claim": 31109272201,
+          "label_made_at": 31109272201,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.5",
+          "maker": "actor.1",
+          "lot": "supply-lot.149",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.3",
+          "label_claim": 31109288712,
+          "label_made_at": 31109288712,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.6",
+          "maker": "actor.1",
+          "lot": "supply-lot.155",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.2",
+          "label_claim": 31109303123,
+          "label_made_at": 31109303123,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.7",
+          "maker": "actor.0",
+          "lot": "supply-lot.161",
+          "item": "res.dew_herb",
+          "quantity": 100,
+          "price": 1,
+          "status": "done",
+          "taker": "actor.1",
+          "label_claim": 31109360402,
+          "label_made_at": 31109360402,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.8",
+          "maker": "actor.1",
+          "lot": "supply-lot.177",
+          "item": "res.medium_g1",
+          "quantity": 1,
+          "price": 2,
+          "status": "done",
+          "taker": "actor.2",
+          "label_claim": 31109379013,
+          "label_made_at": 31109379013,
+          "label_evidence": "seller_statement"
+        },
+        {
+          "id": "offer.9",
+          "maker": "actor.0",
+          "lot": "supply-lot.184",
+          "item": "res.dew_herb",
+          "quantity": 100,
+          "price": 1,
+          "status": "done",
+          "taker": "actor.1",
+          "label_claim": 31109448603,
+          "label_made_at": 31109448603,
+          "label_evidence": "seller_statement"
+        }
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "at": 31104000000,
+          "kind": "SettlingStarted",
+          "actor": "actor.6",
+          "other": null,
+          "attempt": "attempt.1",
+          "medium_spent": 4
+        },
+        {
+          "sequence": 2,
+          "at": 31104000000,
+          "kind": "MaterialSelected",
+          "actor": "actor.6",
+          "other": null,
+          "attempt": "attempt.1",
+          "inputs": [
+            {
+              "lot": "medium.6",
+              "quantity": 4
+            }
+          ]
+        },
+        {
+          "sequence": 49,
+          "at": 31106592000,
+          "kind": "CondensingStarted",
+          "actor": "actor.6",
+          "other": null,
+          "attempt": "attempt.1",
+          "mana_spent": 37
+        },
+        {
+          "sequence": 64,
+          "at": 31107024000,
+          "kind": "ProvisionalFoundation",
+          "actor": "actor.6",
+          "other": null,
+          "attempt": "attempt.1"
+        },
+        {
+          "sequence": 467,
+          "at": 31114800000,
+          "kind": "FoundationStable",
+          "actor": "actor.6",
+          "other": null,
+          "attempt": "attempt.1"
+        },
+        {
+          "sequence": 468,
+          "at": 31114800000,
+          "kind": "AttemptEnded",
+          "actor": "actor.6",
+          "other": null,
+          "attempt": "attempt.1",
+          "outcome": "stable"
+        },
+        {
+          "sequence": 480,
+          "at": 31114800000,
+          "kind": "SalePosted",
+          "actor": "actor.6",
+          "other": null,
+          "offer": "offer.22"
+        },
+        {
+          "sequence": 668,
+          "at": 31124145602,
+          "kind": "Traded",
+          "actor": "actor.2",
+          "other": "actor.6",
+          "offer": "offer.22",
+          "item": "res.g1_focus_draught",
+          "quantity": 1,
+          "money": 2
+        }
+      ],
+      "evidence": {
+        "self": "direct_practice",
+        "offers": "public_notice",
+        "efficacy": "unknown",
+        "meridians": "unknown"
+      },
+      "preparation": {
+        "schema": "g1-preparation/0.1",
+        "ongoing": null,
+        "ordinary_capacity": 8,
+        "ordinary_occupied": 3,
+        "calibration_capacity": 1,
+        "calibration_occupied": 0,
+        "breath_score": 60,
+        "control_work_s": 0,
+        "recovery_active": false
+      },
+      "supply": {
+        "schema": "g1-supply/0.3",
+        "role": "consumer",
+        "ongoing": null,
+        "plants": [],
+        "recipes": [],
+        "furnace_busy": false,
+        "label_shelf_days": {
+          "res.clean_water": 2,
+          "res.rice": 180,
+          "res.charcoal": null,
+          "res.ash": null,
+          "res.compost": 180,
+          "res.herb_seed": 360,
+          "res.dew_herb": 14,
+          "res.binder": 7,
+          "res.medium_g1": 180,
+          "res.g1_focus_draught": 180,
+          "res.g1_channel_guard": 180
+        }
+      },
+      "information": {
+        "schema": "g1-information-world/0.2",
+        "labels": {
+          "medium.6": {
+            "value": 31104000000,
+            "source": "initial_declaration",
+            "at": 31104000000,
+            "event": null
+          },
+          "focus.6": {
+            "value": 31104000000,
+            "source": "initial_declaration",
+            "at": 31104000000,
+            "event": null
+          }
+        },
+        "statements": {},
+        "ongoing": null,
+        "failures": []
+      },
+      "continuation": {
+        "schema": "continuation-reading/0.1",
+        "theory_seconds": 0,
+        "required_theory_seconds": 576000,
+        "today_seconds": 0,
+        "daily_cap_seconds": 28800,
+        "ongoing": null,
+        "copies": [],
+        "offers": [
+          {
+            "id": "reading-offer.1",
+            "owner": "actor.4",
+            "copy": "copy.foundation.1",
+            "price": 2,
+            "posted": 31104000000,
+            "expires": 31109184000,
+            "status": "expired"
+          },
+          {
+            "id": "reading-offer.2",
+            "owner": "actor.4",
+            "copy": "copy.foundation.1",
+            "price": 2,
+            "posted": 31109184001,
+            "expires": 31114368001,
+            "status": "expired"
+          },
+          {
+            "id": "reading-offer.3",
+            "owner": "actor.4",
+            "copy": "copy.foundation.1",
+            "price": 2,
+            "posted": 31114412128,
+            "expires": 31119596128,
+            "status": "closed"
+          },
+          {
+            "id": "reading-offer.4",
+            "owner": "actor.4",
+            "copy": "copy.foundation.1",
+            "price": 2,
+            "posted": 31117824300,
+            "expires": 31123008300,
+            "status": "closed"
+          },
+          {
+            "id": "reading-offer.5",
+            "owner": "actor.4",
+            "copy": "copy.foundation.1",
+            "price": 2,
+            "posted": 31119033902,
+            "expires": 31124217902,
+            "status": "closed"
+          }
+        ]
+      },
+      "responsive": {
+        "schema": "responsive-continuation/0.1",
+        "messages": [
+          {
+            "id": "notice.1",
+            "order": 1,
+            "received_at": 31104000300,
+            "kind": "reading_offer",
+            "offer": "reading-offer.1",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4",
+            "price": 2
+          },
+          {
+            "id": "notice.2",
+            "order": 2,
+            "received_at": 31109184301,
+            "kind": "reading_offer",
+            "offer": "reading-offer.2",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4",
+            "price": 2
+          },
+          {
+            "id": "notice.3",
+            "order": 3,
+            "received_at": 31109186100,
+            "kind": "sale_offer",
+            "offer": "offer.1",
+            "item": "res.dew_herb",
+            "price": 1
+          },
+          {
+            "id": "notice.5",
+            "order": 5,
+            "received_at": 31109202911,
+            "kind": "sale_offer",
+            "offer": "offer.2",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.6",
+            "order": 6,
+            "received_at": 31109217322,
+            "kind": "sale_offer",
+            "offer": "offer.3",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.7",
+            "order": 7,
+            "received_at": 31109274301,
+            "kind": "sale_offer",
+            "offer": "offer.4",
+            "item": "res.dew_herb",
+            "price": 1
+          },
+          {
+            "id": "notice.9",
+            "order": 9,
+            "received_at": 31109289012,
+            "kind": "sale_offer",
+            "offer": "offer.5",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.10",
+            "order": 10,
+            "received_at": 31109303423,
+            "kind": "sale_offer",
+            "offer": "offer.6",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.11",
+            "order": 11,
+            "received_at": 31109362502,
+            "kind": "sale_offer",
+            "offer": "offer.7",
+            "item": "res.dew_herb",
+            "price": 1
+          },
+          {
+            "id": "notice.13",
+            "order": 13,
+            "received_at": 31109379313,
+            "kind": "sale_offer",
+            "offer": "offer.8",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.14",
+            "order": 14,
+            "received_at": 31109450703,
+            "kind": "sale_offer",
+            "offer": "offer.9",
+            "item": "res.dew_herb",
+            "price": 1
+          },
+          {
+            "id": "notice.15",
+            "order": 15,
+            "received_at": 31109753724,
+            "kind": "sale_offer",
+            "offer": "offer.10",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.17",
+            "order": 17,
+            "received_at": 31109768136,
+            "kind": "sale_offer",
+            "offer": "offer.11",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.18",
+            "order": 18,
+            "received_at": 31109782547,
+            "kind": "sale_offer",
+            "offer": "offer.12",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.19",
+            "order": 19,
+            "received_at": 31109798104,
+            "kind": "sale_offer",
+            "offer": "offer.13",
+            "item": "res.dew_herb",
+            "price": 1
+          },
+          {
+            "id": "notice.21",
+            "order": 21,
+            "received_at": 31109814915,
+            "kind": "sale_offer",
+            "offer": "offer.14",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.22",
+            "order": 22,
+            "received_at": 31109829326,
+            "kind": "sale_offer",
+            "offer": "offer.15",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.23",
+            "order": 23,
+            "received_at": 31109886305,
+            "kind": "sale_offer",
+            "offer": "offer.16",
+            "item": "res.dew_herb",
+            "price": 1
+          },
+          {
+            "id": "notice.25",
+            "order": 25,
+            "received_at": 31110203738,
+            "kind": "sale_offer",
+            "offer": "offer.17",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.26",
+            "order": 26,
+            "received_at": 31110218149,
+            "kind": "sale_offer",
+            "offer": "offer.18",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.27",
+            "order": 27,
+            "received_at": 31110233706,
+            "kind": "sale_offer",
+            "offer": "offer.19",
+            "item": "res.dew_herb",
+            "price": 1
+          },
+          {
+            "id": "notice.29",
+            "order": 29,
+            "received_at": 31110250517,
+            "kind": "sale_offer",
+            "offer": "offer.20",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.30",
+            "order": 30,
+            "received_at": 31110264928,
+            "kind": "sale_offer",
+            "offer": "offer.21",
+            "item": "res.medium_g1",
+            "price": 2
+          },
+          {
+            "id": "notice.31",
+            "order": 31,
+            "received_at": 31114412428,
+            "kind": "reading_offer",
+            "offer": "reading-offer.3",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4",
+            "price": 2
+          },
+          {
+            "id": "notice.32",
+            "order": 32,
+            "received_at": 31114800300,
+            "kind": "sale_offer",
+            "offer": "offer.22",
+            "item": "res.g1_focus_draught",
+            "price": 2
+          },
+          {
+            "id": "notice.33",
+            "order": 33,
+            "received_at": 31114800300,
+            "kind": "sale_offer",
+            "offer": "offer.23",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.34",
+            "order": 34,
+            "received_at": 31114800300,
+            "kind": "sale_offer",
+            "offer": "offer.24",
+            "item": "res.g1_focus_draught",
+            "price": 2
+          },
+          {
+            "id": "notice.35",
+            "order": 35,
+            "received_at": 31114800300,
+            "kind": "sale_offer",
+            "offer": "offer.25",
+            "item": "res.g1_focus_draught",
+            "price": 2
+          },
+          {
+            "id": "notice.36",
+            "order": 36,
+            "received_at": 31114800300,
+            "kind": "sale_offer",
+            "offer": "offer.26",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.37",
+            "order": 37,
+            "received_at": 31114800300,
+            "kind": "sale_offer",
+            "offer": "offer.27",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.38",
+            "order": 38,
+            "received_at": 31114800301,
+            "kind": "sale_offer",
+            "offer": "offer.28",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.39",
+            "order": 39,
+            "received_at": 31114800301,
+            "kind": "sale_offer",
+            "offer": "offer.29",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.40",
+            "order": 40,
+            "received_at": 31114800301,
+            "kind": "sale_offer",
+            "offer": "offer.30",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.41",
+            "order": 41,
+            "received_at": 31114829101,
+            "kind": "copy_available",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4"
+          },
+          {
+            "id": "notice.42",
+            "order": 42,
+            "received_at": 31117824300,
+            "kind": "sale_offer",
+            "offer": "offer.31",
+            "item": "res.g1_focus_draught",
+            "price": 2
+          },
+          {
+            "id": "notice.43",
+            "order": 43,
+            "received_at": 31117824301,
+            "kind": "sale_offer",
+            "offer": "offer.32",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.44",
+            "order": 44,
+            "received_at": 31117824302,
+            "kind": "sale_offer",
+            "offer": "offer.33",
+            "item": "res.g1_channel_guard",
+            "price": 2
+          },
+          {
+            "id": "notice.45",
+            "order": 45,
+            "received_at": 31117824600,
+            "kind": "reading_offer",
+            "offer": "reading-offer.4",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4",
+            "price": 2
+          },
+          {
+            "id": "notice.46",
+            "order": 46,
+            "received_at": 31117853700,
+            "kind": "copy_available",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4"
+          },
+          {
+            "id": "notice.47",
+            "order": 47,
+            "received_at": 31119034202,
+            "kind": "reading_offer",
+            "offer": "reading-offer.5",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4",
+            "price": 2
+          },
+          {
+            "id": "notice.48",
+            "order": 48,
+            "received_at": 31119063302,
+            "kind": "copy_available",
+            "copy": "copy.foundation.1",
+            "owner": "actor.4"
+          },
+          {
+            "id": "notice.57",
+            "order": 57,
+            "received_at": 31124145902,
+            "kind": "payment_feedback",
+            "offer": "offer.22",
+            "money": 2,
+            "payer": "actor.2",
+            "payee": "actor.6"
+          }
+        ]
+      }
+    },
+    "preferences": {
+      "preparation": 17
+    },
+    "plan_before": {
+      "g1": {
+        "goal": "prepare_G1_and_respond_to_actual_feedback",
+        "status": "stabilizing",
+        "t0": 31104000000,
+        "last_receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "attempt.1",
+          "command_id": "responsive-command.0"
+        }
+      },
+      "continuation": {
+        "avoided_auxiliary": {},
+        "status": "waiting_copy_or_budget",
+        "goal": "understand_foundation_theory",
+        "last_receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "offer.22",
+          "command_id": "responsive-command.143"
+        }
+      },
+      "watch_kinds": [
+        "copy_available",
+        "payment_feedback",
+        "reading_offer"
+      ],
+      "notice_cursor": 57
+    },
+    "action": null,
+    "review": 31124217600,
+    "policy": {
+      "source": "RULE_RESPONSIVE_CONTINUATION",
+      "action": null,
+      "status": "waiting_copy_or_budget"
+    },
+    "cid": null,
+    "receipt": null,
+    "plan_after": {
+      "g1": {
+        "goal": "prepare_G1_and_respond_to_actual_feedback",
+        "status": "stabilizing",
+        "t0": 31104000000,
+        "last_receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "attempt.1",
+          "command_id": "responsive-command.0"
+        }
+      },
+      "continuation": {
+        "avoided_auxiliary": {},
+        "status": "waiting_copy_or_budget",
+        "goal": "understand_foundation_theory",
+        "last_receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "offer.22",
+          "command_id": "responsive-command.143"
+        }
+      },
+      "watch_kinds": [
+        "copy_available",
+        "payment_feedback",
+        "reading_offer"
+      ],
+      "notice_cursor": 57
+    }
+  },
+  "later_reading_observed": false,
+  "note": "Actual income is proven; this seller did not later obtain reading access within the observed window."
+}

@@ -1,0 +1,1708 @@
+{
+  "schema": "practice-throughput-observed-cases/0.1",
+  "trace_sha256": "9b80ec6c343197458899a2727e08b5701ed90eedf2ce0e29e445c32f5ad0e63f",
+  "new_autonomous_choices": 0,
+  "scope": "read-only excerpts of real generated tail; W outcome separately marked, never model input",
+  "delayed_growth": {
+    "last_practice": {
+      "line": 394,
+      "actor": "actor.12",
+      "view": {
+        "schema": "g1-informed-personal-view/0.1",
+        "actor": "actor.12",
+        "at": 31139193600,
+        "version": 763,
+        "self": {
+          "id": "actor.12",
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "progress": 0,
+          "control": 20,
+          "mana": 80,
+          "mana_capacity": 80,
+          "alive": true,
+          "money": 0,
+          "chapter_learned": false,
+          "recovery_learned": true
+        },
+        "inventory": [
+          {
+            "id": "focus.12",
+            "item": "res.g1_focus_draught",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "guard.12",
+            "item": "res.g1_channel_guard",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "medium.12",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          }
+        ],
+        "continuation": {
+          "schema": "continuation-reading/0.1",
+          "theory_seconds": 576000,
+          "required_theory_seconds": 576000,
+          "today_seconds": 0,
+          "daily_cap_seconds": 28800,
+          "ongoing": null,
+          "copies": [],
+          "offers": [
+            {
+              "id": "reading-offer.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000001,
+              "expires": 31109184001,
+              "status": "expired"
+            },
+            {
+              "id": "reading-offer.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31109616002,
+              "expires": 31114800002,
+              "status": "closed"
+            }
+          ]
+        },
+        "practice": {
+          "schema": "foundation-practice/0.1",
+          "progress_seconds": 1722900,
+          "required_practice_seconds": 1728000,
+          "evidence": {
+            "gentle": "practice-work.13",
+            "steady": "practice-work.14",
+            "strong": "practice-work.16"
+          },
+          "ongoing": null,
+          "sources": [
+            {
+              "changes": [
+                {
+                  "at": 31104000000,
+                  "command_id": "unified-command.11",
+                  "published": true,
+                  "sequence": 21
+                }
+              ],
+              "id": "practice.foundation.1",
+              "owner": "actor.1",
+              "published": true,
+              "unit": "unit.method.clear_balance.foundation"
+            }
+          ],
+          "access": [
+            {
+              "id": "access.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000000,
+              "expires": 31135104000,
+              "revoked_at": null
+            },
+            {
+              "id": "access.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31137638700,
+              "expires": 31168742700,
+              "revoked_at": null
+            }
+          ],
+          "today_seconds": 0,
+          "available_seconds": 28800,
+          "proficiency": 0,
+          "tool_occupied": 0,
+          "tool_capacity": 1,
+          "procedure": {
+            "gentle": {
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "steady": {
+              "pulse": 2,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "strong": {
+              "pulse": 3,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "domain": "continuation",
+        "kind": "continuation",
+        "action": [
+          "practice_foundation",
+          {
+            "source": "practice.foundation.1",
+            "exercise": "strong",
+            "seconds": 5100,
+            "pulse": 3,
+            "route": [
+              "gather",
+              "cycle",
+              "release"
+            ],
+            "vent": true
+          }
+        ],
+        "review": 31139198700,
+        "status": "actual_guided_practice",
+        "goal": "practice",
+        "observation_sha256": "16258ff92741db56f8d5fc85159b15d0f787212adc4d6fc7288f12bc4e4c3bf6",
+        "id": "proposal.99146f6ca3f00e0c05433217622a5bfe671c544d3fc251746a7ee50a66369bd0"
+      },
+      "decision_source": "UNIFIED_NEURAL_POLICY_V3",
+      "selected_id": "proposal.99146f6ca3f00e0c05433217622a5bfe671c544d3fc251746a7ee50a66369bd0",
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "practice-work.387",
+        "command_id": "unified-command.1705"
+      },
+      "plan_after": {
+        "g1": {
+          "goal": "prepare_G1_and_respond_to_actual_feedback",
+          "status": "stabilizing",
+          "t0": 31104000000,
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "attempt.1",
+            "command_id": "unified-command.0"
+          }
+        },
+        "continuation": {
+          "status": "actual_guided_practice",
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "practice-work.387",
+            "command_id": "unified-command.1705"
+          },
+          "avoided_auxiliary": {},
+          "goal": "learn_current_realm_operations"
+        },
+        "active_goal": "practice",
+        "last_execution": {
+          "proposal": "proposal.99146f6ca3f00e0c05433217622a5bfe671c544d3fc251746a7ee50a66369bd0",
+          "accepted": true,
+          "reason": "",
+          "reference": "practice-work.387",
+          "command_id": "unified-command.1705"
+        },
+        "watch_kinds": [],
+        "notice_cursor": 611
+      },
+      "review": 31139198700
+    },
+    "first_growth": {
+      "line": 407,
+      "actor": "actor.12",
+      "view": {
+        "schema": "g1-informed-personal-view/0.1",
+        "actor": "actor.12",
+        "at": 31139198700,
+        "version": 764,
+        "self": {
+          "id": "actor.12",
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "progress": 0,
+          "control": 20,
+          "mana": 79,
+          "mana_capacity": 80,
+          "alive": true,
+          "money": 0,
+          "chapter_learned": true,
+          "recovery_learned": true
+        },
+        "inventory": [
+          {
+            "id": "focus.12",
+            "item": "res.g1_focus_draught",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "guard.12",
+            "item": "res.g1_channel_guard",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "medium.12",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          }
+        ],
+        "continuation": {
+          "schema": "continuation-reading/0.1",
+          "theory_seconds": 576000,
+          "required_theory_seconds": 576000,
+          "today_seconds": 0,
+          "daily_cap_seconds": 28800,
+          "ongoing": null,
+          "copies": [],
+          "offers": [
+            {
+              "id": "reading-offer.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000001,
+              "expires": 31109184001,
+              "status": "expired"
+            },
+            {
+              "id": "reading-offer.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31109616002,
+              "expires": 31114800002,
+              "status": "closed"
+            }
+          ]
+        },
+        "practice": {
+          "schema": "foundation-practice/0.1",
+          "progress_seconds": 1728000,
+          "required_practice_seconds": 1728000,
+          "evidence": {
+            "gentle": "practice-work.13",
+            "steady": "practice-work.14",
+            "strong": "practice-work.16"
+          },
+          "ongoing": null,
+          "sources": [
+            {
+              "changes": [
+                {
+                  "at": 31104000000,
+                  "command_id": "unified-command.11",
+                  "published": true,
+                  "sequence": 21
+                }
+              ],
+              "id": "practice.foundation.1",
+              "owner": "actor.1",
+              "published": true,
+              "unit": "unit.method.clear_balance.foundation"
+            }
+          ],
+          "access": [
+            {
+              "id": "access.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000000,
+              "expires": 31135104000,
+              "revoked_at": null
+            },
+            {
+              "id": "access.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31137638700,
+              "expires": 31168742700,
+              "revoked_at": null
+            }
+          ],
+          "today_seconds": 5100,
+          "available_seconds": 23700,
+          "proficiency": 30,
+          "tool_occupied": 0,
+          "tool_capacity": 1,
+          "procedure": {
+            "gentle": {
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "steady": {
+              "pulse": 2,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "strong": {
+              "pulse": 3,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "domain": "continuation",
+        "kind": "continuation",
+        "action": [
+          "cultivate",
+          {
+            "seconds": 2592000
+          }
+        ],
+        "review": 31141790700,
+        "status": "actual_native_growth",
+        "goal": "growth",
+        "observation_sha256": "33745b64fc9eca9981c7e010213afd262aed97dbd63310b9a2808afc67d94ed5",
+        "id": "proposal.9393d32729ab3ea28eeb79f291f275f16f493442b0e5c62f14c24114bb1804dd"
+      },
+      "decision_source": "UNIFIED_NEURAL_POLICY_V3",
+      "selected_id": "proposal.9393d32729ab3ea28eeb79f291f275f16f493442b0e5c62f14c24114bb1804dd",
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "work.582",
+        "command_id": "unified-command.1707"
+      },
+      "plan_after": {
+        "g1": {
+          "goal": "prepare_G1_and_respond_to_actual_feedback",
+          "status": "stabilizing",
+          "t0": 31104000000,
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "attempt.1",
+            "command_id": "unified-command.0"
+          }
+        },
+        "continuation": {
+          "status": "actual_native_growth",
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.582",
+            "command_id": "unified-command.1707"
+          },
+          "avoided_auxiliary": {},
+          "goal": "accumulate_current_realm"
+        },
+        "active_goal": "growth",
+        "last_execution": {
+          "proposal": "proposal.9393d32729ab3ea28eeb79f291f275f16f493442b0e5c62f14c24114bb1804dd",
+          "accepted": true,
+          "reason": "",
+          "reference": "work.582",
+          "command_id": "unified-command.1707"
+        },
+        "watch_kinds": [],
+        "notice_cursor": 612
+      },
+      "review": 31141790700
+    },
+    "next_known_actual_progress": {
+      "line": 1690,
+      "actor": "actor.12",
+      "view": {
+        "schema": "g1-informed-personal-view/0.1",
+        "actor": "actor.12",
+        "at": 31141790700,
+        "version": 765,
+        "self": {
+          "id": "actor.12",
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "progress": 41,
+          "control": 20,
+          "mana": 79,
+          "mana_capacity": 80,
+          "alive": true,
+          "money": 0,
+          "chapter_learned": true,
+          "recovery_learned": true
+        },
+        "inventory": [
+          {
+            "id": "focus.12",
+            "item": "res.g1_focus_draught",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "guard.12",
+            "item": "res.g1_channel_guard",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "medium.12",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          }
+        ],
+        "continuation": {
+          "schema": "continuation-reading/0.1",
+          "theory_seconds": 576000,
+          "required_theory_seconds": 576000,
+          "today_seconds": 0,
+          "daily_cap_seconds": 28800,
+          "ongoing": null,
+          "copies": [],
+          "offers": [
+            {
+              "id": "reading-offer.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000001,
+              "expires": 31109184001,
+              "status": "expired"
+            },
+            {
+              "id": "reading-offer.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31109616002,
+              "expires": 31114800002,
+              "status": "closed"
+            }
+          ]
+        },
+        "practice": {
+          "schema": "foundation-practice/0.1",
+          "progress_seconds": 1728000,
+          "required_practice_seconds": 1728000,
+          "evidence": {
+            "gentle": "practice-work.13",
+            "steady": "practice-work.14",
+            "strong": "practice-work.16"
+          },
+          "ongoing": null,
+          "sources": [
+            {
+              "changes": [
+                {
+                  "at": 31104000000,
+                  "command_id": "unified-command.11",
+                  "published": true,
+                  "sequence": 21
+                }
+              ],
+              "id": "practice.foundation.1",
+              "owner": "actor.1",
+              "published": true,
+              "unit": "unit.method.clear_balance.foundation"
+            }
+          ],
+          "access": [
+            {
+              "id": "access.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000000,
+              "expires": 31135104000,
+              "revoked_at": null
+            },
+            {
+              "id": "access.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31137638700,
+              "expires": 31168742700,
+              "revoked_at": null
+            }
+          ],
+          "today_seconds": 0,
+          "available_seconds": 28800,
+          "proficiency": 30,
+          "tool_occupied": 1,
+          "tool_capacity": 1,
+          "procedure": {
+            "gentle": {
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "steady": {
+              "pulse": 2,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "strong": {
+              "pulse": 3,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "domain": "continuation",
+        "kind": "continuation",
+        "action": [
+          "cultivate",
+          {
+            "seconds": 2592000
+          }
+        ],
+        "review": 31144382700,
+        "status": "actual_native_growth",
+        "goal": "growth",
+        "observation_sha256": "37ec72e72ce1381b9038eff1a8876c879af7957a6bfc0054d37dac5849eb789e",
+        "id": "proposal.c6464dda76342b9bac8320118430c257fefd19ac4d6c50930e579d10686bdaaa"
+      },
+      "decision_source": "UNIFIED_NEURAL_POLICY_V3",
+      "selected_id": "proposal.c6464dda76342b9bac8320118430c257fefd19ac4d6c50930e579d10686bdaaa",
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "work.664",
+        "command_id": "unified-command.1865"
+      },
+      "plan_after": {
+        "g1": {
+          "goal": "prepare_G1_and_respond_to_actual_feedback",
+          "status": "stabilizing",
+          "t0": 31104000000,
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "attempt.1",
+            "command_id": "unified-command.0"
+          }
+        },
+        "continuation": {
+          "status": "actual_native_growth",
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.664",
+            "command_id": "unified-command.1865"
+          },
+          "avoided_auxiliary": {},
+          "goal": "accumulate_current_realm"
+        },
+        "active_goal": "growth",
+        "last_execution": {
+          "proposal": "proposal.c6464dda76342b9bac8320118430c257fefd19ac4d6c50930e579d10686bdaaa",
+          "accepted": true,
+          "reason": "",
+          "reference": "work.664",
+          "command_id": "unified-command.1865"
+        },
+        "watch_kinds": [],
+        "notice_cursor": 688
+      },
+      "review": 31144382700
+    },
+    "world_audit": {
+      "actual_work": {
+        "id": "work.582",
+        "order": 582,
+        "actor": "actor.12",
+        "verb": "cultivate",
+        "started": 31139198700,
+        "due": 31141790700,
+        "work_s": 2592000,
+        "requested_s": 2592000,
+        "initial": {
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "roots": [
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "progress": 0,
+          "growth_remainder": [
+            0,
+            1
+          ],
+          "control": 20,
+          "control_work_s": 26400,
+          "mana": 79,
+          "mana_capacity": 80,
+          "mana_remainder": 0,
+          "breath_score": 60
+        },
+        "ended": 31141790700,
+        "outcome": "completed"
+      }
+    }
+  },
+  "funding_block": {
+    "first_paid_tail_study": {
+      "line": 3,
+      "actor": "actor.5",
+      "view": {
+        "schema": "g1-informed-personal-view/0.1",
+        "actor": "actor.5",
+        "at": 31138560000,
+        "version": 185,
+        "self": {
+          "id": "actor.5",
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "progress": 0,
+          "control": 0,
+          "mana": 9,
+          "mana_capacity": 80,
+          "alive": true,
+          "money": 6,
+          "chapter_learned": false,
+          "recovery_learned": true
+        },
+        "inventory": [
+          {
+            "id": "focus.5",
+            "item": "res.g1_focus_draught",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "guard.5",
+            "item": "res.g1_channel_guard",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "medium.5",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "supply-lot.304",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111729826,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.319",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111801516,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.343",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112175927,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.350",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112190339,
+            "label_evidence": "seller_statement"
+          }
+        ],
+        "continuation": {
+          "schema": "continuation-reading/0.1",
+          "theory_seconds": 374400,
+          "required_theory_seconds": 576000,
+          "today_seconds": 0,
+          "daily_cap_seconds": 28800,
+          "ongoing": null,
+          "copies": [],
+          "offers": [
+            {
+              "id": "reading-offer.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000001,
+              "expires": 31109184001,
+              "status": "expired"
+            },
+            {
+              "id": "reading-offer.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31109616002,
+              "expires": 31114800002,
+              "status": "closed"
+            }
+          ]
+        },
+        "practice": {
+          "schema": "foundation-practice/0.1",
+          "progress_seconds": 0,
+          "required_practice_seconds": 1728000,
+          "evidence": {},
+          "ongoing": null,
+          "sources": [
+            {
+              "changes": [
+                {
+                  "at": 31104000000,
+                  "command_id": "unified-command.11",
+                  "published": true,
+                  "sequence": 21
+                }
+              ],
+              "id": "practice.foundation.1",
+              "owner": "actor.1",
+              "published": true,
+              "unit": "unit.method.clear_balance.foundation"
+            }
+          ],
+          "access": [
+            {
+              "id": "access.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000000,
+              "expires": 31135104000,
+              "revoked_at": null
+            },
+            {
+              "id": "access.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31137638700,
+              "expires": 31168742700,
+              "revoked_at": null
+            }
+          ],
+          "today_seconds": 0,
+          "available_seconds": 28800,
+          "proficiency": 0,
+          "tool_occupied": 1,
+          "tool_capacity": 1,
+          "procedure": {
+            "gentle": {
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "steady": {
+              "pulse": 2,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "strong": {
+              "pulse": 3,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "domain": "continuation",
+        "kind": "study",
+        "action": [
+          "use_access",
+          {
+            "access": "access.2",
+            "seconds": 28800
+          }
+        ],
+        "review": 31138588800,
+        "status": "accept_repeated_quote",
+        "goal": "theory",
+        "observation_sha256": "9b25563fff6859f5c9967141fb0257788cda611a9bb913f7e4cf35d647417ae5",
+        "id": "proposal.665f58c5daf03acf2baeb2712f37775f05dbb4b29ec5084778f7b5efe5c5f93f"
+      },
+      "decision_source": "UNIFIED_NEURAL_POLICY_V3",
+      "selected_id": "proposal.665f58c5daf03acf2baeb2712f37775f05dbb4b29ec5084778f7b5efe5c5f93f",
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.174",
+        "command_id": "unified-command.1659"
+      },
+      "plan_after": {
+        "g1": {
+          "goal": "prepare_G1_and_respond_to_actual_feedback",
+          "status": "stabilizing",
+          "t0": 31104000000,
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "attempt.18",
+            "command_id": "unified-command.980"
+          },
+          "procurement": {
+            "schema": "g1-procurement-plan/0.2",
+            "cycle": "attempt.7",
+            "started": 31124145601,
+            "deadline": 31131921601,
+            "mode": "complete_set",
+            "target": 4,
+            "budget": 12,
+            "spent": 8,
+            "processed_receipts": [
+              "unified-command.976"
+            ],
+            "pending": null,
+            "blocked": 0,
+            "phase": "ready",
+            "reason": "",
+            "avoided_offers": {},
+            "last_known_quantity": 4,
+            "missing": 0
+          }
+        },
+        "continuation": {
+          "avoided_auxiliary": {},
+          "goal": "fund_theory_from_owned_assets",
+          "status": "accept_repeated_quote",
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.174",
+            "command_id": "unified-command.1659"
+          }
+        },
+        "active_goal": "theory",
+        "last_execution": {
+          "proposal": "proposal.665f58c5daf03acf2baeb2712f37775f05dbb4b29ec5084778f7b5efe5c5f93f",
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.174",
+          "command_id": "unified-command.1659"
+        },
+        "watch_kinds": [],
+        "notice_cursor": 586
+      },
+      "review": 31138588800
+    },
+    "last_paid_tail_study": {
+      "line": 113,
+      "actor": "actor.5",
+      "view": {
+        "schema": "g1-informed-personal-view/0.1",
+        "actor": "actor.5",
+        "at": 31138732800,
+        "version": 193,
+        "self": {
+          "id": "actor.5",
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "progress": 0,
+          "control": 0,
+          "mana": 9,
+          "mana_capacity": 80,
+          "alive": true,
+          "money": 2,
+          "chapter_learned": false,
+          "recovery_learned": true
+        },
+        "inventory": [
+          {
+            "id": "focus.5",
+            "item": "res.g1_focus_draught",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "guard.5",
+            "item": "res.g1_channel_guard",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "medium.5",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "supply-lot.304",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111729826,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.319",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111801516,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.343",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112175927,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.350",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112190339,
+            "label_evidence": "seller_statement"
+          }
+        ],
+        "continuation": {
+          "schema": "continuation-reading/0.1",
+          "theory_seconds": 432000,
+          "required_theory_seconds": 576000,
+          "today_seconds": 0,
+          "daily_cap_seconds": 28800,
+          "ongoing": null,
+          "copies": [],
+          "offers": [
+            {
+              "id": "reading-offer.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000001,
+              "expires": 31109184001,
+              "status": "expired"
+            },
+            {
+              "id": "reading-offer.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31109616002,
+              "expires": 31114800002,
+              "status": "closed"
+            }
+          ]
+        },
+        "practice": {
+          "schema": "foundation-practice/0.1",
+          "progress_seconds": 0,
+          "required_practice_seconds": 1728000,
+          "evidence": {},
+          "ongoing": null,
+          "sources": [
+            {
+              "changes": [
+                {
+                  "at": 31104000000,
+                  "command_id": "unified-command.11",
+                  "published": true,
+                  "sequence": 21
+                }
+              ],
+              "id": "practice.foundation.1",
+              "owner": "actor.1",
+              "published": true,
+              "unit": "unit.method.clear_balance.foundation"
+            }
+          ],
+          "access": [
+            {
+              "id": "access.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000000,
+              "expires": 31135104000,
+              "revoked_at": null
+            },
+            {
+              "id": "access.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31137638700,
+              "expires": 31168742700,
+              "revoked_at": null
+            }
+          ],
+          "today_seconds": 0,
+          "available_seconds": 28800,
+          "proficiency": 0,
+          "tool_occupied": 1,
+          "tool_capacity": 1,
+          "procedure": {
+            "gentle": {
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "steady": {
+              "pulse": 2,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "strong": {
+              "pulse": 3,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "domain": "continuation",
+        "kind": "study",
+        "action": [
+          "use_access",
+          {
+            "access": "access.2",
+            "seconds": 28800
+          }
+        ],
+        "review": 31138761600,
+        "status": "accept_repeated_quote",
+        "goal": "theory",
+        "observation_sha256": "3ff13e155d96a711e9147678383397c552f0eb6ee5af3ef66e42090d77e81f8b",
+        "id": "proposal.a6bca1b685a8fc0b669cf7403397bde42c1d16be171ac5e2443f4c3754eb5b4a"
+      },
+      "decision_source": "UNIFIED_NEURAL_POLICY_V3",
+      "selected_id": "proposal.a6bca1b685a8fc0b669cf7403397bde42c1d16be171ac5e2443f4c3754eb5b4a",
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.176",
+        "command_id": "unified-command.1673"
+      },
+      "plan_after": {
+        "g1": {
+          "goal": "prepare_G1_and_respond_to_actual_feedback",
+          "status": "stabilizing",
+          "t0": 31104000000,
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "attempt.18",
+            "command_id": "unified-command.980"
+          },
+          "procurement": {
+            "schema": "g1-procurement-plan/0.2",
+            "cycle": "attempt.7",
+            "started": 31124145601,
+            "deadline": 31131921601,
+            "mode": "complete_set",
+            "target": 4,
+            "budget": 12,
+            "spent": 8,
+            "processed_receipts": [
+              "unified-command.976"
+            ],
+            "pending": null,
+            "blocked": 0,
+            "phase": "ready",
+            "reason": "",
+            "avoided_offers": {},
+            "last_known_quantity": 4,
+            "missing": 0
+          }
+        },
+        "continuation": {
+          "avoided_auxiliary": {},
+          "goal": "fund_theory_from_owned_assets",
+          "status": "accept_repeated_quote",
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.176",
+            "command_id": "unified-command.1673"
+          }
+        },
+        "active_goal": "theory",
+        "last_execution": {
+          "proposal": "proposal.a6bca1b685a8fc0b669cf7403397bde42c1d16be171ac5e2443f4c3754eb5b4a",
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.176",
+          "command_id": "unified-command.1673"
+        },
+        "watch_kinds": [],
+        "notice_cursor": 594
+      },
+      "review": 31138761600
+    },
+    "first_no_money_wait": {
+      "line": 134,
+      "actor": "actor.5",
+      "view": {
+        "schema": "g1-informed-personal-view/0.1",
+        "actor": "actor.5",
+        "at": 31138761600,
+        "version": 194,
+        "self": {
+          "id": "actor.5",
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "progress": 0,
+          "control": 0,
+          "mana": 9,
+          "mana_capacity": 80,
+          "alive": true,
+          "money": 0,
+          "chapter_learned": false,
+          "recovery_learned": true
+        },
+        "inventory": [
+          {
+            "id": "focus.5",
+            "item": "res.g1_focus_draught",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "guard.5",
+            "item": "res.g1_channel_guard",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "medium.5",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "supply-lot.304",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111729826,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.319",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111801516,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.343",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112175927,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.350",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112190339,
+            "label_evidence": "seller_statement"
+          }
+        ],
+        "continuation": {
+          "schema": "continuation-reading/0.1",
+          "theory_seconds": 460800,
+          "required_theory_seconds": 576000,
+          "today_seconds": 28800,
+          "daily_cap_seconds": 28800,
+          "ongoing": null,
+          "copies": [],
+          "offers": [
+            {
+              "id": "reading-offer.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000001,
+              "expires": 31109184001,
+              "status": "expired"
+            },
+            {
+              "id": "reading-offer.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31109616002,
+              "expires": 31114800002,
+              "status": "closed"
+            }
+          ]
+        },
+        "practice": {
+          "schema": "foundation-practice/0.1",
+          "progress_seconds": 0,
+          "required_practice_seconds": 1728000,
+          "evidence": {},
+          "ongoing": null,
+          "sources": [
+            {
+              "changes": [
+                {
+                  "at": 31104000000,
+                  "command_id": "unified-command.11",
+                  "published": true,
+                  "sequence": 21
+                }
+              ],
+              "id": "practice.foundation.1",
+              "owner": "actor.1",
+              "published": true,
+              "unit": "unit.method.clear_balance.foundation"
+            }
+          ],
+          "access": [
+            {
+              "id": "access.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000000,
+              "expires": 31135104000,
+              "revoked_at": null
+            },
+            {
+              "id": "access.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31137638700,
+              "expires": 31168742700,
+              "revoked_at": null
+            }
+          ],
+          "today_seconds": 28800,
+          "available_seconds": 0,
+          "proficiency": 0,
+          "tool_occupied": 1,
+          "tool_capacity": 1,
+          "procedure": {
+            "gentle": {
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "steady": {
+              "pulse": 2,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "strong": {
+              "pulse": 3,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "domain": "continuation",
+        "kind": "wait_short",
+        "action": null,
+        "review": 31138819200,
+        "status": "wait_for_known_opportunity",
+        "goal": "theory",
+        "observation_sha256": "685347770e531a7f79b1ed0ab69bc2e523811373458d4e17007749d5fb8d05cb",
+        "id": "proposal.5b4ba1fa9df3f4e96d5f0d2c3e23cecd70c160d95e00e7056859941bde789004"
+      },
+      "decision_source": "UNIFIED_NEURAL_POLICY_V3",
+      "selected_id": "proposal.5b4ba1fa9df3f4e96d5f0d2c3e23cecd70c160d95e00e7056859941bde789004",
+      "receipt": null,
+      "plan_after": {
+        "g1": {
+          "goal": "prepare_G1_and_respond_to_actual_feedback",
+          "status": "stabilizing",
+          "t0": 31104000000,
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "attempt.18",
+            "command_id": "unified-command.980"
+          },
+          "procurement": {
+            "schema": "g1-procurement-plan/0.2",
+            "cycle": "attempt.7",
+            "started": 31124145601,
+            "deadline": 31131921601,
+            "mode": "complete_set",
+            "target": 4,
+            "budget": 12,
+            "spent": 8,
+            "processed_receipts": [
+              "unified-command.976"
+            ],
+            "pending": null,
+            "blocked": 0,
+            "phase": "ready",
+            "reason": "",
+            "avoided_offers": {},
+            "last_known_quantity": 4,
+            "missing": 0
+          }
+        },
+        "continuation": {
+          "avoided_auxiliary": {},
+          "goal": "fund_theory_from_owned_assets",
+          "status": "wait_for_known_opportunity",
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.176",
+            "command_id": "unified-command.1673"
+          }
+        },
+        "active_goal": "theory",
+        "last_execution": {
+          "proposal": "proposal.a6bca1b685a8fc0b669cf7403397bde42c1d16be171ac5e2443f4c3754eb5b4a",
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.176",
+          "command_id": "unified-command.1673"
+        },
+        "watch_kinds": [
+          "access_closed",
+          "access_offer",
+          "payment_feedback",
+          "practice_source",
+          "practice_tool_available"
+        ],
+        "notice_cursor": 595
+      },
+      "review": 31138819200
+    },
+    "last_observation": {
+      "line": 3630,
+      "actor": "actor.5",
+      "view": {
+        "schema": "g1-informed-personal-view/0.1",
+        "actor": "actor.5",
+        "at": 31155753600,
+        "version": 509,
+        "self": {
+          "id": "actor.5",
+          "stage": "realm.foundation.early",
+          "method": "method.clear_balance",
+          "progress": 0,
+          "control": 0,
+          "mana": 9,
+          "mana_capacity": 80,
+          "alive": true,
+          "money": 0,
+          "chapter_learned": false,
+          "recovery_learned": true
+        },
+        "inventory": [
+          {
+            "id": "focus.5",
+            "item": "res.g1_focus_draught",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "guard.5",
+            "item": "res.g1_channel_guard",
+            "quantity": 1,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "medium.5",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31104000000,
+            "label_evidence": "initial_declaration"
+          },
+          {
+            "id": "supply-lot.304",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111729826,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.319",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31111801516,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.343",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112175927,
+            "label_evidence": "seller_statement"
+          },
+          {
+            "id": "supply-lot.350",
+            "item": "res.medium_g1",
+            "quantity": 0,
+            "label_made_at": 31112190339,
+            "label_evidence": "seller_statement"
+          }
+        ],
+        "continuation": {
+          "schema": "continuation-reading/0.1",
+          "theory_seconds": 460800,
+          "required_theory_seconds": 576000,
+          "today_seconds": 0,
+          "daily_cap_seconds": 28800,
+          "ongoing": null,
+          "copies": [],
+          "offers": [
+            {
+              "id": "reading-offer.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000001,
+              "expires": 31109184001,
+              "status": "expired"
+            },
+            {
+              "id": "reading-offer.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31109616002,
+              "expires": 31114800002,
+              "status": "closed"
+            }
+          ]
+        },
+        "practice": {
+          "schema": "foundation-practice/0.1",
+          "progress_seconds": 0,
+          "required_practice_seconds": 1728000,
+          "evidence": {},
+          "ongoing": null,
+          "sources": [
+            {
+              "changes": [
+                {
+                  "at": 31104000000,
+                  "command_id": "unified-command.11",
+                  "published": true,
+                  "sequence": 21
+                }
+              ],
+              "id": "practice.foundation.1",
+              "owner": "actor.1",
+              "published": true,
+              "unit": "unit.method.clear_balance.foundation"
+            }
+          ],
+          "access": [
+            {
+              "id": "access.1",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31104000000,
+              "expires": 31135104000,
+              "revoked_at": null
+            },
+            {
+              "id": "access.2",
+              "owner": "actor.9",
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "posted": 31137638700,
+              "expires": 31168742700,
+              "revoked_at": null
+            }
+          ],
+          "today_seconds": 0,
+          "available_seconds": 28800,
+          "proficiency": 0,
+          "tool_occupied": 0,
+          "tool_capacity": 1,
+          "procedure": {
+            "gentle": {
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "steady": {
+              "pulse": 2,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            },
+            "strong": {
+              "pulse": 3,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "domain": "continuation",
+        "kind": "wait_short",
+        "action": null,
+        "review": 31155840000,
+        "status": "wait_for_known_opportunity",
+        "goal": "theory",
+        "observation_sha256": "77df6e0e347d2bf4cdbe8e061a4ca042183f100d05b5a2535441cedbb601b5ee",
+        "id": "proposal.56866fd74621a433c1405ba42fe7f056df00a269dd0594733e371550cc26b231"
+      },
+      "decision_source": "UNIFIED_NEURAL_POLICY_V3",
+      "selected_id": "proposal.56866fd74621a433c1405ba42fe7f056df00a269dd0594733e371550cc26b231",
+      "receipt": null,
+      "plan_after": {
+        "g1": {
+          "goal": "prepare_G1_and_respond_to_actual_feedback",
+          "status": "stabilizing",
+          "t0": 31104000000,
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "attempt.18",
+            "command_id": "unified-command.980"
+          },
+          "procurement": {
+            "schema": "g1-procurement-plan/0.2",
+            "cycle": "attempt.7",
+            "started": 31124145601,
+            "deadline": 31131921601,
+            "mode": "complete_set",
+            "target": 4,
+            "budget": 12,
+            "spent": 8,
+            "processed_receipts": [
+              "unified-command.976"
+            ],
+            "pending": null,
+            "blocked": 0,
+            "phase": "ready",
+            "reason": "",
+            "avoided_offers": {},
+            "last_known_quantity": 4,
+            "missing": 0
+          }
+        },
+        "continuation": {
+          "avoided_auxiliary": {},
+          "goal": "fund_theory_from_owned_assets",
+          "status": "wait_for_known_opportunity",
+          "last_receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.176",
+            "command_id": "unified-command.1673"
+          }
+        },
+        "active_goal": "theory",
+        "last_execution": {
+          "proposal": "proposal.a6bca1b685a8fc0b669cf7403397bde42c1d16be171ac5e2443f4c3754eb5b4a",
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.176",
+          "command_id": "unified-command.1673"
+        },
+        "watch_kinds": [
+          "access_closed",
+          "access_offer",
+          "copy_available",
+          "payment_feedback",
+          "practice_source",
+          "practice_tool_available",
+          "reading_offer"
+        ],
+        "notice_cursor": 714
+      },
+      "review": 31155840000
+    },
+    "world_audit": {
+      "theory_hours600": 128.0,
+      "money600": 0
+    }
+  }
+}

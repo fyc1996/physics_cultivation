@@ -1,0 +1,13 @@
+{
+  "device_preference": "gpu",
+  "architectures": [[64, 32]],
+  "initialization_seeds": [211, 223, 227],
+  "minibatch_seed": 911,
+  "updates": 800,
+  "batch_size": 128,
+  "validate_every": 100,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "purpose": "D7.3 admitted K-only mixed goals; engineering multi-answer rubric; no human-gold or optimality claim",
+  "selection": "first initialization fixed before new59xxx behavior; old default untouched"
+}

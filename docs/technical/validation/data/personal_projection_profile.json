@@ -1,0 +1,359 @@
+{
+  "schema": "projection-investigation/0.1",
+  "scope": "cloned145 state; diagnostic only; no new registered autonomy",
+  "source_matrix_sha256": "1574dd8ec621a5fad12a8481432c44d1e9dcb9ea7899cc1b15b6d0a860157712",
+  "checkpoint_sha256": "8fa2a478137f333e425039633fa27e41202746b6d48043971efb15be9023bf95",
+  "measurements": [
+    {
+      "op": "observe",
+      "seconds": [
+        0.032191699981922284,
+        0.017359299992676824,
+        0.015112099994439632
+      ],
+      "profile": [
+        {
+          "file": "<stdin>",
+          "line": 7,
+          "function": "<lambda>",
+          "calls": 1,
+          "self_s": 5e-06,
+          "total_s": 0.06624540000000001
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+          "line": 188,
+          "function": "observe",
+          "calls": 1,
+          "self_s": 0.0001408,
+          "total_s": 0.0662404
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "calls": 61961,
+          "self_s": 0.0319884,
+          "total_s": 0.06363010000000001
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "calls": 3669,
+          "self_s": 0.011033900000000001,
+          "total_s": 0.0632655
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "calls": 61,
+          "self_s": 0.0006877000000000001,
+          "total_s": 0.0558965
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\responsive_continuation.py",
+          "line": 126,
+          "function": "observe",
+          "calls": 1,
+          "self_s": 0.000451,
+          "total_s": 0.0551581
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\continuation.py",
+          "line": 106,
+          "function": "observe",
+          "calls": 1,
+          "self_s": 0.00012330000000000002,
+          "total_s": 0.0439958
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_information.py",
+          "line": 194,
+          "function": "observe",
+          "calls": 1,
+          "self_s": 0.0005702,
+          "total_s": 0.0361215
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_supply.py",
+          "line": 380,
+          "function": "observe",
+          "calls": 1,
+          "self_s": 0.00022160000000000002,
+          "total_s": 0.029387200000000002
+        }
+      ]
+    },
+    {
+      "op": "backup",
+      "seconds": [
+        0.07130729997879826,
+        0.05322219998924993,
+        0.051672999979928136
+      ],
+      "profile": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\message_throughput.py",
+          "line": 49,
+          "function": "_transaction_backup",
+          "calls": 1,
+          "self_s": 0.0073337,
+          "total_s": 0.1551565
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "calls": 152080,
+          "self_s": 0.07445610000000001,
+          "total_s": 0.1467187
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "calls": 6815,
+          "self_s": 0.024695500000000002,
+          "total_s": 0.146711
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 289282,
+          "self_s": 0.0248816,
+          "total_s": 0.0248816
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "calls": 3527,
+          "self_s": 0.0034778,
+          "total_s": 0.019728000000000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.id>",
+          "calls": 187643,
+          "self_s": 0.010507200000000001,
+          "total_s": 0.010507200000000001
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 172,
+          "function": "_deepcopy_atomic",
+          "calls": 126860,
+          "self_s": 0.004915,
+          "total_s": 0.004915
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 231,
+          "function": "_keep_alive",
+          "calls": 10342,
+          "self_s": 0.0025673000000000002,
+          "total_s": 0.0041189
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 20950,
+          "self_s": 0.0015755,
+          "total_s": 0.0015755
+        }
+      ]
+    },
+    {
+      "op": "validate",
+      "seconds": [
+        0.05379109998466447,
+        0.055897299986099824,
+        0.057888699986506253
+      ],
+      "profile": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+          "line": 204,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.0007147000000000001,
+          "total_s": 0.1097767
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\message_throughput.py",
+          "line": 9,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.0346387,
+          "total_s": 0.10200840000000001
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\continuation.py",
+          "line": 114,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.0012755000000000002,
+          "total_s": 0.0491095
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_information.py",
+          "line": 234,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.0040628,
+          "total_s": 0.046825700000000005
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_procurement.py",
+          "line": 45,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.0001772,
+          "total_s": 0.0346215
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_supply.py",
+          "line": 404,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.0051463,
+          "total_s": 0.034422100000000004
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_preparation.py",
+          "line": 227,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.0012836,
+          "total_s": 0.0276636
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 148582,
+          "self_s": 0.015764900000000002,
+          "total_s": 0.015764900000000002
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_execution.py",
+          "line": 487,
+          "function": "validate",
+          "calls": 1,
+          "self_s": 0.006386,
+          "total_s": 0.0150699
+        }
+      ]
+    }
+  ],
+  "audit_serial_diagnostic": {
+    "steps": 12,
+    "wall_s": 4.672562699997798,
+    "model_calls": 12,
+    "score_s": 0.004504800075665116,
+    "torch_threads": 2,
+    "profile": [
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\unified_window.py",
+        "line": 43,
+        "function": "next",
+        "calls": 12,
+        "self_s": 0.0002141,
+        "total_s": 4.671209
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_unified_policy_v3.py",
+        "line": 28,
+        "function": "step",
+        "calls": 12,
+        "self_s": 0.0002379,
+        "total_s": 4.6700266
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\responsive_continuation.py",
+        "line": 113,
+        "function": "command",
+        "calls": 12,
+        "self_s": 8.300000000000001e-05,
+        "total_s": 3.8593672000000003
+      },
+      {
+        "file": "D:\\anaconda3\\Lib\\copy.py",
+        "line": 118,
+        "function": "deepcopy",
+        "calls": 2579476,
+        "self_s": 1.6886869000000002,
+        "total_s": 3.3185261
+      },
+      {
+        "file": "D:\\anaconda3\\Lib\\copy.py",
+        "line": 217,
+        "function": "_deepcopy_dict",
+        "calls": 127124,
+        "self_s": 0.6012874,
+        "total_s": 3.3127890000000004
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_procurement.py",
+        "line": 18,
+        "function": "command",
+        "calls": 12,
+        "self_s": 5.9800000000000003e-05,
+        "total_s": 2.7282848
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_preparation.py",
+        "line": 20,
+        "function": "command",
+        "calls": 12,
+        "self_s": 4.83e-05,
+        "total_s": 2.7281026
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_execution.py",
+        "line": 120,
+        "function": "command",
+        "calls": 12,
+        "self_s": 0.0222668,
+        "total_s": 2.7280543
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\message_throughput.py",
+        "line": 49,
+        "function": "_transaction_backup",
+        "calls": 12,
+        "self_s": 0.1187821,
+        "total_s": 2.7047107
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+        "line": 204,
+        "function": "validate",
+        "calls": 12,
+        "self_s": 0.007947000000000001,
+        "total_s": 1.1309994
+      },
+      {
+        "file": "D:\\anaconda3\\Lib\\copy.py",
+        "line": 191,
+        "function": "_deepcopy_list",
+        "calls": 43224,
+        "self_s": 0.0671581,
+        "total_s": 1.053604
+      },
+      {
+        "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\message_throughput.py",
+        "line": 9,
+        "function": "validate",
+        "calls": 12,
+        "self_s": 0.3433125,
+        "total_s": 1.03387
+      }
+    ]
+  }
+}

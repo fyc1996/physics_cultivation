@@ -1,6 +1,8 @@
-# 共享世界专用策略网络 SP1
+# 共享世界专用策略网络与历史SP1入口
 
-D6新增独立信息网络：`g1_information_{policy,dataset,backend,train}.py`，实际个人认识/78维候选、标识读取与明确批次投入；三次GPU权重在`checkpoints/g1-information-d6-v1`，课程`datasets/g1-information-d6-v3`。[D6实测与边界](../../docs/technical/validation/G1_INFORMATION_REPORT.md)单列于SP1，未更换默认模型，也未将两个World整合成多目标世界。
+2026-11-05：**模型训练已按用户要求暂停，先完善游戏其他方面。** [模型阶段总结与恢复训练说明](../../docs/technical/models/NPC_POLICY_MODEL_SUMMARY.md)是当前模型入口；[分类实测记录](../../docs/technical/validation/README.md)保存各版本证据。旧计划中的“下一步”保留历史语境，不自动继续训练。
+
+最新统一模型是148维511，固定入口为access_runtime/access_experiment；下方sp1-v2默认和run.ps1示例属于旧SP1接口，不能用来加载511。旧命令仅供以后查阅，本次不启动训练或运行。
 
 当前默认模型sp1-v2，执行代码为v3（完整登记批量结果、标量复制优化）；[三个问题的通俗修复报告](../../docs/technical/validation/NPC_POLICY_REPAIR_REPORT.md)记录性能、恢复和改路的实际结果。
 

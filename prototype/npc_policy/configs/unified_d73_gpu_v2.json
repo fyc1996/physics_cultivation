@@ -1,0 +1,13 @@
+{
+  "device_preference": "gpu",
+  "architectures": [[64, 32]],
+  "initialization_seeds": [311, 313, 317],
+  "minibatch_seed": 921,
+  "updates": 1000,
+  "batch_size": 128,
+  "validate_every": 100,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "purpose": "D7.3 separate correction: actual opened v1 mistakes and known requirement/consent/occupancy; no human gold",
+  "selection": "first initialization 311 fixed before new 60404/60416 worlds; v1 and old default untouched"
+}

@@ -1,0 +1,618 @@
+{
+  "schema": "unified-midterm-clone-profile/0.1",
+  "scope": "cloned actual500-neural final state; no new autonomous choices or time; unprofiled3samples separate cProfile",
+  "checkpoint_sha256": "452540f900cf9da0c05d470a332504ff250874533cc8e93e0fa97b3f721f9a99",
+  "world_day": 129.0,
+  "new_autonomous_choices": 0,
+  "events": 3631,
+  "offers": 236,
+  "notices": 272,
+  "inbox_rows": 124546,
+  "delivered_rows": 124546,
+  "measurements": [
+    {
+      "operation": "full_validate",
+      "raw_seconds": [
+        0.09902839999995194,
+        0.09708669999963604,
+        0.1024909999978263
+      ],
+      "profile_top": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\profile-unified-midterm.py",
+          "line": 7,
+          "function": "<lambda>",
+          "calls": 1,
+          "self_seconds": 8.900000000000001e-06,
+          "cumulative_seconds": 0.1679939
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+          "line": 204,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.023114700000000002,
+          "cumulative_seconds": 0.16798500000000002
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\responsive_continuation.py",
+          "line": 133,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.08164980000000001,
+          "cumulative_seconds": 0.14186400000000002
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\continuation.py",
+          "line": 114,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.0007884000000000001,
+          "cumulative_seconds": 0.044686800000000006
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_information.py",
+          "line": 234,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.0041089,
+          "cumulative_seconds": 0.0433872
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_procurement.py",
+          "line": 45,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.00022720000000000002,
+          "cumulative_seconds": 0.0297735
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_supply.py",
+          "line": 404,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.004809600000000001,
+          "cumulative_seconds": 0.029512200000000002
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_preparation.py",
+          "line": 227,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.0017598000000000002,
+          "cumulative_seconds": 0.0229344
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 132115,
+          "self_seconds": 0.0133334,
+          "cumulative_seconds": 0.0133334
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_execution.py",
+          "line": 487,
+          "function": "validate",
+          "calls": 1,
+          "self_seconds": 0.0060379000000000006,
+          "cumulative_seconds": 0.012243100000000002
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_preparation_validation.py",
+          "line": 8,
+          "function": "_validate_preparation",
+          "calls": 1,
+          "self_seconds": 0.0019354,
+          "cumulative_seconds": 0.0074676000000000005
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\json\\__init__.py",
+          "line": 183,
+          "function": "dumps",
+          "calls": 365,
+          "self_seconds": 0.00031120000000000003,
+          "cumulative_seconds": 0.0034718
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_information.py",
+          "line": 212,
+          "function": "_validate_record",
+          "calls": 3214,
+          "self_seconds": 0.0022376,
+          "cumulative_seconds": 0.0034184000000000003
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\json\\encoder.py",
+          "line": 183,
+          "function": "encode",
+          "calls": 365,
+          "self_seconds": 0.0002476,
+          "cumulative_seconds": 0.0030877
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+          "line": 177,
+          "function": "_notice_sources",
+          "calls": 273,
+          "self_seconds": 0.0009103000000000001,
+          "cumulative_seconds": 0.0029207
+        }
+      ]
+    },
+    {
+      "operation": "transaction_backup",
+      "raw_seconds": [
+        0.09129819998634048,
+        0.11617809999734163,
+        0.08990220000850968
+      ],
+      "profile_top": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\profile-unified-midterm.py",
+          "line": 7,
+          "function": "<lambda>",
+          "calls": 1,
+          "self_seconds": 0.0009185,
+          "cumulative_seconds": 0.299236
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\practice_throughput.py",
+          "line": 45,
+          "function": "_transaction_backup",
+          "calls": 1,
+          "self_seconds": 0.027635100000000003,
+          "cumulative_seconds": 0.2983175
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "calls": 264276,
+          "self_seconds": 0.10838070000000001,
+          "cumulative_seconds": 0.2611646
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "calls": 6680,
+          "self_seconds": 0.0256434,
+          "cumulative_seconds": 0.26115120000000003
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "calls": 4011,
+          "self_seconds": 0.036943000000000004,
+          "cumulative_seconds": 0.12483010000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 394830,
+          "self_seconds": 0.053251400000000004,
+          "cumulative_seconds": 0.053251400000000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.id>",
+          "calls": 419381,
+          "self_seconds": 0.0274046,
+          "cumulative_seconds": 0.0274046
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 145671,
+          "self_seconds": 0.0105042,
+          "cumulative_seconds": 0.0105042
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 231,
+          "function": "_keep_alive",
+          "calls": 10691,
+          "self_seconds": 0.0029666000000000002,
+          "cumulative_seconds": 0.0048428
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 172,
+          "function": "_deepcopy_atomic",
+          "calls": 119863,
+          "self_seconds": 0.0047514,
+          "cumulative_seconds": 0.0047514
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'items' of 'dict' objects>",
+          "calls": 6680,
+          "self_seconds": 0.0007507000000000001,
+          "cumulative_seconds": 0.0007507000000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'values' of 'dict' objects>",
+          "calls": 1012,
+          "self_seconds": 8.64e-05,
+          "cumulative_seconds": 8.64e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+          "calls": 1,
+          "self_seconds": 2.23e-05,
+          "cumulative_seconds": 2.23e-05
+        }
+      ]
+    },
+    {
+      "operation": "observe_one",
+      "raw_seconds": [
+        0.014274499990278855,
+        0.013969199993880466,
+        0.013731899991398677
+      ],
+      "profile_top": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\profile-unified-midterm.py",
+          "line": 7,
+          "function": "<lambda>",
+          "calls": 1,
+          "self_seconds": 4.000000000000001e-06,
+          "cumulative_seconds": 0.0601567
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+          "line": 188,
+          "function": "observe",
+          "calls": 1,
+          "self_seconds": 9.38e-05,
+          "cumulative_seconds": 0.0601527
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "calls": 60169,
+          "self_seconds": 0.029724200000000003,
+          "cumulative_seconds": 0.058288200000000005
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "calls": 3541,
+          "self_seconds": 0.009550300000000001,
+          "cumulative_seconds": 0.057914
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\responsive_continuation.py",
+          "line": 126,
+          "function": "observe",
+          "calls": 1,
+          "self_seconds": 0.0002793,
+          "cumulative_seconds": 0.050455700000000006
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "calls": 61,
+          "self_seconds": 0.0005272,
+          "cumulative_seconds": 0.050398000000000005
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\continuation.py",
+          "line": 106,
+          "function": "observe",
+          "calls": 1,
+          "self_seconds": 5.2300000000000004e-05,
+          "cumulative_seconds": 0.040962700000000005
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_information.py",
+          "line": 194,
+          "function": "observe",
+          "calls": 1,
+          "self_seconds": 0.0003866,
+          "cumulative_seconds": 0.035305
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_supply.py",
+          "line": 380,
+          "function": "observe",
+          "calls": 1,
+          "self_seconds": 0.0001348,
+          "cumulative_seconds": 0.0286625
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_preparation.py",
+          "line": 209,
+          "function": "observe",
+          "calls": 1,
+          "self_seconds": 0.00010810000000000001,
+          "cumulative_seconds": 0.0208546
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\g1_execution.py",
+          "line": 379,
+          "function": "observe",
+          "calls": 1,
+          "self_seconds": 0.0003936,
+          "cumulative_seconds": 0.0138659
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 120363,
+          "self_seconds": 0.0108777,
+          "cumulative_seconds": 0.0108777
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.id>",
+          "calls": 67628,
+          "self_seconds": 0.0036430000000000004,
+          "cumulative_seconds": 0.0036430000000000004
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 172,
+          "function": "_deepcopy_atomic",
+          "calls": 56567,
+          "self_seconds": 0.0021130000000000003,
+          "cumulative_seconds": 0.0021130000000000003
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 231,
+          "function": "_keep_alive",
+          "calls": 3602,
+          "self_seconds": 0.0009776000000000001,
+          "cumulative_seconds": 0.0015550000000000002
+        }
+      ]
+    },
+    {
+      "operation": "next_delivery",
+      "raw_seconds": [
+        0.0036173000116832554,
+        0.0035590999759733677,
+        0.0032968999876175076
+      ],
+      "profile_top": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\profile-unified-midterm.py",
+          "line": 7,
+          "function": "<lambda>",
+          "calls": 1,
+          "self_seconds": 1.9e-06,
+          "cumulative_seconds": 0.0032711000000000003
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\responsive_continuation.py",
+          "line": 109,
+          "function": "next_delivery",
+          "calls": 1,
+          "self_seconds": 0.0032686000000000004,
+          "cumulative_seconds": 0.0032692000000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+          "calls": 1,
+          "self_seconds": 1.7100000000000002e-05,
+          "cumulative_seconds": 1.7100000000000002e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'values' of 'dict' objects>",
+          "calls": 1,
+          "self_seconds": 6.000000000000001e-07,
+          "cumulative_seconds": 6.000000000000001e-07
+        }
+      ]
+    },
+    {
+      "operation": "sync_notices",
+      "raw_seconds": [
+        0.004668100009439513,
+        0.0046212000015657395,
+        0.004889399977400899
+      ],
+      "profile_top": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\profile-unified-midterm.py",
+          "line": 7,
+          "function": "<lambda>",
+          "calls": 1,
+          "self_seconds": 7.2000000000000005e-06,
+          "cumulative_seconds": 0.0077020000000000005
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\responsive_continuation.py",
+          "line": 96,
+          "function": "_sync_notices",
+          "calls": 1,
+          "self_seconds": 0.0037730000000000003,
+          "cumulative_seconds": 0.007694800000000001
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+          "line": 177,
+          "function": "_notice_sources",
+          "calls": 273,
+          "self_seconds": 0.0012552000000000002,
+          "cumulative_seconds": 0.0039212000000000006
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\foundation_practice.py",
+          "line": 167,
+          "function": "_payload",
+          "calls": 3631,
+          "self_seconds": 0.0019236000000000001,
+          "cumulative_seconds": 0.0026644000000000004
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\responsive_continuation.py",
+          "line": 74,
+          "function": "_payload",
+          "calls": 3629,
+          "self_seconds": 0.0007408,
+          "cumulative_seconds": 0.0007408
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+          "calls": 1,
+          "self_seconds": 2.11e-05,
+          "cumulative_seconds": 2.11e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'add' of 'set' objects>",
+          "calls": 4,
+          "self_seconds": 1.6000000000000001e-06,
+          "cumulative_seconds": 1.6000000000000001e-06
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'values' of 'dict' objects>",
+          "calls": 2,
+          "self_seconds": 6.000000000000001e-07,
+          "cumulative_seconds": 6.000000000000001e-07
+        }
+      ]
+    },
+    {
+      "operation": "delivered_wakes",
+      "raw_seconds": [
+        0.01896449999185279,
+        0.01676900000893511,
+        0.016251100023509935
+      ],
+      "profile_top": [
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\profile-unified-midterm.py",
+          "line": 7,
+          "function": "<lambda>",
+          "calls": 1,
+          "self_seconds": 0.0001533,
+          "cumulative_seconds": 0.0381571
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "calls": 25104,
+          "self_seconds": 0.0129446,
+          "cumulative_seconds": 0.026445000000000003
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "calls": 2843,
+          "self_seconds": 0.004456,
+          "cumulative_seconds": 0.0264337
+        },
+        {
+          "file": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\responsive_policy.py",
+          "line": 68,
+          "function": "deliver_wakes",
+          "calls": 1,
+          "self_seconds": 0.011466200000000001,
+          "cumulative_seconds": 0.011558800000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 50708,
+          "self_seconds": 0.0047133,
+          "cumulative_seconds": 0.0047133
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.id>",
+          "calls": 31818,
+          "self_seconds": 0.0017304000000000002,
+          "cumulative_seconds": 0.0017304000000000002
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 231,
+          "function": "_keep_alive",
+          "calls": 3356,
+          "self_seconds": 0.0008238000000000001,
+          "cumulative_seconds": 0.0013279000000000001
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "calls": 513,
+          "self_seconds": 0.0003601,
+          "cumulative_seconds": 0.0013093
+        },
+        {
+          "file": "D:\\anaconda3\\Lib\\copy.py",
+          "line": 172,
+          "function": "_deepcopy_atomic",
+          "calls": 21748,
+          "self_seconds": 0.0008104000000000001,
+          "cumulative_seconds": 0.0008104000000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "calls": 4488,
+          "self_seconds": 0.00039590000000000003,
+          "cumulative_seconds": 0.00039590000000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'items' of 'dict' objects>",
+          "calls": 2843,
+          "self_seconds": 0.0002842,
+          "cumulative_seconds": 0.0002842
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.sorted>",
+          "calls": 1,
+          "self_seconds": 1.8900000000000002e-05,
+          "cumulative_seconds": 1.8900000000000002e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+          "calls": 1,
+          "self_seconds": 1.6000000000000003e-05,
+          "cumulative_seconds": 1.6000000000000003e-05
+        }
+      ]
+    }
+  ]
+}

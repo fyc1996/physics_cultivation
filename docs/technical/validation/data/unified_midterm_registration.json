@@ -1,0 +1,108 @@
+{
+  "schema": "unified-midterm-experiment/0.1",
+  "rows": [
+    {
+      "id": "16-neural",
+      "origin": "16-neural"
+    },
+    {
+      "id": "16-rule",
+      "origin": "16-rule"
+    },
+    {
+      "id": "32-neural",
+      "origin": "32-neural"
+    },
+    {
+      "id": "32-rule",
+      "origin": "32-rule"
+    },
+    {
+      "id": "500-neural",
+      "origin": "500-neural"
+    },
+    {
+      "id": "500-rule",
+      "origin": "500-rule"
+    },
+    {
+      "id": "16-reading-resumed",
+      "origin": "16-neural",
+      "cut_reading": true
+    }
+  ],
+  "parent_seal": "1ee49ab51ba354870b1b1c0fa1b10bfd840247e191321968dd6fbf0d10d63029",
+  "sources": {
+    "prototype/shared_world/g1_rules.py": "3b13f4309027dc9ceb30e2d44923f98a101c05b08a4c98107fa16a35a343e91f",
+    "prototype/shared_world/g1_execution.py": "4f08a8e51dd20ff1279f7a1eb50f6765565d2acbbb002c1a289aa69f0298edfe",
+    "prototype/shared_world/g1_preparation.py": "bb2e874b3969d9caa1eb4b47d657c794931ee299ba0bc691377fe58340691345",
+    "prototype/shared_world/preparation_rules.py": "41c047128ccda0080a9a021c9ad9014a3a906012646187c0eae44f95daa2fefc",
+    "prototype/shared_world/native_growth.py": "167fbef702b22bbdb94b2ee2a4ab9be0e24db41f606660faf06c05f56327cb46",
+    "prototype/shared_world/g1_supply.py": "da8dce24b5a343451944b08f8192db5f7a1d3ace5aadeaf3d18180e89f20585f",
+    "prototype/shared_world/supply_rules.py": "edc65d7957a0576d57cb7e1f936f3e0a72f18853629bd6e360175a8fb78e3d18",
+    "prototype/shared_world/g1_procurement.py": "f8727ba8057c009def339f1e31a43477173b1ac399e055ed9c1caa70e3070217",
+    "prototype/shared_world/procurement_policy.py": "eb6b43802a25fe87d4728118d815737b771886314a312f8a9c5e04420041a932",
+    "prototype/shared_world/tools/validate_supply.py": "f9b2ccd212a1043609741d901bb609cbd737427dbab97dc54cfe99d95dab6de1",
+    "prototype/shared_world/build_g1math/growth_math.dll": "0b1bee2993fa26dc927b76ede56d9f2251308a59b1210a68c2a2dc3062655fbf",
+    "prototype/shared_world/build_g1math/manifest.json": "64d334d845b21b56a697bf80aafdbb661939a9c284f6217119aaea559d8510bd",
+    "prototype/npc_policy/g1_contract.py": "4adc94798d34aa36a4be6ce2f5c898d40923d29b7593d6c4670ebb1de1a8b98c",
+    "prototype/npc_policy/g1_labels.py": "7d0c081a02f8e361f5ae5e1f90caf6b1cea267e935175b95610be542a4f6cd1d",
+    "prototype/npc_policy/g1_dataset.py": "2996ce79011fdf90af648fadc96c14bee00963c855023b02bf81feae5e17026c",
+    "prototype/npc_policy/g1_backend.py": "d0cc4eab2f6cff793610753070cbc61da4615a99da270494faf99756815016aa",
+    "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_g1_policy.py": "2e3b3cfb909bb097d8e2719914a4d07ef26c3271648efcd81c53656bc2878730",
+    "prototype/shared_world/metrics.py": "00f9fa5662674db95f5e7657312a5fb314cebdffcb186df0f4473e93f8e86266",
+    "prototype/shared_world/g1_information.py": "e6c8f076628ab7040923409a0c6643ed63b4dd5b35ced2e6e4eea9f72b1861b9",
+    "prototype/shared_world/information_profile.json": "3392ffb9ffceb5c5510a8c41fdd04ce91b92507d8d1789c3c388a29061b8ff34",
+    "prototype/npc_policy/g1_information_policy.py": "7cc7a09dbdd53d340ebb7150a19fc3d1356c64ed013c3638677e047242ecc5d4",
+    "prototype/npc_policy/g1_information_dataset.py": "23bf7e66e86ef87d9140f1362aff999662b8cf37b556be82b23e6fa8cafa8799",
+    "prototype/npc_policy/g1_information_backend.py": "1c67404137f94f57984a545daa96459429418852e4f1bbd299afee44b9ff78aa",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_information_policy.py": "6a0ec06fafcd392a138e5eed040ce3b0984f127784c0e1feca1069fd527fc962",
+    "prototype/shared_world/continuation.py": "b371960afb1c9f3657951e968071f7b9c8087f4e8c04aa68b1736a0141a17514",
+    "prototype/npc_policy/continuation_policy.py": "1219a4b8afb2e4536972a95af70a087a79617f1ba6e414470353bea7edf8fe76",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_continuation.py": "509db447351924550aed4f136061808008df720be61440eef31d414c1a20285d",
+    "prototype/shared_world/responsive_continuation.py": "af2f9d9ebd7bc7197b0e7a5f6eb54608f886ec63c57cc0596813c853aaac2bc3",
+    "prototype/npc_policy/responsive_policy.py": "2e89fbf19e6cc6c8c3e70789d33d05d6b974b716dccb116ba7fda483b0698798",
+    "prototype/shared_world/foundation_practice.py": "4d3d9ff3c0b08bdd2211ece96476e9bc0645143510f30f8e2dd43c686447b12b",
+    "prototype/shared_world/foundation_preparation_validation.py": "4b2c2b6899771d4fec15ccc8ad04816b57cb149ac693aaefa5d86b9545b866c9",
+    "prototype/npc_policy/foundation_policy.py": "8acd115511654b306a97eefc6058ab7970f413bf6fa25a110da55525017b98cc",
+    "D:\\AI\\physics_cultivation\\docs\\game_content\\packages\\data\\foundation_practice_v0.1.json": "ccadebd0d6a5094d178b6aacd91f7b746c944976cac9a9c80d47dc67f942fbc5",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_foundation_practice.py": "c6b5b624aac5b90501153105d32511d3d7b6316f96a5b660e2ce0f8f4ca42990",
+    "prototype/npc_policy/unified_policy.py": "11b9d43d40604426f0ae533dac8d9affdf8b9ccf1856fbd2676859a0f2a80e1a",
+    "prototype/npc_policy/unified_rubric.py": "3a8e9fe29fb73df51eb0a2e0a50b69412906af42644e4b2b328bcd55eda4ee08",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset.py": "029486e9af4d0222919835e198d9004c73ed8f53e2bffa7fc108446dd999a610",
+    "prototype/npc_policy/unified_policy_v2.py": "01937b0c969253e7158562ec2fcf27988c2796beb47a2940eb124ce478348ecd",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset_v2.py": "117b45688880e087294364a6c8486d0c1610c232316c020d096b30d0069f8caf",
+    "docs\\game_content\\packages\\data\\ability_library_v0.6.json": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b",
+    "prototype/npc_policy/unified_dataset_v2.py": "117b45688880e087294364a6c8486d0c1610c232316c020d096b30d0069f8caf",
+    "prototype/npc_policy/learning_budget_policy.py": "0b34230bec9cebbe6389f0085cfaa28fa80c7b55b0d47f52a38882e3428150f5",
+    "prototype/npc_policy/unified_policy_v3.py": "269f49a286cdf078adf23fda7ad3df860c09960c672518bd486a0d76cd1fada3",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset_v3.py": "b2e5f851af43647759e8e2375ebaee3bfed1fad944a9a757768e962b8272c59b",
+    "prototype/npc_policy/unified_backend_v3.py": "73e5960fb5972d0fb8d2f70208dc1acd235f956c4c4a61c54a8100ea74b06b2a",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_unified_policy_v3.py": "f67fac8b5b8fbe944f68b1f3f955d6f1e0d15bf3fe110aac0b3ce8642f5d0f62",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\preflight_unified.py": "66f2dba812990264e8951da5e43d53e40769d8a20d9570e626fbc6a2cf6d903f",
+    "prototype/shared_world/unified_window.py": "c72e02115abdd38dc7ae07b4cc86dab4328a6cd75cb3187c5c4914842ee8b73b",
+    "prototype/shared_world/practice_throughput.py": "c62753cf025675c95c1949428335ecb16a1d53ec2146271915a2d2dbfdbc25a0",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\midterm_unified.py": "8f24c8ef9c3931c53763d2dcbbd30dfb3e7757bb0972f319b9c8e927f198a533",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_unified_midterm.py": "346a45a055e1b3c97a8e1915e647815855728c73f44462861fc83f5b6c4fe0d7",
+    "prototype/shared_world/tools/validate_unified_preflight.py": "90baf44a04e114878c9b70a30d9b6e177fe8a032025838bf813f4e3f2b398017"
+  },
+  "end_day": 150,
+  "small_budgets": [
+    300,
+    300,
+    300
+  ],
+  "large_budgets": [
+    60,
+    300,
+    300
+  ],
+  "max_workers": 2,
+  "model_manifest_sha256": "c515b227d8a72dba435ad851f819974e0682e08677dae21290d16523f14f1b56",
+  "model_checkpoint_sha256": "c9d199c59099f894bc8d10ff5cff41fda62914a2124559f2f40f2f6794f0f17f",
+  "observed_RSS_limit_bytes": 2147483648,
+  "new_GPU_training_count": 0,
+  "new_blind_worlds": 0,
+  "long500_validated": false
+}

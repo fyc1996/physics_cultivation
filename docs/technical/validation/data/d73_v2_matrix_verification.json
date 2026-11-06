@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "actual_OS_paths": 6,
+  "actual_model_for_all_admitted_domains": true,
+  "actual_practice_resume_exact": true,
+  "old_prefix_and_audit_not_new_autonomy": true,
+  "paired_physical_initial_equal": true,
+  "model_fallback": 0,
+  "old_default_replaced": false,
+  "new_500_validated": false,
+  "full_product_acceptance": false
+}

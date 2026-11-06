@@ -1,0 +1,245 @@
+{
+  "schema": "learning-budget-audit/0.1",
+  "status": "PASS",
+  "scope": "counterfactual labels, not new world execution",
+  "original_final_sha256": "3dadc72d750bc1132dae522baa1bed3eb7597f7d7e46fbe223e644b3c938dac1",
+  "sources": {
+    "prototype/npc_policy/learning_budget_policy.py": "0b34230bec9cebbe6389f0085cfaa28fa80c7b55b0d47f52a38882e3428150f5",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\learning_budget_audit.py": "3a98fd857452ddf2daac6dd231990308a08756f69afbc46b6e6e334e673b8cba"
+  },
+  "results": [
+    {
+      "path": "4-neural",
+      "trace_sha256": "178ed519b118750c794f50ffbbbf65df60c9e843807847548fd718e4837b3b18",
+      "counters": {
+        "actual_prior_decisions": 1570
+      },
+      "actors_with_actual_trap": []
+    },
+    {
+      "path": "16-neural",
+      "trace_sha256": "cb19cd09bdb99c6504a39e9559ebd627740429c0945e77f16d097037e35cc9ea",
+      "counters": {
+        "actual_prior_decisions": 5707,
+        "trap_candidate_frames": 11,
+        "old_acceptable_trap_frames": 7,
+        "new_acceptable_trap_frames": 0,
+        "actual_accepted_traps": 7,
+        "actual_accepted_old_acceptable": 4,
+        "actual_accepted_new_acceptable": 0
+      },
+      "actors_with_actual_trap": [
+        "actor.1",
+        "actor.12",
+        "actor.14",
+        "actor.15",
+        "actor.3",
+        "actor.5",
+        "actor.8"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "path": "16-neural",
+      "line": 1627,
+      "actor": "actor.5",
+      "observation_sha256": "33e79b67f14aca077e816b1c4860e2f64596ebe77f065f1cbb92bd1c02d19a6e",
+      "source_row_sha256": "0b7578d03ee7e3d94a6eff0cada2f917a3d67161b0bc28352cc921470e3e364d",
+      "facts": {
+        "fee_known": true,
+        "price": 2,
+        "estimate_known": true,
+        "completion_cost": 40,
+        "after_choice_cost": 42,
+        "short_fee_trap": true,
+        "can_wait_for_full_segment": true,
+        "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+      },
+      "original_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.3",
+        "command_id": "unified-command.123"
+      },
+      "old_acceptable": false,
+      "new_acceptable": false,
+      "counterfactual_best": [
+        "sell",
+        {
+          "lot": "focus.5",
+          "quantity": 1,
+          "price": 2
+        }
+      ]
+    },
+    {
+      "path": "16-neural",
+      "line": 1666,
+      "actor": "actor.12",
+      "observation_sha256": "a1b288074f4bc063dbfdd689b26cb279e22981d13bd3fffddf326e9d4c151b59",
+      "source_row_sha256": "39fea642805ec3c11f7c9c54bed94e711de13faa2e0e43d2c1f588dffa7562c8",
+      "facts": {
+        "fee_known": true,
+        "price": 2,
+        "estimate_known": true,
+        "completion_cost": 38,
+        "after_choice_cost": 40,
+        "short_fee_trap": true,
+        "can_wait_for_full_segment": true,
+        "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+      },
+      "original_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.6",
+        "command_id": "unified-command.137"
+      },
+      "old_acceptable": false,
+      "new_acceptable": false,
+      "counterfactual_best": null
+    },
+    {
+      "path": "16-neural",
+      "line": 1699,
+      "actor": "actor.3",
+      "observation_sha256": "02a8970dc6b5a16a73a03313f134336d6ba9ea9504edec9cef0d85677fd4c259",
+      "source_row_sha256": "19cc4ea4960a92b5afc4a0993fe0b34f5c20c48728f04c6a92a4a38f57f7d3ff",
+      "facts": {
+        "fee_known": true,
+        "price": 2,
+        "estimate_known": true,
+        "completion_cost": 38,
+        "after_choice_cost": 40,
+        "short_fee_trap": true,
+        "can_wait_for_full_segment": true,
+        "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+      },
+      "original_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.9",
+        "command_id": "unified-command.149"
+      },
+      "old_acceptable": true,
+      "new_acceptable": false,
+      "counterfactual_best": null
+    },
+    {
+      "path": "16-neural",
+      "line": 2017,
+      "actor": "actor.8",
+      "observation_sha256": "be7bd8185cee2150330598b189300907ba29909673489daab2afbf0a6d8c1268",
+      "source_row_sha256": "df691ed0559146b57daf818b30473e988439519abf7bce922d75fb8daba2d277",
+      "facts": {
+        "fee_known": true,
+        "price": 2,
+        "estimate_known": true,
+        "completion_cost": 20,
+        "after_choice_cost": 22,
+        "short_fee_trap": true,
+        "can_wait_for_full_segment": true,
+        "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+      },
+      "original_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.39",
+        "command_id": "unified-command.271"
+      },
+      "old_acceptable": true,
+      "new_acceptable": false,
+      "counterfactual_best": null
+    },
+    {
+      "path": "16-neural",
+      "line": 2576,
+      "actor": "actor.1",
+      "observation_sha256": "4e26988961003ec7cfe1dcfb6cd6c745b1fa9119a9b89eecb4dec9caa17e0c78",
+      "source_row_sha256": "74e10b1e843b25cfd7e49e0ccad4fba6e1e2398db1303303da756f861a0df92b",
+      "facts": {
+        "fee_known": true,
+        "price": 2,
+        "estimate_known": true,
+        "completion_cost": 40,
+        "after_choice_cost": 42,
+        "short_fee_trap": true,
+        "can_wait_for_full_segment": true,
+        "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+      },
+      "original_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.83",
+        "command_id": "unified-command.431"
+      },
+      "old_acceptable": false,
+      "new_acceptable": false,
+      "counterfactual_best": [
+        "sell",
+        {
+          "lot": "focus.1",
+          "quantity": 1,
+          "price": 2
+        }
+      ]
+    },
+    {
+      "path": "16-neural",
+      "line": 2632,
+      "actor": "actor.14",
+      "observation_sha256": "eead34c5cc962f1eddda8b0f43a07230f56f49f6619c6ff0b04af40b04d49425",
+      "source_row_sha256": "4c53fe835a1a76295bb1a172e021c9f90de6cd724796d7ce2afc9a78dc3a6313",
+      "facts": {
+        "fee_known": true,
+        "price": 2,
+        "estimate_known": true,
+        "completion_cost": 38,
+        "after_choice_cost": 40,
+        "short_fee_trap": true,
+        "can_wait_for_full_segment": true,
+        "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+      },
+      "original_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.86",
+        "command_id": "unified-command.445"
+      },
+      "old_acceptable": true,
+      "new_acceptable": false,
+      "counterfactual_best": null
+    },
+    {
+      "path": "16-neural",
+      "line": 2677,
+      "actor": "actor.15",
+      "observation_sha256": "b51103a561f946e4f1733202a33446e32de5916eb4b37c2391a84970ef867078",
+      "source_row_sha256": "89a03dc0d634a0f4caef8af8703cd4569babe0b9dec3cb8534ea18a0cbe33423",
+      "facts": {
+        "fee_known": true,
+        "price": 2,
+        "estimate_known": true,
+        "completion_cost": 38,
+        "after_choice_cost": 40,
+        "short_fee_trap": true,
+        "can_wait_for_full_segment": true,
+        "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+      },
+      "original_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "reading.89",
+        "command_id": "unified-command.453"
+      },
+      "old_acceptable": true,
+      "new_acceptable": false,
+      "counterfactual_best": null
+    }
+  ],
+  "new_autonomous_choices": 0,
+  "new_GPU_training_count": 0,
+  "prior_frozen_sources_unchanged": true,
+  "old_default_replaced": false,
+  "actual_budget_stall_resolved": false
+}

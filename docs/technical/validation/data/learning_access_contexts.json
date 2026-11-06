@@ -1,0 +1,14 @@
+{
+  "schema": "learning-access-context-audit/0.1",
+  "scope": "same observed booking references, not independent worlds or people-as-episodes",
+  "audit_sha256": "edcfcfc18c1f3cd4287a050233b3328d1322b3a207675e7447e3d6706d8c1745",
+  "known_busy_selected_context_count": 1,
+  "contexts": [
+    {
+      "context": "d70708c382fab50b211de5ffc4f97dd86ded8a23a32680e390539a0ff7192498",
+      "frames": 155,
+      "actors": 155,
+      "observation_times": 2
+    }
+  ]
+}

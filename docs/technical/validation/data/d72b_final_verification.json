@@ -1,0 +1,1726 @@
+{
+  "status": "PASS",
+  "schema": "foundation-final/0.1",
+  "scope": "D7.2B bounded full practice and persistent consent; original missing-source branch kept",
+  "sources": {
+    "prototype/shared_world/g1_rules.py": "3b13f4309027dc9ceb30e2d44923f98a101c05b08a4c98107fa16a35a343e91f",
+    "prototype/shared_world/g1_execution.py": "4f08a8e51dd20ff1279f7a1eb50f6765565d2acbbb002c1a289aa69f0298edfe",
+    "prototype/shared_world/g1_preparation.py": "bb2e874b3969d9caa1eb4b47d657c794931ee299ba0bc691377fe58340691345",
+    "prototype/shared_world/preparation_rules.py": "41c047128ccda0080a9a021c9ad9014a3a906012646187c0eae44f95daa2fefc",
+    "prototype/shared_world/native_growth.py": "167fbef702b22bbdb94b2ee2a4ab9be0e24db41f606660faf06c05f56327cb46",
+    "prototype/shared_world/g1_supply.py": "da8dce24b5a343451944b08f8192db5f7a1d3ace5aadeaf3d18180e89f20585f",
+    "prototype/shared_world/supply_rules.py": "edc65d7957a0576d57cb7e1f936f3e0a72f18853629bd6e360175a8fb78e3d18",
+    "prototype/shared_world/g1_procurement.py": "f8727ba8057c009def339f1e31a43477173b1ac399e055ed9c1caa70e3070217",
+    "prototype/shared_world/procurement_policy.py": "eb6b43802a25fe87d4728118d815737b771886314a312f8a9c5e04420041a932",
+    "prototype/shared_world/tools/validate_supply.py": "f9b2ccd212a1043609741d901bb609cbd737427dbab97dc54cfe99d95dab6de1",
+    "prototype/shared_world/build_g1math/growth_math.dll": "0b1bee2993fa26dc927b76ede56d9f2251308a59b1210a68c2a2dc3062655fbf",
+    "prototype/shared_world/build_g1math/manifest.json": "64d334d845b21b56a697bf80aafdbb661939a9c284f6217119aaea559d8510bd",
+    "prototype/npc_policy/g1_contract.py": "4adc94798d34aa36a4be6ce2f5c898d40923d29b7593d6c4670ebb1de1a8b98c",
+    "prototype/npc_policy/g1_labels.py": "7d0c081a02f8e361f5ae5e1f90caf6b1cea267e935175b95610be542a4f6cd1d",
+    "prototype/npc_policy/g1_dataset.py": "2996ce79011fdf90af648fadc96c14bee00963c855023b02bf81feae5e17026c",
+    "prototype/npc_policy/g1_backend.py": "d0cc4eab2f6cff793610753070cbc61da4615a99da270494faf99756815016aa",
+    "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_g1_policy.py": "2e3b3cfb909bb097d8e2719914a4d07ef26c3271648efcd81c53656bc2878730",
+    "prototype/shared_world/metrics.py": "00f9fa5662674db95f5e7657312a5fb314cebdffcb186df0f4473e93f8e86266",
+    "prototype/shared_world/g1_information.py": "e6c8f076628ab7040923409a0c6643ed63b4dd5b35ced2e6e4eea9f72b1861b9",
+    "prototype/shared_world/information_profile.json": "3392ffb9ffceb5c5510a8c41fdd04ce91b92507d8d1789c3c388a29061b8ff34",
+    "prototype/npc_policy/g1_information_policy.py": "7cc7a09dbdd53d340ebb7150a19fc3d1356c64ed013c3638677e047242ecc5d4",
+    "prototype/npc_policy/g1_information_dataset.py": "23bf7e66e86ef87d9140f1362aff999662b8cf37b556be82b23e6fa8cafa8799",
+    "prototype/npc_policy/g1_information_backend.py": "1c67404137f94f57984a545daa96459429418852e4f1bbd299afee44b9ff78aa",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_information_policy.py": "6a0ec06fafcd392a138e5eed040ce3b0984f127784c0e1feca1069fd527fc962",
+    "prototype/shared_world/continuation.py": "b371960afb1c9f3657951e968071f7b9c8087f4e8c04aa68b1736a0141a17514",
+    "prototype/npc_policy/continuation_policy.py": "1219a4b8afb2e4536972a95af70a087a79617f1ba6e414470353bea7edf8fe76",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_continuation.py": "509db447351924550aed4f136061808008df720be61440eef31d414c1a20285d",
+    "prototype/shared_world/responsive_continuation.py": "af2f9d9ebd7bc7197b0e7a5f6eb54608f886ec63c57cc0596813c853aaac2bc3",
+    "prototype/npc_policy/responsive_policy.py": "2e89fbf19e6cc6c8c3e70789d33d05d6b974b716dccb116ba7fda483b0698798",
+    "prototype/shared_world/foundation_practice.py": "4d3d9ff3c0b08bdd2211ece96476e9bc0645143510f30f8e2dd43c686447b12b",
+    "prototype/shared_world/foundation_preparation_validation.py": "4b2c2b6899771d4fec15ccc8ad04816b57cb149ac693aaefa5d86b9545b866c9",
+    "prototype/npc_policy/foundation_policy.py": "8acd115511654b306a97eefc6058ab7970f413bf6fa25a110da55525017b98cc",
+    "D:\\AI\\physics_cultivation\\docs\\game_content\\packages\\data\\foundation_practice_v0.1.json": "ccadebd0d6a5094d178b6aacd91f7b746c944976cac9a9c80d47dc67f942fbc5",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_foundation_practice.py": "c6b5b624aac5b90501153105d32511d3d7b6316f96a5b660e2ce0f8f4ca42990"
+  },
+  "protocol_sha256": "d3301870b68b1315361a35fd3d42cb0115c7e2ecc9e520364318d59c49042a1f",
+  "checks": [
+    {
+      "id": "16-standing",
+      "artifacts": {
+        "protocol.json": "c4ea454ef0f5a99557266627495c415faeb0f4c9c94cb2fa1d5b427f5269ae8e",
+        "initial.json": "117cf0899d5d0ab42d635921280498134c52d9fd450aa0e9176cbb61e40fe47a",
+        "trace.jsonl.gz": "d6563814a5e8c1e74a6353b92f561a9d4a1f87e1d545f8563fb5f19b23135368",
+        "checkpoint.json": "c6745519cc13ffd8a931547b5e05877331e0a8bc25af4bae02e76f01c19835b7",
+        "final.json": "5106b43c93e35a67033e17819c916bc9ae984810fde23383e264374f0498a5bd",
+        "verification.json": "35401bd653a3180e71c2660195fde1faafc7767df83160107a0974637c1419f0"
+      }
+    },
+    {
+      "id": "16-segment",
+      "artifacts": {
+        "protocol.json": "84acf48117d6202161852ba813a6c241a1006ad9b6a4dd2d671a350273d6bea1",
+        "initial.json": "117cf0899d5d0ab42d635921280498134c52d9fd450aa0e9176cbb61e40fe47a",
+        "trace.jsonl.gz": "954bfd33e2548352b2ec611490b02d7756572f959e663ab1366b2133477931ff",
+        "checkpoint.json": "2342a49c5846d07cac2ecbdb89c71835715aca0b38c2c29eb82bf39725767ca0",
+        "final.json": "75b5121d04d75b52171647dea5b14d5d644766c556791046a4fc75d4c1c1a825",
+        "verification.json": "701747a57a861b0a2118b1695e741686514cae4b1b4b9a1fdc73e78cf8c6ce02"
+      }
+    },
+    {
+      "id": "16-absent",
+      "artifacts": {
+        "protocol.json": "d894e0fa0621104442599621a9b840b5903bca03d7a41d08e479ae00b572508b",
+        "initial.json": "aa85891d5a37fea0166bff1675589619d997f7a17e511356faa2b636fa9b9702",
+        "trace.jsonl.gz": "aa705e1a8e653b8bc73fd6d45125c771ba9958f15d03af03c1aa04c74b1df695",
+        "checkpoint.json": "b3998c6b705e58482334760b11ff3e74dee67e49834d1fffbd30b2ede77ca385",
+        "final.json": "dc0641b650e6ed9dc3f824dcc9fd68c88fa170498e121317fcffb1dc365a66d8",
+        "verification.json": "4cdab68b23e85613c43efdf3dad76e9dfb3a99fe478777231a5da175c7eb5e70"
+      }
+    },
+    {
+      "id": "32-standing",
+      "artifacts": {
+        "protocol.json": "015d9ca5778bd58de2ce01ccecebb0468c4baf4562ffc1ed24761007c1607516",
+        "initial.json": "c1fa589414a80a0d303107ccad87ffe92438fe00a9742dd98117f42761418d85",
+        "trace.jsonl.gz": "d69a25a0ecdf57b8e3cbdcade517e799caca6dad16b206030af60c87af32779c",
+        "checkpoint.json": "93102a7c0a2b593248bd32fb898895e4ec24183fc36d05c552253ca71a21f612",
+        "final.json": "9b08ff87e37ea28831f91477a0a8f0b76c8c0efff95315c480f9c3d640af0724",
+        "verification.json": "44d466489e98466994dd2d529abf80b74c27c7f24249401cd9ec63591e77dd5f"
+      }
+    },
+    {
+      "id": "32-cut",
+      "artifacts": {
+        "protocol.json": "b36a2839e62ab4a2949e80ab414da5cd17d43c072ab4b1148ebf9b00b17b6a38",
+        "initial.json": "c1fa589414a80a0d303107ccad87ffe92438fe00a9742dd98117f42761418d85",
+        "trace.jsonl.gz": "40ca569ce02e5ea70bdb5998f05ef44d77538d5129eecc6b53011235a97cea6e",
+        "checkpoint.json": "cd843653959c0432a3d39fbcbf21f9f1f9474c2dc2d0eaf401363b5a0e781472",
+        "final.json": "416e5bc2b70e257cd68eca6c32be93e0920d93f01505342fdbeebd41fb145c49",
+        "verification.json": "ccad12f46953c5426d0633ab8bc7c9eb480340d2e0658f2fcfff121916c912ae"
+      }
+    },
+    {
+      "id": "32-resumed",
+      "artifacts": {
+        "protocol.json": "b066d29054a8f96a75f48f239cca0e4db955d46439c66feee8c866a041ec4d05",
+        "initial.json": "c1fa589414a80a0d303107ccad87ffe92438fe00a9742dd98117f42761418d85",
+        "trace.jsonl.gz": "0461daf3d977b19e143d4ca9a1cdffa054df55bcc071e7a09e3375c2c32f0900",
+        "checkpoint.json": "93102a7c0a2b593248bd32fb898895e4ec24183fc36d05c552253ca71a21f612",
+        "final.json": "316d17fbe626fca74087303855a480b8847893a630e2680b8407ab42c657f82f",
+        "verification.json": "433c8af463f1846d1eba5d185a378ae94ca0b8620bde638d2dd4564e8e155561"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "16-standing",
+      "elapsed_seconds": 34560000,
+      "theory_complete": 7,
+      "theory_hours": 1120.0,
+      "practice_hours": 3150.9166666666665,
+      "proficient": 3,
+      "controlled": 5,
+      "growing": 1,
+      "access_uses": 140,
+      "learners": 7,
+      "paid": 280,
+      "auxiliary_trades": 0,
+      "generation_seconds": 361.28414269999485,
+      "new_wakes": 3961,
+      "new_choices": {
+        "G1_NEURAL_POLICY": 1737,
+        "RULE_FOUNDATION_PRACTICE": 6169
+      },
+      "active_practitioners": 0,
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.1",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.2",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.3",
+          "theory_h": 160.0,
+          "practice_h": 453.3333333333333,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.4",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.5",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": true,
+          "control": 9,
+          "progress": 0
+        },
+        {
+          "actor": "actor.6",
+          "theory_h": 160.0,
+          "practice_h": 454.0833333333333,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.7",
+          "theory_h": 160.0,
+          "practice_h": 373.9166666666667,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.8",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": true,
+          "control": 20,
+          "progress": 52
+        },
+        {
+          "actor": "actor.9",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.10",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.11",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": true,
+          "control": 7,
+          "progress": 0
+        },
+        {
+          "actor": "actor.12",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.14",
+          "theory_h": 160.0,
+          "practice_h": 429.5833333333333,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.15",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        }
+      ]
+    },
+    {
+      "id": "16-segment",
+      "elapsed_seconds": 34560000,
+      "theory_complete": 1,
+      "theory_hours": 704.0,
+      "practice_hours": 0.0,
+      "proficient": 0,
+      "controlled": 0,
+      "growing": 0,
+      "access_uses": 0,
+      "learners": 7,
+      "paid": 176,
+      "auxiliary_trades": 0,
+      "generation_seconds": 58.43014109999058,
+      "new_wakes": 1475,
+      "new_choices": {
+        "G1_NEURAL_POLICY": 1776,
+        "RULE_FOUNDATION_PRACTICE": 3760
+      },
+      "active_practitioners": 0,
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.1",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.2",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.3",
+          "theory_h": 48.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.4",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.5",
+          "theory_h": 104.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.6",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 1,
+          "progress": 0
+        },
+        {
+          "actor": "actor.7",
+          "theory_h": 128.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.8",
+          "theory_h": 96.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.9",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.10",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.11",
+          "theory_h": 64.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.12",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.14",
+          "theory_h": 104.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.15",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        }
+      ]
+    },
+    {
+      "id": "16-absent",
+      "elapsed_seconds": 34560000,
+      "theory_complete": 7,
+      "theory_hours": 1120.0,
+      "practice_hours": 0.0,
+      "proficient": 0,
+      "controlled": 0,
+      "growing": 0,
+      "access_uses": 140,
+      "learners": 7,
+      "paid": 280,
+      "auxiliary_trades": 0,
+      "generation_seconds": 82.82367040000099,
+      "new_wakes": 735,
+      "new_choices": {
+        "G1_NEURAL_POLICY": 1737,
+        "RULE_FOUNDATION_PRACTICE": 3064
+      },
+      "active_practitioners": 0,
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.1",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.2",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.3",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.4",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.5",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.6",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.7",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.8",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.9",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.10",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.11",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.12",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.14",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.15",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        }
+      ]
+    },
+    {
+      "id": "32-standing",
+      "elapsed_seconds": 34560000,
+      "theory_complete": 15,
+      "theory_hours": 2528.0,
+      "practice_hours": 2865.8333333333335,
+      "proficient": 2,
+      "controlled": 4,
+      "growing": 1,
+      "access_uses": 315,
+      "learners": 16,
+      "paid": 632,
+      "auxiliary_trades": 0,
+      "generation_seconds": 720.6949043999921,
+      "new_wakes": 7016,
+      "new_choices": {
+        "G1_NEURAL_POLICY": 2510,
+        "RULE_FOUNDATION_PRACTICE": 10807
+      },
+      "active_practitioners": 0,
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.1",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.2",
+          "theory_h": 160.0,
+          "practice_h": 135.25,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.3",
+          "theory_h": 160.0,
+          "practice_h": 119.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.4",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.5",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.6",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.7",
+          "theory_h": 160.0,
+          "practice_h": 87.25,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.8",
+          "theory_h": 160.0,
+          "practice_h": 31.833333333333332,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.9",
+          "theory_h": 160.0,
+          "practice_h": 286.5,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.10",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.11",
+          "theory_h": 160.0,
+          "practice_h": 429.0833333333333,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.12",
+          "theory_h": 160.0,
+          "practice_h": 183.08333333333334,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.14",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.15",
+          "theory_h": 160.0,
+          "practice_h": 151.08333333333334,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.16",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.17",
+          "theory_h": 160.0,
+          "practice_h": 135.41666666666666,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.18",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": true,
+          "control": 15,
+          "progress": 0
+        },
+        {
+          "actor": "actor.19",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.20",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": true,
+          "control": 20,
+          "progress": 81
+        },
+        {
+          "actor": "actor.21",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 8,
+          "progress": 0
+        },
+        {
+          "actor": "actor.22",
+          "theory_h": 128.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.23",
+          "theory_h": 160.0,
+          "practice_h": 84.16666666666667,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.24",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.25",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.26",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.27",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.28",
+          "theory_h": 160.0,
+          "practice_h": 191.33333333333334,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.29",
+          "theory_h": 160.0,
+          "practice_h": 71.83333333333333,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.30",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.31",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        }
+      ]
+    },
+    {
+      "id": "32-cut",
+      "elapsed_seconds": 15739200,
+      "theory_complete": 1,
+      "theory_hours": 912.0,
+      "practice_hours": 0.0,
+      "proficient": 0,
+      "controlled": 0,
+      "growing": 0,
+      "access_uses": 115,
+      "learners": 13,
+      "paid": 228,
+      "auxiliary_trades": 0,
+      "generation_seconds": 58.83457420000923,
+      "new_wakes": 919,
+      "new_choices": {
+        "G1_NEURAL_POLICY": 1402,
+        "RULE_FOUNDATION_PRACTICE": 1497
+      },
+      "active_practitioners": 1,
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.1",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.2",
+          "theory_h": 48.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.3",
+          "theory_h": 24.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.4",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.5",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.6",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.7",
+          "theory_h": 32.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.8",
+          "theory_h": 56.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.9",
+          "theory_h": 128.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.10",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.11",
+          "theory_h": 152.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.12",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 10000
+        },
+        {
+          "actor": "actor.13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.14",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.15",
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.16",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.17",
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.18",
+          "theory_h": 136.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.19",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.20",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.21",
+          "theory_h": 24.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.22",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.23",
+          "theory_h": 40.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.24",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.25",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.26",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.27",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.28",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 10000
+        },
+        {
+          "actor": "actor.29",
+          "theory_h": 96.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.30",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.31",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        }
+      ]
+    },
+    {
+      "id": "32-resumed",
+      "elapsed_seconds": 34560000,
+      "theory_complete": 15,
+      "theory_hours": 2528.0,
+      "practice_hours": 2865.8333333333335,
+      "proficient": 2,
+      "controlled": 4,
+      "growing": 1,
+      "access_uses": 315,
+      "learners": 16,
+      "paid": 632,
+      "auxiliary_trades": 0,
+      "generation_seconds": 744.219741199995,
+      "new_wakes": 6097,
+      "new_choices": {
+        "G1_NEURAL_POLICY": 1108,
+        "RULE_FOUNDATION_PRACTICE": 9310
+      },
+      "active_practitioners": 0,
+      "actor_outcomes": [
+        {
+          "actor": "actor.0",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.1",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.10",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.11",
+          "theory_h": 160.0,
+          "practice_h": 429.0833333333333,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.12",
+          "theory_h": 160.0,
+          "practice_h": 183.08333333333334,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.13",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.14",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.15",
+          "theory_h": 160.0,
+          "practice_h": 151.08333333333334,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.16",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.17",
+          "theory_h": 160.0,
+          "practice_h": 135.41666666666666,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.18",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": true,
+          "control": 15,
+          "progress": 0
+        },
+        {
+          "actor": "actor.19",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.2",
+          "theory_h": 160.0,
+          "practice_h": 135.25,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.20",
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": true,
+          "control": 20,
+          "progress": 81
+        },
+        {
+          "actor": "actor.21",
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 8,
+          "progress": 0
+        },
+        {
+          "actor": "actor.22",
+          "theory_h": 128.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.23",
+          "theory_h": 160.0,
+          "practice_h": 84.16666666666667,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.24",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.25",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.26",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.27",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.28",
+          "theory_h": 160.0,
+          "practice_h": 191.33333333333334,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.29",
+          "theory_h": 160.0,
+          "practice_h": 71.83333333333333,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.3",
+          "theory_h": 160.0,
+          "practice_h": 119.0,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.30",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.31",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.4",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.5",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": null,
+          "progress": null
+        },
+        {
+          "actor": "actor.6",
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "assessments": [],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        },
+        {
+          "actor": "actor.7",
+          "theory_h": 160.0,
+          "practice_h": 87.25,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.8",
+          "theory_h": 160.0,
+          "practice_h": 31.833333333333332,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 20,
+          "progress": 0
+        },
+        {
+          "actor": "actor.9",
+          "theory_h": 160.0,
+          "practice_h": 286.5,
+          "assessments": [
+            "gentle",
+            "steady",
+            "strong"
+          ],
+          "chapter": false,
+          "control": 0,
+          "progress": 0
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "shared": {
+      "count": 172,
+      "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\d72b-shared-final.log",
+      "sha256": "b578e76780ad59838018fe68138afb8cad2a023f4f0b1980c9259a6c45bce5dc"
+    },
+    "policy": {
+      "count": 246,
+      "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\d72b-policy-final.log",
+      "sha256": "3985401bbbead91344af5d50d521d4b0e50e8cf8da63d520cacdf2727522e51b"
+    }
+  },
+  "actual_OS_paths": 6,
+  "paired_16_physical_initial_states_equal": true,
+  "source_supplement_is_separate_fixture": true,
+  "actual_practice_resume_exact": true,
+  "old_prefix_and_replay_not_new_autonomy": true,
+  "actual_new_choices": {
+    "G1_NEURAL_POLICY": 10270,
+    "RULE_FOUNDATION_PRACTICE": 34607
+  },
+  "new_goal_neural_choices": 0,
+  "new_GPU_training_count": 0,
+  "independent_review_completed": false,
+  "review": "author self-review; independent reviewer service usage limit; no review verdict returned",
+  "observed_cases_sha256": "5d1cd4c7ccbfe1d45cba339bcd8b0cac0fcff0914e5771175bccf0db14d0bf74",
+  "finalizer_sha256": "4c8cca49574b9e7bea1608e2d6b11cb5cd2b844288f7e7c978806ebbf6c2e8db",
+  "old_D72A_sources_unchanged": true,
+  "old_D72A_evidence_unchanged": true,
+  "protected_original_artifacts_unchanged": {
+    "prototype/npc_policy/checkpoints/sp1-v2/manifest.json": "465c94772eb72020979cc458f16dfcbe273c9d7e9f8dee36b9237e32560893fd",
+    "prototype/npc_policy/datasets/sp1-feedback-c1-v1/manifest.json": "e00f63fdc0aa43076e14ebc236f130f5eb7cb2527d60740a8655b3a92e830890",
+    "prototype/shared_world/build/shared_world.dll": "df887b041e209615961bc08fd60c67db497576a208ead8525e7be9de4562675c"
+  },
+  "default_model_replaced": false,
+  "official_49001_opened": false,
+  "full_D72_complete": false,
+  "new_500_multigoal_validation": false,
+  "full_product_acceptance": false
+}

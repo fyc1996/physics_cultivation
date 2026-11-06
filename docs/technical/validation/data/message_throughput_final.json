@@ -1,0 +1,964 @@
+{
+  "schema": "message-throughput-delivery/0.1",
+  "integrity_status": "PASS",
+  "performance_status": "LIMITS_NOT_MET",
+  "all_registered_paths_complete": false,
+  "actual_worker_OS_paths": 12,
+  "recovery_exact": true,
+  "new_choices": {
+    "UNIFIED_NEURAL_POLICY_V3": 7822,
+    "RULE_UNIFIED_RUBRIC_V3": 7894
+  },
+  "rows": [
+    {
+      "id": "16-neural",
+      "origin": "16-neural",
+      "complete": true,
+      "start_day": 150.0,
+      "end_day": 155.0,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V3": 96
+      },
+      "new_model_people": 8,
+      "new_target_neural_choices": 85,
+      "people": 16,
+      "personal_K_count": 16,
+      "plans": 16,
+      "new_commands": 58,
+      "new_accepted": 13,
+      "new_rejected": 45,
+      "generation_s": 1.8328611000033561,
+      "audit_s": 4.087560799991479,
+      "worker_OS_s": 4.740458900021622,
+      "model_inference_s": 0.016219200158957392,
+      "source_validation_s": 0.07019160001073033,
+      "load_s": 0.037400900007924065,
+      "save_s": 0.016783899976871908,
+      "cache_hits": 1,
+      "cache_lookups": 3,
+      "cache_check_s": 0.08879219999653287,
+      "reused_prefix_worker_segments": 0,
+      "independent_audits": 1,
+      "audit_model_calls": 96,
+      "actual_cut": null,
+      "cut_resumed": false,
+      "new_trades": 0,
+      "new_trade_items": {},
+      "stable": 6,
+      "new_paid_reading_segments": 10,
+      "new_reading_fees": 20,
+      "new_theory_hours": 80.0,
+      "theory_complete": 0,
+      "new_practice_hours": 0.0,
+      "new_events": {
+        "ReadingStarted": 10,
+        "CareInputsCommitted": 7,
+        "SupplyWorkEnded": 3,
+        "SupplyWorkStarted": 3,
+        "SupplyProduced": 1,
+        "ReadingEnded": 10
+      },
+      "rejection_reasons": {
+        "copy_unavailable": 45
+      },
+      "decision_verbs": {
+        "use_access": 55,
+        "harvest": 1,
+        "no_command": 38,
+        "sow": 1,
+        "tend": 1
+      },
+      "decision_goals": {
+        "theory": 85,
+        "resources": 11
+      },
+      "notices": 99,
+      "segments": [
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\16-neural\\segment-0",
+          "status": "COMPLETE",
+          "start_day": 150.0,
+          "end_day": 155.0,
+          "new_choices": {
+            "UNIFIED_NEURAL_POLICY_V3": 96
+          },
+          "generation_s": 1.8328611000033561,
+          "audit_s": 4.087560799991479,
+          "worker_OS_s": 4.740458900021622,
+          "model_inference_s": 0.016219200158957392,
+          "source_validation_s": 0.07019160001073033,
+          "load_s": 0.037400900007924065,
+          "save_s": 0.016783899976871908,
+          "phase_wall_seconds": {
+            "deliveries": 0.007053600042127073,
+            "decision": 1.5385229001112748,
+            "advance": 0.2865562000370119
+          },
+          "memory": {
+            "samples": 3,
+            "process_tree_peak_RSS_bytes": 201170944,
+            "machine_used_RAM_peak_bytes": 12024430592,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 1.9477887153625488,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "16-rule",
+      "origin": "16-rule",
+      "complete": true,
+      "start_day": 150.0,
+      "end_day": 155.0,
+      "new_choices": {
+        "RULE_UNIFIED_RUBRIC_V3": 96
+      },
+      "new_model_people": 0,
+      "new_target_neural_choices": 0,
+      "people": 16,
+      "personal_K_count": 16,
+      "plans": 16,
+      "new_commands": 58,
+      "new_accepted": 13,
+      "new_rejected": 45,
+      "generation_s": 1.7957704000000376,
+      "audit_s": 3.8021441000164486,
+      "worker_OS_s": 4.892444899975089,
+      "model_inference_s": 0,
+      "source_validation_s": 0.07412599999224767,
+      "load_s": 0.024082699994323775,
+      "save_s": 0.011900799989234656,
+      "cache_hits": 1,
+      "cache_lookups": 3,
+      "cache_check_s": 0.08995319998939522,
+      "reused_prefix_worker_segments": 0,
+      "independent_audits": 1,
+      "audit_model_calls": 0,
+      "actual_cut": null,
+      "cut_resumed": false,
+      "new_trades": 0,
+      "new_trade_items": {},
+      "stable": 6,
+      "new_paid_reading_segments": 10,
+      "new_reading_fees": 20,
+      "new_theory_hours": 80.0,
+      "theory_complete": 0,
+      "new_practice_hours": 0.0,
+      "new_events": {
+        "ReadingStarted": 10,
+        "CareInputsCommitted": 7,
+        "SupplyWorkEnded": 3,
+        "SupplyWorkStarted": 3,
+        "SupplyProduced": 1,
+        "ReadingEnded": 10
+      },
+      "rejection_reasons": {
+        "copy_unavailable": 45
+      },
+      "decision_verbs": {
+        "use_access": 55,
+        "harvest": 1,
+        "no_command": 38,
+        "sow": 1,
+        "tend": 1
+      },
+      "decision_goals": {
+        "theory": 85,
+        "resources": 11
+      },
+      "notices": 98,
+      "segments": [
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\16-rule\\segment-0",
+          "status": "COMPLETE",
+          "start_day": 150.0,
+          "end_day": 155.0,
+          "new_choices": {
+            "RULE_UNIFIED_RUBRIC_V3": 96
+          },
+          "generation_s": 1.7957704000000376,
+          "audit_s": 3.8021441000164486,
+          "worker_OS_s": 4.892444899975089,
+          "model_inference_s": 0,
+          "source_validation_s": 0.07412599999224767,
+          "load_s": 0.024082699994323775,
+          "save_s": 0.011900799989234656,
+          "phase_wall_seconds": {
+            "deliveries": 0.006701300153508782,
+            "decision": 1.4971179999993183,
+            "advance": 0.29101390001596883
+          },
+          "memory": {
+            "samples": 3,
+            "process_tree_peak_RSS_bytes": 198983680,
+            "machine_used_RAM_peak_bytes": 12022824960,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 1.8786330223083496,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "16-cut-resumed",
+      "origin": "16-neural",
+      "complete": true,
+      "start_day": 150.0,
+      "end_day": 155.0,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V3": 96
+      },
+      "new_model_people": 8,
+      "new_target_neural_choices": 85,
+      "people": 16,
+      "personal_K_count": 16,
+      "plans": 16,
+      "new_commands": 58,
+      "new_accepted": 13,
+      "new_rejected": 45,
+      "generation_s": 1.6455037999839988,
+      "audit_s": 2.339088199980324,
+      "worker_OS_s": 7.055518200009828,
+      "model_inference_s": 0.012811699911253527,
+      "source_validation_s": 0.14822850000928156,
+      "load_s": 0.06764219998149201,
+      "save_s": 0.03224659999250434,
+      "cache_hits": 4,
+      "cache_lookups": 6,
+      "cache_check_s": 0.1796027000527829,
+      "reused_prefix_worker_segments": 1,
+      "independent_audits": 2,
+      "audit_model_calls": 96,
+      "actual_cut": {
+        "decisions": 20,
+        "at": 31117018200,
+        "cursor": {
+          "order": [
+            "actor.7",
+            "actor.1",
+            "actor.12",
+            "actor.15",
+            "actor.2",
+            "actor.0",
+            "actor.9",
+            "actor.5",
+            "actor.14",
+            "actor.3",
+            "actor.4",
+            "actor.10",
+            "actor.13",
+            "actor.6",
+            "actor.11",
+            "actor.8"
+          ],
+          "index": 7
+        }
+      },
+      "cut_resumed": true,
+      "new_trades": 0,
+      "new_trade_items": {},
+      "stable": 6,
+      "new_paid_reading_segments": 10,
+      "new_reading_fees": 20,
+      "new_theory_hours": 80.0,
+      "theory_complete": 0,
+      "new_practice_hours": 0.0,
+      "new_events": {
+        "ReadingStarted": 10,
+        "CareInputsCommitted": 7,
+        "SupplyWorkEnded": 3,
+        "SupplyWorkStarted": 3,
+        "SupplyProduced": 1,
+        "ReadingEnded": 10
+      },
+      "rejection_reasons": {
+        "copy_unavailable": 45
+      },
+      "decision_verbs": {
+        "use_access": 55,
+        "harvest": 1,
+        "no_command": 38,
+        "sow": 1,
+        "tend": 1
+      },
+      "decision_goals": {
+        "theory": 85,
+        "resources": 11
+      },
+      "notices": 99,
+      "segments": [
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\16-cut-resumed\\segment-0",
+          "status": "CUT",
+          "start_day": 150.0,
+          "end_day": 150.67361111111111,
+          "new_choices": {
+            "UNIFIED_NEURAL_POLICY_V3": 20
+          },
+          "generation_s": 0.4174038999772165,
+          "audit_s": 0.6895599999988917,
+          "worker_OS_s": 2.991315699997358,
+          "model_inference_s": 0.002848600037395954,
+          "source_validation_s": 0.07140410001738928,
+          "load_s": 0.03269729999010451,
+          "save_s": 0.017449300008593127,
+          "phase_wall_seconds": {
+            "deliveries": 0.0015801000699866563,
+            "decision": 0.3513330999703612,
+            "advance": 0.06370480003533885
+          },
+          "memory": {
+            "samples": 2,
+            "process_tree_peak_RSS_bytes": 200622080,
+            "machine_used_RAM_peak_bytes": 11874791424,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 0.5114176273345947,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        },
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\16-cut-resumed\\segment-1",
+          "status": "COMPLETE",
+          "start_day": 150.67361111111111,
+          "end_day": 155.0,
+          "new_choices": {
+            "UNIFIED_NEURAL_POLICY_V3": 76
+          },
+          "generation_s": 1.2280999000067823,
+          "audit_s": 1.6495281999814324,
+          "worker_OS_s": 4.06420250001247,
+          "model_inference_s": 0.009963099873857573,
+          "source_validation_s": 0.07682439999189228,
+          "load_s": 0.0349448999913875,
+          "save_s": 0.014797299983911216,
+          "phase_wall_seconds": {
+            "decision": 1.0224422999017406,
+            "advance": 0.20033450005576015,
+            "deliveries": 0.0044479000207502395
+          },
+          "memory": {
+            "samples": 3,
+            "process_tree_peak_RSS_bytes": 200273920,
+            "machine_used_RAM_peak_bytes": 11920367616,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 1.327829122543335,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "32-neural",
+      "origin": "32-neural",
+      "complete": true,
+      "start_day": 150.0,
+      "end_day": 155.0,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V3": 91
+      },
+      "new_model_people": 7,
+      "new_target_neural_choices": 85,
+      "people": 32,
+      "personal_K_count": 32,
+      "plans": 32,
+      "new_commands": 58,
+      "new_accepted": 13,
+      "new_rejected": 45,
+      "generation_s": 1.7552040999871679,
+      "audit_s": 3.354869900009362,
+      "worker_OS_s": 4.8145973999926355,
+      "model_inference_s": 0.01568880007835105,
+      "source_validation_s": 0.0705794999958016,
+      "load_s": 0.04166749998694286,
+      "save_s": 0.019584699999541044,
+      "cache_hits": 1,
+      "cache_lookups": 3,
+      "cache_check_s": 0.18630589998792857,
+      "reused_prefix_worker_segments": 0,
+      "independent_audits": 1,
+      "audit_model_calls": 91,
+      "actual_cut": null,
+      "cut_resumed": false,
+      "new_trades": 0,
+      "new_trade_items": {},
+      "stable": 6,
+      "new_paid_reading_segments": 10,
+      "new_reading_fees": 20,
+      "new_theory_hours": 80.0,
+      "theory_complete": 0,
+      "new_practice_hours": 0.0,
+      "new_events": {
+        "ReadingStarted": 10,
+        "CareInputsCommitted": 7,
+        "SupplyWorkEnded": 3,
+        "SupplyWorkStarted": 3,
+        "SupplyProduced": 1,
+        "ReadingEnded": 10
+      },
+      "rejection_reasons": {
+        "copy_unavailable": 45
+      },
+      "decision_verbs": {
+        "use_access": 55,
+        "harvest": 1,
+        "no_command": 33,
+        "sow": 1,
+        "tend": 1
+      },
+      "decision_goals": {
+        "theory": 85,
+        "resources": 6
+      },
+      "notices": 80,
+      "segments": [
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\32-neural\\segment-0",
+          "status": "COMPLETE",
+          "start_day": 150.0,
+          "end_day": 155.0,
+          "new_choices": {
+            "UNIFIED_NEURAL_POLICY_V3": 91
+          },
+          "generation_s": 1.7552040999871679,
+          "audit_s": 3.354869900009362,
+          "worker_OS_s": 4.8145973999926355,
+          "model_inference_s": 0.01568880007835105,
+          "source_validation_s": 0.0705794999958016,
+          "load_s": 0.04166749998694286,
+          "save_s": 0.019584699999541044,
+          "phase_wall_seconds": {
+            "deliveries": 0.00965119997272268,
+            "decision": 1.4493229998915922,
+            "advance": 0.29515369987348095
+          },
+          "memory": {
+            "samples": 3,
+            "process_tree_peak_RSS_bytes": 200458240,
+            "machine_used_RAM_peak_bytes": 12021661696,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 1.8695757389068604,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "32-rule",
+      "origin": "32-rule",
+      "complete": true,
+      "start_day": 150.0,
+      "end_day": 155.0,
+      "new_choices": {
+        "RULE_UNIFIED_RUBRIC_V3": 91
+      },
+      "new_model_people": 0,
+      "new_target_neural_choices": 0,
+      "people": 32,
+      "personal_K_count": 32,
+      "plans": 32,
+      "new_commands": 58,
+      "new_accepted": 13,
+      "new_rejected": 45,
+      "generation_s": 1.7034530999953859,
+      "audit_s": 2.994383800018113,
+      "worker_OS_s": 4.539744400011841,
+      "model_inference_s": 0,
+      "source_validation_s": 0.0740347999962978,
+      "load_s": 0.026579199999105185,
+      "save_s": 0.01585890000569634,
+      "cache_hits": 1,
+      "cache_lookups": 3,
+      "cache_check_s": 0.5564662000106182,
+      "reused_prefix_worker_segments": 0,
+      "independent_audits": 1,
+      "audit_model_calls": 0,
+      "actual_cut": null,
+      "cut_resumed": false,
+      "new_trades": 0,
+      "new_trade_items": {},
+      "stable": 6,
+      "new_paid_reading_segments": 10,
+      "new_reading_fees": 20,
+      "new_theory_hours": 80.0,
+      "theory_complete": 0,
+      "new_practice_hours": 0.0,
+      "new_events": {
+        "ReadingStarted": 10,
+        "CareInputsCommitted": 7,
+        "SupplyWorkEnded": 3,
+        "SupplyWorkStarted": 3,
+        "SupplyProduced": 1,
+        "ReadingEnded": 10
+      },
+      "rejection_reasons": {
+        "copy_unavailable": 45
+      },
+      "decision_verbs": {
+        "use_access": 55,
+        "harvest": 1,
+        "no_command": 33,
+        "sow": 1,
+        "tend": 1
+      },
+      "decision_goals": {
+        "theory": 85,
+        "resources": 6
+      },
+      "notices": 80,
+      "segments": [
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\32-rule\\segment-0",
+          "status": "COMPLETE",
+          "start_day": 150.0,
+          "end_day": 155.0,
+          "new_choices": {
+            "RULE_UNIFIED_RUBRIC_V3": 91
+          },
+          "generation_s": 1.7034530999953859,
+          "audit_s": 2.994383800018113,
+          "worker_OS_s": 4.539744400011841,
+          "model_inference_s": 0,
+          "source_validation_s": 0.0740347999962978,
+          "load_s": 0.026579199999105185,
+          "save_s": 0.01585890000569634,
+          "phase_wall_seconds": {
+            "deliveries": 0.009458099928451702,
+            "decision": 1.3987259000132326,
+            "advance": 0.2942964999820106
+          },
+          "memory": {
+            "samples": 3,
+            "process_tree_peak_RSS_bytes": 197632000,
+            "machine_used_RAM_peak_bytes": 12033032192,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 1.803053379058838,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "500-neural",
+      "origin": "500-neural",
+      "complete": false,
+      "start_day": 129.0,
+      "end_day": 145.0,
+      "new_choices": {
+        "UNIFIED_NEURAL_POLICY_V3": 7539
+      },
+      "new_model_people": 173,
+      "new_target_neural_choices": 7452,
+      "people": 500,
+      "personal_K_count": 500,
+      "plans": 500,
+      "new_commands": 4980,
+      "new_accepted": 56,
+      "new_rejected": 4924,
+      "generation_s": 900.250546300027,
+      "audit_s": 2997.409574600024,
+      "worker_OS_s": 916.1341566000192,
+      "model_inference_s": 1.8364347989845555,
+      "source_validation_s": 1.7896770000224933,
+      "load_s": 1.541274599992903,
+      "save_s": 1.902555399981793,
+      "cache_hits": 5,
+      "cache_lookups": 7,
+      "cache_check_s": 7.513676299946383,
+      "reused_prefix_worker_segments": 2,
+      "independent_audits": 3,
+      "audit_model_calls": 7539,
+      "actual_cut": null,
+      "cut_resumed": false,
+      "new_trades": 0,
+      "new_trade_items": {},
+      "stable": 156,
+      "new_paid_reading_segments": 32,
+      "new_reading_fees": 64,
+      "new_theory_hours": 256.0,
+      "theory_complete": 0,
+      "new_practice_hours": 0.0,
+      "new_events": {
+        "SupplyWorkEnded": 16,
+        "SupplyWorkStarted": 16,
+        "ReadingEnded": 32,
+        "ReadingStarted": 32,
+        "CareInputsCommitted": 16,
+        "CondensingStarted": 15,
+        "BacklashReceived": 8,
+        "AttemptEnded": 8,
+        "ProvisionalFoundation": 7,
+        "RecoveryStarted": 8
+      },
+      "rejection_reasons": {
+        "copy_unavailable": 4924
+      },
+      "decision_verbs": {
+        "use_access": 4956,
+        "tend": 16,
+        "no_command": 2559,
+        "recover": 8
+      },
+      "decision_goals": {
+        "theory": 7452,
+        "resources": 48,
+        "breakthrough": 22,
+        "recovery": 17
+      },
+      "notices": 304,
+      "segments": [
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\500-neural\\segment-0",
+          "status": "BUDGET_STOP",
+          "start_day": 129.0,
+          "end_day": 134.33680555555554,
+          "new_choices": {
+            "UNIFIED_NEURAL_POLICY_V3": 2547
+          },
+          "generation_s": 300.0323103000119,
+          "audit_s": 992.5387071000005,
+          "worker_OS_s": 305.1266020000039,
+          "model_inference_s": 0.6264792002621107,
+          "source_validation_s": 0.6006442999932915,
+          "load_s": 0.46560429999954067,
+          "save_s": 0.5893905999837443,
+          "phase_wall_seconds": {
+            "decision": 293.8446682993672,
+            "advance": 5.3702916999172885,
+            "deliveries": 0.7941952000255696
+          },
+          "memory": {
+            "samples": 275,
+            "process_tree_peak_RSS_bytes": 394616832,
+            "machine_used_RAM_peak_bytes": 12602269696,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 301.3451886177063,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        },
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\500-neural\\segment-1",
+          "status": "BUDGET_STOP",
+          "start_day": 134.33680555555554,
+          "end_day": 140.0,
+          "new_choices": {
+            "UNIFIED_NEURAL_POLICY_V3": 2615
+          },
+          "generation_s": 300.1567066000134,
+          "audit_s": 1009.8842353000073,
+          "worker_OS_s": 305.43948070000624,
+          "model_inference_s": 0.6290700001700316,
+          "source_validation_s": 0.5904651000164449,
+          "load_s": 0.5193780999979936,
+          "save_s": 0.6522255000018049,
+          "phase_wall_seconds": {
+            "decision": 293.58651060034754,
+            "advance": 5.719964599993546,
+            "deliveries": 0.8257470999960788
+          },
+          "memory": {
+            "samples": 275,
+            "process_tree_peak_RSS_bytes": 404201472,
+            "machine_used_RAM_peak_bytes": 12868255744,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 301.6011083126068,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        },
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\500-neural\\segment-2",
+          "status": "BUDGET_STOP",
+          "start_day": 140.0,
+          "end_day": 145.0,
+          "new_choices": {
+            "UNIFIED_NEURAL_POLICY_V3": 2377
+          },
+          "generation_s": 300.06152940000175,
+          "audit_s": 994.9866322000162,
+          "worker_OS_s": 305.56807390000904,
+          "model_inference_s": 0.5808855985524133,
+          "source_validation_s": 0.5985676000127569,
+          "load_s": 0.5562921999953687,
+          "save_s": 0.6609392999962438,
+          "phase_wall_seconds": {
+            "decision": 292.97347500009346,
+            "advance": 6.158037800050806,
+            "deliveries": 0.9052621999580879
+          },
+          "memory": {
+            "samples": 278,
+            "process_tree_peak_RSS_bytes": 548360192,
+            "machine_used_RAM_peak_bytes": 13023350784,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 301.56945967674255,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "500-rule",
+      "origin": "500-rule",
+      "complete": false,
+      "start_day": 129.33680555555554,
+      "end_day": 145.33680555555554,
+      "new_choices": {
+        "RULE_UNIFIED_RUBRIC_V3": 7707
+      },
+      "new_model_people": 0,
+      "new_target_neural_choices": 0,
+      "people": 500,
+      "personal_K_count": 500,
+      "plans": 500,
+      "new_commands": 5101,
+      "new_accepted": 56,
+      "new_rejected": 5045,
+      "generation_s": 900.3701848000055,
+      "audit_s": 2954.1353066000447,
+      "worker_OS_s": 915.2772154000122,
+      "model_inference_s": 0,
+      "source_validation_s": 1.689732200029539,
+      "load_s": 1.1881898999854457,
+      "save_s": 1.8493365999893285,
+      "cache_hits": 5,
+      "cache_lookups": 7,
+      "cache_check_s": 13.710816800012253,
+      "reused_prefix_worker_segments": 2,
+      "independent_audits": 3,
+      "audit_model_calls": 0,
+      "actual_cut": null,
+      "cut_resumed": false,
+      "new_trades": 0,
+      "new_trade_items": {},
+      "stable": 156,
+      "new_paid_reading_segments": 32,
+      "new_reading_fees": 64,
+      "new_theory_hours": 256.0,
+      "theory_complete": 0,
+      "new_practice_hours": 0.0,
+      "new_events": {
+        "ReadingEnded": 32,
+        "CareInputsCommitted": 16,
+        "ReadingStarted": 32,
+        "SupplyWorkEnded": 16,
+        "SupplyWorkStarted": 16,
+        "ProvisionalFoundation": 7,
+        "CondensingStarted": 14,
+        "BacklashReceived": 8,
+        "AttemptEnded": 8,
+        "RecoveryStarted": 8
+      },
+      "rejection_reasons": {
+        "copy_unavailable": 5045
+      },
+      "decision_verbs": {
+        "use_access": 5077,
+        "no_command": 2606,
+        "tend": 16,
+        "recover": 8
+      },
+      "decision_goals": {
+        "theory": 7573,
+        "resources": 64,
+        "breakthrough": 53,
+        "recovery": 17
+      },
+      "notices": 290,
+      "segments": [
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\500-rule\\segment-0",
+          "status": "BUDGET_STOP",
+          "start_day": 129.33680555555554,
+          "end_day": 135.0,
+          "new_choices": {
+            "RULE_UNIFIED_RUBRIC_V3": 2752
+          },
+          "generation_s": 300.2011055999901,
+          "audit_s": 972.4399789000163,
+          "worker_OS_s": 305.0612540000002,
+          "model_inference_s": 0,
+          "source_validation_s": 0.5700239000143483,
+          "load_s": 0.3408861999923829,
+          "save_s": 0.5805220000038389,
+          "phase_wall_seconds": {
+            "decision": 294.0555767993792,
+            "advance": 5.398752200009767,
+            "deliveries": 0.7219110000296496
+          },
+          "memory": {
+            "samples": 276,
+            "process_tree_peak_RSS_bytes": 494632960,
+            "machine_used_RAM_peak_bytes": 12638089216,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 301.38980650901794,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        },
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\500-rule\\segment-1",
+          "status": "BUDGET_STOP",
+          "start_day": 135.0,
+          "end_day": 140.33680555555554,
+          "new_choices": {
+            "RULE_UNIFIED_RUBRIC_V3": 2528
+          },
+          "generation_s": 300.0249640000111,
+          "audit_s": 994.573036900023,
+          "worker_OS_s": 304.97166370000923,
+          "model_inference_s": 0,
+          "source_validation_s": 0.5661121000011917,
+          "load_s": 0.408207600004971,
+          "save_s": 0.6254018999752589,
+          "phase_wall_seconds": {
+            "decision": 293.60646220025956,
+            "advance": 5.6049425000092015,
+            "deliveries": 0.7894120001001284
+          },
+          "memory": {
+            "samples": 274,
+            "process_tree_peak_RSS_bytes": 388526080,
+            "machine_used_RAM_peak_bytes": 12850573312,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 301.27817392349243,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        },
+        {
+          "path": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\runs\\message-throughput-joint-v1\\500-rule\\segment-2",
+          "status": "BUDGET_STOP",
+          "start_day": 140.33680555555554,
+          "end_day": 145.33680555555554,
+          "new_choices": {
+            "RULE_UNIFIED_RUBRIC_V3": 2427
+          },
+          "generation_s": 300.1441152000043,
+          "audit_s": 987.1222908000054,
+          "worker_OS_s": 305.2442977000028,
+          "model_inference_s": 0,
+          "source_validation_s": 0.5535962000139989,
+          "load_s": 0.43909609998809174,
+          "save_s": 0.6434127000102308,
+          "phase_wall_seconds": {
+            "decision": 293.9533264997881,
+            "advance": 5.451116500189528,
+            "deliveries": 0.714483099989593
+          },
+          "memory": {
+            "samples": 273,
+            "process_tree_peak_RSS_bytes": 525864960,
+            "machine_used_RAM_peak_bytes": 13104574464,
+            "unmeasured_PID_sample_count": 0,
+            "process_enumeration_error_sample_count": 0,
+            "observed_sample_span_seconds": 301.48731780052185,
+            "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+            "process_scope": "roots_and_descendants"
+          }
+        }
+      ]
+    }
+  ],
+  "matrix_sha256": "1574dd8ec621a5fad12a8481432c44d1e9dcb9ea7899cc1b15b6d0a860157712",
+  "registration_sha256": "1e56d0f7684fefd02d45c0cabc6537d7b83399d64b9872dc41bdef376430f2c4",
+  "source_bindings": {
+    "prototype/shared_world/g1_rules.py": "3b13f4309027dc9ceb30e2d44923f98a101c05b08a4c98107fa16a35a343e91f",
+    "prototype/shared_world/g1_execution.py": "4f08a8e51dd20ff1279f7a1eb50f6765565d2acbbb002c1a289aa69f0298edfe",
+    "prototype/shared_world/g1_preparation.py": "bb2e874b3969d9caa1eb4b47d657c794931ee299ba0bc691377fe58340691345",
+    "prototype/shared_world/preparation_rules.py": "41c047128ccda0080a9a021c9ad9014a3a906012646187c0eae44f95daa2fefc",
+    "prototype/shared_world/native_growth.py": "167fbef702b22bbdb94b2ee2a4ab9be0e24db41f606660faf06c05f56327cb46",
+    "prototype/shared_world/g1_supply.py": "da8dce24b5a343451944b08f8192db5f7a1d3ace5aadeaf3d18180e89f20585f",
+    "prototype/shared_world/supply_rules.py": "edc65d7957a0576d57cb7e1f936f3e0a72f18853629bd6e360175a8fb78e3d18",
+    "prototype/shared_world/g1_procurement.py": "f8727ba8057c009def339f1e31a43477173b1ac399e055ed9c1caa70e3070217",
+    "prototype/shared_world/procurement_policy.py": "eb6b43802a25fe87d4728118d815737b771886314a312f8a9c5e04420041a932",
+    "prototype/shared_world/tools/validate_supply.py": "f9b2ccd212a1043609741d901bb609cbd737427dbab97dc54cfe99d95dab6de1",
+    "prototype/shared_world/build_g1math/growth_math.dll": "0b1bee2993fa26dc927b76ede56d9f2251308a59b1210a68c2a2dc3062655fbf",
+    "prototype/shared_world/build_g1math/manifest.json": "64d334d845b21b56a697bf80aafdbb661939a9c284f6217119aaea559d8510bd",
+    "prototype/npc_policy/g1_contract.py": "4adc94798d34aa36a4be6ce2f5c898d40923d29b7593d6c4670ebb1de1a8b98c",
+    "prototype/npc_policy/g1_labels.py": "7d0c081a02f8e361f5ae5e1f90caf6b1cea267e935175b95610be542a4f6cd1d",
+    "prototype/npc_policy/g1_dataset.py": "2996ce79011fdf90af648fadc96c14bee00963c855023b02bf81feae5e17026c",
+    "prototype/npc_policy/g1_backend.py": "d0cc4eab2f6cff793610753070cbc61da4615a99da270494faf99756815016aa",
+    "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_g1_policy.py": "2e3b3cfb909bb097d8e2719914a4d07ef26c3271648efcd81c53656bc2878730",
+    "prototype/shared_world/metrics.py": "00f9fa5662674db95f5e7657312a5fb314cebdffcb186df0f4473e93f8e86266",
+    "prototype/shared_world/g1_information.py": "e6c8f076628ab7040923409a0c6643ed63b4dd5b35ced2e6e4eea9f72b1861b9",
+    "prototype/shared_world/information_profile.json": "3392ffb9ffceb5c5510a8c41fdd04ce91b92507d8d1789c3c388a29061b8ff34",
+    "prototype/npc_policy/g1_information_policy.py": "7cc7a09dbdd53d340ebb7150a19fc3d1356c64ed013c3638677e047242ecc5d4",
+    "prototype/npc_policy/g1_information_dataset.py": "23bf7e66e86ef87d9140f1362aff999662b8cf37b556be82b23e6fa8cafa8799",
+    "prototype/npc_policy/g1_information_backend.py": "1c67404137f94f57984a545daa96459429418852e4f1bbd299afee44b9ff78aa",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_information_policy.py": "6a0ec06fafcd392a138e5eed040ce3b0984f127784c0e1feca1069fd527fc962",
+    "prototype/shared_world/continuation.py": "b371960afb1c9f3657951e968071f7b9c8087f4e8c04aa68b1736a0141a17514",
+    "prototype/npc_policy/continuation_policy.py": "1219a4b8afb2e4536972a95af70a087a79617f1ba6e414470353bea7edf8fe76",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_continuation.py": "509db447351924550aed4f136061808008df720be61440eef31d414c1a20285d",
+    "prototype/shared_world/responsive_continuation.py": "af2f9d9ebd7bc7197b0e7a5f6eb54608f886ec63c57cc0596813c853aaac2bc3",
+    "prototype/npc_policy/responsive_policy.py": "2e89fbf19e6cc6c8c3e70789d33d05d6b974b716dccb116ba7fda483b0698798",
+    "prototype/shared_world/foundation_practice.py": "4d3d9ff3c0b08bdd2211ece96476e9bc0645143510f30f8e2dd43c686447b12b",
+    "prototype/shared_world/foundation_preparation_validation.py": "4b2c2b6899771d4fec15ccc8ad04816b57cb149ac693aaefa5d86b9545b866c9",
+    "prototype/npc_policy/foundation_policy.py": "8acd115511654b306a97eefc6058ab7970f413bf6fa25a110da55525017b98cc",
+    "D:\\AI\\physics_cultivation\\docs\\game_content\\packages\\data\\foundation_practice_v0.1.json": "ccadebd0d6a5094d178b6aacd91f7b746c944976cac9a9c80d47dc67f942fbc5",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_foundation_practice.py": "c6b5b624aac5b90501153105d32511d3d7b6316f96a5b660e2ce0f8f4ca42990",
+    "prototype/npc_policy/unified_policy.py": "11b9d43d40604426f0ae533dac8d9affdf8b9ccf1856fbd2676859a0f2a80e1a",
+    "prototype/npc_policy/unified_rubric.py": "3a8e9fe29fb73df51eb0a2e0a50b69412906af42644e4b2b328bcd55eda4ee08",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset.py": "029486e9af4d0222919835e198d9004c73ed8f53e2bffa7fc108446dd999a610",
+    "prototype/npc_policy/unified_policy_v2.py": "01937b0c969253e7158562ec2fcf27988c2796beb47a2940eb124ce478348ecd",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset_v2.py": "117b45688880e087294364a6c8486d0c1610c232316c020d096b30d0069f8caf",
+    "docs\\game_content\\packages\\data\\ability_library_v0.6.json": "d1dae4c1208fb59a6df5e8f446a020aea674622d9bdd80910fc879c2cf9a863b",
+    "prototype/npc_policy/unified_dataset_v2.py": "117b45688880e087294364a6c8486d0c1610c232316c020d096b30d0069f8caf",
+    "prototype/npc_policy/learning_budget_policy.py": "0b34230bec9cebbe6389f0085cfaa28fa80c7b55b0d47f52a38882e3428150f5",
+    "prototype/npc_policy/unified_policy_v3.py": "269f49a286cdf078adf23fda7ad3df860c09960c672518bd486a0d76cd1fada3",
+    "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\unified_dataset_v3.py": "b2e5f851af43647759e8e2375ebaee3bfed1fad944a9a757768e962b8272c59b",
+    "prototype/npc_policy/unified_backend_v3.py": "73e5960fb5972d0fb8d2f70208dc1acd235f956c4c4a61c54a8100ea74b06b2a",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_unified_policy_v3.py": "f67fac8b5b8fbe944f68b1f3f955d6f1e0d15bf3fe110aac0b3ce8642f5d0f62",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\preflight_unified.py": "66f2dba812990264e8951da5e43d53e40769d8a20d9570e626fbc6a2cf6d903f",
+    "prototype/shared_world/unified_window.py": "c72e02115abdd38dc7ae07b4cc86dab4328a6cd75cb3187c5c4914842ee8b73b",
+    "prototype/shared_world/practice_throughput.py": "c62753cf025675c95c1949428335ecb16a1d53ec2146271915a2d2dbfdbc25a0",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\midterm_unified.py": "8f24c8ef9c3931c53763d2dcbbd30dfb3e7757bb0972f319b9c8e927f198a533",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\tools\\validate_unified_midterm.py": "346a45a055e1b3c97a8e1915e647815855728c73f44462861fc83f5b6c4fe0d7",
+    "prototype/shared_world/tools/validate_unified_preflight.py": "90baf44a04e114878c9b70a30d9b6e177fe8a032025838bf813f4e3f2b398017",
+    "D:\\AI\\physics_cultivation\\prototype\\shared_world\\audit_prefix_cache.py": "877a6fcec263bec21c6ffa5ffb855724cdc8dea49ca054bb69138d80e054021b",
+    "prototype/shared_world/message_throughput.py": "a2c3969bfe06348d5318f04def9f742ae2e0dd9393cac89e08bd7d078fdd1bff",
+    "prototype/shared_world/tools/continue_midterm_fast.py": "7fcc82fa2dc1929b1a6343061ad39ef85fdf2774dc33a235436bbe4987b8b1d8"
+  },
+  "previous_root_sha256": "cee296ce55c56f866df005b12ada0394b6b9bcd98a3b7faa93f0acfd1d149d4e",
+  "previous_root_and_ancestry_unchanged": true,
+  "independent_reference": "Frozen previous practice_throughput.World; sealed root already independently compared with FoundationWorld in previous package",
+  "machine_memory": {
+    "samples": 2851,
+    "process_tree_peak_RSS_bytes": 1548791808,
+    "machine_used_RAM_peak_bytes": 13028659200,
+    "unmeasured_PID_sample_count": 1,
+    "process_enumeration_error_sample_count": 0,
+    "observed_sample_span_seconds": 3964.395030260086,
+    "scope": "explicit runner/model roots and observed descendants RSS; machine RAM; whole-adapter GPU dedicated memory including other processes; 1s polling may miss short-lived child peaks",
+    "process_scope": "roots_and_descendants"
+  },
+  "api_evidence_sha256": "38df0bae8f90bbb4486df1e4d75f04c11fe2ecf533699da1cf5a29d1ac4ac46b",
+  "shared_tests": 227,
+  "shared_test_log_sha256": "b319bf03adf5855f7d4ec6ef666caf4ea86dff7bbf92a5f1cf4a134e4c71a4f1",
+  "cache_scope": "RAM admissions only; cold registry must independently reconstruct; whole CLI controller restart not implemented",
+  "model_fallback": 0,
+  "new_GPU_training_count": 0,
+  "new_blind_worlds": 0,
+  "old_default_replaced": false,
+  "long500_validated": false
+}

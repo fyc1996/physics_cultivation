@@ -1,0 +1,910 @@
+{
+  "status": "MEASURED",
+  "dataset_manifest_sha256": "2e3ab0e1ed5b68342761a8631931e8a70f0661669a5699ae6c9f167039172b12",
+  "development_only": true,
+  "models": [
+    {
+      "seed": 311,
+      "manifest_sha256": "607b3b97c1ce7a1b7b7495525965e1d86b64f7b10a356523d5c7a7a32a99c3c1",
+      "stages": {
+        "G1": {
+          "frames": 192,
+          "acceptable": 187,
+          "teacher_top1": 169
+        },
+        "book_permission": {
+          "frames": 4,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "control": {
+          "frames": 116,
+          "acceptable": 116,
+          "teacher_top1": 116
+        },
+        "growth": {
+          "frames": 6,
+          "acceptable": 5,
+          "teacher_top1": 5
+        },
+        "practice": {
+          "frames": 319,
+          "acceptable": 318,
+          "teacher_top1": 305
+        },
+        "source_permission": {
+          "frames": 2,
+          "acceptable": 2,
+          "teacher_top1": 2
+        },
+        "supply": {
+          "frames": 160,
+          "acceptable": 160,
+          "teacher_top1": 160
+        },
+        "theory": {
+          "frames": 182,
+          "acceptable": 176,
+          "teacher_top1": 162
+        },
+        "reading_busy": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "practice_busy": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "source_blocked": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "information": {
+          "frames": 24,
+          "acceptable": 24,
+          "teacher_top1": 24
+        }
+      },
+      "failures": [
+        {
+          "row": 14,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 18,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 26,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 58,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.42"
+              ]
+            }
+          ],
+          "acceptable": [
+            [
+              "sell",
+              {
+                "lot": "supply-lot.415",
+                "quantity": 1,
+                "price": 2
+              }
+            ]
+          ]
+        },
+        {
+          "row": 59,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.44"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 64,
+          "stage": "book_permission",
+          "selected": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31109184000
+            }
+          ],
+          "acceptable": [
+            [
+              "grant_access",
+              {
+                "copy": "copy.foundation.1",
+                "price": 2,
+                "expires": 31135104000
+              }
+            ]
+          ]
+        },
+        {
+          "row": 65,
+          "stage": "book_permission",
+          "selected": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31140317100
+            }
+          ],
+          "acceptable": [
+            [
+              "grant_access",
+              {
+                "copy": "copy.foundation.1",
+                "price": 2,
+                "expires": 31166237100
+              }
+            ]
+          ]
+        },
+        {
+          "row": 273,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.2",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 281,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 288,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 294,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 304,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 315,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 579,
+          "stage": "book_permission",
+          "selected": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31109184000
+            }
+          ],
+          "acceptable": [
+            [
+              "grant_access",
+              {
+                "copy": "copy.foundation.1",
+                "price": 2,
+                "expires": 31135104000
+              }
+            ]
+          ]
+        },
+        {
+          "row": 653,
+          "stage": "practice",
+          "selected": [
+            "train_control",
+            {
+              "seconds": 28800
+            }
+          ],
+          "acceptable": [
+            [
+              "practice_foundation",
+              {
+                "source": "practice.foundation.1",
+                "exercise": "strong",
+                "seconds": 3600,
+                "pulse": 3,
+                "route": [
+                  "gather",
+                  "cycle",
+                  "release"
+                ],
+                "vent": true
+              }
+            ],
+            [
+              "practice_foundation",
+              {
+                "source": "practice.foundation.1",
+                "exercise": "gentle",
+                "seconds": 3600,
+                "pulse": 1,
+                "route": [
+                  "gather",
+                  "cycle",
+                  "release"
+                ],
+                "vent": true
+              }
+            ],
+            [
+              "practice_foundation",
+              {
+                "source": "practice.foundation.1",
+                "exercise": "steady",
+                "seconds": 3600,
+                "pulse": 2,
+                "route": [
+                  "gather",
+                  "cycle",
+                  "release"
+                ],
+                "vent": true
+              }
+            ]
+          ]
+        },
+        {
+          "row": 1006,
+          "stage": "growth",
+          "selected": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        }
+      ],
+      "offline_forward_calls": 1008,
+      "new_NPC_autonomous_choices": 0
+    },
+    {
+      "seed": 313,
+      "manifest_sha256": "55d4981142719f34a28e3999ed118f3cc3984726637427522369c412ac6c5184",
+      "stages": {
+        "G1": {
+          "frames": 192,
+          "acceptable": 187,
+          "teacher_top1": 156
+        },
+        "book_permission": {
+          "frames": 4,
+          "acceptable": 4,
+          "teacher_top1": 4
+        },
+        "control": {
+          "frames": 116,
+          "acceptable": 116,
+          "teacher_top1": 116
+        },
+        "growth": {
+          "frames": 6,
+          "acceptable": 5,
+          "teacher_top1": 5
+        },
+        "practice": {
+          "frames": 319,
+          "acceptable": 319,
+          "teacher_top1": 296
+        },
+        "source_permission": {
+          "frames": 2,
+          "acceptable": 2,
+          "teacher_top1": 2
+        },
+        "supply": {
+          "frames": 160,
+          "acceptable": 160,
+          "teacher_top1": 128
+        },
+        "theory": {
+          "frames": 182,
+          "acceptable": 176,
+          "teacher_top1": 156
+        },
+        "reading_busy": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "practice_busy": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "source_blocked": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "information": {
+          "frames": 24,
+          "acceptable": 24,
+          "teacher_top1": 24
+        }
+      },
+      "failures": [
+        {
+          "row": 14,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 18,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 26,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 58,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.42"
+              ]
+            }
+          ],
+          "acceptable": [
+            [
+              "sell",
+              {
+                "lot": "supply-lot.415",
+                "quantity": 1,
+                "price": 2
+              }
+            ]
+          ]
+        },
+        {
+          "row": 59,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.44"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 273,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.2",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 281,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 288,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 294,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 304,
+          "stage": "theory",
+          "selected": [
+            "accept_reading",
+            {
+              "offer": "reading-offer.303",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 315,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 1006,
+          "stage": "growth",
+          "selected": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        }
+      ],
+      "offline_forward_calls": 1008,
+      "new_NPC_autonomous_choices": 0
+    },
+    {
+      "seed": 317,
+      "manifest_sha256": "5ad9b75fb8a0d32a102c9608836ce40fe6fc90d7b3052aa77a884eb8cb004f19",
+      "stages": {
+        "G1": {
+          "frames": 192,
+          "acceptable": 187,
+          "teacher_top1": 149
+        },
+        "book_permission": {
+          "frames": 4,
+          "acceptable": 4,
+          "teacher_top1": 4
+        },
+        "control": {
+          "frames": 116,
+          "acceptable": 116,
+          "teacher_top1": 116
+        },
+        "growth": {
+          "frames": 6,
+          "acceptable": 5,
+          "teacher_top1": 5
+        },
+        "practice": {
+          "frames": 319,
+          "acceptable": 319,
+          "teacher_top1": 303
+        },
+        "source_permission": {
+          "frames": 2,
+          "acceptable": 2,
+          "teacher_top1": 2
+        },
+        "supply": {
+          "frames": 160,
+          "acceptable": 160,
+          "teacher_top1": 125
+        },
+        "theory": {
+          "frames": 182,
+          "acceptable": 176,
+          "teacher_top1": 158
+        },
+        "reading_busy": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "practice_busy": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "source_blocked": {
+          "frames": 1,
+          "acceptable": 1,
+          "teacher_top1": 1
+        },
+        "information": {
+          "frames": 24,
+          "acceptable": 24,
+          "teacher_top1": 24
+        }
+      },
+      "failures": [
+        {
+          "row": 14,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 18,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 26,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 58,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.42"
+              ]
+            }
+          ],
+          "acceptable": [
+            [
+              "sell",
+              {
+                "lot": "supply-lot.415",
+                "quantity": 1,
+                "price": 2
+              }
+            ]
+          ]
+        },
+        {
+          "row": 59,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.44"
+              ]
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 273,
+          "stage": "theory",
+          "selected": [
+            "accept_reading",
+            {
+              "offer": "reading-offer.307",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 281,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 288,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 294,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 304,
+          "stage": "theory",
+          "selected": [
+            "accept_reading",
+            {
+              "offer": "reading-offer.303",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 315,
+          "stage": "theory",
+          "selected": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        },
+        {
+          "row": 1006,
+          "stage": "growth",
+          "selected": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "acceptable": [
+            null,
+            null
+          ]
+        }
+      ],
+      "offline_forward_calls": 1008,
+      "new_NPC_autonomous_choices": 0
+    }
+  ]
+}

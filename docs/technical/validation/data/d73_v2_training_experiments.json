@@ -1,0 +1,86 @@
+[
+  {
+    "id": "64x32-seed311",
+    "hidden": [
+      64,
+      32
+    ],
+    "initialization_seed": 311,
+    "checkpoint": "prototype\\npc_policy\\checkpoints\\unified-d73-v2\\64x32-seed311.pt",
+    "checkpoint_sha256": "37fd0c13bfc334d7c330d28ee6b7f1a0a057549a74372a2114102298d6a13c48",
+    "parameters": 10752,
+    "best_validation": {
+      "kl": 0.0898029806595,
+      "acceptable_hit": 0.9841269841269841,
+      "teacher_top1": 0.9375,
+      "decisions": 1008,
+      "step": 200
+    },
+    "wall_seconds": 2.592861500001163,
+    "transfer_sync_seconds": 0.734125100003439,
+    "compute_sync_seconds": 1.7562715998647036,
+    "validation_seconds": 0.06574179999006446,
+    "updates": 1000,
+    "sample_exposures": 128000,
+    "mean_exposures_per_decision": 44.599303135888505,
+    "actual_device": "privateuseone:0",
+    "warnings": [],
+    "fallback": false
+  },
+  {
+    "id": "64x32-seed313",
+    "hidden": [
+      64,
+      32
+    ],
+    "initialization_seed": 313,
+    "checkpoint": "prototype\\npc_policy\\checkpoints\\unified-d73-v2\\64x32-seed313.pt",
+    "checkpoint_sha256": "eccb385132cf558f1580e5566e74f793ab5ac3d664004403b24ab1c668f29bd3",
+    "parameters": 10752,
+    "best_validation": {
+      "kl": 0.08507098695115438,
+      "acceptable_hit": 0.9880952380952381,
+      "teacher_top1": 0.8948412698412699,
+      "decisions": 1008,
+      "step": 800
+    },
+    "wall_seconds": 2.271691700007068,
+    "transfer_sync_seconds": 0.7001386998745147,
+    "compute_sync_seconds": 1.4761356999806594,
+    "validation_seconds": 0.05981269999756478,
+    "updates": 1000,
+    "sample_exposures": 128000,
+    "mean_exposures_per_decision": 44.599303135888505,
+    "actual_device": "privateuseone:0",
+    "warnings": [],
+    "fallback": false
+  },
+  {
+    "id": "64x32-seed317",
+    "hidden": [
+      64,
+      32
+    ],
+    "initialization_seed": 317,
+    "checkpoint": "prototype\\npc_policy\\checkpoints\\unified-d73-v2\\64x32-seed317.pt",
+    "checkpoint_sha256": "7b3343f84471df09ed3f26b3c5c2e7728c81af5c706da2e62210bcbb53cb7c05",
+    "parameters": 10752,
+    "best_validation": {
+      "kl": 0.08821027956548191,
+      "acceptable_hit": 0.9880952380952381,
+      "teacher_top1": 0.8918650793650794,
+      "decisions": 1008,
+      "step": 800
+    },
+    "wall_seconds": 2.26726609999605,
+    "transfer_sync_seconds": 0.6988996001018677,
+    "compute_sync_seconds": 1.474025599702145,
+    "validation_seconds": 0.05944749999616761,
+    "updates": 1000,
+    "sample_exposures": 128000,
+    "mean_exposures_per_decision": 44.599303135888505,
+    "actual_device": "privateuseone:0",
+    "warnings": [],
+    "fallback": false
+  }
+]

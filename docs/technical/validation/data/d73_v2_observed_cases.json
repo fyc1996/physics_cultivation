@@ -1,0 +1,2357 @@
+{
+  "status": "ACTUAL_TRACE_EXTRACT",
+  "cases": {
+    "4-neural": {
+      "actor.1": {
+        "foundation_observed": {
+          "line": 890,
+          "day": 125.00001157407408,
+          "world_at_seconds": 31114800001,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.1",
+            "command_id": "unified-command.87"
+          },
+          "next_goal": "theory"
+        },
+        "theory_complete": {
+          "line": 1448,
+          "day": 144.67013888888889,
+          "world_at_seconds": 31116499500,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "breathe",
+            {
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.3",
+            "command_id": "unified-command.180"
+          },
+          "next_goal": "recovery"
+        },
+        "practice_chosen": {
+          "line": 1468,
+          "day": 145.33680555555554,
+          "world_at_seconds": 31116557100,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "recovery",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "practice_foundation",
+            {
+              "source": "practice.foundation.1",
+              "exercise": "gentle",
+              "seconds": 28800,
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ],
+              "vent": true
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "practice-work.2",
+            "command_id": "unified-command.185"
+          },
+          "next_goal": "practice"
+        },
+        "proficient_observed": {
+          "line": 2773,
+          "day": 204.67013888888889,
+          "world_at_seconds": 31121683500,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "practice",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "breathe",
+            {
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.131",
+            "command_id": "unified-command.438"
+          },
+          "next_goal": "recovery"
+        },
+        "control_met": {
+          "line": 3076,
+          "day": 244.33333333333334,
+          "world_at_seconds": 31125110400,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.174",
+            "command_id": "unified-command.482"
+          },
+          "next_goal": "growth"
+        },
+        "growth_executed": {
+          "line": 3076,
+          "day": 244.33333333333334,
+          "world_at_seconds": 31125110400,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.174",
+            "command_id": "unified-command.482"
+          },
+          "next_goal": "growth"
+        },
+        "growth_observed": {
+          "line": 3393,
+          "day": 274.3333333333333,
+          "world_at_seconds": 31127702400,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "growth",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 41,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.186",
+            "command_id": "unified-command.527"
+          },
+          "next_goal": "growth"
+        }
+      },
+      "actor.3": {
+        "foundation_observed": {
+          "line": 893,
+          "day": 125.00002314814814,
+          "world_at_seconds": 31114800002,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": null,
+          "receipt": null,
+          "next_goal": "breakthrough"
+        },
+        "theory_complete": {
+          "line": 1436,
+          "day": 144.33333333333334,
+          "world_at_seconds": 31116470400,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 78,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31121654400
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading-offer.60",
+            "command_id": "unified-command.176"
+          },
+          "next_goal": "access"
+        },
+        "practice_chosen": {
+          "line": 1453,
+          "day": 145.00001157407408,
+          "world_at_seconds": 31116528001,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "recovery",
+          "money_before": 80,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "practice_foundation",
+            {
+              "source": "practice.foundation.1",
+              "exercise": "gentle",
+              "seconds": 28800,
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ],
+              "vent": true
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "practice-work.1",
+            "command_id": "unified-command.181"
+          },
+          "next_goal": "practice"
+        },
+        "proficient_observed": {
+          "line": 2764,
+          "day": 204.33333333333334,
+          "world_at_seconds": 31121654400,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "practice",
+          "money_before": 80,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31126838400
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading-offer.62",
+            "command_id": "unified-command.436"
+          },
+          "next_goal": "access"
+        },
+        "control_met": {
+          "line": 3031,
+          "day": 239.33333333333334,
+          "world_at_seconds": 31124678400,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 80,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.168",
+            "command_id": "unified-command.476"
+          },
+          "next_goal": "growth"
+        },
+        "growth_executed": {
+          "line": 3031,
+          "day": 239.33333333333334,
+          "world_at_seconds": 31124678400,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 80,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.168",
+            "command_id": "unified-command.476"
+          },
+          "next_goal": "growth"
+        },
+        "growth_observed": {
+          "line": 3317,
+          "day": 269.3333333333333,
+          "world_at_seconds": 31127270400,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "growth",
+          "money_before": 120,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 41,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": false,
+            "reason": "ordinary_seats_full",
+            "reference": null,
+            "command_id": "unified-command.506"
+          },
+          "next_goal": "growth"
+        }
+      },
+      "actor.2": {
+        "foundation_observed": {
+          "line": 3094,
+          "day": 250.149375,
+          "world_at_seconds": 31125612906,
+          "actor": "actor.2",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.41",
+            "command_id": "unified-command.483"
+          },
+          "next_goal": "theory"
+        },
+        "theory_complete": {
+          "line": 3316,
+          "day": 269.3333333333333,
+          "world_at_seconds": 31127270400,
+          "actor": "actor.2",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "breathe",
+            {
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.175",
+            "command_id": "unified-command.505"
+          },
+          "next_goal": "recovery"
+        },
+        "practice_chosen": {
+          "line": 3329,
+          "day": 270.0,
+          "world_at_seconds": 31127328000,
+          "actor": "actor.2",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "recovery",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "practice_foundation",
+            {
+              "source": "practice.foundation.1",
+              "exercise": "gentle",
+              "seconds": 28800,
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ],
+              "vent": true
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "practice-work.121",
+            "command_id": "unified-command.509"
+          },
+          "next_goal": "practice"
+        },
+        "proficient_observed": {
+          "line": 4219,
+          "day": 329.3333333333333,
+          "world_at_seconds": 31132454400,
+          "actor": "actor.2",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "practice",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "breathe",
+            {
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.242",
+            "command_id": "unified-command.693"
+          },
+          "next_goal": "recovery"
+        }
+      }
+    },
+    "16-neural": {
+      "actor.6": {
+        "foundation_observed": {
+          "line": 5510,
+          "day": 250.149375,
+          "world_at_seconds": 31125612906,
+          "actor": "actor.6",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.162",
+            "command_id": "unified-command.811"
+          },
+          "next_goal": "theory"
+        },
+        "theory_complete": {
+          "line": 6138,
+          "day": 269.3333333333333,
+          "world_at_seconds": 31127270400,
+          "actor": "actor.6",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "breathe",
+            {
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.98",
+            "command_id": "unified-command.851"
+          },
+          "next_goal": "recovery"
+        },
+        "practice_chosen": {
+          "line": 6163,
+          "day": 270.0,
+          "world_at_seconds": 31127328000,
+          "actor": "actor.6",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "recovery",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "practice_foundation",
+            {
+              "source": "practice.foundation.1",
+              "exercise": "gentle",
+              "seconds": 28800,
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ],
+              "vent": true
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "practice-work.62",
+            "command_id": "unified-command.853"
+          },
+          "next_goal": "practice"
+        },
+        "proficient_observed": {
+          "line": 8042,
+          "day": 329.3333333333333,
+          "world_at_seconds": 31132454400,
+          "actor": "actor.6",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "practice",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "breathe",
+            {
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.165",
+            "command_id": "unified-command.978"
+          },
+          "next_goal": "recovery"
+        },
+        "control_met": {
+          "line": 8374,
+          "day": 349.3333333333333,
+          "world_at_seconds": 31134182400,
+          "actor": "actor.6",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.186",
+            "command_id": "unified-command.999"
+          },
+          "next_goal": "growth"
+        },
+        "growth_executed": {
+          "line": 8374,
+          "day": 349.3333333333333,
+          "world_at_seconds": 31134182400,
+          "actor": "actor.6",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.186",
+            "command_id": "unified-command.999"
+          },
+          "next_goal": "growth"
+        },
+        "growth_observed": {
+          "line": 8842,
+          "day": 379.3333333333333,
+          "world_at_seconds": 31136774400,
+          "actor": "actor.6",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "growth",
+          "money_before": 0,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 41,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.190",
+            "command_id": "unified-command.1003"
+          },
+          "next_goal": "growth"
+        }
+      },
+      "actor.7": {
+        "foundation_observed": {
+          "line": 2531,
+          "day": 160.00002314814816,
+          "world_at_seconds": 31117824002,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 200,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": null,
+          "receipt": null,
+          "next_goal": "breakthrough"
+        },
+        "theory_complete": {
+          "line": 3780,
+          "day": 187.36458333333334,
+          "world_at_seconds": 31120188300,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 316,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "practice_foundation",
+            {
+              "source": "practice.foundation.1",
+              "exercise": "gentle",
+              "seconds": 26400,
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ],
+              "vent": true
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "practice-work.1",
+            "command_id": "unified-command.672"
+          },
+          "next_goal": "practice"
+        },
+        "practice_chosen": {
+          "line": 3780,
+          "day": 187.36458333333334,
+          "world_at_seconds": 31120188300,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 316,
+          "theory_h": 160.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "practice_foundation",
+            {
+              "source": "practice.foundation.1",
+              "exercise": "gentle",
+              "seconds": 26400,
+              "pulse": 1,
+              "route": [
+                "gather",
+                "cycle",
+                "release"
+              ],
+              "vent": true
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "practice-work.1",
+            "command_id": "unified-command.672"
+          },
+          "next_goal": "practice"
+        },
+        "proficient_observed": {
+          "line": 5417,
+          "day": 247.04166666666666,
+          "world_at_seconds": 31125344400,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "practice",
+          "money_before": 320,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "train_control",
+            {
+              "seconds": 25200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.75",
+            "command_id": "unified-command.805"
+          },
+          "next_goal": "control"
+        },
+        "control_met": {
+          "line": 6079,
+          "day": 267.3333333333333,
+          "world_at_seconds": 31127097600,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 356,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.97",
+            "command_id": "unified-command.848"
+          },
+          "next_goal": "growth"
+        },
+        "growth_executed": {
+          "line": 6079,
+          "day": 267.3333333333333,
+          "world_at_seconds": 31127097600,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "control",
+          "money_before": 356,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 0,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.97",
+            "command_id": "unified-command.848"
+          },
+          "next_goal": "growth"
+        },
+        "growth_observed": {
+          "line": 7035,
+          "day": 297.3333333333333,
+          "world_at_seconds": 31129689600,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "growth",
+          "money_before": 360,
+          "theory_h": 160.0,
+          "practice_h": 480.0,
+          "control": 20,
+          "progress": 41,
+          "action": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "work.132",
+            "command_id": "unified-command.913"
+          },
+          "next_goal": "growth"
+        }
+      }
+    },
+    "4-absent": {}
+  },
+  "interactions": {
+    "4-neural": {
+      "accepted_commands": {
+        "tend": 94,
+        "publish_practice": 1,
+        "post_reading": 22,
+        "read_label": 1,
+        "start_with_lots": 4,
+        "grant_access": 1,
+        "harvest": 8,
+        "sell": 11,
+        "use_access": 40,
+        "self_study": 20,
+        "breathe": 198,
+        "practice_foundation": 180,
+        "sow": 1,
+        "train_control": 41,
+        "cultivate": 10
+      },
+      "rejected_reasons": {
+        "copy_unavailable": 8,
+        "ordinary_seats_full": 62
+      },
+      "actual_consent_examples": [
+        {
+          "line": 4,
+          "day": 0.0,
+          "world_at_seconds": 31104000000,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": null,
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31109184000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading-offer.1",
+            "command_id": "unified-command.2"
+          },
+          "next_goal": "access"
+        },
+        {
+          "line": 11,
+          "day": 1.1574074074074073e-05,
+          "world_at_seconds": 31104000001,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "access",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "grant_access",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31135104001
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "access.1",
+            "command_id": "unified-command.5"
+          },
+          "next_goal": "access"
+        },
+        {
+          "line": 230,
+          "day": 60.020833333333336,
+          "world_at_seconds": 31109185800,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.80",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.1",
+            "command_id": "unified-command.9"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 323,
+          "day": 69.04167824074074,
+          "world_at_seconds": 31109965201,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.112",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.2",
+            "command_id": "unified-command.20"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 416,
+          "day": 78.06252314814814,
+          "world_at_seconds": 31110744602,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.143",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.3",
+            "command_id": "unified-command.31"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 509,
+          "day": 87.08336805555555,
+          "world_at_seconds": 31111524003,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.174",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.4",
+            "command_id": "unified-command.42"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 602,
+          "day": 96.10421296296296,
+          "world_at_seconds": 31112303404,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.206",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.5",
+            "command_id": "unified-command.53"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 695,
+          "day": 105.12505787037037,
+          "world_at_seconds": 31113082805,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.237",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.6",
+            "command_id": "unified-command.64"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 788,
+          "day": 114.14590277777778,
+          "world_at_seconds": 31113862206,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.268",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.7",
+            "command_id": "unified-command.75"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 890,
+          "day": 125.00001157407408,
+          "world_at_seconds": 31114800001,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.1",
+            "command_id": "unified-command.87"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 908,
+          "day": 125.33334490740741,
+          "world_at_seconds": 31114828801,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "sell",
+            {
+              "lot": "focus.1",
+              "quantity": 1,
+              "price": 2
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.8",
+            "command_id": "unified-command.90"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 911,
+          "day": 125.33335648148149,
+          "world_at_seconds": 31114828802,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "sell",
+            {
+              "lot": "guard.1",
+              "quantity": 1,
+              "price": 2
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.9",
+            "command_id": "unified-command.91"
+          },
+          "next_goal": "resources"
+        }
+      ],
+      "actual_paid_short_examples": []
+    },
+    "16-neural": {
+      "accepted_commands": {
+        "start_with_lots": 16,
+        "read_label": 4,
+        "post_reading": 19,
+        "publish_practice": 1,
+        "tend": 94,
+        "grant_access": 1,
+        "recover": 6,
+        "cultivate": 13,
+        "harvest": 8,
+        "sell": 23,
+        "use_access": 160,
+        "sow": 1,
+        "self_study": 21,
+        "practice_foundation": 121,
+        "breathe": 137,
+        "train_control": 41
+      },
+      "rejected_reasons": {
+        "copy_unavailable": 339
+      },
+      "actual_consent_examples": [
+        {
+          "line": 10,
+          "day": 0.0,
+          "world_at_seconds": 31104000000,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": null,
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31109184000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading-offer.1",
+            "command_id": "unified-command.8"
+          },
+          "next_goal": "access"
+        },
+        {
+          "line": 32,
+          "day": 1.1574074074074073e-05,
+          "world_at_seconds": 31104000001,
+          "actor": "actor.7",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "access",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "grant_access",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31135104001
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "access.1",
+            "command_id": "unified-command.15"
+          },
+          "next_goal": "access"
+        },
+        {
+          "line": 754,
+          "day": 60.020833333333336,
+          "world_at_seconds": 31109185800,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.137",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.1",
+            "command_id": "unified-command.30"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 879,
+          "day": 69.04167824074074,
+          "world_at_seconds": 31109965201,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.173",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.2",
+            "command_id": "unified-command.41"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 1004,
+          "day": 78.06252314814814,
+          "world_at_seconds": 31110744602,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.208",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.3",
+            "command_id": "unified-command.52"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 1117,
+          "day": 87.08336805555555,
+          "world_at_seconds": 31111524003,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.239",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.4",
+            "command_id": "unified-command.63"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 1230,
+          "day": 96.10421296296296,
+          "world_at_seconds": 31112303404,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.271",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.5",
+            "command_id": "unified-command.74"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 1343,
+          "day": 105.12505787037037,
+          "world_at_seconds": 31113082805,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.302",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.6",
+            "command_id": "unified-command.85"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 1456,
+          "day": 114.14590277777778,
+          "world_at_seconds": 31113862206,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.333",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.7",
+            "command_id": "unified-command.96"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 1580,
+          "day": 125.0,
+          "world_at_seconds": 31114800000,
+          "actor": "actor.8",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.1",
+            "command_id": "unified-command.108"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1602,
+          "day": 125.33333333333333,
+          "world_at_seconds": 31114828800,
+          "actor": "actor.8",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "sell",
+            {
+              "lot": "focus.8",
+              "quantity": 1,
+              "price": 2
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.8",
+            "command_id": "unified-command.116"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 1605,
+          "day": 125.33334490740741,
+          "world_at_seconds": 31114828801,
+          "actor": "actor.8",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "sell",
+            {
+              "lot": "guard.8",
+              "quantity": 1,
+              "price": 2
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.9",
+            "command_id": "unified-command.117"
+          },
+          "next_goal": "resources"
+        }
+      ],
+      "actual_paid_short_examples": [
+        {
+          "line": 1627,
+          "day": 125.67361111111111,
+          "world_at_seconds": 31114858200,
+          "actor": "actor.5",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.3",
+            "command_id": "unified-command.123"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1666,
+          "day": 126.67361111111111,
+          "world_at_seconds": 31114944600,
+          "actor": "actor.12",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.6",
+            "command_id": "unified-command.137"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1699,
+          "day": 127.67361111111111,
+          "world_at_seconds": 31115031000,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.9",
+            "command_id": "unified-command.149"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1730,
+          "day": 128.67361111111111,
+          "world_at_seconds": 31115117400,
+          "actor": "actor.5",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 38,
+          "theory_h": 7.833333333333333,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.12",
+            "command_id": "unified-command.161"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1761,
+          "day": 129.67361111111111,
+          "world_at_seconds": 31115203800,
+          "actor": "actor.12",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 32,
+          "theory_h": 31.833333333333332,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.15",
+            "command_id": "unified-command.173"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1792,
+          "day": 130.67361111111111,
+          "world_at_seconds": 31115290200,
+          "actor": "actor.5",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 36,
+          "theory_h": 15.666666666666666,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.18",
+            "command_id": "unified-command.185"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1829,
+          "day": 131.67361111111111,
+          "world_at_seconds": 31115376600,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 30,
+          "theory_h": 39.833333333333336,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.21",
+            "command_id": "unified-command.199"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1862,
+          "day": 132.67361111111111,
+          "world_at_seconds": 31115463000,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 28,
+          "theory_h": 47.666666666666664,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.24",
+            "command_id": "unified-command.211"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1893,
+          "day": 133.67361111111111,
+          "world_at_seconds": 31115549400,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 26,
+          "theory_h": 55.5,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.27",
+            "command_id": "unified-command.223"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1924,
+          "day": 134.67361111111111,
+          "world_at_seconds": 31115635800,
+          "actor": "actor.12",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 30,
+          "theory_h": 39.666666666666664,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.30",
+            "command_id": "unified-command.235"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1955,
+          "day": 135.67361111111111,
+          "world_at_seconds": 31115722200,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 24,
+          "theory_h": 63.333333333333336,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.33",
+            "command_id": "unified-command.247"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 1986,
+          "day": 136.67361111111111,
+          "world_at_seconds": 31115808600,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 22,
+          "theory_h": 71.16666666666667,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28200
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.36",
+            "command_id": "unified-command.259"
+          },
+          "next_goal": "theory"
+        }
+      ]
+    },
+    "4-absent": {
+      "accepted_commands": {
+        "tend": 94,
+        "start_with_lots": 4,
+        "post_reading": 25,
+        "read_label": 1,
+        "grant_access": 2,
+        "harvest": 8,
+        "sell": 11,
+        "use_access": 40,
+        "self_study": 20,
+        "breathe": 27,
+        "sow": 1
+      },
+      "rejected_reasons": {
+        "copy_unavailable": 8
+      },
+      "actual_consent_examples": [
+        {
+          "line": 4,
+          "day": 0.0,
+          "world_at_seconds": 31104000000,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": null,
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "post_reading",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31109184000
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading-offer.1",
+            "command_id": "unified-command.2"
+          },
+          "next_goal": "access"
+        },
+        {
+          "line": 11,
+          "day": 1.1574074074074073e-05,
+          "world_at_seconds": 31104000001,
+          "actor": "actor.3",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "access",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "grant_access",
+            {
+              "copy": "copy.foundation.1",
+              "price": 2,
+              "expires": 31135104001
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "access.1",
+            "command_id": "unified-command.4"
+          },
+          "next_goal": "access"
+        },
+        {
+          "line": 229,
+          "day": 60.020833333333336,
+          "world_at_seconds": 31109185800,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.79",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.1",
+            "command_id": "unified-command.8"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 322,
+          "day": 69.04167824074074,
+          "world_at_seconds": 31109965201,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.111",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.2",
+            "command_id": "unified-command.19"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 415,
+          "day": 78.06252314814814,
+          "world_at_seconds": 31110744602,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.142",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.3",
+            "command_id": "unified-command.30"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 508,
+          "day": 87.08336805555555,
+          "world_at_seconds": 31111524003,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.173",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.4",
+            "command_id": "unified-command.41"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 601,
+          "day": 96.10421296296296,
+          "world_at_seconds": 31112303404,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.205",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.5",
+            "command_id": "unified-command.52"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 694,
+          "day": 105.12505787037037,
+          "world_at_seconds": 31113082805,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.236",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.6",
+            "command_id": "unified-command.63"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 787,
+          "day": 114.14590277777778,
+          "world_at_seconds": 31113862206,
+          "actor": "actor.0",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 80,
+          "progress": 10000,
+          "action": [
+            "sell",
+            {
+              "lot": "supply-lot.267",
+              "quantity": 100,
+              "price": 1
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.7",
+            "command_id": "unified-command.74"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 889,
+          "day": 125.0,
+          "world_at_seconds": 31114800000,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "breakthrough",
+          "money_before": 40,
+          "theory_h": 0.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "use_access",
+            {
+              "access": "access.1",
+              "seconds": 28800
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.1",
+            "command_id": "unified-command.86"
+          },
+          "next_goal": "theory"
+        },
+        {
+          "line": 907,
+          "day": 125.33333333333333,
+          "world_at_seconds": 31114828800,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "theory",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "sell",
+            {
+              "lot": "focus.1",
+              "quantity": 1,
+              "price": 2
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.8",
+            "command_id": "unified-command.89"
+          },
+          "next_goal": "resources"
+        },
+        {
+          "line": 910,
+          "day": 125.33334490740741,
+          "world_at_seconds": 31114828801,
+          "actor": "actor.1",
+          "source": "UNIFIED_NEURAL_POLICY_V2",
+          "prior_goal": "resources",
+          "money_before": 38,
+          "theory_h": 8.0,
+          "practice_h": 0.0,
+          "control": 0,
+          "progress": 0,
+          "action": [
+            "sell",
+            {
+              "lot": "guard.1",
+              "quantity": 1,
+              "price": 2
+            }
+          ],
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "offer.9",
+            "command_id": "unified-command.90"
+          },
+          "next_goal": "resources"
+        }
+      ],
+      "actual_paid_short_examples": []
+    }
+  },
+  "unfinished_theory": [
+    {
+      "path": "16-neural",
+      "actor": "actor.1",
+      "theory_h": 158.83333333333334,
+      "money": 0,
+      "accepted_paid_sessions": 20,
+      "accepted_requested_h": 158.83333333333334
+    },
+    {
+      "path": "16-neural",
+      "actor": "actor.3",
+      "theory_h": 158.66666666666666,
+      "money": 0,
+      "accepted_paid_sessions": 20,
+      "accepted_requested_h": 158.66666666666666
+    },
+    {
+      "path": "16-neural",
+      "actor": "actor.5",
+      "theory_h": 159.33333333333334,
+      "money": 0,
+      "accepted_paid_sessions": 20,
+      "accepted_requested_h": 159.33333333333334
+    },
+    {
+      "path": "16-neural",
+      "actor": "actor.8",
+      "theory_h": 159.16666666666666,
+      "money": 0,
+      "accepted_paid_sessions": 20,
+      "accepted_requested_h": 159.16666666666666
+    },
+    {
+      "path": "16-neural",
+      "actor": "actor.12",
+      "theory_h": 158.66666666666666,
+      "money": 0,
+      "accepted_paid_sessions": 20,
+      "accepted_requested_h": 158.66666666666666
+    },
+    {
+      "path": "16-neural",
+      "actor": "actor.14",
+      "theory_h": 159.16666666666666,
+      "money": 0,
+      "accepted_paid_sessions": 20,
+      "accepted_requested_h": 159.16666666666666
+    },
+    {
+      "path": "16-neural",
+      "actor": "actor.15",
+      "theory_h": 158.83333333333334,
+      "money": 0,
+      "accepted_paid_sessions": 20,
+      "accepted_requested_h": 158.83333333333334
+    }
+  ],
+  "new_autonomous_choices": 0
+}

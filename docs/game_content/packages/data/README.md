@@ -8,6 +8,7 @@
 
 | 文件 | 性质、范围与配套说明 |
 |---|---|
+| [foundation_practice_v0.1.json](foundation_practice_v0.1.json) | D7.2B有界原创实操规程；复用v0.6的160/480h及日8h，补三个实际脉冲/路线校验任务。仅新PracticeWorld显式绑定，缺实际规程/器具的世界不开启；不是免费库存或v0.14全部内容升级，见[执行契约](../../../technical/prototype/FOUNDATION_PRACTICE_CONTRACT.md) |
 | [representative_v0.1.json](representative_v0.1.json) | 独立W1：借炉、加工、功法阶段与闭关；见[W1情境](../validation/SCENARIOS.md) |
 | [breakthrough_v0.2.json](breakthrough_v0.2.json) | 独立W2：个人需求和一次炼气至筑基；见[W2情境](../validation/BREAKTHROUGH_CASES.md) |
 | [cooperation_v0.3.json](cooperation_v0.3.json) | 独立W3：合伙、委托、分配和追索；见[W3情境](../validation/COOPERATION_CASES.md) |

@@ -1,0 +1,361 @@
+{
+  "scope": "actual accepted choices in recorded trajectories; extraction is not new autonomy",
+  "cases": {
+    "4-neural": [],
+    "4-rule": [],
+    "16-neural": [],
+    "16-rule": [],
+    "16-prior": [
+      {
+        "line": 1850,
+        "actor": "actor.7",
+        "day": 125.67361111111111,
+        "source": "UNIFIED_NEURAL_POLICY_V2",
+        "facts": {
+          "fee_known": true,
+          "price": 2,
+          "estimate_known": true,
+          "completion_cost": 40,
+          "after_choice_cost": 42,
+          "short_fee_trap": true,
+          "can_wait_for_full_segment": true,
+          "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+        },
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.3",
+          "command_id": "unified-command.160"
+        },
+        "view_sha256": "0cbb046cf230f470da1244f92856ff218d399d3ce2cfc0496f3f3aa6328c19eb",
+        "plan_after": {
+          "g1": {
+            "goal": "prepare_G1_and_respond_to_actual_feedback",
+            "status": "stabilizing",
+            "t0": 31104000000,
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "attempt.8",
+              "command_id": "unified-command.10"
+            }
+          },
+          "continuation": {
+            "status": "accept_repeated_quote",
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "reading.3",
+              "command_id": "unified-command.160"
+            }
+          },
+          "active_goal": "theory",
+          "last_execution": {
+            "proposal": "proposal.5567ee44cc31fc5423f1bdb134b3c25ca62ce1d6476f6c0fe5c7415c8cbb9206",
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.3",
+            "command_id": "unified-command.160"
+          },
+          "watch_kinds": [],
+          "notice_cursor": 32
+        }
+      },
+      {
+        "line": 1898,
+        "actor": "actor.12",
+        "day": 126.67361111111111,
+        "source": "UNIFIED_NEURAL_POLICY_V2",
+        "facts": {
+          "fee_known": true,
+          "price": 2,
+          "estimate_known": true,
+          "completion_cost": 38,
+          "after_choice_cost": 40,
+          "short_fee_trap": true,
+          "can_wait_for_full_segment": true,
+          "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+        },
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.6",
+          "command_id": "unified-command.177"
+        },
+        "view_sha256": "40e148d128bc93018ff1a5e3191df63a2a2493ac21b341ab0ec18af471286f70",
+        "plan_after": {
+          "g1": {
+            "goal": "prepare_G1_and_respond_to_actual_feedback",
+            "status": "stabilizing",
+            "t0": 31104000000,
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "attempt.1",
+              "command_id": "unified-command.0"
+            }
+          },
+          "continuation": {
+            "goal": "understand_foundation_theory",
+            "status": "accept_repeated_quote",
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "reading.6",
+              "command_id": "unified-command.177"
+            },
+            "avoided_auxiliary": {}
+          },
+          "active_goal": "theory",
+          "last_execution": {
+            "proposal": "proposal.f688bdcbcf888e5ddbc1889f44251277e5270c5286e06d83afcd2b2ff72aed76",
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.6",
+            "command_id": "unified-command.177"
+          },
+          "watch_kinds": [],
+          "notice_cursor": 37
+        }
+      },
+      {
+        "line": 1946,
+        "actor": "actor.4",
+        "day": 127.67361111111111,
+        "source": "UNIFIED_NEURAL_POLICY_V2",
+        "facts": {
+          "fee_known": true,
+          "price": 2,
+          "estimate_known": true,
+          "completion_cost": 38,
+          "after_choice_cost": 40,
+          "short_fee_trap": true,
+          "can_wait_for_full_segment": true,
+          "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+        },
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.9",
+          "command_id": "unified-command.194"
+        },
+        "view_sha256": "1ba22b87059e3134136f21a36bdfc666b9b7063e2a4a6d0d308b3147deb8c1bd",
+        "plan_after": {
+          "g1": {
+            "goal": "prepare_G1_and_respond_to_actual_feedback",
+            "status": "stabilizing",
+            "t0": 31104000000,
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "attempt.3",
+              "command_id": "unified-command.3"
+            }
+          },
+          "continuation": {
+            "goal": "understand_foundation_theory",
+            "status": "accept_repeated_quote",
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "reading.9",
+              "command_id": "unified-command.194"
+            },
+            "avoided_auxiliary": {}
+          },
+          "active_goal": "theory",
+          "last_execution": {
+            "proposal": "proposal.de1111788fcfef4c9acded9bed5e89d5c5880fb9d8c6ca385250d000ccbf96ca",
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.9",
+            "command_id": "unified-command.194"
+          },
+          "watch_kinds": [],
+          "notice_cursor": 42
+        }
+      },
+      {
+        "line": 2108,
+        "actor": "actor.3",
+        "day": 131.67361111111111,
+        "source": "UNIFIED_NEURAL_POLICY_V2",
+        "facts": {
+          "fee_known": true,
+          "price": 2,
+          "estimate_known": true,
+          "completion_cost": 36,
+          "after_choice_cost": 38,
+          "short_fee_trap": true,
+          "can_wait_for_full_segment": true,
+          "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+        },
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.21",
+          "command_id": "unified-command.254"
+        },
+        "view_sha256": "551388d7aea5f9f1e523a0107d32e45525fb0c0e71bd671578e131f960148870",
+        "plan_after": {
+          "g1": {
+            "goal": "prepare_G1_and_respond_to_actual_feedback",
+            "status": "stabilizing",
+            "t0": 31104000000,
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "attempt.2",
+              "command_id": "unified-command.1"
+            }
+          },
+          "continuation": {
+            "goal": "understand_foundation_theory",
+            "status": "accept_repeated_quote",
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "reading.21",
+              "command_id": "unified-command.254"
+            },
+            "avoided_auxiliary": {}
+          },
+          "active_goal": "theory",
+          "last_execution": {
+            "proposal": "proposal.3f8e81c450d8749030e33453abac8a53f5000cabe45b7786e246f4e5dc3d421b",
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.21",
+            "command_id": "unified-command.254"
+          },
+          "watch_kinds": [],
+          "notice_cursor": 55
+        }
+      },
+      {
+        "line": 2187,
+        "actor": "actor.13",
+        "day": 133.67361111111111,
+        "source": "UNIFIED_NEURAL_POLICY_V2",
+        "facts": {
+          "fee_known": true,
+          "price": 2,
+          "estimate_known": true,
+          "completion_cost": 26,
+          "after_choice_cost": 28,
+          "short_fee_trap": true,
+          "can_wait_for_full_segment": true,
+          "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+        },
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.27",
+          "command_id": "unified-command.284"
+        },
+        "view_sha256": "52c13c63a64bab03870df73d6bdaa2fd4f1b12429323d8fbf791e12e36611c99",
+        "plan_after": {
+          "g1": {
+            "goal": "prepare_G1_and_respond_to_actual_feedback",
+            "status": "stabilizing",
+            "t0": 31104000000,
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "attempt.4",
+              "command_id": "unified-command.6"
+            }
+          },
+          "continuation": {
+            "goal": "understand_foundation_theory",
+            "status": "accept_repeated_quote",
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "reading.27",
+              "command_id": "unified-command.284"
+            },
+            "avoided_auxiliary": {}
+          },
+          "active_goal": "theory",
+          "last_execution": {
+            "proposal": "proposal.144d33237f3d5d6b8f086c4490ba71f56d0fdcf0235e64d87a94356a79dfb839",
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.27",
+            "command_id": "unified-command.284"
+          },
+          "watch_kinds": [],
+          "notice_cursor": 61
+        }
+      },
+      {
+        "line": 5315,
+        "actor": "actor.14",
+        "day": 230.99017361111112,
+        "source": "UNIFIED_NEURAL_POLICY_V2",
+        "facts": {
+          "fee_known": true,
+          "price": 2,
+          "estimate_known": true,
+          "completion_cost": 40,
+          "after_choice_cost": 42,
+          "short_fee_trap": true,
+          "can_wait_for_full_segment": true,
+          "estimate_basis": "remaining complete daily segments at current known quote; availability not guaranteed"
+        },
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "reading.141",
+          "command_id": "unified-command.809"
+        },
+        "view_sha256": "da8de7fc074fb64265e950dc69fb040db37bec0fdd6ed7138096770ab08a9f59",
+        "plan_after": {
+          "g1": {
+            "goal": "prepare_G1_and_respond_to_actual_feedback",
+            "status": "stabilizing",
+            "t0": 31104000000,
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "attempt.14",
+              "command_id": "unified-command.124"
+            }
+          },
+          "continuation": {
+            "avoided_auxiliary": {},
+            "goal": "fund_theory_from_owned_assets",
+            "status": "accept_repeated_quote",
+            "last_receipt": {
+              "accepted": true,
+              "reason": "",
+              "reference": "reading.141",
+              "command_id": "unified-command.809"
+            }
+          },
+          "active_goal": "theory",
+          "last_execution": {
+            "proposal": "proposal.e0a89a73fff78e058e5e253924184e30048b2f0f36470153395fc1b088a26760",
+            "accepted": true,
+            "reason": "",
+            "reference": "reading.141",
+            "command_id": "unified-command.809"
+          },
+          "watch_kinds": [],
+          "notice_cursor": 253
+        }
+      }
+    ],
+    "4-absent": [],
+    "4-cut": [],
+    "4-resumed": []
+  },
+  "no_new_choices": true,
+  "comparison": {
+    "old_traps": 6,
+    "new_traps": 0,
+    "old_near_zero_cash": 6,
+    "new_near_zero_cash": 0
+  }
+}

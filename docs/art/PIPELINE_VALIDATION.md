@@ -1,0 +1,42 @@
+# 资源生产工具本地验证
+
+2026-11-06。本次从origin/main同步tools/art_pipeline的7份原始文件，再修复实测阻断；没有调用收费生成服务，没有启动NPC训练。验证设备为本机Blender 5.0.0（a37564c4df7a）。
+
+## 能否用于生产
+
+**目前可以用来登记资产需求，并将已有静态网格加工为可供审查的预览、FBX与BLEND；尚不能从一句描述自动生产并交付UE游戏资产。** 本轮只用校准立方体证明基础流程，山石、模块化商铺和复杂材质尚未验收。
+
+| 环节 | 实测或现状 |
+|---|---|
+| 资产登记与状态机 | 原6项测试通过；使用独立测试注册表，不污染正式资产登记 |
+| Blender入口 | 原文件混入Markdown说明导致SyntaxError，提取为合法Python并增加语法回归检查；共7项测试通过 |
+| OBJ→处理→预览/导出 | 100 cm校准立方体在Blender 5.0.0成功输出PNG、FBX、BLEND和JSON报告 |
+| 渲染兼容性 | 原BLENDER_EEVEE_NEXT在本机5.0无效，改为查询可用Eevee引擎 |
+| 尺寸 | 原导出回读为100米，修正默认几何倍率和单位设置后，FBX独立回读为1×1×1米 |
+| 碰撞命名 | 原UCX_SM_ASSET_00与实际网格名称不符，现为UCX_SM_TEST_CALIBRATION_100CM_00，尺寸回读一致 |
+| UV和材质 | 回读均存在；生成Smart UV产生REVIEW_REQUIRED，仍需人工检查 |
+| AI概念图与3D初稿 | Provider接口说明，无实际适配器/生成调用 |
+| UE导入与场景使用 | 本地未找到.uproject，未作UE内尺寸/碰撞/材质测试 |
+
+## 本机产物与复核
+
+目录：`art/validation/pipeline-smoke/`，由局部忽略规则保存为本机验证材料。
+
+- 输入：`calibration_cube.obj`，明确为程序构造的一米立方体，未冒充AI生成资产。
+- 修复后输出：`cube-fixed/SM_TEST_CALIBRATION_100CM.fbx`、同名`.blend`、`cube-fixed/previews/TEST_CALIBRATION_100CM.png`。
+- 处理报告：`cube-fixed/reports/TEST_CALIBRATION_100CM.json`；回读结果：`fbx_roundtrip_fixed.json`。
+- 原错误输出保留于`cube/`和`fbx_roundtrip.json`，用于对照100倍偏差。
+- PNG已打开检查，显示正常立方体；不作为风格或正式资源验收。
+
+[工具README](../../tools/art_pipeline/README.md)列出运行命令。[独立FBX验证脚本](../../tools/art_pipeline/tests/verify_calibration_export.py)通过实际重新导入验证尺寸、UCX命名、UV/材质与原点；这不替代UE里的100 cm校准。
+
+最初登记测试受沙箱系统临时目录权限影响，将TEMP/TMP指向项目验证目录后6项通过；这是测试环境问题。Blender需要可启动本机图形程序的运行权限。旧语法及尺寸/碰撞问题均先复现失败再修复验证。
+
+## 继续制作前的缺口
+
+1. 准备真实输入：可人工建模，或另行选定并接入AI概念/3D服务。现有Provider目录只有协议说明。
+2. 完成山石与商铺试点：逐项检查造型、比例、UV、贴图、碰撞和面数。立方体验证不能覆盖GLB/GLTF/FBX输入、复杂多物体/材质及动画。
+3. 例子配置尚未自动接入处理器；面数阈值未形成实际阻断，LOD、贴图烘焙和严重拓扑修复未实现。CLI状态登记与产物没有自动关联，状态名不等于质量证明。
+4. 建立并锁定UE工程与版本，再实现导入流程，验证一米立方体与一件实际静态网格的尺寸、碰撞、材质和运行表现。
+
+模型当前保持暂停。下一步可以先用人工或已有静态模型做小型灰盒；是否接入生成服务、选择供应商或批量生产需要另外确定，不由本次验证自动执行。

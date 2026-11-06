@@ -77,4 +77,4 @@
 
 [早期路线与筑基辅助v0.12](../../game_content/packages/content/FOUNDATION_ROUTES.md)和[筑基能力与机会v0.13](../../game_content/packages/content/FOUNDATION_APPLICATIONS.md)是已有追加成果，不是原计划新增的必经阶段。原内容阶段仍以联合校准收尾。
 
-**当前任务统一见[阶段复盘](../STAGE_REVIEW.md)。**[联合校准v0.14](../../game_content/packages/content/JOINT_CALIBRATION_CLOSURE.md)已给出采用、依赖、敏感性与运行准入，本轮原内容阶段静态收尾。已进入[长期领域首范围](../../technical/prototype/LONG_TERM_CORE_SCOPE.md)的M3a实现/验证，随后接资源、学习、人物交互与G1；引气、高阶、完整战斗和共享500人仍分别按依赖开展。
+**当前任务统一见[阶段复盘](../STAGE_REVIEW.md)。**[联合校准v0.14](../../game_content/packages/content/JOINT_CALIBRATION_CLOSURE.md)已给出采用、依赖、敏感性与运行准入，本轮原内容阶段静态收尾。[长期领域首范围](../../technical/prototype/LONG_TERM_CORE_SCOPE.md)保留最初M3a排期；后续实现和各版本实测由[技术导航](../../technical/README.md)汇总。模型训练现已暂停，历史排期不自动成为下一项任务。

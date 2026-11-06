@@ -1,0 +1,384 @@
+{
+  "status": "MEASURED",
+  "models": [
+    {
+      "seed": 411,
+      "manifest_sha256": "c515b227d8a72dba435ad851f819974e0682e08677dae21290d16523f14f1b56",
+      "stages": {
+        "G1": {
+          "frames": 192,
+          "acceptable": 188
+        },
+        "book_permission": {
+          "frames": 54,
+          "acceptable": 54
+        },
+        "control": {
+          "frames": 116,
+          "acceptable": 116
+        },
+        "growth": {
+          "frames": 6,
+          "acceptable": 5
+        },
+        "practice": {
+          "frames": 329,
+          "acceptable": 329
+        },
+        "source_permission": {
+          "frames": 72,
+          "acceptable": 72
+        },
+        "supply": {
+          "frames": 160,
+          "acceptable": 160
+        },
+        "theory": {
+          "frames": 382,
+          "acceptable": 382
+        },
+        "reading_busy": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "practice_busy": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "source_blocked": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "information": {
+          "frames": 24,
+          "acceptable": 24
+        }
+      },
+      "trap_frames": 44,
+      "trap_avoided": 44,
+      "paired_permission_frames": 75,
+      "permission_preference_matched": 75,
+      "failures": [
+        {
+          "row": 14,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 18,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 26,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 59,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.44"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 1006,
+          "stage": "growth",
+          "selected": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "budget_risk": false
+        }
+      ],
+      "offline_forward_calls": 1338,
+      "new_autonomous_choices": 0
+    },
+    {
+      "seed": 419,
+      "manifest_sha256": "369b85ce55c35759355ad40410558a206308fb340535dfa8d88f2cd3df0bcf6c",
+      "stages": {
+        "G1": {
+          "frames": 192,
+          "acceptable": 187
+        },
+        "book_permission": {
+          "frames": 54,
+          "acceptable": 54
+        },
+        "control": {
+          "frames": 116,
+          "acceptable": 116
+        },
+        "growth": {
+          "frames": 6,
+          "acceptable": 6
+        },
+        "practice": {
+          "frames": 329,
+          "acceptable": 329
+        },
+        "source_permission": {
+          "frames": 72,
+          "acceptable": 72
+        },
+        "supply": {
+          "frames": 160,
+          "acceptable": 160
+        },
+        "theory": {
+          "frames": 382,
+          "acceptable": 382
+        },
+        "reading_busy": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "practice_busy": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "source_blocked": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "information": {
+          "frames": 24,
+          "acceptable": 24
+        }
+      },
+      "trap_frames": 44,
+      "trap_avoided": 44,
+      "paired_permission_frames": 75,
+      "permission_preference_matched": 75,
+      "failures": [
+        {
+          "row": 14,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 18,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 26,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 58,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.42"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 59,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.44"
+              ]
+            }
+          ],
+          "budget_risk": false
+        }
+      ],
+      "offline_forward_calls": 1338,
+      "new_autonomous_choices": 0
+    },
+    {
+      "seed": 421,
+      "manifest_sha256": "96d25aa9fe8501b483ffad4d8e268953cbb29e16287a3b93bd58f9c57d4ca217",
+      "stages": {
+        "G1": {
+          "frames": 192,
+          "acceptable": 188
+        },
+        "book_permission": {
+          "frames": 54,
+          "acceptable": 54
+        },
+        "control": {
+          "frames": 116,
+          "acceptable": 116
+        },
+        "growth": {
+          "frames": 6,
+          "acceptable": 5
+        },
+        "practice": {
+          "frames": 329,
+          "acceptable": 329
+        },
+        "source_permission": {
+          "frames": 72,
+          "acceptable": 72
+        },
+        "supply": {
+          "frames": 160,
+          "acceptable": 160
+        },
+        "theory": {
+          "frames": 382,
+          "acceptable": 382
+        },
+        "reading_busy": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "practice_busy": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "source_blocked": {
+          "frames": 1,
+          "acceptable": 1
+        },
+        "information": {
+          "frames": 24,
+          "acceptable": 24
+        }
+      },
+      "trap_frames": 44,
+      "trap_avoided": 44,
+      "paired_permission_frames": 75,
+      "permission_preference_matched": 75,
+      "failures": [
+        {
+          "row": 14,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 18,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 26,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.45"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 59,
+          "stage": "G1",
+          "selected": [
+            "accept_set",
+            {
+              "offers": [
+                "offer.44"
+              ]
+            }
+          ],
+          "budget_risk": false
+        },
+        {
+          "row": 1006,
+          "stage": "growth",
+          "selected": [
+            "cultivate",
+            {
+              "seconds": 2592000
+            }
+          ],
+          "budget_risk": false
+        }
+      ],
+      "offline_forward_calls": 1338,
+      "new_autonomous_choices": 0
+    }
+  ],
+  "dataset_manifest_sha256": "34801062d127bf60c2184d1909610b15a26478e98a2bb08fc5bb08d2acffeb9f",
+  "development_only": true
+}
