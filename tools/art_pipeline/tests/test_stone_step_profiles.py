@@ -138,6 +138,15 @@ class StoneStepProfileTests(unittest.TestCase):
         self.assertIn('diagnostic_summary.txt', diagnosis)
         self.assertNotIn('--python', diagnosis)
 
+    def test_windows_runners_prefer_blender_52(self):
+        for script in ("run_step_pilot.ps1", "run_rock_pilot.ps1"):
+            with self.subTest(script=script):
+                source = (ROOT / script).read_text(encoding="utf-8")
+                self.assertIn("Blender 5.2", source)
+                self.assertIn('Using Blender: $blenderExe', source)
+                self.assertIn('$env:BLENDER_EXE', source)
+                self.assertLess(source.index('Blender 5.2'), source.index('Get-Command "blender.exe"'))
+
     def test_runner_asserts_generated_files_and_dimensions(self):
         runner = RUNNER.read_text(encoding="utf-8")
         self.assertIn('"--step-type"', runner)
