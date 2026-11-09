@@ -152,6 +152,17 @@ class StoneStepProfileTests(unittest.TestCase):
                 self.assertIn('$env:BLENDER_EXE', source)
                 self.assertLess(source.index('Blender 5.2'), source.index('Get-Command "blender.exe"'))
 
+    def test_step_generator_fits_dimensions_before_export(self):
+        generator = GENERATOR.read_text(encoding="utf-8")
+        runner = RUNNER.read_text(encoding="utf-8")
+        self.assertIn("def fit_mesh_dimensions(", generator)
+        self.assertIn('fit_info = fit_mesh_dimensions(obj, p["target_dimensions_cm"])', generator)
+        self.assertIn("stamp('DIMENSION_FIT_DONE')", generator)
+        self.assertIn('"dimension_fit": fit_info', generator)
+        self.assertIn("vertex.co.z = (vertex.co.z - minimum[2]) * scales[2]", generator)
+        self.assertIn("Step generator output dimension mismatch", runner)
+        self.assertIn("Step dimension drift exceeds 7 percent", runner)
+
     def test_runner_asserts_generated_files_and_dimensions(self):
         runner = RUNNER.read_text(encoding="utf-8")
         self.assertIn('"--step-type"', runner)
