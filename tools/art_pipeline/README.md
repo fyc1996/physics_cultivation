@@ -119,3 +119,31 @@ The user shared one complete local `review.html` screenshot showing all three ty
 A follow-up source-only fix enlarged the studio preview ground to avoid visible black triangular boundaries on tall assets and replaced non-ASCII literals in the Windows PowerShell review page with HTML entities for reliable Chinese labels. These small display fixes are pending a future local run; do not rerun solely for them.
 
 Next production milestone: exportable/portable rock PBR textures, not just Blender-only shader colors. Validate Base Color/Roughness/Normal maps with an FBX reimport and later a real UE5 project; preserve the three accepted silhouette profiles as the baseline.
+
+## Rock PBR v1 pilot: offline portable texture PNGs (2026-11-09)
+
+Rock silhouettes `flat`, `block`, and `upright` were accepted as **distinct greybox shapes** based on the user's v3 review-page screenshot. This next stage addresses appearance, not shape. It does not require a cloud AI provider or CUDA; uses NumPy included with Blender 5.0 and the Blender Image API.
+
+The previous flat-color `--prototype-rock-material` switch remains supported for older greybox tests. The **Windows pilot now uses `--rock-pbr`** to generate, save and verify four standalone 512x512 PNGs per asset: `Stone_BaseColor`, `Moss_BaseColor`, `Roughness`, `Normal_OpenGL`. It creates two Blender materials that share roughness/normal textures; sparse upward-facing moss patches are assigned by geometry. These are authored in **UV space** using tiled procedural patterns. It is *not* a bake of high-poly geometry and does **not** produce AO/displacement.
+
+Use the established batch runner in Windows PowerShell, starting with one asset to inspect the texture quality before running all three:
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_rock_pilot.ps1 -Count 1 -RunTests
+```
+
+Afterwards, open the newly printed `art/workspace/rock_pilot_.../review.html` in a browser. Its asset card links to the four texture files and the JSON QA report. After the first model's PBR shading looks right, run `-Count 3` to rebuild all three types.
+
+The Blender processor's PBR-specific flags are `--rock-pbr --texture-size 512 --texture-seed 42`. Allowed texture sizes: 256/512/1024; `--rock-pbr` and `--prototype-rock-material` are intentionally mutually exclusive. Only activate PBR generation when processing a rock mesh. A separate `output/textures/` folder is mandatory for FBX/UE import. The script checks that each PNG exists and has nonzero size and includes the four paths in its JSON report.
+
+### UE5 transfer precautions
+
+- Import the mesh FBX **and** PNG textures. Do not assume FBX automatically reconstructs Blender shader node graphs in Unreal.
+- In Unreal create a material (or material instances) explicitly connecting Base Color, Roughness and Normal. For the Normal map, import it as a normal-map texture and verify **OpenGL vs DirectX green-channel orientation** with a lit test mesh before deciding whether to flip the green channel.
+- Roughness/Normal are data textures (Non-Color in Blender); Base Color uses sRGB. Do not treat roughness as a color image.
+- AO is **not** baked; final color/normal/roughness quality, UV seams, texel density, material slots, mesh collision, and in-engine lighting still require review.
+- The normal map represents UV-space procedurally synthesized microrelief, **not physical cracks or higher-resolution sculpt detail**. The underlying rock silhouettes remain comparatively faceted.
+
+**Verification boundary:** code and static contract tests have been added, but a Blender 5.0 PBR texture run and Unreal FBX+texture import have **not** been completed in this conversation. A successful PNG file check alone does not mean the PBR material has passed visual acceptance.
