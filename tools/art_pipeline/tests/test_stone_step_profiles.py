@@ -74,6 +74,43 @@ class StoneStepProfileTests(unittest.TestCase):
         self.assertIn('moss_strength = 0.28 if surface_preset == "stone_step" else 1.0', pbr)
         self.assertIn('surface_preset', pbr)
 
+    def test_blender_5_avoids_deprecated_material_nodes_assignment(self):
+        # Blender 5.0 automatically creates material node trees.
+        # Writing material.use_nodes is deprecated and occurred at both
+        # native-crash locations in the first three-step Windows batch.
+        sources = (
+            GENERATOR,
+            PROCESSOR,
+            PBR,
+            ROOT / "blender" / "generate_rock.py",
+        )
+        for path in sources:
+            with self.subTest(script=path.name):
+                tree = ast.parse(path.read_text(encoding="utf-8"))
+                written_attributes = []
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Assign):
+                        written_attributes.extend(node.targets)
+                    elif isinstance(node, ast.AnnAssign):
+                        written_attributes.append(node.target)
+                    elif isinstance(node, ast.AugAssign):
+                        written_attributes.append(node.target)
+                self.assertFalse(
+                    any(
+                        isinstance(t, ast.Attribute) and t.attr == "use_nodes"
+                        for t in written_attributes
+                    ),
+                    "Blender 5 materials should not write deprecated use_nodes",
+                )
+
+    def test_runner_can_retry_only_failed_types(self):
+        runner = RUNNER.read_text(encoding="utf-8")
+        self.assertIn("[string[]]$OnlyTypes", runner)
+        self.assertIn('foreach ($i in $runIndices)', runner)
+        self.assertIn("$Seed + $i - 1", runner)
+        self.assertIn('$runIndices.Count', runner)
+        self.assertIn('No selected step types', runner)
+
     def test_runner_asserts_generated_files_and_dimensions(self):
         runner = RUNNER.read_text(encoding="utf-8")
         self.assertIn('"--step-type"', runner)
