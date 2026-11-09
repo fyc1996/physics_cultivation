@@ -1,6 +1,6 @@
 """Static-mesh processing entry point; usage is documented in ../README.md."""
 from __future__ import annotations
-import argparse, json, sys, traceback
+import argparse, json, os, sys, traceback
 from datetime import datetime, timezone
 from pathlib import Path
 import bpy, bmesh
@@ -14,6 +14,7 @@ def args_from_cli():
     p.add_argument('--input', required=True, type=Path)
     p.add_argument('--asset-id', required=True)
     p.add_argument('--output-dir', required=True, type=Path)
+    p.add_argument('--checkpoint-file', type=Path)
     p.add_argument('--target-dimensions-cm', nargs=3, type=float)
     p.add_argument('--collision', choices=('box', 'none'), default='box')
     p.add_argument('--fbx-scale', type=float, default=1.0)
@@ -182,6 +183,16 @@ def render_preview(obj, path, resolution, pbr_preview=False):
 
 def main():
     a=args_from_cli(); src=a.input.resolve(); out=a.output_dir.resolve()
+    def checkpoint(stage):
+        if a.checkpoint_file is None:
+            return
+        path = a.checkpoint_file.expanduser().resolve()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('a', encoding='utf-8') as handle:
+            handle.write(f'{datetime.now(timezone.utc).isoformat()} {stage}\n')
+            handle.flush()
+            os.fsync(handle.fileno())
+    checkpoint('PROCESSOR_SCRIPT_READY')
     if not src.is_file() or src.suffix.lower() not in SUPPORTED: raise RuntimeError(f'missing or unsupported input: {src}')
     if a.fbx_scale<=0 or not 128<=a.preview_resolution<=4096: raise RuntimeError('invalid FBX scale or preview resolution')
     if sum((a.rock_pbr, a.stone_step_pbr, a.prototype_rock_material)) > 1:
@@ -190,12 +201,20 @@ def main():
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
     bpy.context.scene.unit_settings.system = 'METRIC'
     bpy.context.scene.unit_settings.scale_length = 1.0
-    import_source(src); obj=join_meshes(); obj.name=f'SM_{a.asset_id}'; obj.data.name=f'{obj.name}_Mesh'
+    checkpoint('SOURCE_IMPORT_BEGIN')
+    import_source(src)
+    checkpoint('SOURCE_IMPORT_DONE')
+    obj=join_meshes(); obj.name=f'SM_{a.asset_id}'; obj.data.name=f'{obj.name}_Mesh'
+    checkpoint('SOURCE_MERGE_DONE')
     warnings=normalize(obj,a.target_dimensions_cm); set_origin_bottom_center(obj)
+    checkpoint('SOURCE_NORMALIZED')
+    checkpoint('MESH_QA_UV_BEGIN')
     non_manifold=clean_mesh(obj); uv_generated=ensure_uv_material(obj)
+    checkpoint('MESH_QA_UV_DONE')
     if a.prototype_rock_material:
         warnings.append(apply_prototype_rock_material(obj))
     pbr_info = None
+    checkpoint('PBR_BEGIN')
     if a.rock_pbr or a.stone_step_pbr:
         # Blender --python does not universally add the script's directory
         # to sys.path; use a local import to keep normal processing isolated.
@@ -208,18 +227,25 @@ def main():
             surface_preset='stone_step' if a.stone_step_pbr else 'rock'
         )
         warnings.append('Procedural PBR textures require art review and UE material-channel verification')
+    checkpoint('PBR_DONE')
     if uv_generated: warnings.append('UV Smart Project generated; inspect seams and texel density')
     if non_manifold: warnings.append(f'{non_manifold} non-manifold edges detected')
     collision=make_box_collision(obj) if a.collision=='box' else None
     preview=out/'previews'/f'{a.asset_id}.png'; fbx=out/f'{obj.name}.fbx'; blend=out/f'{obj.name}.blend'; report_path=out/'reports'/f'{a.asset_id}.json'
+    checkpoint('PREVIEW_RENDER_BEGIN')
     render_preview(obj,preview,a.preview_resolution,
                    pbr_preview=(a.rock_pbr or a.stone_step_pbr))
+    checkpoint('PREVIEW_RENDER_DONE')
     bpy.ops.object.select_all(action='DESELECT'); obj.select_set(True)
     if collision: collision.select_set(True)
     bpy.context.view_layer.objects.active=obj
+    checkpoint('FBX_EXPORT_BEGIN')
     bpy.ops.export_scene.fbx(filepath=str(fbx),use_selection=True,object_types={'MESH'},global_scale=a.fbx_scale,
         apply_unit_scale=True,axis_forward='-Z',axis_up='Y',use_mesh_modifiers=True,add_leaf_bones=False,path_mode='AUTO')
+    checkpoint('FBX_EXPORT_DONE')
+    checkpoint('BLEND_SAVE_BEGIN')
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+    checkpoint('BLEND_SAVE_DONE')
     report={'schema_version':1,'asset_id':a.asset_id,'processed_at':datetime.now(timezone.utc).isoformat(),
       'source_file':str(src),'blender_version':bpy.app.version_string,
       'outputs':{'blend':str(blend),'fbx':str(fbx),'preview':str(preview),
@@ -237,6 +263,7 @@ def main():
         'LOD generation, AO baking, and geometry-derived PBR baking are not included in v1.',
         'Blender material nodes are not a substitute for UE5 material setup.']}
     report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    checkpoint('QA_REPORT_WRITTEN')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':
