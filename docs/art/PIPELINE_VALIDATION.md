@@ -201,3 +201,21 @@ git pull --ff-only
 ```
 
 若仍出现代码 11 / `EXCEPTION_ACCESS_VIOLATION`，不要以普通 Python 错误处理；保留本次 `generation.log`、`blender.crash.txt`，并考虑官方 Blender **5.0.1**（5.0 系列后续维护版本）或其它受支持版本再验证。
+
+## 2026-11-09 — 第二次石阶定向重跑失败；切换为无重跑诊断
+
+用户再次执行 `run_step_pilot.ps1 -Count 3 -Seed 42 -OnlyTypes flat_step,broken_slab -RunTests`，Blender 5.0.0，单元测试 `Registry tests passed`，选中两种类型，批次结果 `Completed 0/2; failed 2`。其中 A001 的日志显示 `EXCEPTION_ACCESS_VIOLATION`（exit code 11），A003 只显示 `Failed` 而没有具体错误内容。**不能直接把 A003 的失败也断言为 Blender 原生崩溃**；A003 还可能在输出检查或尺寸验证环节失败。此前移除 `material.use_nodes` 没有解决 A001 崩溃，因此不能继续声称已锁定根因。
+
+**证据边界：** 目前仅有用户提供的 PowerShell 终端输出，尚未看到 `step_pilot_20261109_233945_efe578/run_summary.json`、两个子目录中的 `generation.log` / `processing.log` 或原生 `blender.crash.txt`。已成功的 A002 资产不受影响。
+
+为避免无效重跑，本次新增 `tools/art_pipeline/diagnose_step_failure.ps1`，从已有批次目录汇总错误与生成/加工阶段证据，不启动 Blender；用户先执行：
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\diagnose_step_failure.ps1 -RunDir "D:\AI\physics_cultivation\art\workspace\step_pilot_20261109_233945_efe578"
+```
+
+输出同目录 `diagnostic_summary.txt`，用于下一轮精准定位。另为未来的本地 Blender 调用加入独立 `generation.stage.log` 与 `processing.stage.log`，分阶段写入并同步刷新；原生崩溃时记录最后到达的脚本阶段、尽可能拷贝最新的 crash report 到本次资产子目录。新增测试锁定诊断入口、关键标记与参数连接。
+
+**新诊断及标记代码尚未经用户 Windows 实测**。考虑到 Blender 5.0.0 已不是 5.0 最后维护版，后续可优先在 Blender 5.0.1 或当前受支持的 Blender LTS 上验证，但版本升级不保证消除这一具体崩溃。
