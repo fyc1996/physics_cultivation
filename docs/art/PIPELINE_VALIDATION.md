@@ -73,3 +73,19 @@ art/workspace/rock_pilot_20261109_212241_d16c9e/
 3. `run_rock_pilot.ps1`：试点自动开启上述材质开关；生产资产默认不覆盖材质。
 
 **验证状态：待用户本机重新运行。** 本轮只是依据截图进行代码修正；未获得新版 PNG、报告及 FBX 复核，不将新版标记为已通过。材质仍为简单灰盒占位，不是最终 PBR 纹理；UE5 校准仍待进行。
+
+## 2026-11-09 — 三块山石批量预览审核与 v3 类型化调整
+
+用户提供了分别标记为 `ENV_ROCK_LARGE_A001`、`A002`、`A003` 的三张 v2 预览图片。三张图外观均为低矮、圆钝、表面覆盖较多绿色的同一类石块；虽能作为程序化灰盒原型，但不足以作为三款互相区别的 P0 大型岩石正式资产。现有证据是三张 PNG，本轮没有附带这批的完整进程日志、FBX 回读报告。
+
+决定：**批量展示能力可作为试点验证；独立造型辨识度与正式美术验收不通过。** 不再仅增加 seed 继续批量生产。
+
+本轮 v3 仓库改动：
+
+- `tools/art_pipeline/config/rock_profiles.json`：分别定义 `flat` 卧石、`block` 块石、`upright` 立石的外形比例、断面剪裁、目标尺寸和用途。
+- `tools/art_pipeline/blender/generate_rock.py`：新增 `--rock-type`，根据类型决定主体结构，seed 仅用于次要细节；在来源 JSON 记录类型与配置。
+- `tools/art_pipeline/run_rock_pilot.ps1`：`-Count 3` 固定按卧石/块石/立石生成，读取同一份 JSON 尺寸配置；产出一页离线 `review.html` 供集中审核。
+- `tools/art_pipeline/blender/process_static_asset.py`：把试点苔藓阈值收紧，避免过度覆盖。仅作用于显式启用的原型山石材质选项。
+- `tools/art_pipeline/tests/test_rock_profiles.py`：新增纯 Python 的配置边界与不同基本外形比例检查。
+
+**验证边界：** 三类配置结构与脚本调用关系已进行静态检查；本轮没有本地 Blender 5.0 运行机会。新增测试文件需要由用户本机运行，v3 输出需要重新审核。必须区分形态上的三类设计与实际最终模型，不能仅凭配置认定美术合格。UE5 仍未开始。
