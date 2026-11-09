@@ -54,7 +54,7 @@ def load_profile(step_type):
 
 
 def outline(cut_fraction, broken):
-    """16-point CCW perimeter with chamfered corners, normalized to [-1,1]."""
+    """CCW stone-step perimeter, with a distinctive chipped broken-slab variant."""
     c = 1.0 - cut_fraction
     pts = [
         (-c, -1), (-0.35, -1), (0.35, -1), (c, -1),
@@ -63,9 +63,20 @@ def outline(cut_fraction, broken):
         (-1, c), (-1, 0.35), (-1, -0.35), (-1, -c),
     ]
     if broken:
-        # The front/right corner loses a large old chip.
-        pts[3] = (0.46, -1.0)
-        pts[4] = (1.0, -0.48)
+        # Distinct old-slab silhouette: a missing front-right corner, a shallow
+        # V-shaped chip on the front tread edge, and a worn back-left corner.
+        # The recess is part of the closed outline, NOT a displaced top vertex:
+        # all top vertices retain the exact same Z for a stable walking plane.
+        # Coordinates stay inside [-1,1], preserving the modular bounding box.
+        return [
+            (-0.70, -1.00), (-0.40, -1.00), (-0.29, -0.79),
+            (-0.06, -1.00), (0.39, -1.00), (0.55, -0.93),
+            (0.82, -0.59), (1.00, -0.35), (1.00, 0.32),
+            (1.00, 0.63), (0.73, 1.00), (0.35, 1.00),
+            (-0.29, 1.00), (-0.51, 0.93), (-0.76, 0.76),
+            (-1.00, 0.49), (-1.00, 0.28), (-1.00, -0.31),
+            (-0.90, -0.62), (-0.84, -0.84),
+        ]
     return pts
 
 
