@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
 import sys
@@ -29,6 +30,7 @@ def parse_args():
     parser.add_argument("--asset-id", required=True)
     parser.add_argument("--step-type", choices=STEP_TYPES, default="flat_step")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--checkpoint-file", type=Path, default=None)
     return parser.parse_args(raw)
 
 
@@ -66,7 +68,9 @@ def outline(cut_fraction, broken):
     return pts
 
 
-def generate_step(asset_id, step_type, p, seed):
+def generate_step(asset_id, step_type, p, seed, checkpoint=None):
+    stamp = checkpoint if checkpoint is not None else (lambda stage: None)
+    stamp('GEOMETRY_BEGIN')
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     bpy.context.scene.unit_settings.system = "METRIC"
@@ -120,10 +124,12 @@ def generate_step(asset_id, step_type, p, seed):
             faces.append((upper + j, upper + i, lower + i, lower + j))
     faces.append(tuple(reversed(range(3 * n, 4 * n))))  # bottom -Z
 
+    stamp('MESH_CREATE_BEGIN')
     mesh = bpy.data.meshes.new("SRC_" + asset_id + "_Mesh")
     mesh.from_pydata(verts, [], faces)
     mesh.validate()
     mesh.update(calc_edges=True)
+    stamp('MESH_CREATE_DONE')
     obj = bpy.data.objects.new("SRC_" + asset_id, mesh)
     bpy.context.collection.objects.link(obj)
     bpy.ops.object.select_all(action="DESELECT")
@@ -137,6 +143,7 @@ def generate_step(asset_id, step_type, p, seed):
     bm.free()
     if non_manifold:
         raise RuntimeError(f"Stone step is not manifold: {non_manifold} edges")
+    stamp('MANIFOLD_CHECK_DONE')
 
     top = mesh.polygons[0]
     if top.normal.z < 0.999:
@@ -155,12 +162,14 @@ def generate_step(asset_id, step_type, p, seed):
 
     # Preserve top and side UVs in OBJ so the shared PBR processor can
     # rasterize continuous moss and texture maps after re-import.
+    stamp('UV_SMART_PROJECT_BEGIN')
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(island_margin=0.035)
     bpy.ops.object.mode_set(mode="OBJECT")
     if not mesh.uv_layers:
         raise RuntimeError("UV generation failed")
+    stamp('UV_SMART_PROJECT_DONE')
 
     return obj, {
         "dimensions_cm": [round(float(v) * 100.0, 2) for v in obj.dimensions],
@@ -190,7 +199,20 @@ def main():
         raise FileExistsError("Refusing to overwrite existing procedural step output")
     p = load_profile(args.step_type)
     output.parent.mkdir(parents=True, exist_ok=True)
-    obj, metrics = generate_step(args.asset_id, args.step_type, p, args.seed)
+
+    def mark(stage):
+        if args.checkpoint_file is None:
+            return
+        checkpoint_file = args.checkpoint_file.expanduser().resolve()
+        checkpoint_file.parent.mkdir(parents=True, exist_ok=True)
+        with checkpoint_file.open('a', encoding='utf-8') as stream:
+            stream.write(f'{datetime.now(timezone.utc).isoformat()} {stage}\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    mark('GENERATOR_SCRIPT_READY')
+    obj, metrics = generate_step(args.asset_id, args.step_type, p, args.seed, checkpoint=mark)
+    mark('OBJ_EXPORT_BEGIN')
     bpy.ops.wm.obj_export(
         filepath=str(output),
         export_selected_objects=True,
@@ -198,6 +220,7 @@ def main():
         export_uv=True,
         export_normals=True,
     )
+    mark('OBJ_EXPORT_DONE')
     if not output.is_file() or output.stat().st_size <= 0:
         raise RuntimeError("OBJ export did not produce a nonempty file")
     report = {
@@ -216,7 +239,8 @@ def main():
     }
     meta = output.with_suffix(".generation.json")
     meta.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    mark('GENERATION_REPORT_WRITTEN')
+    print(json.dumps(report, indent=2, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
