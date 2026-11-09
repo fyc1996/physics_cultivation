@@ -29,7 +29,6 @@ def parse_args():
 
 def solid_material(name, rgb, roughness=0.9):
     mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1.0)
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     if bsdf:
