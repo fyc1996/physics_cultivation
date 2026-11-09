@@ -148,14 +148,10 @@ def generate_step(asset_id, step_type, p, seed):
     for polygon in mesh.polygons:
         polygon.use_smooth = False
 
-    mat = bpy.data.materials.new("M_Step_Stone_Prototype")
-    mat.use_nodes = True
-    mat.diffuse_color = (0.41, 0.46, 0.45, 1)
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
-    if bsdf:
-        bsdf.inputs["Base Color"].default_value = (0.41, 0.46, 0.45, 1)
-        bsdf.inputs["Roughness"].default_value = 0.86
-    mesh.materials.append(mat)
+    # The next pipeline stage always assigns complete stone-step PBR textures.
+    # Do not create a temporary shader in the generator: Blender 5.0.0 showed
+    # intermittent native crashes while writing the deprecated use_nodes property.
+    # Exporting geometry/UV without a placeholder material is intentional.
 
     # Preserve top and side UVs in OBJ so the shared PBR processor can
     # rasterize continuous moss and texture maps after re-import.
@@ -198,7 +194,7 @@ def main():
     bpy.ops.wm.obj_export(
         filepath=str(output),
         export_selected_objects=True,
-        export_materials=True,
+        export_materials=False,
         export_uv=True,
         export_normals=True,
     )
