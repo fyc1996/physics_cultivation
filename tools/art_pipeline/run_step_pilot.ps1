@@ -128,6 +128,9 @@ foreach ($i in $runIndices) {
     $processedDir = Join-Path $assetDir "processed"
     New-Item -Path $rawDir -ItemType Directory -Force | Out-Null
 
+    $assetStart = Get-Date
+    $generationStage = Join-Path $assetDir "generation.stage.log"
+    $processingStage = Join-Path $assetDir "processing.stage.log"
     $rawObj = Join-Path $rawDir ($assetId + ".obj")
     $generationReport = Join-Path $rawDir ($assetId + ".generation.json")
     $preview = Join-Path $processedDir ("previews\" + $assetId + ".png")
@@ -142,7 +145,7 @@ foreach ($i in $runIndices) {
             "--python", $generator,
             "--", "--output", $rawObj,
             "--asset-id", $assetId, "--seed", "$currentSeed",
-            "--step-type", $stepType
+            "--step-type", $stepType, "--checkpoint-file", $generationStage
         ) -Log (Join-Path $assetDir "generation.log")
 
         Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
@@ -151,6 +154,7 @@ foreach ($i in $runIndices) {
             "--", "--input", $rawObj,
             "--asset-id", $assetId, "--output-dir", $processedDir,
             "--preview-resolution", "512",
+            "--checkpoint-file", $processingStage,
             "--stone-step-pbr", "--texture-size", "512",
             "--texture-seed", "$currentSeed"
         ) -Log (Join-Path $assetDir "processing.log")
@@ -216,15 +220,40 @@ foreach ($i in $runIndices) {
         }
         Write-Host ("  Ready for manual review: " + $preview)
     } catch {
+        $failureMessage = $_.Exception.Message
+        $lastStage = "NO_STAGE_RECORDED"
+        foreach ($stageFile in @($processingStage, $generationStage)) {
+            if (Test-Path -LiteralPath $stageFile -PathType Leaf) {
+                $lastEntry = Get-Content -LiteralPath $stageFile -Tail 1
+                if ($lastEntry) {
+                    $lastStage = [string]$lastEntry
+                    break
+                }
+            }
+        }
+        $localCrashReport = Join-Path $env:TEMP "blender.crash.txt"
+        $savedCrash = $null
+        if (Test-Path -LiteralPath $localCrashReport -PathType Leaf) {
+            $reportInfo = Get-Item -LiteralPath $localCrashReport
+            if ($reportInfo.LastWriteTime -ge $assetStart.AddSeconds(-3)) {
+                $savedCrash = Join-Path $assetDir "blender.crash.txt"
+                Copy-Item -LiteralPath $localCrashReport -Destination $savedCrash -Force
+            }
+        }
         $results += [pscustomobject]@{
             asset_id = $assetId
             seed = $currentSeed
             step_type = $stepType
             status = "FAILED"
-            error = $_.Exception.Message
+            error = $failureMessage
+            last_stage = $lastStage
+            crash_report = $savedCrash
             log_directory = $assetDir
         }
-        Write-Warning ("Failed: " + $assetId + ". Continuing to next asset.")
+        Write-Warning ("Failed: " + $assetId + ". " + $failureMessage)
+        Write-Warning ("Last recorded stage: " + $lastStage)
+        if ($savedCrash) { Write-Warning ("Blender crash report copied: " + $savedCrash) }
+        Write-Warning "Continuing to next selected asset."
     }
 }
 
