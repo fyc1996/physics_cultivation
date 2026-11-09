@@ -136,10 +136,12 @@ def make_box_collision(obj):
     collision.matrix_world=obj.matrix_world.copy(); collision.hide_render=True; collision.display_type='WIRE'
     return collision
 
-def render_preview(obj, path, resolution):
-    scene=bpy.context.scene; dims=[max(float(v),0.01) for v in obj.dimensions]; longest=max(dims); target=Vector((0,0,dims[2]/2))
+def render_preview(obj, path, resolution, pbr_preview=False):
+    scene=bpy.context.scene; dims=[max(float(v),0.01) for v in obj.dimensions]; longest=max(dims)
+    target=Vector((0,0,dims[2]*(0.42 if pbr_preview else 0.50)))
     cd=bpy.data.cameras.new('PIPELINE_Camera'); cam=bpy.data.objects.new('PIPELINE_Camera',cd); scene.collection.objects.link(cam)
-    cam.location=(longest*2.4,-longest*2.4,longest*1.8); cam.data.type='ORTHO'; cam.data.ortho_scale=longest*1.85
+    cam.location=(longest*2.4,-longest*2.4,longest*1.8); cam.data.type='ORTHO'
+    cam.data.ortho_scale=longest*(1.66 if pbr_preview else 1.85)
     cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler(); scene.camera=cam
     ld=bpy.data.lights.new('PIPELINE_Area','AREA'); light=bpy.data.objects.new('PIPELINE_Area',ld); scene.collection.objects.link(light)
     light.location=(longest*1.5,-longest*1.8,longest*2.4)
@@ -147,6 +149,15 @@ def render_preview(obj, path, resolution):
     light.data.energy=max(200, longest*longest*105)
     light.data.size=longest*1.8
     light.rotation_euler=(target-light.location).to_track_quat('-Z','Y').to_euler()
+    if pbr_preview:
+        # Gentle fill opens the shadow side without turning dark stone white.
+        fill_data=bpy.data.lights.new('PIPELINE_PBR_Fill','AREA')
+        fill=bpy.data.objects.new('PIPELINE_PBR_Fill',fill_data)
+        scene.collection.objects.link(fill)
+        fill.location=(-longest*1.5,longest*1.7,longest*1.6)
+        fill.data.energy=max(90,longest*longest*48)
+        fill.data.size=longest*2.3
+        fill.rotation_euler=(target-fill.location).to_track_quat('-Z','Y').to_euler()
     engines = {item.identifier for item in scene.render.bl_rna.properties['engine'].enum_items}
     engine = next((name for name in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE') if name in engines), None)
     if engine is None: raise RuntimeError(f'no supported Eevee preview engine: {sorted(engines)}')
@@ -200,7 +211,7 @@ def main():
     if non_manifold: warnings.append(f'{non_manifold} non-manifold edges detected')
     collision=make_box_collision(obj) if a.collision=='box' else None
     preview=out/'previews'/f'{a.asset_id}.png'; fbx=out/f'{obj.name}.fbx'; blend=out/f'{obj.name}.blend'; report_path=out/'reports'/f'{a.asset_id}.json'
-    render_preview(obj,preview,a.preview_resolution)
+    render_preview(obj,preview,a.preview_resolution,pbr_preview=a.rock_pbr)
     bpy.ops.object.select_all(action='DESELECT'); obj.select_set(True)
     if collision: collision.select_set(True)
     bpy.context.view_layer.objects.active=obj
