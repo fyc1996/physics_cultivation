@@ -183,3 +183,11 @@ Blender 命令见 tools/art_pipeline/README.md。v1 基础交付为资产注册 
 新增 `tools/art_pipeline/run_rock_pilot.ps1`：Windows PowerShell 单命令批量生成 1–3 个山石，逐个调用旧 Blender 静态处理器，生成 FBX、BLEND、PNG 预览、JSON 报告、独立日志和批次汇总。输出独立存放到被 Git 忽略的 `art/workspace/`；不覆盖旧结果、不自动修改正式资产状态。
 
 **尚未验收**：新山石脚本和 PowerShell runner 未在用户的 Windows/Blender 5.0 环境实际运行。以本地试点成功生成真实文件并人工检查为下一检查点。现有校准立方体的验证记录不能视为山石通过。
+
+## 15. 类型化山石生成器 v3
+
+第一批三款大型山石固定为：`ENV_ROCK_LARGE_A001` 卧石（flat）、`A002` 块石（block）、`A003` 立石（upright）。它们是不同用途的设计，不是单一椭圆岩石的 seed 微变体。
+
+结构参数统一定义于 `tools/art_pipeline/config/rock_profiles.json`，由 Blender 生成器和 Windows runner 同时读取。数据明确包含各类型轴向比例、棱角度、上/下断面、倾斜量及目标尺寸。v3 runner 在同一次批处理中生成三个类别并创建离线 `review.html` 审核页面；未依赖云端服务。
+
+审核门槛：三种预览轮廓一眼可区分，卧石矮而宽、块石厚而有断面、立石明显竖直；若任何两个类别视觉同质，退回参数设计。只有通过人工审核和后续 UE5 实机验证的模型才成为正式资产。目前 v3 未完成 Blender 5.0 实机运行，正式状态仍为试点待审。
