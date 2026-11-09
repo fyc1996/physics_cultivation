@@ -138,7 +138,7 @@ def _noise3d(x, y, z, seed):
     return answer
 
 
-def make_surface_moss_mask(obj, size: int, seed: int):
+def make_surface_moss_mask(obj, size: int, seed: int, moss_strength: float = 1.0):
     """Rasterize continuous object-space moss into UV pixels.
 
     Surface normals are smoothed at shared vertices specifically for the moss
@@ -146,6 +146,8 @@ def make_surface_moss_mask(obj, size: int, seed: int):
     The world-space noise is continuous across UV seams and polygon edges
     instead of assigning moss material to whole triangles.
     """
+    if not 0.0 <= moss_strength <= 1.0:
+        raise ValueError("moss_strength must be between 0 and 1")
     mesh = obj.data
     active_uv = mesh.uv_layers.active
     if active_uv is None:
@@ -206,7 +208,10 @@ def make_surface_moss_mask(obj, size: int, seed: int):
         patch = _smoothstep(0.76 * patch_large + 0.24 * patch_small, 0.45, 0.67)
         inclination = _smoothstep(up, 0.23, 0.78)
         altitude = _smoothstep((pz - bottom) / height, 0.18, 0.62)
-        moss = np.clip(patch * inclination * (0.40 + 0.60 * altitude) * 0.76, 0, 0.76)
+        moss = np.clip(
+            patch * inclination * (0.40 + 0.60 * altitude) * 0.76 * moss_strength,
+            0, 0.76 * moss_strength,
+        )
 
         region = mask[y0:y1 + 1, x0:x1 + 1]
         mask[y0:y1 + 1, x0:x1 + 1] = np.where(inside, moss, region)
@@ -271,9 +276,12 @@ def _pbr_material(name: str, base, roughness, normal):
     return mat
 
 
-def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
+def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int,
+                   surface_preset: str = "rock"):
+    if surface_preset not in ("rock", "stone_step"):
+        raise ValueError("Unsupported PBR surface preset")
     if not obj.data.uv_layers:
-        raise ValueError("Rock PBR requires a UV layer")
+        raise ValueError("Stone PBR requires a UV layer")
     texture_dir = output_dir / "textures"
     texture_dir.mkdir(parents=True, exist_ok=True)
     names = {
@@ -285,7 +293,10 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
         "combined_base_color": f"T_{asset_id}_BaseColor.png",
     }
     arrays = make_texture_arrays(size, seed)
-    moss_mask, moss_fraction = make_surface_moss_mask(obj, size, seed)
+    moss_strength = 0.28 if surface_preset == "stone_step" else 1.0
+    moss_mask, moss_fraction = make_surface_moss_mask(
+        obj, size, seed, moss_strength=moss_strength
+    )
     arrays["moss_mask"] = _rgba_from_rgb(
         np.repeat(moss_mask[:, :, np.newaxis], 3, axis=2)
     )
@@ -318,7 +329,7 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
     obj.data.materials.clear()
     obj.data.materials.append(
         _pbr_material(
-            f"M_{asset_id}_Rock_PBR", images["combined_base_color"],
+            f"M_{asset_id}_{surface_preset.upper()}_PBR", images["combined_base_color"],
             images["roughness"], images["normal_opengl"]
         )
     )
@@ -330,6 +341,8 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
         "size": size,
         "seed": seed,
         "appearance_revision": "rock_pbr_continuous_moss_v3",
+        "surface_preset": surface_preset,
+        "moss_strength": moss_strength,
         "base_color_space": "sRGB",
         "data_map_color_space": "Non-Color",
         "normal_convention": "OpenGL (UE normal map green channel requires verification)",
