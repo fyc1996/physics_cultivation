@@ -74,6 +74,17 @@ if ($RunTests) {
 
 $generator = Join-Path $PSScriptRoot "blender\generate_rock.py"
 $processor = Join-Path $PSScriptRoot "blender\process_static_asset.py"
+$rockProfilesPath = Join-Path $PSScriptRoot "config\rock_profiles.json"
+if (-not (Test-Path -LiteralPath $rockProfilesPath -PathType Leaf)) {
+    throw "Rock type configuration missing: $rockProfilesPath"
+}
+$rockProfiles = Get-Content -LiteralPath $rockProfilesPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$rockTypes = @("flat", "block", "upright")
+foreach ($rockType in $rockTypes) {
+    if (-not $rockProfiles.rock_types.PSObject.Properties[$rockType]) {
+        throw "Rock profile missing: $rockType"
+    }
+}
 foreach ($requiredScript in @($generator, $processor)) {
     if (-not (Test-Path -LiteralPath $requiredScript -PathType Leaf)) {
         throw "Required script not found: $requiredScript"
@@ -84,6 +95,11 @@ $results = @()
 for ($i = 1; $i -le $Count; $i++) {
     $assetId = "ENV_ROCK_LARGE_A{0:D3}" -f $i
     $currentSeed = $Seed + $i - 1
+    # Type, not seed, determines silhouette. The three names are stable.
+    $rockType = $rockTypes[$i - 1]
+    $profile = $rockProfiles.rock_types.PSObject.Properties[$rockType].Value
+    $targetDims = @($profile.target_dimensions_cm | ForEach-Object { [string]$_ })
+    if ($targetDims.Count -ne 3) { throw "Invalid dimensions for $rockType" }
     $assetDir = Join-Path $runDir $assetId
     $rawDir = Join-Path $assetDir "raw"
     $processedDir = Join-Path $assetDir "processed"
@@ -95,13 +111,14 @@ for ($i = 1; $i -le $Count; $i++) {
     $fbx = Join-Path $processedDir ("SM_" + $assetId + ".fbx")
     $blend = Join-Path $processedDir ("SM_" + $assetId + ".blend")
 
-    Write-Host ("[{0}/{1}] Generating {2} (seed {3})" -f $i, $Count, $assetId, $currentSeed)
+    Write-Host ("[{0}/{1}] Generating {2}: {3} (seed {4})" -f $i, $Count, $assetId, $rockType, $currentSeed)
     try {
         Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
             "--background", "--factory-startup",
             "--python", $generator,
             "--", "--output", $rawObj,
-            "--asset-id", $assetId, "--seed", "$currentSeed"
+            "--asset-id", $assetId, "--seed", "$currentSeed",
+            "--rock-type", $rockType
         ) -Log (Join-Path $assetDir "generation.log")
 
         Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
@@ -109,7 +126,7 @@ for ($i = 1; $i -le $Count; $i++) {
             "--python", $processor,
             "--", "--input", $rawObj,
             "--asset-id", $assetId, "--output-dir", $processedDir,
-            "--target-dimensions-cm", "240", "180", "210",
+            "--target-dimensions-cm", $targetDims[0], $targetDims[1], $targetDims[2],
             "--preview-resolution", "512",
             "--prototype-rock-material"
         ) -Log (Join-Path $assetDir "processing.log")
@@ -123,6 +140,8 @@ for ($i = 1; $i -le $Count; $i++) {
         $results += [pscustomobject]@{
             asset_id = $assetId
             seed = $currentSeed
+            rock_type = $rockType
+            target_dimensions_cm = $targetDims
             status = "READY_FOR_REVIEW"
             automatic_qa = $quality
             preview_path = $preview
@@ -135,6 +154,7 @@ for ($i = 1; $i -le $Count; $i++) {
         $results += [pscustomobject]@{
             asset_id = $assetId
             seed = $currentSeed
+            rock_type = $rockType
             status = "FAILED"
             error = $_.Exception.Message
             log_directory = $assetDir
@@ -146,6 +166,39 @@ for ($i = 1; $i -le $Count; $i++) {
 $summary = Join-Path $runDir "run_summary.json"
 $results | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $summary -Encoding UTF8
 $failed = @($results | Where-Object { $_.status -eq "FAILED" }).Count
+# Local offline review page: display the three silhouettes together.
+$cards = @()
+foreach ($item in $results) {
+    $id = $item.asset_id
+    $rockType = $item.rock_type
+    if ($item.status -eq "READY_FOR_REVIEW") {
+        $cards += ('<article><h2>{0} · {1}</h2><img src="{0}/processed/previews/{0}.png" alt="{1} preview"><p>{2}</p><a href="{0}/processed/reports/{0}.json">QA report</a></article>' -f $id, $rockType, $item.automatic_qa)
+    } else {
+        $cards += ('<article><h2>{0} · {1}</h2><p>FAILED — see logs in asset folder.</p></article>' -f $id, $rockType)
+    }
+}
+$reviewPage = Join-Path $runDir "review.html"
+$body = ($cards -join [Environment]::NewLine)
+$html = @"
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Rock pilot v3 review</title>
+<style>
+body { font-family:system-ui, sans-serif; margin:24px; background:#202524; color:#ebefeb; }
+h1 {font-size:22px} .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px }
+article { padding:14px; background:#303635; border-radius:12px }
+article img { display:block; width:100%; border-radius:8px }
+h2 { font-size:16px; overflow-wrap:anywhere } a {color:#a4d8c0}
+small {color:#bac7c1}
+</style></head>
+<body><h1>山谷坊市 · 山石类型审核 v3</h1>
+<p>卧石 / 块石 / 立石；仅为程序化灰盒，未通过正式美术审核。</p>
+<div class="gallery">$body</div>
+<p><small>Blender 5.0 local batch output; review page is offline and does not upload files.</small></p>
+</body></html>
+"@
+[System.IO.File]::WriteAllText($reviewPage, $html, [System.Text.Encoding]::UTF8)
 Write-Host ("Completed {0}/{1}; failed {2}. Summary: {3}" -f ($Count - $failed), $Count, $failed, $summary)
+Write-Host "Review all preview images together: $reviewPage"
 Write-Host "These are prototype greybox rocks, NOT art-approved assets. No registry status was changed."
 if ($failed -gt 0) { exit 1 }
