@@ -233,3 +233,19 @@ File entry points:
 - `tests/test_stone_step_profiles.py` — Blender-independent profile and contract tests.
 
 **Current verification boundary:** source added and file integration verified in GitHub; the new step generator and PowerShell runner have not been executed on the user's Windows Blender 5.0 installation yet. Start with one A001 screenshot and its QA report. UE5 import, collision response and player traversal remain pending.
+
+### Blender 5.0.0 native crash in three-step batch: compatibility fix (2026-11-09)
+
+First 3-step run: Python registry tests passed; A002 `block_step` succeeded; A001 and A003 crashed natively in Blender 5.0.0 with `EXCEPTION_ACCESS_VIOLATION` near the deprecated `mat.use_nodes = True` statement (exit code 11). The Blender 5.0 API deprecates material.use_nodes; new material node trees exist automatically, and assigning the flag has no effect. We removed these deprecated writes across the asset pipeline and eliminated the generator's unnecessary placeholder material. **This is a targeted compatibility mitigation, not proven root-cause analysis of the native crash.**
+
+To rerun *only* failed types while keeping the same IDs and seeds (A001 seed 42, A003 seed 44):
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_step_pilot.ps1 -Count 3 -Seed 42 -OnlyTypes flat_step,broken_slab -RunTests
+```
+
+The new batch output folder contains only the attempted items. **Do not rerun or overwrite previously successful A002**; it remains in its earlier `step_pilot_20261109_232250_fdcb3d` folder. The review page for the retry contains only A001/A003. Keep both review pages or screenshots together for final three-type visual review.
+
+If the rerun still crashes, collect `generation.log` and the Blender native `blender.crash.txt` referred to in the terminal, then verify with a patched Blender release. Blender 5.0.1 is the final 5.0 maintenance release according to Blender's official release page; the user is currently running 5.0.0. **The patch has not yet passed a local Blender retest.**
