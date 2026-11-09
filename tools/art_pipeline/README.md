@@ -87,3 +87,27 @@ Outputs go under a uniquely named `art/workspace/rock_pilot_...` folder; this di
 The first user-submitted preview was too pale, small in frame, and visually soft/crumpled; its art review **failed** while the process-level smoke test succeeded. The generator now emphasizes broad fractured masses instead of high-frequency noise. The rock pilot explicitly applies muted blue-grey/moss flat-color materials using `--prototype-rock-material`, and the static processor uses lower key-light intensity, tighter framing, and a preview-only ground plane. The material flag is opt-in and must **not** be used for ordinary textured production models.
 
 A new run is required: existing images do not change after `git pull`. The v2 preview appearance, FBX, and report have not yet been verified on the user's Blender 5.0 installation. Do not assume flat-color greybox material is game-ready PBR.
+
+### Rock generator v3: three explicit types (2026-11-09)
+
+The three user-submitted v2 previews were extremely similar despite different seeds. v3 therefore separates the **primary silhouette** from the random seed. The shared config file `config/rock_profiles.json` defines each type's bounding proportions, angularity, cap/bottom deformation, and requested target size:
+
+| Asset ID | `rock_type` | Intended silhouette | Typical placement |
+|---|---|---|---|
+| ENV_ROCK_LARGE_A001 | `flat` | low broad slab (卧石) | stream and roadside |
+| ENV_ROCK_LARGE_A002 | `block` | thick angular mass (块石) | slopes and piled boulders |
+| ENV_ROCK_LARGE_A003 | `upright` | tall narrow standing rock (立石) | cave approaches and mountain paths |
+
+To run one example of each, open PowerShell in the local repository:
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_rock_pilot.ps1 -Count 3 -Seed 42 -RunTests
+```
+
+The runner automatically maps A001/A002/A003 to flat/block/upright, reads the **same profile JSON** as the Blender generator, and opens a new output folder for each run. After completion, open `art/workspace/rock_pilot_<timestamp>_<id>/review.html` to compare every image in one offline browser page. All raw models, reports, and previews remain local; no automatic approval, cloud request, or UE import is performed.
+
+For an individual generator invocation, append `--rock-type flat|block|upright` after the existing `--seed` argument (use exactly one of the three values). The batch runner already sets this automatically.
+
+The earlier v2 full-batch screenshots were reviewed and considered **technically useful but insufficiently diverse**. The v3 morphology profile checks pass on the committed configuration; actual Blender 5.0 mesh generation, preview appearance, and FBX export have **not** yet been revalidated for v3. These are provisional flat-color greybox assets, not formal P0 art approvals.
