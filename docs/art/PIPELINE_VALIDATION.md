@@ -227,3 +227,9 @@ git pull --ff-only
 更新 `run_step_pilot.ps1` 和 `run_rock_pilot.ps1`：在未显式指定 `-BlenderPath` 或 `BLENDER_EXE` 时，优先选择标准安装位置的 Blender 5.2，然后再查 PATH，最后才回退旧 5.0 安装；终端打印实际使用的可执行文件路径和版本。新增离线字符串契约测试防止自动检测回退。
 
 **下一次只运行 A001：** `run_step_pilot.ps1 -Count 1 -Seed 42 -OnlyTypes flat_step -RunTests`。必须确认首行显示真实 Blender **5.2.3**，而不是残留的旧版本。当前尚无 5.2.3 实机生成或崩溃修复成功证据，仍不得将 A001/A003 标记为正式生产成功。若仍崩溃，先分析新的阶段标记日志，必要时比较原生 crash 报告。
+
+## 2026-11-09 — 明确 5.2 安装路径并修复自动发现
+
+用户反馈新的 Blender 5.2 安装在 `D:\Blender Foundation\Blender 5.2`；此前 A001 实际运行输出 `Using Blender: D:\Blender Foundation\Blender 5.0\blender.exe`、`Blender 5.0.0`，虽然该次 A001 生成成功，却**不能算 Blender 5.2.3 测试通过**。现已更新石阶/山石 PowerShell 启动脚本：显式路径与 `BLENDER_EXE` 仍具有最高优先级，否则先找 D 盘 5.2，再找 C 盘标准 5.2，最后找 PATH 或旧版；保留 `Using Blender` 和版本号输出。新增回归静态测试检查 D 盘路径优先级。
+
+**尚未得到新版本实机日志**，必须由用户本地打印 `Blender 5.2.3` 才算验证切换成功。已生成的 A001、A002 不必因路径纠正而自动覆盖。
