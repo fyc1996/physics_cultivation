@@ -175,3 +175,11 @@ Blender 命令见 tools/art_pipeline/README.md。v1 基础交付为资产注册 
 ## 13. 本地验证记录
 
 当前实测、产物位置、四项修复及剩余生产缺口见[资源生产验证](PIPELINE_VALIDATION.md)。校准立方体是技术样例，不是已批准的美术资产；未替代山石/商铺试点或UE校准。
+
+## 14. 程序化山石本地试点（2026-11-09）
+
+新增 `tools/art_pipeline/blender/generate_rock.py`：Blender 5.0 原生 ico sphere + 噪声形变，按固定 seed 生成可重复的山石 OBJ/MTL 与来源 JSON。它是免费的程序化灰盒，而非 AI 模型生成或已验收的正式资产。
+
+新增 `tools/art_pipeline/run_rock_pilot.ps1`：Windows PowerShell 单命令批量生成 1–3 个山石，逐个调用旧 Blender 静态处理器，生成 FBX、BLEND、PNG 预览、JSON 报告、独立日志和批次汇总。输出独立存放到被 Git 忽略的 `art/workspace/`；不覆盖旧结果、不自动修改正式资产状态。
+
+**尚未验收**：新山石脚本和 PowerShell runner 未在用户的 Windows/Blender 5.0 环境实际运行。以本地试点成功生成真实文件并人工检查为下一检查点。现有校准立方体的验证记录不能视为山石通过。
