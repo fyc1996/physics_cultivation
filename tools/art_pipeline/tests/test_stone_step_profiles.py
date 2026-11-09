@@ -65,6 +65,49 @@ class StoneStepProfileTests(unittest.TestCase):
         self.assertIn("export_uv=True", source)
         self.assertIn("STONE_STEP_GENERATION_FAILED", source)
 
+    def test_broken_slab_outline_is_distinct_and_non_self_intersecting(self):
+        # Execute only the pure outline() function from the Blender script.
+        # This verifies its shape without importing bpy on a Windows test run.
+        module = ast.parse(GENERATOR.read_text(encoding="utf-8"))
+        fn = next(
+            node for node in module.body
+            if isinstance(node, ast.FunctionDef) and node.name == "outline"
+        )
+        isolated = ast.Module(body=[fn], type_ignores=[])
+        ast.fix_missing_locations(isolated)
+        scope = {}
+        exec(compile(isolated, str(GENERATOR), "exec"), scope)
+        regular = scope["outline"](0.21, False)
+        broken = scope["outline"](0.21, True)
+        self.assertEqual(len(regular), 16)
+        self.assertEqual(len(broken), 20)
+        self.assertNotEqual(regular, broken)
+        self.assertEqual(broken[2][1], -0.79)  # inward front notch
+        self.assertEqual(broken[4][1], -1.0)
+        self.assertTrue(all(-1.0 <= x <= 1.0 and -1.0 <= y <= 1.0
+                            for x, y in broken))
+
+        twice_area = sum(
+            x * broken[(i + 1) % len(broken)][1]
+            - y * broken[(i + 1) % len(broken)][0]
+            for i, (x, y) in enumerate(broken)
+        )
+        self.assertGreater(twice_area, 6.0)  # >= 75% of uncut rectangle
+
+        def turn(a, b, c):
+            return ((b[0] - a[0]) * (c[1] - a[1])
+                    - (b[1] - a[1]) * (c[0] - a[0]))
+
+        for i in range(len(broken)):
+            for j in range(i + 2, len(broken)):
+                if i == 0 and j == len(broken) - 1:
+                    continue  # closing neighbors share an endpoint
+                a, b = broken[i], broken[(i + 1) % len(broken)]
+                c, d = broken[j], broken[(j + 1) % len(broken)]
+                crosses = (turn(a, b, c) * turn(a, b, d) < 0
+                           and turn(c, d, a) * turn(c, d, b) < 0)
+                self.assertFalse(crosses, f"outline edges {i}/{j} intersect")
+
     def test_shared_material_has_explicit_step_preset(self):
         processor = PROCESSOR.read_text(encoding="utf-8")
         pbr = PBR.read_text(encoding="utf-8")
