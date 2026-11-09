@@ -143,6 +143,11 @@ class StoneStepProfileTests(unittest.TestCase):
             with self.subTest(script=script):
                 source = (ROOT / script).read_text(encoding="utf-8")
                 self.assertIn("Blender 5.2", source)
+                self.assertIn('D:\\Blender Foundation\\Blender 5.2\\blender.exe', source)
+                self.assertLess(
+                    source.index('D:\\Blender Foundation\\Blender 5.2\\blender.exe'),
+                    source.index('C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe'),
+                )
                 self.assertIn('Using Blender: $blenderExe', source)
                 self.assertIn('$env:BLENDER_EXE', source)
                 self.assertLess(source.index('Blender 5.2'), source.index('Get-Command "blender.exe"'))
