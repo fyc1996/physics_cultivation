@@ -32,7 +32,7 @@ docs/
 | 首次了解项目 | [产品定义](product/PRODUCT_DEFINITION.md) → [世界观](product/GAME_WORLDVIEW.md) → [阶段复盘](product/STAGE_REVIEW.md) |
 | 完善玩法与规则 | [生活简化边界](product/systems/SIMULATION_SCOPE.md) → [共用数据规则](product/systems/COMMON_CONTRACTS.md) → [相关系统专题](product/systems/README.md) → [已有内容](game_content/packages/content/README.md) |
 | 调整数值或验证情境 | [采用与联合校准](game_content/packages/content/JOINT_CALIBRATION_CLOSURE.md) → [内容/情境索引](game_content/packages/README.md) → [数据说明](game_content/packages/data/README.md) |
-| 制作场景和美术资产 | [风格指南](art/STYLE_GUIDE.md) → [首批资产](art/ENVIRONMENT_ASSETS.md) → [生产管线](art/ART_PIPELINE_DESIGN.md) |
+| 制作场景和美术资产 | **[当前交接与下一步（2026-11-10）](art/ART_HANDOFF.md)** → [风格指南](art/STYLE_GUIDE.md) → [首批资产](art/ENVIRONMENT_ASSETS.md) → [生产管线](art/ART_PIPELINE_DESIGN.md) |
 | 接入程序 | [技术契约索引](technical/prototype/README.md) → 相关契约及对应原型README → [实际验证记录](technical/validation/README.md) |
 | 以后恢复模型训练 | [模型阶段总结](technical/models/NPC_POLICY_MODEL_SUMMARY.md) → 核验原件和游戏变化 → 重新确定训练范围；当前不自动开训 |
 | 追溯某个阶段为什么这样做 | [原著证据](literature/fanren/README.md)或[历史计划](superpowers/plans/README.md)，按问题查阅 |
