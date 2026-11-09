@@ -172,9 +172,9 @@ foreach ($item in $results) {
     $id = $item.asset_id
     $rockType = $item.rock_type
     if ($item.status -eq "READY_FOR_REVIEW") {
-        $cards += ('<article><h2>{0} · {1}</h2><img src="{0}/processed/previews/{0}.png" alt="{1} preview"><p>{2}</p><a href="{0}/processed/reports/{0}.json">QA report</a></article>' -f $id, $rockType, $item.automatic_qa)
+        $cards += ('<article><h2>{0} &middot; {1}</h2><img src="{0}/processed/previews/{0}.png" alt="{1} preview"><p>{2}</p><a href="{0}/processed/reports/{0}.json">QA report</a></article>' -f $id, $rockType, $item.automatic_qa)
     } else {
-        $cards += ('<article><h2>{0} · {1}</h2><p>FAILED — see logs in asset folder.</p></article>' -f $id, $rockType)
+        $cards += ('<article><h2>{0} &middot; {1}</h2><p>FAILED — see logs in asset folder.</p></article>' -f $id, $rockType)
     }
 }
 $reviewPage = Join-Path $runDir "review.html"
@@ -191,8 +191,8 @@ article img { display:block; width:100%; border-radius:8px }
 h2 { font-size:16px; overflow-wrap:anywhere } a {color:#a4d8c0}
 small {color:#bac7c1}
 </style></head>
-<body><h1>山谷坊市 · 山石类型审核 v3</h1>
-<p>卧石 / 块石 / 立石；仅为程序化灰盒，未通过正式美术审核。</p>
+<body><h1>&#23665;&#35895;&#22346;&#24066; &#183; &#23665;&#30707;&#31867;&#22411;&#23457;&#26680; v3</h1>
+<p>&#21351;&#30707; / &#22359;&#30707; / &#31435;&#30707;&#65307;&#20165;&#20026;&#31243;&#24207;&#21270;&#28784;&#30418;&#65292;&#26410;&#36890;&#36807;&#27491;&#24335;&#32654;&#26415;&#23457;&#26680;&#12290;</p>
 <div class="gallery">$body</div>
 <p><small>Blender 5.0 local batch output; review page is offline and does not upload files.</small></p>
 </body></html>
