@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "rock_types": {
+    "flat": {
+      "label": "卧石",
+      "purpose": "溪边、路边、平缓坡地",
+      "axis_scale": [
+        1.66,
+        1.13,
+        0.69
+      ],
+      "shape_exponent": 0.96,
+      "mass_strength": 0.23,
+      "fracture_strength": 0.045,
+      "cap_z": 0.39,
+      "cap_slope_x": 0.09,
+      "cap_slope_y": -0.045,
+      "cap_compression": 0.09,
+      "base_z": -0.31,
+      "base_compression": 0.25,
+      "lean_x": 0,
+      "target_dimensions_cm": [
+        300,
+        205,
+        90
+      ]
+    },
+    "block": {
+      "label": "块石",
+      "purpose": "山谷坡地、山墙与巨石堆",
+      "axis_scale": [
+        1.12,
+        1.04,
+        1.25
+      ],
+      "shape_exponent": 0.68,
+      "mass_strength": 0.18,
+      "fracture_strength": 0.07,
+      "cap_z": 1.08,
+      "cap_slope_x": 0.12,
+      "cap_slope_y": -0.09,
+      "cap_compression": 0.15,
+      "base_z": -0.7,
+      "base_compression": 0.18,
+      "lean_x": 0.025,
+      "target_dimensions_cm": [
+        235,
+        215,
+        195
+      ]
+    },
+    "upright": {
+      "label": "立石",
+      "purpose": "洞府入口、山道与崖壁节点",
+      "axis_scale": [
+        0.7,
+        0.81,
+        1.99
+      ],
+      "shape_exponent": 0.77,
+      "mass_strength": 0.16,
+      "fracture_strength": 0.072,
+      "cap_z": 1.66,
+      "cap_slope_x": -0.14,
+      "cap_slope_y": 0.11,
+      "cap_compression": 0.12,
+      "base_z": -1.08,
+      "base_compression": 0.2,
+      "lean_x": 0.15,
+      "target_dimensions_cm": [
+        165,
+        185,
+        330
+      ]
+    }
+  }
+}
