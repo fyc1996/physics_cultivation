@@ -112,7 +112,8 @@ def apply_prototype_rock_material(obj):
         centre = face.center
         moss_value = noise.noise(centre * 2.5 + Vector((6.3, 7.2, 1.4)))
         stone_value = noise.noise(centre * 1.2 + Vector((3.1, 9.2, 2.6)))
-        if face.normal.z > 0.30 and centre.z > obj.dimensions.z * 0.25 and moss_value > -0.03:
+        # Sparse patches on upward/moist surfaces, not a green blanket.
+        if face.normal.z > 0.45 and centre.z > obj.dimensions.z * 0.30 and moss_value > 0.34:
             face.material_index = 2
         elif stone_value < -0.12:
             face.material_index = 1
