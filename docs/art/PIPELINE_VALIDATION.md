@@ -219,3 +219,11 @@ git pull --ff-only
 输出同目录 `diagnostic_summary.txt`，用于下一轮精准定位。另为未来的本地 Blender 调用加入独立 `generation.stage.log` 与 `processing.stage.log`，分阶段写入并同步刷新；原生崩溃时记录最后到达的脚本阶段、尽可能拷贝最新的 crash report 到本次资产子目录。新增测试锁定诊断入口、关键标记与参数连接。
 
 **新诊断及标记代码尚未经用户 Windows 实测**。考虑到 Blender 5.0.0 已不是 5.0 最后维护版，后续可优先在 Blender 5.0.1 或当前受支持的 Blender LTS 上验证，但版本升级不保证消除这一具体崩溃。
+
+## 2026-11-09 — 本地 Blender 已升级到 5.2.3，等待首个复测结果
+
+用户明确报告本机 Blender 从 5.0.0 升级至 **5.2.3**。旧版 5.0.0 曾在石阶 A001 生成中发生多次原生 `EXCEPTION_ACCESS_VIOLATION`，A003 失败原因仍需详细日志确认，A002 历史成功输出应保留。
+
+更新 `run_step_pilot.ps1` 和 `run_rock_pilot.ps1`：在未显式指定 `-BlenderPath` 或 `BLENDER_EXE` 时，优先选择标准安装位置的 Blender 5.2，然后再查 PATH，最后才回退旧 5.0 安装；终端打印实际使用的可执行文件路径和版本。新增离线字符串契约测试防止自动检测回退。
+
+**下一次只运行 A001：** `run_step_pilot.ps1 -Count 1 -Seed 42 -OnlyTypes flat_step -RunTests`。必须确认首行显示真实 Blender **5.2.3**，而不是残留的旧版本。当前尚无 5.2.3 实机生成或崩溃修复成功证据，仍不得将 A001/A003 标记为正式生产成功。若仍崩溃，先分析新的阶段标记日志，必要时比较原生 crash 报告。
