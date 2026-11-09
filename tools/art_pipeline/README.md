@@ -287,3 +287,19 @@ The first two console lines must show the **actual 5.2 executable** and `Blender
 ### Nonstandard Blender installation path confirmed (2026-11-09)
 
 The user clarified their new Blender 5.2 install is at `D:\Blender Foundation\Blender 5.2`; earlier scripts selected `D:\Blender Foundation\Blender 5.0\blender.exe` through PATH, so that successful A001 run was performed using **5.0.0**, not 5.2.3. Both Windows pilot runners now prefer `D:\Blender Foundation\Blender 5.2\blender.exe` ahead of the default C drive installation and legacy PATH. Explicit `-BlenderPath` or `BLENDER_EXE` still has higher priority. The selected executable and `--version` are printed before asset creation. Actual executable existence/version must be confirmed by the user on their PC; GitHub code alone cannot verify their installation.
+
+### Blender 5.2.3 A003 dimensions: geometry sizing fix (2026-11-09)
+
+The user explicitly ran `D:\Blender Foundation\Blender 5.2\blender.exe` and confirmed **Blender 5.2.3 LTS**. In the first A003 `broken_slab` test, processing reached `QA_REPORT_WRITTEN` with no native crash, but the runner failed the final Y-axis dimension check (greater than 7% drift). This is a **quality-gate failure**, not a crash or final asset approval.
+
+Cause visible in code: the stone-step generator warps its outer edges but does not force the finished mesh bounds to match the configured size. The generic processor was deliberately called without target-dimension scaling. `generate_stone_step.py` now fits all three final mesh axes to the profile's requested dimensions **after edge wear**, preserving a flat top and stable zero-height bottom. The original mesh dimensions and per-axis fitting coefficients are saved in `raw/<asset>.generation.json` under `metrics.dimension_fit`. The Windows runner checks generator dimensions within 0.1 cm and retains the existing **7% processed-output dimension gate**, now including expected and actual values when it fails. Rock morphology and rock pipeline scaling remain unchanged.
+
+Retest **A003 only** (keep A001/A002):
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_step_pilot.ps1 -Count 3 -Seed 42 -OnlyTypes broken_slab -RunTests -BlenderPath "D:\Blender Foundation\Blender 5.2\blender.exe"
+```
+
+This patch has **not** yet been validated on the local Blender executable. Review new source dimensions in the generator JSON, final dimensions in QA JSON, the PNG preview, and later FBX/UE5 imports. Do not lower QA thresholds to make the test pass.
