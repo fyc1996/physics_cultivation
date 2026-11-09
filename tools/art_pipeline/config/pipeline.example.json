@@ -4,14 +4,21 @@
   "units": {
     "source_mesh": "meters",
     "unreal_static_mesh": "centimeters",
-    "fbx_export_scale": 1.0,
+    "fbx_export_scale": 1,
     "calibration_required": true
   },
   "blender": {
     "executable": "blender",
     "processor_script": "tools/art_pipeline/blender/process_static_asset.py",
     "default_collision": "box",
-    "preview_resolution": 768
+    "preview_resolution": 768,
+    "rock_pbr": {
+      "enabled_for_rock_pilot": true,
+      "texture_size": 512,
+      "normal_map_convention": "OpenGL",
+      "ao_bake": false,
+      "notes": "Example config only: runner explicitly passes the PBR CLI switches and does not parse this file."
+    }
   },
   "quality_gates": {
     "max_faces_warning": 200000,
