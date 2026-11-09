@@ -147,3 +147,19 @@ The Blender processor's PBR-specific flags are `--rock-pbr --texture-size 512 --
 - The normal map represents UV-space procedurally synthesized microrelief, **not physical cracks or higher-resolution sculpt detail**. The underlying rock silhouettes remain comparatively faceted.
 
 **Verification boundary:** code and static contract tests have been added, but a Blender 5.0 PBR texture run and Unreal FBX+texture import have **not** been completed in this conversation. A successful PNG file check alone does not mean the PBR material has passed visual acceptance.
+
+### Rock PBR appearance v2 — after first visual review
+
+The user submitted a PBR render of `ENV_ROCK_LARGE_A001`. The automated renderer worked, but **the appearance did not pass review**: the stone was nearly black, the grain looked muddy and moss patches were very dark. The three distinct rock silhouettes remain unchanged.
+
+The second revision brightens **the exported Base Color maps themselves** (not merely studio lights), slightly increases fine relief and restrained sediment striation, brightens moss, and adds an optional PBR-only soft fill and tighter camera framing. Four output names and the existing one-command Windows runner remain unchanged. New QA JSON includes `pbr.texture_channel_statistics` and `pbr.generator = "procedural_uv_maps_v2"`; the runner and static tests expect this version.
+
+Run the same one-asset pilot after syncing the repository:
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_rock_pilot.ps1 -Count 1 -RunTests
+```
+
+Open the **newly created** offline review page; older run folders retain the previous dark textures. Review the stone's hue, texture contrast and moss visibility. This revision has **not yet been executed or visually accepted** on the user's Blender 5.0 installation. A good preview still does not establish FBX/UE5 material compatibility.
