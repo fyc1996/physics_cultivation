@@ -163,3 +163,34 @@ git pull --ff-only
 ```
 
 Open the **newly created** offline review page; older run folders retain the previous dark textures. Review the stone's hue, texture contrast and moss visibility. This revision has **not yet been executed or visually accepted** on the user's Blender 5.0 installation. A good preview still does not establish FBX/UE5 material compatibility.
+
+### Rock PBR v3: continuous moss coverage (after screenshot review)
+
+The latest one-asset screenshot proved v2's stone color had become readable, **but moss still appeared as flat green triangles** because the Blender processor painted whole polygons via `material_index`. This is a source-level problem, not a problem a lighter color or stronger render can solve.
+
+v3 rasterizes a geometry-aware moss mask into UV space. It combines **smoothed shared-vertex normals**, relative height, and object-space 3D noise to produce soft continuous moss patches instead of assigning moss to whole polygons. The normal map and stone strata remain provisional, and UV seam dilation is still a known limitation. The three previously accepted rock silhouette profiles are unchanged.
+
+Each run now saves **six portable textures per asset** under `processed/textures/`:
+
+| PNG suffix | Purpose |
+|---|---|
+| `_BaseColor.png` | Final stone+moss BaseColor for the simple one-material UE workflow |
+| `_Stone_BaseColor.png` | Stone-only base color |
+| `_Moss_BaseColor.png` | Moss-only base color |
+| `_MossMask.png` | Soft grayscale moss placement mask for later authoring |
+| `_Roughness.png` | Non-color roughness |
+| `_Normal_OpenGL.png` | Tangent-space normal map; check UE green-channel orientation |
+
+The runner now requires all six PNGs to be present and nonempty, plus a JSON report with `pbr.generator = "procedural_uv_maps_v3"`. `moss_uv_pixel_fraction` reports UV-area coverage at a low mask threshold, **not percentage of true world surface area**. The Blender FBX is given **one PBR material** referencing the combined BaseColor, Roughness and Normal; the game engine still must reconstruct and verify material connections.
+
+Local one-asset test:
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_rock_pilot.ps1 -Count 1 -RunTests
+```
+
+Then open the new `review.html` and inspect the composite BaseColor and MossMask links as well as the model preview. Do not regenerate all three before the single updated moss mask passes visual review.
+
+**Verification status:** v3 code committed; Blender execution, PNG visual QA, exported FBX and UE material checks still pending.
