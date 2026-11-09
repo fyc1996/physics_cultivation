@@ -1,4 +1,4 @@
-# Requires Windows PowerShell 5.1 or PowerShell 7; Blender 5.0 installed.
+# Requires Windows PowerShell 5.1 or PowerShell 7; Blender 5.x installed.
 # Local entry point for procedural modular stone steps -> shared Blender processor.
 [CmdletBinding()]
 param(
@@ -28,14 +28,19 @@ function Find-Blender {
         }
         return (Resolve-Path -LiteralPath $env:BLENDER_EXE).Path
     }
+    # Prefer the newly installed 5.2 release over a stale Blender 5.0
+    # executable that may still be present on PATH.
+    $preferred = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+    if (Test-Path -LiteralPath $preferred -PathType Leaf) { return $preferred }
     $detected = Get-Command "blender.exe" -ErrorAction SilentlyContinue
     if ($detected) { return $detected.Source }
-    $default = "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"
-    if (Test-Path -LiteralPath $default -PathType Leaf) { return $default }
+    $legacy = "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"
+    if (Test-Path -LiteralPath $legacy -PathType Leaf) { return $legacy }
     throw "Blender not found. Use -BlenderPath 'C:\path\to\blender.exe' or set BLENDER_EXE."
 }
 
 $blenderExe = Find-Blender
+Write-Host "Using Blender: $blenderExe"
 & $blenderExe --version | Select-Object -First 1
 if ($LASTEXITCODE -ne 0) { throw "Blender --version failed" }
 
