@@ -151,7 +151,9 @@ def render_preview(obj, path, resolution):
     bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, -0.035))
     ground = bpy.context.object
     ground.name = 'PIPELINE_Ground_NotForExport'
-    ground.scale = (longest * 2.6, longest * 2.6, 1)
+    # Cover the complete camera view on tall/bulky assets; the earlier
+    # small plane showed diagonal black "horizon" edges in review renders.
+    ground.scale = (longest * 24.0, longest * 24.0, 1)
     ground_mat = bpy.data.materials.new('M_PIPELINE_PreviewGround')
     ground_mat.diffuse_color = (0.11, 0.12, 0.12, 1)
     ground_mat.use_nodes = True
