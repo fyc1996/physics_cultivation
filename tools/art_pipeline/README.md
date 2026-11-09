@@ -267,3 +267,19 @@ The diagnostic prints asset-level `run_summary.json.error`, presence of raw geom
 Future step runs now create separate, immediately flushed `generation.stage.log` and `processing.stage.log` files, and on a failure save the most recent stage to `run_summary.json`. If Blender writes a fresh `blender.crash.txt` under the Windows Temp folder, the runner tries to copy it into the failed asset's output folder before running another asset (avoids later reports overwriting earlier ones).
 
 For ongoing use, prefer a patched Blender over the initial 5.0.0 build. Blender **5.0.1** is the later maintenance release, and Blender **5.2 LTS** is another officially maintained line as of Nov 2026. Retest on the chosen release; no particular version is proven to solve this project-specific crash. Preserve the old A002 result for separate art review.
+
+### Local Blender upgraded to 5.2.3 — verify with one stone step (2026-11-09)
+
+The user reported upgrading their Windows installation from Blender 5.0.0 to **5.2.3** following repeated native step-generation crashes. Both `run_step_pilot.ps1` and `run_rock_pilot.ps1` now prefer the standard `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` location ahead of any stale `blender.exe` on PATH. Explicit `-BlenderPath` or `BLENDER_EXE` still takes precedence. The console now prints the selected executable path and Blender's reported version.
+
+Start with **only A001** on the new version; do not rerun the entire batch until the native crash is gone:
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_step_pilot.ps1 -Count 1 -Seed 42 -OnlyTypes flat_step -RunTests
+```
+
+The first two console lines must show the **actual 5.2 executable** and `Blender 5.2.3`. If they do not, pass the installed executable explicitly, e.g. `-BlenderPath 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'`, or use the user's actual path. Output folders remain unique; the earlier successful A002 is preserved.
+
+**Validation boundary:** the above 5.2.3 test has **not yet run**. Updating Blender is not proof the 5.0.0 crash is fixed. If it fails, inspect `generation.stage.log`, `processing.stage.log`, and any copied `blender.crash.txt`, or run `diagnose_step_failure.ps1 -RunDir '<new batch directory>'` without launching Blender.
