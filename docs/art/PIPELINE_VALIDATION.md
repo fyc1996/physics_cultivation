@@ -233,3 +233,11 @@ git pull --ff-only
 用户反馈新的 Blender 5.2 安装在 `D:\Blender Foundation\Blender 5.2`；此前 A001 实际运行输出 `Using Blender: D:\Blender Foundation\Blender 5.0\blender.exe`、`Blender 5.0.0`，虽然该次 A001 生成成功，却**不能算 Blender 5.2.3 测试通过**。现已更新石阶/山石 PowerShell 启动脚本：显式路径与 `BLENDER_EXE` 仍具有最高优先级，否则先找 D 盘 5.2，再找 C 盘标准 5.2，最后找 PATH 或旧版；保留 `Using Blender` 和版本号输出。新增回归静态测试检查 D 盘路径优先级。
 
 **尚未得到新版本实机日志**，必须由用户本地打印 `Blender 5.2.3` 才算验证切换成功。已生成的 A001、A002 不必因路径纠正而自动覆盖。
+
+## 2026-11-09 — Blender 5.2.3 首次 A003 测试：不再崩溃，但尺寸检查失败
+
+用户本地显式使用 `D:\Blender Foundation\Blender 5.2\blender.exe`，终端确认为 `Blender 5.2.3 LTS`，执行 `run_step_pilot.ps1 -Count 3 -Seed 42 -OnlyTypes broken_slab -RunTests`。日志显示单元测试通过，`ENV_STEP_STONE_A003` 运行到 `QA_REPORT_WRITTEN`，**没有发生原生崩溃**。然而最终 PowerShell 质量门禁在 **Y 轴（axis 1）** 报告 `Step dimension drift exceeds 7 percent`，该试点因此仍为 `FAILED`。不能仅凭脚本完成和报告输出认为资产正式通过；源报告尚未从用户本机回传。
+
+从代码确认：原石阶生成器会对边缘施加随机磨损，导致网格的实际 bounding box 不一定等于目标尺寸；`run_step_pilot.ps1` 未传入通用处理器的目标尺寸参数，而通用处理器默认保留源 OBJ 尺寸。**技术修复：** 新增仅用于石阶的 `fit_mesh_dimensions`，在生成器构建完风化网格后按 X/Y/Z 独立比例校准每轴边界，并将 XY 中心置于原点、底面 Z 置于 0；保留水平顶面与磨损外形；原生来源 JSON 记录原始尺寸、轴向校准系数和校准后尺寸。脚本同时在生成报告中先检查三轴精度（0.1 cm），然后继续保持原来的**7% 输出尺寸 QA**，并在报错中显示实际值与目标值，不通过放宽容差掩盖偏差。保留山石生产线原有逻辑。
+
+**验证边界：** 修复仅已提交 GitHub，尚未得到新版 A003 的 Blender 5.2.3 实际模型和尺寸报告。下一步继续仅运行 `-Count 3 -Seed 42 -OnlyTypes broken_slab -RunTests`；成功后再审查 A003 美术及剩余两款石阶。
