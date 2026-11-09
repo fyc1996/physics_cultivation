@@ -152,3 +152,13 @@ art/workspace/rock_pilot_20261109_212241_d16c9e/
 **阶段结论：** 对“苔藓不再按整面三角形涂色”这一单项验收目标，**根据预览截图基本通过**；可作为后续块石/立石测试的 PBR 材质原型。**正式美术资产仍未通过：** 石纹略模糊、苔藓存在云雾状涂抹感，部分岩面大面片感明显，尚无 UE5 材质/导入、UV 接缝、贴图像素或完整 QA JSON 的独立核验。截图证明视觉效果变化，不能等同于所有输出文件和技术质量项验收。
 
 **下一检查点：** 在用户本机执行 `run_rock_pilot.ps1 -Count 3 -Seed 42 -RunTests`，确认 flat/block/upright 三种轮廓都能使用同一 PBR v3 生成流程；提交三列 `review.html` 截图做集中材质一致性审核。不要在正式资产注册表中自动标注 `HUMAN_APPROVED`。
+
+## 2026-11-09 — 第二类资产：石阶 / 山道石板 v1（代码阶段）
+
+在首批三款山石的造型及材质集中预览通过原型阶段审核之后，建设第二类资产生产流程。继承已有的一键 Windows → Blender 5.0 → OBJ → 通用处理器 → PBR → FBX/BLEND → 质量报告 → 离线预览流程。
+
+**新资源：** `tools/art_pipeline/config/stone_step_profiles.json`、`blender/generate_stone_step.py`、`run_step_pilot.ps1`、`tests/test_stone_step_profiles.py`。定义 A001 平石阶 140×80×22cm、A002 厚块石阶 160×90×38cm、A003 破损石板 150×85×18cm。参数化环带建模确保水平顶部与完整闭合网格，材料复用六张 PNG PBR，苔藓强度较山石降低。
+
+**P0 数量边界：** 原 `ENVIRONMENT_ASSETS.md` 的石阶正式名额是 2 款、总 P0 40 款；A003 暂仅为实验性备选，不自动进入第三个石阶名额，也不改原有总数。
+
+**验收状态：** 本次为仓库源码和运行接口交付，不代表已经有 A001 的真实 PNG/FBX/BLEND、质量报告，或 Blender / UE5 实测。下一步在用户本机执行 `run_step_pilot.ps1 -Count 1 -Seed 42 -RunTests`，根据真实预览检查顶面平整、踏步厚度、边角自然度、贴图及碰撞代理。不可提前标记正式美术审核通过。
