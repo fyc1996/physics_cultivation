@@ -178,3 +178,26 @@ art/workspace/rock_pilot_20261109_212241_d16c9e/
 **阶段结论：A001 作为规则型石阶原型，外观造型审核通过，保留现有顶面和大体比例。** 当前侧面纹理略密、略像垂直刻纹，边缘依然偏规整，后续可在材质/磨损阶段优化。此图仅支持视觉审核；没有本轮独立完整的 PowerShell 日志、JSON QA 文件或 UE5 导入及角色行走测试，因此**不得据此标记技术全项通过或正式 P0 美术定稿**。
 
 下一检查点：在本机运行 `run_step_pilot.ps1 -Count 3 -Seed 42 -RunTests`，集中查看 A001、A002、A003 三种石阶原型的厚度/破损差异及材质一致性；之后从实验性三款中选定原资产清单预算的两款 P0 石阶。真实行走碰撞、模块拼接高差及 UE5 灯光效果留到正式引擎验证。
+
+## 2026-11-09 — 三石阶批次：Blender 5.0.0 原生崩溃与失败项定向重跑
+
+用户本机执行 `run_step_pilot.ps1 -Count 3 -Seed 42 -RunTests`；日志显示 **Registry tests passed**，但 A001 `flat_step` 与 A003 `broken_slab` 在 Blender 原生进程以退出码 11 终止，输出 `EXCEPTION_ACCESS_VIOLATION`，栈附近为 `mat.use_nodes = True`。A002 `block_step` 输出 `Ready for manual review`，整批 **1/3 完成，2/3 失败**。本次不能宣称批量全通过。崩溃报告记录于用户 Windows 临时目录 `blender.crash.txt`；当前未直接访问该文件。
+
+查阅 Blender 官方 5.0 Python API：`material.use_nodes` 从 5.0 起被弃用，设置它已不再产生效果；新材质创建时默认已有节点树。**没有证据确认此弃用属性就是原生崩溃的唯一根因**，但既然日志指向该行，删除相应写入是有效的兼容性改造。
+
+本轮修改：
+
+- `blender/generate_stone_step.py` 删除仅作占位的材质创建，不再导出无用的 MTL；后续共用处理器生成真正的 PBR 材质。
+- 从 `blender/process_static_asset.py`、`blender/rock_pbr.py`、`blender/generate_rock.py` 删除无效的 `mat.use_nodes = True` 写入，不改变节点连接或原岩石材质预设。
+- `run_step_pilot.ps1` 新增可选 `-OnlyTypes`，可在 `-Count 3` 的原始类型/序号/种子映射基础上**仅重试失败的 A001 和 A003**，不重复生成已完成的 A002；保留独立输出目录及原有报告检查。
+- 新增纯 Python 静态测试，校验生成器不再写弃用属性、选择性运行保持索引映射。
+
+**本次修改尚未经用户 Windows Blender 5.0.0 实机验证。** 建议：
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_step_pilot.ps1 -Count 3 -Seed 42 -OnlyTypes flat_step,broken_slab -RunTests
+```
+
+若仍出现代码 11 / `EXCEPTION_ACCESS_VIOLATION`，不要以普通 Python 错误处理；保留本次 `generation.log`、`blender.crash.txt`，并考虑官方 Blender **5.0.1**（5.0 系列后续维护版本）或其它受支持版本再验证。
