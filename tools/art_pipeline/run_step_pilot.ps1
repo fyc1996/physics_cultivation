@@ -40,7 +40,7 @@ if ($LASTEXITCODE -ne 0) { throw "Blender --version failed" }
 $runName = "step_pilot_{0}_{1}" -f (Get-Date -Format "yyyyMMdd_HHmmss"), ([guid]::NewGuid().ToString("N").Substring(0, 6))
 $runDir = Join-Path $repoRoot ("art\workspace\" + $runName)
 New-Item -Path $runDir -ItemType Directory -Force | Out-Null
-Write-Host "Rock pilot output: $runDir"
+Write-Host "Stone-step pilot output: $runDir"
 
 function Invoke-LoggedCommand {
     param([string]$Executable, [string[]]$Arguments, [string]$Log)
@@ -76,13 +76,13 @@ $generator = Join-Path $PSScriptRoot "blender\generate_stone_step.py"
 $processor = Join-Path $PSScriptRoot "blender\process_static_asset.py"
 $stepProfilesPath = Join-Path $PSScriptRoot "config\stone_step_profiles.json"
 if (-not (Test-Path -LiteralPath $stepProfilesPath -PathType Leaf)) {
-    throw "Rock type configuration missing: $stepProfilesPath"
+    throw "Stone-step type configuration missing: $stepProfilesPath"
 }
 $stepProfiles = Get-Content -LiteralPath $stepProfilesPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $stepTypes = @("flat_step", "block_step", "broken_slab")
 foreach ($stepType in $stepTypes) {
     if (-not $stepProfiles.step_types.PSObject.Properties[$stepType]) {
-        throw "Rock profile missing: $stepType"
+        throw "Stone-step profile missing: $stepType"
     }
 }
 foreach ($requiredScript in @($generator, $processor)) {
@@ -208,11 +208,11 @@ for ($i = 1; $i -le $Count; $i++) {
 $summary = Join-Path $runDir "run_summary.json"
 $results | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $summary -Encoding UTF8
 $failed = @($results | Where-Object { $_.status -eq "FAILED" }).Count
-# Local offline review page: display the three silhouettes together.
+# Local offline review page: show the different walkable-step types together.
 $cards = @()
 foreach ($item in $results) {
     $id = $item.asset_id
-    $stepType = $item.rock_type
+    $stepType = $item.step_type
     if ($item.status -eq "READY_FOR_REVIEW") {
         $cards += ('<article><h2>{0} &middot; {1}</h2><img src="{0}/processed/previews/{0}.png" alt="{1} preview"><p>{2}</p><p><a href="{0}/processed/reports/{0}.json">QA report</a></p><p><a href="{0}/processed/textures/T_{0}_BaseColor.png">Combined BaseColor</a> &middot; <a href="{0}/processed/textures/T_{0}_MossMask.png">Moss mask</a> &middot; <a href="{0}/processed/textures/T_{0}_Stone_BaseColor.png">Stone</a> &middot; <a href="{0}/processed/textures/T_{0}_Moss_BaseColor.png">Moss</a> &middot; <a href="{0}/processed/textures/T_{0}_Roughness.png">Roughness</a> &middot; <a href="{0}/processed/textures/T_{0}_Normal_OpenGL.png">Normal</a></p></article>' -f $id, $stepType, $item.automatic_qa)
     } else {
