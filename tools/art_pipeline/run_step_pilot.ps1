@@ -55,8 +55,20 @@ function Invoke-LoggedCommand {
         $ErrorActionPreference = $savedPreference
     }
     if ($processExitCode -ne 0) {
-        Write-Warning "Step failed with code $processExitCode. Recent log lines:"
-        Get-Content -LiteralPath $Log -Tail 20 | ForEach-Object { Write-Warning "$_" }
+        Write-Warning "Step failed with code $processExitCode. Summary from log:"
+        $interesting = @(Get-Content -LiteralPath $Log |
+            Select-String -Pattern '^FAIL:', '^ERROR:', '^AssertionError:', '^Ran [0-9]+ tests', '^FAILED ', '^Traceback' |
+            Select-Object -Last 12 | ForEach-Object { $_.Line })
+        if ($interesting.Count -eq 0) {
+            $interesting = @(Get-Content -LiteralPath $Log -Tail 10)
+        }
+        foreach ($line in $interesting) {
+            $short = [string]$line
+            if ($short.Length -gt 280) {
+                $short = $short.Substring(0, 280) + "... [truncated; see log]"
+            }
+            Write-Warning $short
+        }
         throw "Command failed; inspect $Log"
     }
 }
