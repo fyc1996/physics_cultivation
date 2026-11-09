@@ -20,6 +20,10 @@ def args_from_cli():
     p.add_argument('--preview-resolution', type=int, default=768)
     p.add_argument('--prototype-rock-material', action='store_true',
                    help='Apply greybox rock palette after OBJ import; not for production textured meshes')
+    p.add_argument('--rock-pbr', action='store_true',
+                   help='Generate four standalone rock PBR PNG maps (prototype only)')
+    p.add_argument('--texture-size', type=int, choices=(256, 512, 1024), default=512)
+    p.add_argument('--texture-seed', type=int, default=42)
     return p.parse_args(raw)
 
 def import_source(path):
@@ -169,6 +173,8 @@ def main():
     a=args_from_cli(); src=a.input.resolve(); out=a.output_dir.resolve()
     if not src.is_file() or src.suffix.lower() not in SUPPORTED: raise RuntimeError(f'missing or unsupported input: {src}')
     if a.fbx_scale<=0 or not 128<=a.preview_resolution<=4096: raise RuntimeError('invalid FBX scale or preview resolution')
+    if a.rock_pbr and a.prototype_rock_material:
+        raise RuntimeError('--rock-pbr and --prototype-rock-material are mutually exclusive')
     (out/'previews').mkdir(parents=True,exist_ok=True); (out/'reports').mkdir(exist_ok=True)
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
     bpy.context.scene.unit_settings.system = 'METRIC'
@@ -178,6 +184,18 @@ def main():
     non_manifold=clean_mesh(obj); uv_generated=ensure_uv_material(obj)
     if a.prototype_rock_material:
         warnings.append(apply_prototype_rock_material(obj))
+    pbr_info = None
+    if a.rock_pbr:
+        # Blender --python does not universally add the script's directory
+        # to sys.path; use a local import to keep normal processing isolated.
+        script_dir = str(Path(__file__).resolve().parent)
+        if script_dir not in sys.path:
+            sys.path.insert(0, script_dir)
+        from rock_pbr import apply_rock_pbr
+        pbr_info = apply_rock_pbr(
+            obj, a.asset_id, out, seed=a.texture_seed, size=a.texture_size
+        )
+        warnings.append('Procedural PBR textures require art review and UE material-channel verification')
     if uv_generated: warnings.append('UV Smart Project generated; inspect seams and texel density')
     if non_manifold: warnings.append(f'{non_manifold} non-manifold edges detected')
     collision=make_box_collision(obj) if a.collision=='box' else None
@@ -191,7 +209,9 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
     report={'schema_version':1,'asset_id':a.asset_id,'processed_at':datetime.now(timezone.utc).isoformat(),
       'source_file':str(src),'blender_version':bpy.app.version_string,
-      'outputs':{'blend':str(blend),'fbx':str(fbx),'preview':str(preview)},
+      'outputs':{'blend':str(blend),'fbx':str(fbx),'preview':str(preview),
+                 'textures':pbr_info['files'] if pbr_info else {}},
+      'pbr':pbr_info,
       'metrics':{'dimensions_cm':[round(float(v)*100.0*a.fbx_scale,2) for v in obj.dimensions],
         'vertices':len(obj.data.vertices),'edges':len(obj.data.edges),'faces':len(obj.data.polygons),
         'uv_layers':len(obj.data.uv_layers),'materials':len(obj.data.materials),
@@ -201,7 +221,8 @@ def main():
       'quality_status':'REVIEW_REQUIRED' if warnings else 'PASS',
       'limitations':['Static meshes only; no skeletal animation support.','UV generation is provisional and requires review.',
         'Box collision is a coarse proxy and must be checked in Unreal.','Confirm FBX units with a 100 cm calibration cube.',
-        'LOD generation and texture baking are not included in v1.']}
+        'LOD generation, AO baking, and geometry-derived PBR baking are not included in v1.',
+        'Blender material nodes are not a substitute for UE5 material setup.']}
     report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
