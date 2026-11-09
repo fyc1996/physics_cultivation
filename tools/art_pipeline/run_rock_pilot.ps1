@@ -155,7 +155,7 @@ for ($i = 1; $i -le $Count; $i++) {
         }
         $qaReport = Get-Content -LiteralPath $report -Raw -Encoding UTF8 | ConvertFrom-Json
         $quality = $qaReport.quality_status
-        if (-not $qaReport.pbr -or $qaReport.pbr.generator -ne "procedural_uv_maps_v1") {
+        if (-not $qaReport.pbr -or $qaReport.pbr.generator -ne "procedural_uv_maps_v2") {
             throw "PBR quality report metadata missing or invalid: $report"
         }
         $results += [pscustomobject]@{
