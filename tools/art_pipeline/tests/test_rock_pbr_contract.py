@@ -21,12 +21,21 @@ class PbrContractTests(unittest.TestCase):
             with self.subTest(filename=filename.name):
                 ast.parse(filename.read_text(encoding="utf-8"), filename=str(filename))
 
-    def test_four_independent_maps_are_declared(self):
+    def test_six_independent_maps_are_declared(self):
         text = GENERATOR.read_text(encoding="utf-8")
-        for key in ("stone_base_color", "moss_base_color", "roughness", "normal_opengl"):
+        for key in (
+            "stone_base_color", "moss_base_color", "roughness",
+            "normal_opengl", "moss_mask", "combined_base_color",
+        ):
             with self.subTest(map=key):
                 self.assertIn('"' + key + '"', text)
-        self.assertIn("rock_pbr_brightness_strata_v2", text)
+        self.assertIn("rock_pbr_continuous_moss_v3", text)
+        self.assertIn("make_surface_moss_mask(obj, size, seed)", text)
+        self.assertIn("mesh.calc_loop_triangles()", text)
+        self.assertIn("noise3d", text)
+        self.assertIn("moss_uv_pixel_fraction", text)
+        self.assertIn('images["combined_base_color"]', text)
+        self.assertNotIn("face.material_index = 1 if is_moss else 0", text)
         self.assertIn("sediment", text)
         self.assertIn("0.44 + variation", text)
         self.assertIn("ShaderNodeNormalMap", text)
@@ -46,13 +55,15 @@ class PbrContractTests(unittest.TestCase):
         for suffix in (
             "_Stone_BaseColor.png",
             "_Moss_BaseColor.png",
+            "_MossMask.png",
+            "_BaseColor.png",
             "_Roughness.png",
             "_Normal_OpenGL.png",
         ):
             with self.subTest(suffix=suffix):
                 self.assertIn(suffix, text)
         self.assertIn("Missing required PBR texture", text)
-        self.assertIn("procedural_uv_maps_v2", text)
+        self.assertIn("procedural_uv_maps_v3", text)
 
 
 if __name__ == "__main__":
