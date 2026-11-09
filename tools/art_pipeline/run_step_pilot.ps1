@@ -201,6 +201,20 @@ foreach ($i in $runIndices) {
         if ($generation.metrics.non_manifold_edges -ne 0 -or $generation.metrics.walkable_top_normal_z -lt 0.999) {
             throw "Step mesh failed topology or walkable-top checks: $generationReport"
         }
+        if (-not $generation.metrics.dimension_fit) {
+            throw "Step geometry target-dimension fit metadata missing: $generationReport"
+        }
+        $generatedDimensions = @($generation.metrics.dimension_fit.fitted_dimensions_cm)
+        if ($generatedDimensions.Count -ne 3) {
+            throw "Step generation dimensions missing: $generationReport"
+        }
+        for ($axis = 0; $axis -lt 3; $axis++) {
+            $expected = [double]$targetDims[$axis]
+            $generated = [double]$generatedDimensions[$axis]
+            if ([Math]::Abs($generated - $expected) -gt 0.1) {
+                throw "Step generator output dimension mismatch on axis $axis : expected $expected cm, got $generated cm"
+            }
+        }
         $qaReport = Get-Content -LiteralPath $report -Raw -Encoding UTF8 | ConvertFrom-Json
         $quality = $qaReport.quality_status
         if ($qaReport.metrics.collision_generated -ne $true -or $qaReport.metrics.uv_layers -lt 1) {
@@ -209,8 +223,9 @@ foreach ($i in $runIndices) {
         $actualDims = @($qaReport.metrics.dimensions_cm)
         for ($axis = 0; $axis -lt 3; $axis++) {
             $expected = [double]$targetDims[$axis]
-            if ([Math]::Abs([double]$actualDims[$axis] - $expected) -gt ($expected * 0.07)) {
-                throw "Step dimension drift exceeds 7 percent on axis $axis. See $report"
+            $actual = [double]$actualDims[$axis]
+            if ([Math]::Abs($actual - $expected) -gt ($expected * 0.07)) {
+                throw "Step dimension drift exceeds 7 percent on axis $axis : expected $expected cm, got $actual cm. See $report"
             }
         }
         if (-not $qaReport.pbr -or $qaReport.pbr.generator -ne "procedural_uv_maps_v3" -or $qaReport.pbr.surface_preset -ne "stone_step") {
