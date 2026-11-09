@@ -162,3 +162,11 @@ art/workspace/rock_pilot_20261109_212241_d16c9e/
 **P0 数量边界：** 原 `ENVIRONMENT_ASSETS.md` 的石阶正式名额是 2 款、总 P0 40 款；A003 暂仅为实验性备选，不自动进入第三个石阶名额，也不改原有总数。
 
 **验收状态：** 本次为仓库源码和运行接口交付，不代表已经有 A001 的真实 PNG/FBX/BLEND、质量报告，或 Blender / UE5 实测。下一步在用户本机执行 `run_step_pilot.ps1 -Count 1 -Seed 42 -RunTests`，根据真实预览检查顶面平整、踏步厚度、边角自然度、贴图及碰撞代理。不可提前标记正式美术审核通过。
+
+## 2026-11-09 — 石阶首跑阻断：单元测试字符串断言过时
+
+用户在 Windows PowerShell 运行 `run_step_pilot.ps1 -Count 1 -Seed 42 -RunTests`，环境显示 Blender 5.0.0，但单元测试阶段 `Ran 20 tests`、`FAILED (failures=1)`，脚本在运行 Blender 石阶生成之前退出。当前没有任何石阶渲染或导出成功的证据。
+
+从提交版本中的测试源码核对，`test_rock_pbr_contract.py` 仍要求文本 `make_surface_moss_mask(obj, size, seed)`，但共享材质生成器已因石阶低苔藓预设将该调用升级为传入 `moss_strength=moss_strength`。这属于**测试过时、并非模型构建失败**。本轮将断言改为 Python AST 语义检查，确认真实调用与 `moss_strength` 关键字；并调整 `run_step_pilot.ps1` 的错误摘要输出，防止长段源码挤满终端。保留完整 `registry-tests.log` 供核查。
+
+**修复已提交，尚待用户重新运行完整测试。** 若仍出现失败，应查看最新 `registry-tests.log` 的 `FAIL:` 或 `ERROR:` 段，不应越过失败直接将石阶标记为完成。
