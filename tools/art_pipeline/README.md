@@ -1,5 +1,8 @@
 # AI Art Pipeline — Foundation
 
+> **Current art pipeline progress and new-chat context (2026-11-10):** [ART_HANDOFF.md](../../docs/art/ART_HANDOFF.md). Rock and step visuals have prototype-level approvals; next pilot is two types of wooden crates. This README contains the operational details and chronological older guidance, which may describe previous checkpoints; **do not treat historical 'next steps' as today's plan.**
+
+
 Dependency-free asset registry and Blender background processor for static game assets. AI services are optional authoring-time providers; the game remains fully offline.
 
 ## Scope
