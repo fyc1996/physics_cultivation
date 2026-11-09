@@ -176,6 +176,16 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
         "normal_opengl": f"T_{asset_id}_Normal_OpenGL.png",
     }
     arrays = make_texture_arrays(size, seed)
+    # Record exported-map color statistics to distinguish underexposed image
+    # content from purely studio-lighting problems during subsequent review.
+    statistics = {}
+    for key, array in arrays.items():
+        rgb = array[:, :, :3]
+        statistics[key] = {
+            "rgb_mean": [round(float(v), 4) for v in rgb.mean(axis=(0, 1))],
+            "rgb_min": [round(float(v), 4) for v in rgb.min(axis=(0, 1))],
+            "rgb_max": [round(float(v), 4) for v in rgb.max(axis=(0, 1))],
+        }
     images = {}
     files = {}
     for key, filename in names.items():
@@ -221,6 +231,7 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
         "data_map_color_space": "Non-Color",
         "normal_convention": "OpenGL (UE normal map green channel requires verification)",
         "files": files,
+        "texture_channel_statistics": statistics,
         "stone_material": obj.data.materials[0].name,
         "moss_material": obj.data.materials[1].name,
         "moss_face_fraction": round(moss_faces / max(1, len(obj.data.polygons)), 4),
