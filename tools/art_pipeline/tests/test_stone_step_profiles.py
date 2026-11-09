@@ -1,0 +1,91 @@
+"""Standard-library stone-step profile and pipeline contract checks.
+
+These tests run in system Python (no Blender installed). Real mesh, UV, material
+and FBX validation still requires the user's Blender 5.0 installation.
+"""
+from __future__ import annotations
+
+import ast
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config" / "stone_step_profiles.json"
+GENERATOR = ROOT / "blender" / "generate_stone_step.py"
+PROCESSOR = ROOT / "blender" / "process_static_asset.py"
+PBR = ROOT / "blender" / "rock_pbr.py"
+RUNNER = ROOT / "run_step_pilot.ps1"
+
+
+class StoneStepProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.config = json.loads(CONFIG.read_text(encoding="utf-8"))
+        cls.profiles = cls.config["step_types"]
+
+    def test_three_prototype_types(self):
+        self.assertEqual(self.config["schema_version"], 1)
+        self.assertEqual(
+            list(self.profiles), ["flat_step", "block_step", "broken_slab"]
+        )
+        self.assertEqual(
+            {tuple(profile["target_dimensions_cm"]) for profile in self.profiles.values()},
+            {(140, 80, 22), (160, 90, 38), (150, 85, 18)},
+        )
+
+    def test_walkable_top_geometry_parameters(self):
+        for name, profile in self.profiles.items():
+            with self.subTest(step_type=name):
+                width, depth, height = profile["target_dimensions_cm"]
+                self.assertGreater(width, 0)
+                self.assertGreater(depth, 0)
+                self.assertGreater(height, 0)
+                self.assertLess(profile["top_inset_cm"], min(width, depth) / 4)
+                self.assertGreater(profile["top_edge_drop_cm"], 0)
+                self.assertLess(profile["top_edge_drop_cm"], height * 0.55)
+                self.assertGreater(profile["corner_cut_fraction"], 0)
+                self.assertLess(profile["corner_cut_fraction"], 0.4)
+                self.assertGreaterEqual(profile["wear_cm"], 0)
+                self.assertGreaterEqual(profile["base_inset_cm"], 0)
+        self.assertTrue(self.profiles["flat_step"]["walkable_target"])
+        self.assertFalse(self.profiles["block_step"]["walkable_target"])
+        self.assertTrue(self.profiles["broken_slab"]["broken_corner"])
+
+    def test_python_scripts_parse(self):
+        for path in (GENERATOR, PROCESSOR, PBR):
+            with self.subTest(script=path.name):
+                ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+
+    def test_generator_requires_horizontal_top_and_manifold(self):
+        source = GENERATOR.read_text(encoding="utf-8")
+        self.assertIn("top.normal.z < 0.999", source)
+        self.assertIn("walkable_top_area_m2", source)
+        self.assertIn("non_manifold_edges", source)
+        self.assertIn("export_uv=True", source)
+        self.assertIn("STONE_STEP_GENERATION_FAILED", source)
+
+    def test_shared_material_has_explicit_step_preset(self):
+        processor = PROCESSOR.read_text(encoding="utf-8")
+        pbr = PBR.read_text(encoding="utf-8")
+        self.assertIn("'--stone-step-pbr'", processor)
+        self.assertIn("surface_preset='stone_step' if a.stone_step_pbr else 'rock'", processor)
+        self.assertIn('surface_preset: str = "rock"', pbr)
+        self.assertIn('moss_strength = 0.28 if surface_preset == "stone_step" else 1.0', pbr)
+        self.assertIn('surface_preset', pbr)
+
+    def test_runner_asserts_generated_files_and_dimensions(self):
+        runner = RUNNER.read_text(encoding="utf-8")
+        self.assertIn('"--step-type"', runner)
+        self.assertIn('"--stone-step-pbr"', runner)
+        self.assertIn('"blender_procedural_stone_step_v1"', runner)
+        self.assertIn('"procedural_uv_maps_v3"', runner)
+        self.assertIn("Step dimension drift exceeds 7 percent", runner)
+        self.assertIn("walkable_top_normal_z", runner)
+        self.assertIn("Missing required PBR texture", runner)
+        self.assertIn("review.html", runner)
+        self.assertIn("$stepType = $item.step_type", runner)
+
+
+if __name__ == "__main__":
+    unittest.main()
