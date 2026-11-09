@@ -194,3 +194,42 @@ git pull --ff-only
 Then open the new `review.html` and inspect the composite BaseColor and MossMask links as well as the model preview. Do not regenerate all three before the single updated moss mask passes visual review.
 
 **Verification status:** v3 code committed; Blender execution, PNG visual QA, exported FBX and UE material checks still pending.
+
+## Second asset class: procedural stone steps v1 (2026-11-09)
+
+The first three rock prototypes passed **shape distinction and PBR consistency review** using the user's three-column screenshots. They are still prototype art, not approved UE5 assets. This second pilot tests **functional modular surfaces**, not arbitrary boulders.
+
+### Supported step types
+
+| Asset ID | Generator type | Target dimensions (cm) | Purpose |
+|---|---|---|---|
+| `ENV_STEP_STONE_A001` | `flat_step` | 140 × 80 × 22 | Walkable basic step for market paths |
+| `ENV_STEP_STONE_A002` | `block_step` | 160 × 90 × 38 | Thick threshold/raised path element |
+| `ENV_STEP_STONE_A003` | `broken_slab` | 150 × 85 × 18 | Old-weathered broken slab, experimental |
+
+The **existing P0 inventory specifies only TWO stone-step variants**, out of 40 total models in `docs/art/ENVIRONMENT_ASSETS.md`. A003 is an **experimental alternative**, not a third approved P0 slot. Do not amend that 40-count without a separate asset-plan review.
+
+### First Windows / Blender 5.0 local run
+
+From the repository root, run:
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_step_pilot.ps1 -Count 1 -Seed 42 -RunTests
+```
+
+This creates a new uniquely named folder under `art/workspace/step_pilot_...`, and prints a `review.html` path. A001 is the default first test. **Do not run `-Count 3` until the first step is reviewed.** A later `-Count 3` runs A001/A002/A003 in order.
+
+The worker calls `blender/generate_stone_step.py` to build a **closed stone step**: horizontal top cap, worn perimeter bevel, irregular eroded sides and stable base. It exports OBJ/MTL and a generation JSON report, then invokes the existing `process_static_asset.py` with `--stone-step-pbr` (shared 6-map rock PBR with **reduced moss**). It exports FBX, BLEND, preview PNG, six texture PNGs, QA JSON, log files and a single offline review page.
+
+The Windows runner checks generated file presence, the horizontal top normal, nonmanifold edge count, UV layer, collision proxy, and per-axis dimensions within 7% of the requested target. **These are preflight checks, not a game-physics or art acceptance test.** The flat top is preserved by geometry; no stairs are automatically assembled and no UE5 collision/navmesh traversal has been demonstrated.
+
+File entry points:
+
+- `config/stone_step_profiles.json` — three functional dimensions and stone-weathering settings.
+- `blender/generate_stone_step.py` — prototype geometry and top-surface checks.
+- `run_step_pilot.ps1` — Windows one-command production trial and offline review.
+- `tests/test_stone_step_profiles.py` — Blender-independent profile and contract tests.
+
+**Current verification boundary:** source added and file integration verified in GitHub; the new step generator and PowerShell runner have not been executed on the user's Windows Blender 5.0 installation yet. Start with one A001 screenshot and its QA report. UE5 import, collision response and player traversal remain pending.
