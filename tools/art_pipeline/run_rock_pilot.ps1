@@ -128,7 +128,8 @@ for ($i = 1; $i -le $Count; $i++) {
             "--asset-id", $assetId, "--output-dir", $processedDir,
             "--target-dimensions-cm", $targetDims[0], $targetDims[1], $targetDims[2],
             "--preview-resolution", "512",
-            "--prototype-rock-material"
+            "--rock-pbr", "--texture-size", "512",
+            "--texture-seed", "$currentSeed"
         ) -Log (Join-Path $assetDir "processing.log")
 
         foreach ($requiredFile in @($rawObj, $preview, $report, $fbx, $blend)) {
@@ -136,7 +137,27 @@ for ($i = 1; $i -le $Count; $i++) {
                 throw "Missing expected output: $requiredFile"
             }
         }
-        $quality = (Get-Content -LiteralPath $report -Raw | ConvertFrom-Json).quality_status
+        # A task is not complete unless all four portable PBR PNGs exist.
+        $textureNames = @(
+            "T_${assetId}_Stone_BaseColor.png",
+            "T_${assetId}_Moss_BaseColor.png",
+            "T_${assetId}_Roughness.png",
+            "T_${assetId}_Normal_OpenGL.png"
+        )
+        $texturePaths = @($textureNames | ForEach-Object { Join-Path (Join-Path $processedDir "textures") $_ })
+        foreach ($texture in $texturePaths) {
+            if (-not (Test-Path -LiteralPath $texture -PathType Leaf)) {
+                throw "Missing required PBR texture: $texture"
+            }
+            if ((Get-Item -LiteralPath $texture).Length -le 0) {
+                throw "PBR texture file is empty: $texture"
+            }
+        }
+        $qaReport = Get-Content -LiteralPath $report -Raw -Encoding UTF8 | ConvertFrom-Json
+        $quality = $qaReport.quality_status
+        if (-not $qaReport.pbr -or $qaReport.pbr.generator -ne "procedural_uv_maps_v1") {
+            throw "PBR quality report metadata missing or invalid: $report"
+        }
         $results += [pscustomobject]@{
             asset_id = $assetId
             seed = $currentSeed
@@ -148,6 +169,7 @@ for ($i = 1; $i -le $Count; $i++) {
             fbx_path = $fbx
             blend_path = $blend
             report_path = $report
+            texture_paths = $texturePaths
         }
         Write-Host ("  Ready for manual review: " + $preview)
     } catch {
@@ -172,7 +194,7 @@ foreach ($item in $results) {
     $id = $item.asset_id
     $rockType = $item.rock_type
     if ($item.status -eq "READY_FOR_REVIEW") {
-        $cards += ('<article><h2>{0} &middot; {1}</h2><img src="{0}/processed/previews/{0}.png" alt="{1} preview"><p>{2}</p><a href="{0}/processed/reports/{0}.json">QA report</a></article>' -f $id, $rockType, $item.automatic_qa)
+        $cards += ('<article><h2>{0} &middot; {1}</h2><img src="{0}/processed/previews/{0}.png" alt="{1} preview"><p>{2}</p><p><a href="{0}/processed/reports/{0}.json">QA report</a></p><p><a href="{0}/processed/textures/T_{0}_Stone_BaseColor.png">Stone texture</a> &middot; <a href="{0}/processed/textures/T_{0}_Moss_BaseColor.png">Moss texture</a> &middot; <a href="{0}/processed/textures/T_{0}_Roughness.png">Roughness</a> &middot; <a href="{0}/processed/textures/T_{0}_Normal_OpenGL.png">Normal</a></p></article>' -f $id, $rockType, $item.automatic_qa)
     } else {
         $cards += ('<article><h2>{0} &middot; {1}</h2><p>FAILED - see logs in asset folder.</p></article>' -f $id, $rockType)
     }
@@ -182,7 +204,7 @@ $body = ($cards -join [Environment]::NewLine)
 $html = @"
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><title>Rock pilot v3 review</title>
+<head><meta charset="utf-8"><title>Rock pilot PBR v1 review</title>
 <style>
 body { font-family:system-ui, sans-serif; margin:24px; background:#202524; color:#ebefeb; }
 h1 {font-size:22px} .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px }
