@@ -87,7 +87,7 @@ def ensure_uv_material(obj):
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
         bpy.ops.uv.smart_project(island_margin=0.02); bpy.ops.object.mode_set(mode='OBJECT'); made_uv=True
     if not obj.data.materials:
-        mat=bpy.data.materials.new('M_Asset_DefaultGrey'); mat.diffuse_color=(0.32,0.34,0.33,1); mat.use_nodes=True
+        mat=bpy.data.materials.new('M_Asset_DefaultGrey'); mat.diffuse_color=(0.32,0.34,0.33,1)
         bsdf=mat.node_tree.nodes.get('Principled BSDF')
         if bsdf: bsdf.inputs['Base Color'].default_value=(0.32,0.34,0.33,1); bsdf.inputs['Roughness'].default_value=0.82
         obj.data.materials.append(mat)
@@ -107,7 +107,6 @@ def apply_prototype_rock_material(obj):
     obj.data.materials.clear()
     for name, rgb in palette:
         mat = bpy.data.materials.new(name)
-        mat.use_nodes = True
         mat.diffuse_color = (*rgb, 1.0)
         bsdf = mat.node_tree.nodes.get('Principled BSDF')
         if bsdf:
@@ -173,7 +172,6 @@ def render_preview(obj, path, resolution, pbr_preview=False):
     ground.scale = (longest * 24.0, longest * 24.0, 1)
     ground_mat = bpy.data.materials.new('M_PIPELINE_PreviewGround')
     ground_mat.diffuse_color = (0.11, 0.12, 0.12, 1)
-    ground_mat.use_nodes = True
     ground_bsdf = ground_mat.node_tree.nodes.get('Principled BSDF')
     if ground_bsdf:
         ground_bsdf.inputs['Base Color'].default_value = (0.11, 0.12, 0.12, 1)
