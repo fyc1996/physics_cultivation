@@ -4,7 +4,7 @@ import argparse, json, sys, traceback
 from datetime import datetime, timezone
 from pathlib import Path
 import bpy, bmesh
-from mathutils import Vector
+from mathutils import Vector, noise
 
 SUPPORTED = {'.glb', '.gltf', '.fbx', '.obj'}
 
@@ -18,6 +18,8 @@ def args_from_cli():
     p.add_argument('--collision', choices=('box', 'none'), default='box')
     p.add_argument('--fbx-scale', type=float, default=1.0)
     p.add_argument('--preview-resolution', type=int, default=768)
+    p.add_argument('--prototype-rock-material', action='store_true',
+                   help='Apply greybox rock palette after OBJ import; not for production textured meshes')
     return p.parse_args(raw)
 
 def import_source(path):
@@ -85,6 +87,39 @@ def ensure_uv_material(obj):
         obj.data.materials.append(mat)
     return made_uv
 
+def apply_prototype_rock_material(obj):
+    """Deterministic flat-color stone/moss palette, exported with the pilot FBX.
+
+    OBJ/MTL roundtrips can lose shader node colors. This explicit opt-in is a
+    temporary greybox guarantee, never applied to other asset types.
+    """
+    palette = (
+        ('M_ProtoRock_BlueGrey', (0.22, 0.28, 0.28)),
+        ('M_ProtoRock_DarkGrey', (0.15, 0.20, 0.21)),
+        ('M_ProtoRock_MossGreen', (0.12, 0.23, 0.15)),
+    )
+    obj.data.materials.clear()
+    for name, rgb in palette:
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        mat.diffuse_color = (*rgb, 1.0)
+        bsdf = mat.node_tree.nodes.get('Principled BSDF')
+        if bsdf:
+            bsdf.inputs['Base Color'].default_value = (*rgb, 1.0)
+            bsdf.inputs['Roughness'].default_value = 0.90
+        obj.data.materials.append(mat)
+    for face in obj.data.polygons:
+        centre = face.center
+        moss_value = noise.noise(centre * 2.5 + Vector((6.3, 7.2, 1.4)))
+        stone_value = noise.noise(centre * 1.2 + Vector((3.1, 9.2, 2.6)))
+        if face.normal.z > 0.30 and centre.z > obj.dimensions.z * 0.25 and moss_value > -0.03:
+            face.material_index = 2
+        elif stone_value < -0.12:
+            face.material_index = 1
+        else:
+            face.material_index = 0
+    return 'Prototype rock colors are flat placeholders; final PBR stone/moss textures not supplied'
+
 def make_box_collision(obj):
     bounds=[Vector(c) for c in obj.bound_box]
     lo=[min(v[i] for v in bounds) for i in range(3)]; hi=[max(v[i] for v in bounds) for i in range(3)]
@@ -99,15 +134,31 @@ def make_box_collision(obj):
 def render_preview(obj, path, resolution):
     scene=bpy.context.scene; dims=[max(float(v),0.01) for v in obj.dimensions]; longest=max(dims); target=Vector((0,0,dims[2]/2))
     cd=bpy.data.cameras.new('PIPELINE_Camera'); cam=bpy.data.objects.new('PIPELINE_Camera',cd); scene.collection.objects.link(cam)
-    cam.location=(longest*2.4,-longest*2.4,longest*1.8); cam.data.type='ORTHO'; cam.data.ortho_scale=longest*3
+    cam.location=(longest*2.4,-longest*2.4,longest*1.8); cam.data.type='ORTHO'; cam.data.ortho_scale=longest*1.85
     cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler(); scene.camera=cam
     ld=bpy.data.lights.new('PIPELINE_Area','AREA'); light=bpy.data.objects.new('PIPELINE_Area',ld); scene.collection.objects.link(light)
-    light.location=(longest*1.5,-longest*1.8,longest*2.4); light.data.energy=max(800,longest*longest*1200); light.data.size=longest*1.8
+    light.location=(longest*1.5,-longest*1.8,longest*2.4)
+    # Earlier pilot clipped muted rock colors to chalky white due to excessive key energy.
+    light.data.energy=max(200, longest*longest*105)
+    light.data.size=longest*1.8
     light.rotation_euler=(target-light.location).to_track_quat('-Z','Y').to_euler()
     engines = {item.identifier for item in scene.render.bl_rna.properties['engine'].enum_items}
     engine = next((name for name in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE') if name in engines), None)
     if engine is None: raise RuntimeError(f'no supported Eevee preview engine: {sorted(engines)}')
     scene.render.engine = engine
+    # Neutral studio floor gives the greybox a readable contact shadow.
+    bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, -0.035))
+    ground = bpy.context.object
+    ground.name = 'PIPELINE_Ground_NotForExport'
+    ground.scale = (longest * 2.6, longest * 2.6, 1)
+    ground_mat = bpy.data.materials.new('M_PIPELINE_PreviewGround')
+    ground_mat.diffuse_color = (0.11, 0.12, 0.12, 1)
+    ground_mat.use_nodes = True
+    ground_bsdf = ground_mat.node_tree.nodes.get('Principled BSDF')
+    if ground_bsdf:
+        ground_bsdf.inputs['Base Color'].default_value = (0.11, 0.12, 0.12, 1)
+        ground_bsdf.inputs['Roughness'].default_value = 0.95
+    ground.data.materials.append(ground_mat)
     scene.render.resolution_x=resolution; scene.render.resolution_y=resolution; scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG'; scene.render.filepath=str(path); bpy.ops.render.render(write_still=True)
 
@@ -122,6 +173,8 @@ def main():
     import_source(src); obj=join_meshes(); obj.name=f'SM_{a.asset_id}'; obj.data.name=f'{obj.name}_Mesh'
     warnings=normalize(obj,a.target_dimensions_cm); set_origin_bottom_center(obj)
     non_manifold=clean_mesh(obj); uv_generated=ensure_uv_material(obj)
+    if a.prototype_rock_material:
+        warnings.append(apply_prototype_rock_material(obj))
     if uv_generated: warnings.append('UV Smart Project generated; inspect seams and texel density')
     if non_manifold: warnings.append(f'{non_manifold} non-manifold edges detected')
     collision=make_box_collision(obj) if a.collision=='box' else None
@@ -138,7 +191,9 @@ def main():
       'outputs':{'blend':str(blend),'fbx':str(fbx),'preview':str(preview)},
       'metrics':{'dimensions_cm':[round(float(v)*100.0*a.fbx_scale,2) for v in obj.dimensions],
         'vertices':len(obj.data.vertices),'edges':len(obj.data.edges),'faces':len(obj.data.polygons),
-        'uv_layers':len(obj.data.uv_layers),'materials':len(obj.data.materials),'non_manifold_edges':non_manifold,
+        'uv_layers':len(obj.data.uv_layers),'materials':len(obj.data.materials),
+        'material_slots':[mat.name for mat in obj.data.materials if mat],
+        'non_manifold_edges':non_manifold,
         'collision_generated':collision is not None},'warnings':warnings,
       'quality_status':'REVIEW_REQUIRED' if warnings else 'PASS',
       'limitations':['Static meshes only; no skeletal animation support.','UV generation is provisional and requires review.',
