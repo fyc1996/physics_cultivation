@@ -1,0 +1,120 @@
+# 物理修仙沙盒 — 美术生产线进度与新对话交接
+
+**更新：2026-11-10**  
+**仓库：** `fyc1996/physics_cultivation`（私有），工作分支 `main`  
+**本文件用途：** 作为美术资产自动化开发的**当前交接入口**，帮助新对话接手下一类资产。不替代正式产品范围、原始实测日志或最终艺术验收。
+
+> **一句话状态：** 本地程序化山石、石阶两类 3D 资产已完成“形态原型 + 视觉集中审核”的主要试点；自动化 Blender 加工、程序 PBR、FBX/BLEND 导出、QA 和离线 `review.html` 已有可运行链路。**没有 UE5 游戏内验收，也没有任何资源被自动认定为最终美术定稿。下一类优先制作木箱 / 坊市杂物。**
+
+## 1. 项目定位与已经确认的约束
+
+- 产品：`《物理修仙沙盒》`，**完全离线运行**的单人 UE5 3D 修仙沙盒；长期目标包括大量自主 NPC，但**当前 NPC 模型训练已暂停**，不要未经要求恢复。项目整体状态见 [阶段复盘](../product/STAGE_REVIEW.md)。
+- 风格：**半写实国风 3D 修仙**，真实比例的传统木石结构，低至中饱和自然配色、青灰石、灰褐木、苔绿、柔和光照；不是二次元、艳丽手游或浮夸仙侠。以 [美术风格规范](STYLE_GUIDE.md) 为准。
+- P0：第一批山谷坊市环境预算 **40 款独立模型/模块**，见 [场景资产清单](ENVIRONMENT_ASSETS.md)。其中大型山石 3 款、**石阶 2 款**、**木箱 2 款**。测试用的三种石阶候选**不代表石阶预算从 2 增到 3**。
+- 用户期望：**本地自动化优先、尽可能零人工 Blender 建模、无需付费生成服务**。助手通过已连接的 GitHub 仓库提交生成器、测试、文档；用户在 Windows 本地 `git pull --ff-only` 后**执行一条 PowerShell 命令**，发 PNG 或 `review.html` 截图供助手审核，继续迭代。
+- 本地仓库：`D:\AI\physics_cultivation`。Blender **5.2.3 LTS**，用户确认可执行文件为 `D:\Blender Foundation\Blender 5.2\blender.exe`，Windows，GPU 为 AMD RX 6750 GRE 12GB。
+- **本机产物不在 GitHub：** `art/workspace/rock_pilot_*`、`art/workspace/step_pilot_*` 下的截图、FBX、BLEND、贴图、日志与审核页是 Git 忽略的本地文件；代码提交不能被当成这些二进制产物已上传。最初的整体山谷坊市美术参考图亦未见已入库的文件，不要编造链接。
+- 当前仓库没有可供验证的真正 UE5 `.uproject`，**Blender 导出 ≠ UE5 导入、碰撞或人物可走性验收**。参见 [UE5 集成边界](../../tools/art_pipeline/unreal/README.md)。
+
+## 2. 两类资产的实际进度与证据级别
+
+### 第一类：大型山石（三款）
+
+| 资产 ID | 类型 | 尺寸目标 cm | 当前证据 |
+|---|---|---|---|
+| `ENV_ROCK_LARGE_A001` | `flat` 卧石 | 300×205×90 | 外形区别与 PBR v3 连续苔藓视觉原型通过 |
+| `ENV_ROCK_LARGE_A002` | `block` 块石 | 235×215×195 | 三石集中截图视觉原型通过 |
+| `ENV_ROCK_LARGE_A003` | `upright` 立石 | 165×185×330 | 三石集中截图视觉原型通过 |
+
+- 原先三块形态像同一个椭圆；类型化配置修复后，已看到**卧 / 块 / 立**明显不同的三列集中预览。
+- 材质 PBR v3 用 UV 栅格化与物体空间噪声生成连续 `MossMask`，解决 v2 的绿色多边形色片。三石合照中青灰石与苔绿统一，**达到原型搭景的视觉要求**。
+- 仍有纹理偏软、部分侧面拉丝、缺少真实岩层细节、UV 接缝与 UE5 法线绿通道待核验的问题。不能标为最终 `HUMAN_APPROVED` / `UE_IMPORTED`。
+- 关键入口：[山石配置](../../tools/art_pipeline/config/rock_profiles.json)、[山石生成器](../../tools/art_pipeline/blender/generate_rock.py)、[一键运行脚本](../../tools/art_pipeline/run_rock_pilot.ps1)。
+
+### 第二类：石阶 / 山道石板（三种候选，P0 只选两款）
+
+| 资产 ID | 类型 | 目标尺寸 cm | 当前证据 / 选型 |
+|---|---|---|---|
+| `ENV_STEP_STONE_A001` | `flat_step` 单级平石阶 | 140×80×22 | 已成功生成，单图造型审核通过；**P0 首选** |
+| `ENV_STEP_STONE_A002` | `block_step` 厚重块石阶 | 160×90×38 | 曾有一轮批次成功输出；尚缺独立的外观截图审核，**备选** |
+| `ENV_STEP_STONE_A003` | `broken_slab` 破损旧石板 | 150×85×18 | Blender 5.2.3 下得到预览；新版 V 形前沿缺口与不对称崩角**造型审核通过**；**P0 首选** |
+
+- A001 审核看见顶面平、厚度合理、材质统一；A003 v1 的缺损不明显，修改为更易识别的轮廓后，**最新 A003 v2 截图的视觉审核已通过**。现阶段无需再反复修改两者形状。
+- 三种石阶都还未经过完整 UE5 导入、角色踏步/碰撞、真实拼接、最终材质精修。
+- **质量证据必须区分：** 用户曾在 Blender 5.2.3 执行 A003，处理器已经写出 `QA_REPORT_WRITTEN`，但 PowerShell 最终检查发现 Y 轴尺寸偏差超过 7%，判为 `FAILED`；之后源码增加了**最终网格按 X/Y/Z 逐轴精确校准**，最新 A003 v2 预览已收到，**但没有收到与这张截图对应的最终 `run_summary.json` / QA JSON / 完整终端日志**，因此不能断言最新版 A003 全部 QA 通过。
+- **版本排障沿革：** 旧 Blender 5.0.0 有过 `EXCEPTION_ACCESS_VIOLATION`，偶尔也能生成 A001；5.2.3 版本已被用户通过 `--version` 验证并用于 A003 的较新流程，不能认为 5.0 崩溃的根因已完全锁定。新流水线增加阶段检查点、崩溃日志保留、错误诊断工具。
+- **决策：** 在不改变 P0 40 款预算的前提下，暂选 A001+A003 作为两款石阶，A002 保存为候选。**这是选型建议，不是资产状态机中的正式批准。**
+- 入口：[石阶配置](../../tools/art_pipeline/config/stone_step_profiles.json)、[石阶生成器](../../tools/art_pipeline/blender/generate_stone_step.py)、[一键脚本](../../tools/art_pipeline/run_step_pilot.ps1)、[测试](../../tools/art_pipeline/tests/test_stone_step_profiles.py)。
+
+### 关于当前状态的准确表述
+
+| 阶段 | 现状 |
+|---|---|
+| 概念与形态样板 | 山谷坊市整体风格及山石、石阶视觉原型已评审 |
+| Blender 程序化建模 | 岩石和石阶已有真实本地生成成功记录 |
+| 纹理与材质 | 程序 PBR v3 原型已接通；未达扫描材质/高模烘焙 |
+| 自动导出/审核 | 已接通本地 OBJ→FBX/BLEND、PNG、JSON、离线 HTML；并非每次运行都全部成功 |
+| 外观原型审核 | 山石三型、石阶 A001/A003 的现有截图阶段通过 |
+| 正式 `HUMAN_APPROVED` | 未自动签发 |
+| UE5 实际导入/行走/碰撞 | 未验证 |
+| 40 款 P0 场景素材整体交付 | **尚未完成** |
+
+## 3. 当前代码与操作入口
+
+| 文件 | 用途 |
+|---|---|
+| [美术导航](README.md) | 风格、清单、交接文档入口 |
+| [美术风格](STYLE_GUIDE.md) | 所有类型遵守的国风半写实要求 |
+| [40 款资产清单](ENVIRONMENT_ASSETS.md) | P0 类别数量与范围 |
+| [管线设计](ART_PIPELINE_DESIGN.md) | 状态、生成、加工、QA、UE 接入边界 |
+| [实机验证沿革](PIPELINE_VALIDATION.md) | 早期错误、修复、实际截图验收；部分历史章节的“下一步”已过时 |
+| [工具说明](../../tools/art_pipeline/README.md) | 一键脚本与具体文件结构 |
+| [通用 Blender 加工器](../../tools/art_pipeline/blender/process_static_asset.py) | 通用导入、UV、碰撞代理、PBR、预览、FBX/BLEND、报告 |
+| [石材 PBR v3](../../tools/art_pipeline/blender/rock_pbr.py) | 六张 PNG 纹理和连续苔藓遮罩；石阶预设苔藓强度较低 |
+| [注册表 CLI](../../tools/art_pipeline/cli.py) | `REQUESTED` → … → `HUMAN_APPROVED` → `UE_IMPORTED` → `IN_GAME_VERIFIED`，不得凭预览跳级 |
+| [失败诊断脚本](../../tools/art_pipeline/diagnose_step_failure.ps1) | 不启动 Blender，分析旧批次报告与日志 |
+| [UE 接入说明](../../tools/art_pipeline/unreal/README.md) | 有 `.uproject` 后才做真实引擎集成 |
+
+**每个石材资产的程序贴图当前为六份：** `Stone_BaseColor`、`Moss_BaseColor`、`MossMask`、合成 `BaseColor`、`Roughness`、`Normal_OpenGL`。UE5 中的 Normal 绿通道方向未实测，不要声称可直接无误接入。材质贴图数据与 `.fbx` 的真实导入连接关系也需 UE5 复核。
+
+Windows 本地已用的运行方式示例：
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+
+# 首次单款运行（根据目标可替换类型）
+.\tools\art_pipeline\run_step_pilot.ps1 -Count 1 -Seed 42 -RunTests -BlenderPath "D:\Blender Foundation\Blender 5.2\blender.exe"
+
+# 仅测试第三种破损石板（需要时才运行，切忌无目的反复重造）
+.\tools\art_pipeline\run_step_pilot.ps1 -Count 3 -Seed 42 -OnlyTypes broken_slab -RunTests -BlenderPath "D:\Blender Foundation\Blender 5.2\blender.exe"
+```
+
+新批次输出在 `art/workspace/step_pilot_<timestamp>_<suffix>/`，包含 `review.html` 与每个资产各自的日志和产物。新种类的脚本应照此约定实现，减少用户操作步骤。
+
+## 4. 下一阶段明确任务：木箱 / 坊市杂物（第三类）
+
+**为什么做：** P0 资产清单中的坊市装饰需要 **2 款木箱**，可以和已有山石/石阶共同构成生活化的坊市场景；同时检验自动化能否从石材扩展到**人工制造的木结构资产**。
+
+建议首批**两种原型（待新对话执行时确定最终 ID 和尺寸）**：
+
+1. **普通木制货箱**：真实板材厚度、箱体拼缝、木纹、适度磨损，工艺朴素。
+2. **加固储物箱**：角部/表面木条加固、少量低调金属件或绳扣，轮廓不同于普通货箱。
+
+**实施顺序：**
+
+1. 在 GitHub 先检查已有配置/生成器，避免重复造轮子；再新增两型木箱配置与 Blender 5.2.3 程序化生成器（木板拼接为主，不能把石头球体改形当木箱）。
+2. 复用通用静态资产加工器，但新增**木材专属材质**（低饱和褐色、沿板方向清晰木纹，适度旧化），不直接用青灰石材 PBR 冒充木头；按需输出独立 BaseColor、Roughness、Normal 等可移植 PNG。
+3. 新增与岩石/石阶同等级的一键 PowerShell 脚本、标准库契约测试、尺寸/UV/碰撞/文件非空检查、错误日志和离线审核页面。
+4. **先只生成一个普通木箱**，审查轮廓、板材工艺、纹理和场景匹配；通过后批量审查两型，再考虑摊位、木桩、货架、石板路等后续资产。
+5. 继续维护本文件和 [验证记录](PIPELINE_VALIDATION.md)。严格区分“代码已提交”“本机实际运行成功”“视觉原型通过”“UE5 内通过”，不要自动标记正式批准。
+
+**开发与沟通原则：** 优先在已连接的私有 GitHub 仓库中直接实现并提交，最后只给用户一条本地命令以及需要提交的一张截图；不要把编写代码或 Blender 手工操作转嫁给用户，不引入付费 SaaS，不擅自重启 NPC 训练。若无法接入仓库，明确说明并让用户提供必要文件，**不可虚构 commit、截图或成功记录**。
+
+## 5. 新对话建议直接粘贴的开场说明
+
+> 我们继续《物理修仙沙盒》的本地 3D 美术自动化生产。仓库是私有 GitHub `fyc1996/physics_cultivation`、分支 `main`。请先读取 `docs/art/ART_HANDOFF.md`、`docs/art/README.md`、`tools/art_pipeline/README.md` 与 `docs/art/PIPELINE_VALIDATION.md`。此前山石三型及石阶 A001/A003 的形态原型已通过视觉审核；不要从头重做它们，也不要误认为已经完成 UE5 正式验收。当前 Windows 本地仓库 `D:\AI\physics_cultivation`，Blender 5.2.3 LTS 路径 `D:\Blender Foundation\Blender 5.2\blender.exe`。现在直接进入**第三类资产：木箱/坊市杂物**，先实现两种木箱参数和第一款的自动生成脚本、木材 PBR、QA、离线 review 页与一键 PowerShell，优先提交 GitHub。用户希望尽可能零手工 Blender 操作，零付费服务，一次运行一条命令，生成成功后只需发截图。原 P0 保持 40 款、木箱 2 款；NPC 训练继续暂停。
+
+---
+
+**阅读建议：** 新对话先看本文件的当前状态与下一步；技术争议或历史失败再查 [PIPELINE_VALIDATION.md](PIPELINE_VALIDATION.md)，不要将历史章节中当时的计划当作尚未完成的当前任务。
