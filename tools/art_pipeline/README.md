@@ -249,3 +249,21 @@ git pull --ff-only
 The new batch output folder contains only the attempted items. **Do not rerun or overwrite previously successful A002**; it remains in its earlier `step_pilot_20261109_232250_fdcb3d` folder. The review page for the retry contains only A001/A003. Keep both review pages or screenshots together for final three-type visual review.
 
 If the rerun still crashes, collect `generation.log` and the Blender native `blender.crash.txt` referred to in the terminal, then verify with a patched Blender release. Blender 5.0.1 is the final 5.0 maintenance release according to Blender's official release page; the user is currently running 5.0.0. **The patch has not yet passed a local Blender retest.**
+
+### Diagnose step failure without launching Blender (2026-11-09)
+
+A second targeted run of A001/A003 on Blender **5.0.0** still failed (0/2), even after the deprecated material setting was removed. A001 clearly showed a native `EXCEPTION_ACCESS_VIOLATION`; the terminal log **does not establish the cause for A003**. Do not guess whether it was another crash or a QA gate.
+
+Inspect the **existing run directory** first (no new Blender jobs):
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\diagnose_step_failure.ps1 -RunDir "D:\AI\physics_cultivation\art\workspace\step_pilot_20261109_233945_efe578"
+```
+
+The diagnostic prints asset-level `run_summary.json.error`, presence of raw geometry and processed reports, plus the tails of `generation.log` and `processing.log`. A matching `diagnostic_summary.txt` is written next to the old run's summary, **not committed to GitHub**. Share its text to isolate the root cause before rerunning anything.
+
+Future step runs now create separate, immediately flushed `generation.stage.log` and `processing.stage.log` files, and on a failure save the most recent stage to `run_summary.json`. If Blender writes a fresh `blender.crash.txt` under the Windows Temp folder, the runner tries to copy it into the failed asset's output folder before running another asset (avoids later reports overwriting earlier ones).
+
+For ongoing use, prefer a patched Blender over the initial 5.0.0 build. Blender **5.0.1** is the later maintenance release, and Blender **5.2 LTS** is another officially maintained line as of Nov 2026. Retest on the chosen release; no particular version is proven to solve this project-specific crash. Preserve the old A002 result for separate art review.
