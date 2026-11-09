@@ -283,3 +283,7 @@ git pull --ff-only
 The first two console lines must show the **actual 5.2 executable** and `Blender 5.2.3`. If they do not, pass the installed executable explicitly, e.g. `-BlenderPath 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'`, or use the user's actual path. Output folders remain unique; the earlier successful A002 is preserved.
 
 **Validation boundary:** the above 5.2.3 test has **not yet run**. Updating Blender is not proof the 5.0.0 crash is fixed. If it fails, inspect `generation.stage.log`, `processing.stage.log`, and any copied `blender.crash.txt`, or run `diagnose_step_failure.ps1 -RunDir '<new batch directory>'` without launching Blender.
+
+### Nonstandard Blender installation path confirmed (2026-11-09)
+
+The user clarified their new Blender 5.2 install is at `D:\Blender Foundation\Blender 5.2`; earlier scripts selected `D:\Blender Foundation\Blender 5.0\blender.exe` through PATH, so that successful A001 run was performed using **5.0.0**, not 5.2.3. Both Windows pilot runners now prefer `D:\Blender Foundation\Blender 5.2\blender.exe` ahead of the default C drive installation and legacy PATH. Explicit `-BlenderPath` or `BLENDER_EXE` still has higher priority. The selected executable and `--version` are printed before asset creation. Actual executable existence/version must be confirmed by the user on their PC; GitHub code alone cannot verify their installation.
