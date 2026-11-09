@@ -110,7 +110,8 @@ for ($i = 1; $i -le $Count; $i++) {
             "--", "--input", $rawObj,
             "--asset-id", $assetId, "--output-dir", $processedDir,
             "--target-dimensions-cm", "240", "180", "210",
-            "--preview-resolution", "512"
+            "--preview-resolution", "512",
+            "--prototype-rock-material"
         ) -Log (Join-Path $assetDir "processing.log")
 
         foreach ($requiredFile in @($rawObj, $preview, $report, $fbx, $blend)) {
