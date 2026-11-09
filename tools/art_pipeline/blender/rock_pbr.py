@@ -60,25 +60,38 @@ def make_texture_arrays(size: int, seed: int) -> dict[str, np.ndarray]:
     crack_line = np.exp(-((large - 0.47) / 0.035) ** 2).astype(np.float32)
     crack = crack_line * (0.42 + 0.58 * middle)
     tone = np.clip(0.60 * large + 0.28 * middle + 0.12 * grain, 0.0, 1.0)
-    variation = (tone - 0.5) * 0.24 - crack * 0.20
+    # Soft, warped sediment strata give direction to the stone, but do not
+    # pretend to be mesh-level cracks or a high-resolution sculpt.
+    v_coords = np.arange(size, dtype=np.float32)[:, np.newaxis] / float(size)
+    sediment = np.sin(
+        (v_coords * 9.0 + 0.32 * (large - 0.5)
+         + 0.14 * (middle - 0.5)) * (2.0 * np.pi)
+    ).astype(np.float32)
+    variation = ((tone - 0.5) * 0.19 + sediment * 0.025
+                 - crack * 0.075 + (fine - 0.5) * 0.035)
 
+    # v1's low encoded sRGB color (~0.25) made the PBR render nearly black.
+    # Brighten the exported BaseColor itself instead of only studio exposure.
     stone_rgb = np.empty((size, size, 3), dtype=np.float32)
-    stone_rgb[:, :, 0] = np.clip(0.25 + variation, 0.07, 0.55)
-    stone_rgb[:, :, 1] = np.clip(0.29 + variation * 1.02, 0.09, 0.58)
-    stone_rgb[:, :, 2] = np.clip(0.29 + variation * 0.98, 0.09, 0.58)
+    stone_rgb[:, :, 0] = np.clip(0.44 + variation, 0.24, 0.65)
+    stone_rgb[:, :, 1] = np.clip(0.49 + variation * 1.03, 0.27, 0.68)
+    stone_rgb[:, :, 2] = np.clip(0.48 + variation * 0.97, 0.26, 0.68)
 
-    moss_variation = (0.65 * middle + 0.35 * fine - 0.5) * 0.19
+    moss_variation = ((0.65 * middle + 0.35 * fine - 0.5) * 0.20
+                      + sediment * 0.014)
     moss_rgb = np.empty((size, size, 3), dtype=np.float32)
-    moss_rgb[:, :, 0] = np.clip(0.11 + moss_variation * 0.75, 0.03, 0.30)
-    moss_rgb[:, :, 1] = np.clip(0.21 + moss_variation * 1.10, 0.06, 0.44)
-    moss_rgb[:, :, 2] = np.clip(0.14 + moss_variation * 0.76, 0.04, 0.32)
+    moss_rgb[:, :, 0] = np.clip(0.23 + moss_variation * 0.75, 0.12, 0.40)
+    moss_rgb[:, :, 1] = np.clip(0.35 + moss_variation * 1.08, 0.19, 0.53)
+    moss_rgb[:, :, 2] = np.clip(0.25 + moss_variation * 0.76, 0.13, 0.42)
 
-    roughness = np.clip(0.82 + (middle - 0.5) * 0.17 + crack * 0.10, 0.62, 0.98)
-    height = 0.44 * large + 0.27 * middle + 0.18 * fine + 0.11 * grain - crack * 0.09
+    roughness = np.clip(0.83 + (middle - 0.5) * 0.15 + crack * 0.09,
+                        0.66, 0.98)
+    height = (0.38 * large + 0.25 * middle + 0.20 * fine + 0.17 * grain
+              - crack * 0.10 + sediment * 0.018)
     # OpenGL tangent-space normal. In UE, verify whether Flip Green Channel
     # is required for the target import path; do not assume the convention.
-    ddx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 3.0
-    ddy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 3.0
+    ddx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 4.0
+    ddy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 4.0
     nx, ny, nz = -ddx, -ddy, np.ones_like(height)
     inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
     normal_rgb = np.stack(
@@ -194,15 +207,18 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
         is_moss = (
             face.normal.z > 0.50
             and centre.z > obj.dimensions.z * 0.30
-            and moss_noise > 0.37
+            and moss_noise > 0.29
         )
         face.material_index = 1 if is_moss else 0
         moss_faces += int(is_moss)
 
     return {
-        "generator": "procedural_uv_maps_v1",
+        "generator": "procedural_uv_maps_v2",
         "size": size,
         "seed": seed,
+        "appearance_revision": "rock_pbr_brightness_strata_v2",
+        "base_color_space": "sRGB",
+        "data_map_color_space": "Non-Color",
         "normal_convention": "OpenGL (UE normal map green channel requires verification)",
         "files": files,
         "stone_material": obj.data.materials[0].name,
