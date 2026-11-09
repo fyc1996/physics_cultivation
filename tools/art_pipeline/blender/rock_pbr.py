@@ -1,9 +1,9 @@
 """Portable procedural prototype PBR maps for the valley-rock pilot.
 
-Creates four PNG maps (Stone BaseColor, Moss BaseColor, Roughness, OpenGL
-tangent-space Normal), assigns them to two Blender materials and returns
-their filesystem paths. This is UV-based procedural texturing, NOT a bake
-of mesh-derived AO or a production scan-quality rock surface.
+Creates six PNG maps: Stone BaseColor, Moss BaseColor, geometry-aware UV
+MossMask, composited BaseColor, Roughness, and OpenGL tangent-space Normal.
+Assigns one Blender PBR material that uses the composite. This is not a
+high-poly bake or a production scan-quality rock surface.
 
 Called from process_static_asset.py, inside Blender 5.0.
 """
@@ -13,7 +13,6 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Vector, noise
 
 
 def _value_noise(size: int, cells: int, seed: int) -> np.ndarray:
@@ -112,6 +111,114 @@ def make_texture_arrays(size: int, seed: int) -> dict[str, np.ndarray]:
     }
 
 
+
+def _smoothstep(value, low, high):
+    unit = np.clip((value - low) / (high - low), 0.0, 1.0)
+    return unit * unit * (3.0 - 2.0 * unit)
+
+
+def _hash3d(x, y, z, seed):
+    """Deterministic NumPy hash for any scalar/array of integer coordinates."""
+    phase = x * 127.1 + y * 311.7 + z * 74.7 + seed * 0.137
+    return np.mod(np.sin(phase) * 43758.5453, 1.0).astype(np.float32)
+
+
+def _noise3d(x, y, z, seed):
+    """Smooth value noise in object space, independent of polygon boundaries."""
+    fx, fy, fz = np.floor(x), np.floor(y), np.floor(z)
+    ax, ay, az = _smoothstep(x - fx, 0.0, 1.0), _smoothstep(y - fy, 0.0, 1.0), _smoothstep(z - fz, 0.0, 1.0)
+    answer = np.zeros_like(x, dtype=np.float32)
+    for i in (0, 1):
+        wx = ax if i else (1.0 - ax)
+        for j in (0, 1):
+            wy = ay if j else (1.0 - ay)
+            for k in (0, 1):
+                wz = az if k else (1.0 - az)
+                answer += wx * wy * wz * _hash3d(fx + i, fy + j, fz + k, seed)
+    return answer
+
+
+def make_surface_moss_mask(obj, size: int, seed: int):
+    """Rasterize continuous object-space moss into UV pixels.
+
+    Surface normals are smoothed at shared vertices specifically for the moss
+    placement mask; the actual faceted rock mesh and shading are unchanged.
+    The world-space noise is continuous across UV seams and polygon edges
+    instead of assigning moss material to whole triangles.
+    """
+    mesh = obj.data
+    active_uv = mesh.uv_layers.active
+    if active_uv is None:
+        raise ValueError("Cannot generate rock moss mask without active UVs")
+
+    mesh.calc_loop_triangles()
+    if not mesh.loop_triangles:
+        raise ValueError("Cannot generate rock moss mask without triangles")
+
+    coords = np.array([tuple(v.co) for v in mesh.vertices], dtype=np.float32)
+    normal_sums = np.zeros_like(coords)
+    for polygon in mesh.polygons:
+        normal = np.asarray(polygon.normal[:], dtype=np.float32) * max(float(polygon.area), 1e-8)
+        for vertex_id in polygon.vertices:
+            normal_sums[vertex_id] += normal
+    magnitude = np.maximum(np.linalg.norm(normal_sums, axis=1, keepdims=True), 1e-8)
+    normals = normal_sums / magnitude
+
+    bottom = float(coords[:, 2].min())
+    height = max(float(np.ptp(coords[:, 2])), 1e-6)
+    mask = np.zeros((size, size), dtype=np.float32)
+    covered = np.zeros((size, size), dtype=np.bool_)
+    for tri in mesh.loop_triangles:
+        loop_ids = tuple(int(i) for i in tri.loops)
+        vert_ids = [mesh.loops[i].vertex_index for i in loop_ids]
+        uv = np.array([active_uv.data[i].uv[:] for i in loop_ids], dtype=np.float32)
+        positions = uv * float(size)
+
+        x0 = max(0, int(np.floor(positions[:, 0].min())))
+        x1 = min(size - 1, int(np.ceil(positions[:, 0].max())))
+        y0 = max(0, int(np.floor(positions[:, 1].min())))
+        y1 = min(size - 1, int(np.ceil(positions[:, 1].max())))
+        if x0 > x1 or y0 > y1:
+            continue
+
+        x = np.arange(x0, x1 + 1, dtype=np.float32)[np.newaxis, :] + 0.5
+        y = np.arange(y0, y1 + 1, dtype=np.float32)[:, np.newaxis] + 0.5
+        a, b, c = positions
+        divisor = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(float(divisor)) <= 1e-6:
+            continue
+        wa = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / divisor
+        wb = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / divisor
+        wc = 1.0 - wa - wb
+        inside = (wa >= -1e-5) & (wb >= -1e-5) & (wc >= -1e-5)
+        if not inside.any():
+            continue
+
+        p0, p1, p2 = coords[vert_ids]
+        n0, n1, n2 = normals[vert_ids]
+        px = wa * p0[0] + wb * p1[0] + wc * p2[0]
+        py = wa * p0[1] + wb * p1[1] + wc * p2[1]
+        pz = wa * p0[2] + wb * p1[2] + wc * p2[2]
+        up = wa * n0[2] + wb * n1[2] + wc * n2[2]
+
+        patch_large = _noise3d(px * 2.5, py * 2.5, pz * 2.5, seed + 19)
+        patch_small = _noise3d(px * 6.6, py * 6.6, pz * 6.6, seed + 47)
+        patch = _smoothstep(0.76 * patch_large + 0.24 * patch_small, 0.45, 0.67)
+        inclination = _smoothstep(up, 0.23, 0.78)
+        altitude = _smoothstep((pz - bottom) / height, 0.18, 0.62)
+        moss = np.clip(patch * inclination * (0.40 + 0.60 * altitude) * 0.76, 0, 0.76)
+
+        region = mask[y0:y1 + 1, x0:x1 + 1]
+        mask[y0:y1 + 1, x0:x1 + 1] = np.where(inside, moss, region)
+        coverage_region = covered[y0:y1 + 1, x0:x1 + 1]
+        covered[y0:y1 + 1, x0:x1 + 1] = coverage_region | inside
+
+    if int(covered.sum()) < size:
+        raise RuntimeError("UV moss rasterization covered too few pixels; check UV map")
+    fraction = float((mask > 0.10).sum()) / float(covered.sum())
+    return mask, fraction
+
+
 def _save_image(name: str, data: np.ndarray, path: Path, noncolor: bool):
     height, width, channels = data.shape
     if channels != 4:
@@ -174,8 +281,18 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
         "moss_base_color": f"T_{asset_id}_Moss_BaseColor.png",
         "roughness": f"T_{asset_id}_Roughness.png",
         "normal_opengl": f"T_{asset_id}_Normal_OpenGL.png",
+        "moss_mask": f"T_{asset_id}_MossMask.png",
+        "combined_base_color": f"T_{asset_id}_BaseColor.png",
     }
     arrays = make_texture_arrays(size, seed)
+    moss_mask, moss_fraction = make_surface_moss_mask(obj, size, seed)
+    arrays["moss_mask"] = _rgba_from_rgb(
+        np.repeat(moss_mask[:, :, np.newaxis], 3, axis=2)
+    )
+    stone = arrays["stone_base_color"][:, :, :3]
+    moss = arrays["moss_base_color"][:, :, :3]
+    combined = stone * (1.0 - moss_mask[:, :, np.newaxis]) + moss * moss_mask[:, :, np.newaxis]
+    arrays["combined_base_color"] = _rgba_from_rgb(combined.astype(np.float32))
     # Record exported-map color statistics to distinguish underexposed image
     # content from purely studio-lighting problems during subsequent review.
     statistics = {}
@@ -196,49 +313,36 @@ def apply_rock_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
         )
         files[key] = str(destination)
 
+    # One portable material: combined BaseColor already includes feathered
+    # moss, so no polygon-wide green patches or UE-specific mixing is needed.
     obj.data.materials.clear()
     obj.data.materials.append(
         _pbr_material(
-            f"M_{asset_id}_Stone_PBR", images["stone_base_color"],
+            f"M_{asset_id}_Rock_PBR", images["combined_base_color"],
             images["roughness"], images["normal_opengl"]
         )
     )
-    obj.data.materials.append(
-        _pbr_material(
-            f"M_{asset_id}_Moss_PBR", images["moss_base_color"],
-            images["roughness"], images["normal_opengl"]
-        )
-    )
-
-    moss_faces = 0
     for face in obj.data.polygons:
-        centre = face.center
-        moss_noise = noise.noise(centre * 2.4 + Vector((seed * 0.03, 5.6, 7.3)))
-        is_moss = (
-            face.normal.z > 0.50
-            and centre.z > obj.dimensions.z * 0.30
-            and moss_noise > 0.29
-        )
-        face.material_index = 1 if is_moss else 0
-        moss_faces += int(is_moss)
+        face.material_index = 0
 
     return {
-        "generator": "procedural_uv_maps_v2",
+        "generator": "procedural_uv_maps_v3",
         "size": size,
         "seed": seed,
-        "appearance_revision": "rock_pbr_brightness_strata_v2",
+        "appearance_revision": "rock_pbr_continuous_moss_v3",
         "base_color_space": "sRGB",
         "data_map_color_space": "Non-Color",
         "normal_convention": "OpenGL (UE normal map green channel requires verification)",
         "files": files,
         "texture_channel_statistics": statistics,
-        "stone_material": obj.data.materials[0].name,
-        "moss_material": obj.data.materials[1].name,
-        "moss_face_fraction": round(moss_faces / max(1, len(obj.data.polygons)), 4),
+        "rock_material": obj.data.materials[0].name,
+        "moss_uv_pixel_fraction": round(moss_fraction, 4),
+        "moss_method": "continuous_object_space_noise_baked_to_uv",
         "limitations": [
             "UV-space procedural textures; not a geometry bake or scan-quality PBR asset",
             "No AO/displacement map in this pilot",
             "No automatic Unreal master-material construction",
             "FBX material texture connections must be verified on reimport",
+            "MossMask is UV-rasterized from smoothed normals; image seam padding is provisional",
         ],
     }
