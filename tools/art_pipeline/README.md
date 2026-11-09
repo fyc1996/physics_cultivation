@@ -57,3 +57,27 @@ blender --background --factory-startup --python-exit-code 3 --python tools/art_p
 ```
 
 The example JSON is not automatically consumed by the processor: supply supported CLI arguments explicitly. Registry states are managed separately from processing and do not prove that files exist or that a person has reviewed them. AI generation, LOD/baking, and Unreal import are not implemented.
+
+## Blender 5.0 one-command rock pilot (Windows)
+
+The first **local procedural greybox**, not an AI 3D model or a released game asset. The pilot reuses the already tested OBJ input path: seeded rock -> OBJ/MTL -> static processor -> preview PNG, FBX, BLEND, JSON report. No paid services, GPU AI model, or UE project required.
+
+From the local repository in PowerShell (do not run `git pull` with uncommitted work without checking it first):
+
+```powershell
+cd D:\AI\physics_cultivation
+git pull --ff-only
+.\tools\art_pipeline\run_rock_pilot.ps1 -Count 1
+```
+
+For the three large-rock variants and optional local registry tests:
+
+```powershell
+.\tools\art_pipeline\run_rock_pilot.ps1 -Count 3 -Seed 42 -RunTests
+```
+
+The runner finds Blender 5.0 via `blender.exe` in PATH, `BLENDER_EXE` environment variable, the default installation directory, or explicit `-BlenderPath 'C:\...\blender.exe'`. It runs Blender headlessly, records a separate log for each stage, keeps going after an individual asset failure, and writes `run_summary.json` for the batch.
+
+Outputs go under a uniquely named `art/workspace/rock_pilot_...` folder; this directory is gitignored, so large generated assets are **not pushed to GitHub**. Open each `processed/previews/*.png` to review and inspect the corresponding `processed/reports/*.json`. The scripts do not change the official asset registry or mark anything `HUMAN_APPROVED` automatically.
+
+**Validation boundary:** the repository contains an earlier Blender 5.0.0 OBJ calibration-cube pass. This new procedural rock generation/runner has been added as source but is **not yet verified on the user's Windows installation**. First run will validate the full rock path. The material is only a muted greybox (stone/moss flat colors), not final PBR texture; UE in-game checks remain pending.
