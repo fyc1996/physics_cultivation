@@ -111,6 +111,33 @@ class StoneStepProfileTests(unittest.TestCase):
         self.assertIn('$runIndices.Count', runner)
         self.assertIn('No selected step types', runner)
 
+    def test_native_crash_stage_markers_are_wired(self):
+        generator = GENERATOR.read_text(encoding="utf-8")
+        processor = PROCESSOR.read_text(encoding="utf-8")
+        runner = RUNNER.read_text(encoding="utf-8")
+        for value in (
+            "GENERATOR_SCRIPT_READY", "MESH_CREATE_BEGIN",
+            "UV_SMART_PROJECT_BEGIN", "OBJ_EXPORT_BEGIN", "OBJ_EXPORT_DONE",
+        ):
+            with self.subTest(stage=value):
+                self.assertIn(value, generator)
+        for value in (
+            "SOURCE_IMPORT_BEGIN", "PBR_BEGIN", "PREVIEW_RENDER_BEGIN",
+            "FBX_EXPORT_BEGIN", "QA_REPORT_WRITTEN",
+        ):
+            with self.subTest(stage=value):
+                self.assertIn(value, processor)
+        self.assertEqual(runner.count('"--checkpoint-file"'), 2)
+        self.assertIn("blender.crash.txt", runner)
+        self.assertIn("last_stage", runner)
+
+    def test_old_runs_can_be_diagnosed_without_blender(self):
+        diagnosis = (ROOT / "diagnose_step_failure.ps1").read_text(encoding="utf-8")
+        self.assertIn('run_summary.json', diagnosis)
+        self.assertIn('($phase + ".log")', diagnosis)
+        self.assertIn('diagnostic_summary.txt', diagnosis)
+        self.assertNotIn('--python', diagnosis)
+
     def test_runner_asserts_generated_files_and_dimensions(self):
         runner = RUNNER.read_text(encoding="utf-8")
         self.assertIn('"--step-type"', runner)
