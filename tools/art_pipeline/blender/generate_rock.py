@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import sys
 from datetime import datetime, timezone
@@ -50,27 +49,31 @@ def generate(asset_id, seed):
     obj.name = "SRC_" + asset_id
     mesh = obj.data
 
-    # Different seeds produce different rock silhouettes, not random topology.
+    # Low-frequency shapes dominate. Tiny high-frequency ridges are intentionally
+    # suppressed: the v1 screenshot looked like crumpled white paper.
     offset = Vector((seed * 0.137 + 11.0, seed * 0.211 + 7.0, seed * 0.319 + 3.0))
     for vert in mesh.vertices:
         p = vert.co.copy()
-        n1 = noise.noise(p * 2.1 + offset)
-        n2 = noise.noise(p * 6.2 + offset * 1.7)
-        n3 = noise.noise(p * 12.8 + offset * 0.5)
-        scale = 1.0 + 0.21 * n1 + 0.08 * n2 + 0.025 * n3
-        vert.co = Vector((p.x * 1.25, p.y * 0.90, p.z * 0.78)) * scale
-
-        # A slightly flattened, stable-looking base for placement.
-        if vert.co.z < -0.38:
-            vert.co.z = -0.38 + (vert.co.z + 0.38) * 0.27
+        mass = noise.noise(p * 1.55 + offset)
+        fracture = noise.noise(p * 4.0 + offset * 1.7)
+        scale = 1.0 + 0.26 * mass + 0.045 * fracture
+        pos = Vector((p.x * 1.45, p.y * 1.06, p.z * 0.83)) * scale
+        # A broad sloping crown, rather than a uniformly rounded sphere.
+        crown = 0.67 + 0.14 * p.x - 0.10 * p.y + 0.06 * mass
+        if pos.z > crown:
+            pos.z = crown + (pos.z - crown) * 0.10
+        # Slightly flattened, stable-looking placement base.
+        if pos.z < -0.38:
+            pos.z = -0.38 + (pos.z + 0.38) * 0.24
+        vert.co = pos
 
     lowest = min(v.co.z for v in mesh.vertices)
     for vert in mesh.vertices:
         vert.co.z -= lowest
     mesh.update()
 
-    stone = solid_material("M_Rock_Stone_Prototype", (0.37, 0.42, 0.42))
-    moss = solid_material("M_Rock_Moss_Prototype", (0.24, 0.35, 0.27))
+    stone = solid_material("M_Rock_Stone_Prototype", (0.23, 0.29, 0.29))
+    moss = solid_material("M_Rock_Moss_Prototype", (0.13, 0.24, 0.16))
     mesh.materials.append(stone)
     mesh.materials.append(moss)
 
