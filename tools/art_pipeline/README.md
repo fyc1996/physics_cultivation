@@ -111,3 +111,11 @@ The runner automatically maps A001/A002/A003 to flat/block/upright, reads the **
 For an individual generator invocation, append `--rock-type flat|block|upright` after the existing `--seed` argument (use exactly one of the three values). The batch runner already sets this automatically.
 
 The earlier v2 full-batch screenshots were reviewed and considered **technically useful but insufficiently diverse**. The v3 morphology profile checks pass on the committed configuration; actual Blender 5.0 mesh generation, preview appearance, and FBX export have **not** yet been revalidated for v3. These are provisional flat-color greybox assets, not formal P0 art approvals.
+
+### Rock v3 screenshot review: silhouette accepted, art not yet final
+
+The user shared one complete local `review.html` screenshot showing all three types. Their **shape distinction is accepted** (low flat slab, thick block, tall upright); the `REVIEW_REQUIRED` labels remain, and no per-asset QA JSON or UE import verification was supplied. These are still greybox assets, not approved PBR art.
+
+A follow-up source-only fix enlarged the studio preview ground to avoid visible black triangular boundaries on tall assets and replaced non-ASCII literals in the Windows PowerShell review page with HTML entities for reliable Chinese labels. These small display fixes are pending a future local run; do not rerun solely for them.
+
+Next production milestone: exportable/portable rock PBR textures, not just Blender-only shader colors. Validate Base Color/Roughness/Normal maps with an FBX reimport and later a real UE5 project; preserve the three accepted silhouette profiles as the baseline.
