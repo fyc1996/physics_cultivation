@@ -6,6 +6,8 @@ param(
     [int]$Count = 1,
     [int]$Seed = 42,
     [string]$BlenderPath = "",
+    [ValidateSet("flat_step", "block_step", "broken_slab")]
+    [string[]]$OnlyTypes = @(),
     [switch]$RunTests
 )
 
@@ -103,8 +105,17 @@ foreach ($requiredScript in @($generator, $processor)) {
     }
 }
 
+# Keep the original asset IDs and seeds when retrying only failed types.
+# E.g. -Count 3 -OnlyTypes flat_step,broken_slab => A001 seed42, A003 seed44.
+$runIndices = @(1..$Count | Where-Object {
+    ($OnlyTypes.Count -eq 0) -or ($stepTypes[$_ - 1] -in $OnlyTypes)
+})
+if ($runIndices.Count -eq 0) {
+    throw "No selected step types within -Count $Count. Use -Count 3 for broken_slab."
+}
+Write-Host ("Selected types: " + (($runIndices | ForEach-Object { $stepTypes[$_ - 1] }) -join ", "))
 $results = @()
-for ($i = 1; $i -le $Count; $i++) {
+foreach ($i in $runIndices) {
     $assetId = "ENV_STEP_STONE_A{0:D3}" -f $i
     $currentSeed = $Seed + $i - 1
     # Profile defines dimensions and functional top; seed only affects edge wear.
@@ -220,6 +231,7 @@ for ($i = 1; $i -le $Count; $i++) {
 $summary = Join-Path $runDir "run_summary.json"
 $results | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $summary -Encoding UTF8
 $failed = @($results | Where-Object { $_.status -eq "FAILED" }).Count
+$attempted = $runIndices.Count
 # Local offline review page: show the different walkable-step types together.
 $cards = @()
 foreach ($item in $results) {
@@ -252,7 +264,7 @@ small {color:#bac7c1}
 </body></html>
 "@
 [System.IO.File]::WriteAllText($reviewPage, $html, [System.Text.Encoding]::UTF8)
-Write-Host ("Completed {0}/{1}; failed {2}. Summary: {3}" -f ($Count - $failed), $Count, $failed, $summary)
+Write-Host ("Completed {0}/{1}; failed {2}. Summary: {3}" -f ($attempted - $failed), $attempted, $failed, $summary)
 Write-Host "Review all preview images together: $reviewPage"
 Write-Host "These are prototype stone steps, NOT UE-verified walking surfaces or art-approved assets. No registry status was changed."
 if ($failed -gt 0) { exit 1 }
