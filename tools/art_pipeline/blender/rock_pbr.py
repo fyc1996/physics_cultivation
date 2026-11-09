@@ -242,7 +242,6 @@ def _save_image(name: str, data: np.ndarray, path: Path, noncolor: bool):
 
 def _pbr_material(name: str, base, roughness, normal):
     mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
     nodes = mat.node_tree.nodes
     nodes.clear()
     links = mat.node_tree.links
