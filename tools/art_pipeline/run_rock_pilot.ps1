@@ -26,10 +26,17 @@ function Find-Blender {
         }
         return (Resolve-Path -LiteralPath $env:BLENDER_EXE).Path
     }
-    # Prefer the newly installed 5.2 release over a stale Blender 5.0
-    # executable that may still be present on PATH.
-    $preferred = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
-    if (Test-Path -LiteralPath $preferred -PathType Leaf) { return $preferred }
+    # Prefer the user's actual Blender 5.2 installation, then standard 5.2.
+    # Both take priority over any stale Blender 5.0 executable on PATH.
+    $preferredPaths = @(
+        "D:\Blender Foundation\Blender 5.2\blender.exe",
+        "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+    )
+    foreach ($preferred in $preferredPaths) {
+        if (Test-Path -LiteralPath $preferred -PathType Leaf) {
+            return (Resolve-Path -LiteralPath $preferred).Path
+        }
+    }
     $detected = Get-Command "blender.exe" -ErrorAction SilentlyContinue
     if ($detected) { return $detected.Source }
     $legacy = "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"
