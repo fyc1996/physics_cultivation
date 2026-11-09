@@ -30,7 +30,23 @@ class PbrContractTests(unittest.TestCase):
             with self.subTest(map=key):
                 self.assertIn('"' + key + '"', text)
         self.assertIn("rock_pbr_continuous_moss_v3", text)
-        self.assertIn("make_surface_moss_mask(obj, size, seed)", text)
+        # The mask call now accepts moss_strength for stone steps. Inspect the
+        # Python syntax tree instead of matching an obsolete exact string.
+        tree = ast.parse(text, filename=str(GENERATOR))
+        calls = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "make_surface_moss_mask"
+        ]
+        self.assertTrue(calls, "PBR generator must call the UV moss-mask function")
+        self.assertTrue(
+            any(
+                keyword.arg == "moss_strength"
+                for call in calls for keyword in call.keywords
+            ),
+            "PBR generator must pass the adjustable moss coverage",
+        )
         self.assertIn("mesh.calc_loop_triangles()", text)
         self.assertIn("noise3d", text)
         self.assertIn("moss_uv_pixel_fraction", text)
