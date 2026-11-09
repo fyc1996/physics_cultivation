@@ -174,7 +174,7 @@ foreach ($item in $results) {
     if ($item.status -eq "READY_FOR_REVIEW") {
         $cards += ('<article><h2>{0} &middot; {1}</h2><img src="{0}/processed/previews/{0}.png" alt="{1} preview"><p>{2}</p><a href="{0}/processed/reports/{0}.json">QA report</a></article>' -f $id, $rockType, $item.automatic_qa)
     } else {
-        $cards += ('<article><h2>{0} &middot; {1}</h2><p>FAILED — see logs in asset folder.</p></article>' -f $id, $rockType)
+        $cards += ('<article><h2>{0} &middot; {1}</h2><p>FAILED - see logs in asset folder.</p></article>' -f $id, $rockType)
     }
 }
 $reviewPage = Join-Path $runDir "review.html"
