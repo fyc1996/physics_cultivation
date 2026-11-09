@@ -114,7 +114,7 @@ for ($i = 1; $i -le $Count; $i++) {
     Write-Host ("[{0}/{1}] Generating {2}: {3} (seed {4})" -f $i, $Count, $assetId, $rockType, $currentSeed)
     try {
         Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
-            "--background", "--factory-startup",
+            "--background", "--factory-startup", "--python-exit-code", "3",
             "--python", $generator,
             "--", "--output", $rawObj,
             "--asset-id", $assetId, "--seed", "$currentSeed",
@@ -122,7 +122,7 @@ for ($i = 1; $i -le $Count; $i++) {
         ) -Log (Join-Path $assetDir "generation.log")
 
         Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
-            "--background", "--factory-startup",
+            "--background", "--factory-startup", "--python-exit-code", "3",
             "--python", $processor,
             "--", "--input", $rawObj,
             "--asset-id", $assetId, "--output-dir", $processedDir,
