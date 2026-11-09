@@ -65,3 +65,6 @@ prototype/**/datasets/**/source_snapshot/
 
 # Reference novel text is local research input; publish research notes only
 /docs/*.txt
+
+# Local Blender pilot runs, raw/generated meshes, previews, and reports
+art/workspace/
