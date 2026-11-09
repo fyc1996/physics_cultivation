@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import random
 import re
@@ -66,6 +67,55 @@ def outline(cut_fraction, broken):
         pts[3] = (0.46, -1.0)
         pts[4] = (1.0, -0.48)
     return pts
+
+
+def fit_mesh_dimensions(obj, dimensions_cm):
+    """Fit the finished, weathered step bounding box to its modular size.
+
+    Wear noise and chipped corners can change XY extents. Explicit per-axis
+    fitting preserves the flat horizontal top, while keeping the original
+    7-percent runner gate meaningful. This is step-only, not shared rock logic.
+    """
+    mesh = obj.data
+    coords = [tuple(vertex.co) for vertex in mesh.vertices]
+    if not coords:
+        raise RuntimeError("Cannot dimension-fit an empty step mesh")
+    minimum = [min(v[axis] for v in coords) for axis in range(3)]
+    maximum = [max(v[axis] for v in coords) for axis in range(3)]
+    source = [maximum[axis] - minimum[axis] for axis in range(3)]
+    targets = [float(value) / 100.0 for value in dimensions_cm]
+    if any(not math.isfinite(value) or value <= 1e-6 for value in source + targets):
+        raise RuntimeError("Invalid source/target step bounds")
+    scales = [targets[axis] / source[axis] for axis in range(3)]
+    for vertex in mesh.vertices:
+        vertex.co.x = (
+            vertex.co.x - (minimum[0] + maximum[0]) * 0.5
+        ) * scales[0]
+        vertex.co.y = (
+            vertex.co.y - (minimum[1] + maximum[1]) * 0.5
+        ) * scales[1]
+        vertex.co.z = (vertex.co.z - minimum[2]) * scales[2]
+    mesh.update()
+    bpy.context.view_layer.update()
+
+    # Check the actual transformed vertex bounds rather than trusting only
+    # cached object dimensions; do not weaken later output quality checks.
+    updated = [tuple(vertex.co) for vertex in mesh.vertices]
+    actual = [
+        max(v[axis] for v in updated) - min(v[axis] for v in updated)
+        for axis in range(3)
+    ]
+    for axis in range(3):
+        if abs(actual[axis] - targets[axis]) > 0.001:
+            raise RuntimeError(
+                f"Stone step dimension fitting failed on axis {axis}: "
+                f"expected {targets[axis]:.4f}m, got {actual[axis]:.4f}m"
+            )
+    return {
+        "source_dimensions_cm": [round(value * 100.0, 4) for value in source],
+        "fit_axis_scales": [round(value, 6) for value in scales],
+        "fitted_dimensions_cm": [round(value * 100.0, 4) for value in actual],
+    }
 
 
 def generate_step(asset_id, step_type, p, seed, checkpoint=None):
@@ -136,6 +186,10 @@ def generate_step(asset_id, step_type, p, seed, checkpoint=None):
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
 
+    stamp('DIMENSION_FIT_BEGIN')
+    fit_info = fit_mesh_dimensions(obj, p["target_dimensions_cm"])
+    stamp('DIMENSION_FIT_DONE')
+
     # Check this is a closed solid, essential for collision and dependable FBX.
     bm = bmesh.new()
     bm.from_mesh(mesh)
@@ -174,6 +228,7 @@ def generate_step(asset_id, step_type, p, seed, checkpoint=None):
     return obj, {
         "dimensions_cm": [round(float(v) * 100.0, 2) for v in obj.dimensions],
         "target_dimensions_cm": p["target_dimensions_cm"],
+        "dimension_fit": fit_info,
         "walkable_top_normal_z": round(float(top.normal.z), 4),
         "walkable_top_area_m2": round(top_area, 4),
         "front_edge": "-Y",
