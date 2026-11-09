@@ -40,3 +40,24 @@
 4. 建立并锁定UE工程与版本，再实现导入流程，验证一米立方体与一件实际静态网格的尺寸、碰撞、材质和运行表现。
 
 模型当前保持暂停。下一步可以先用人工或已有静态模型做小型灰盒；是否接入生成服务、选择供应商或批量生产需要另外确定，不由本次验证自动执行。
+
+## 2026-11-09 — 用户本机程序化山石试点（新增记录）
+
+用户从 Windows PowerShell、仓库目录 `D:\AI\physics_cultivation` 实际执行：
+
+```powershell
+git pull --ff-only
+.\tools\art_pipeline\run_rock_pilot.ps1 -Count 1
+```
+
+提供的终端日志显示 Blender 5.0.0，山石任务 `ENV_ROCK_LARGE_A001`，seed=42；输出 `Completed 1/1; failed 0`，状态 `Ready for manual review`。批次目录：
+
+```text
+art/workspace/rock_pilot_20261109_212241_d16c9e/
+```
+
+脚本已校验原始 OBJ、处理后 FBX/BLEND、PNG 预览及 JSON 质量报告的存在，进程返回成功。此前的校准立方体验证与本次用户报告的山石完整链路运行是不同测试，不应混淆。
+
+**证据级别：用户提供的控制台日志。** 当前对话没有直接访问该 Windows 文件夹，也没有打开用户的 PNG、JSON 报告或 FBX，因此**不能确认外观、拓扑数值、法线、UV 观感、材质质量、碰撞适用性和 UE 导入结果**。本次自动化生成的是程序化灰盒山石，而非 AI 3D 服务生成的最终美术资产；正式注册表审核状态没有变更。
+
+**下一检查点：** 用户预览 PNG 与报告 JSON，确认视觉/技术问题；随后运行 `run_rock_pilot.ps1 -Count 3 -Seed 42` 验证三种变体的批处理、失败隔离和集中审核。若接入正式资产注册表，应在质量门禁通过后再由人工显式批准，不得由脚本自动标记 `HUMAN_APPROVED`。
