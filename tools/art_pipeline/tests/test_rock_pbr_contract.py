@@ -26,6 +26,9 @@ class PbrContractTests(unittest.TestCase):
         for key in ("stone_base_color", "moss_base_color", "roughness", "normal_opengl"):
             with self.subTest(map=key):
                 self.assertIn('"' + key + '"', text)
+        self.assertIn("rock_pbr_brightness_strata_v2", text)
+        self.assertIn("sediment", text)
+        self.assertIn("0.44 + variation", text)
         self.assertIn("ShaderNodeNormalMap", text)
         self.assertIn('name = "Non-Color" if noncolor else "sRGB"', text)
 
@@ -49,7 +52,7 @@ class PbrContractTests(unittest.TestCase):
             with self.subTest(suffix=suffix):
                 self.assertIn(suffix, text)
         self.assertIn("Missing required PBR texture", text)
-        self.assertIn("procedural_uv_maps_v1", text)
+        self.assertIn("procedural_uv_maps_v2", text)
 
 
 if __name__ == "__main__":
