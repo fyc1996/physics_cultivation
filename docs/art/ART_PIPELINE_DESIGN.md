@@ -191,3 +191,15 @@ Blender 命令见 tools/art_pipeline/README.md。v1 基础交付为资产注册 
 结构参数统一定义于 `tools/art_pipeline/config/rock_profiles.json`，由 Blender 生成器和 Windows runner 同时读取。数据明确包含各类型轴向比例、棱角度、上/下断面、倾斜量及目标尺寸。v3 runner 在同一次批处理中生成三个类别并创建离线 `review.html` 审核页面；未依赖云端服务。
 
 审核门槛：三种预览轮廓一眼可区分，卧石矮而宽、块石厚而有断面、立石明显竖直；若任何两个类别视觉同质，退回参数设计。只有通过人工审核和后续 UE5 实机验证的模型才成为正式资产。目前 v3 未完成 Blender 5.0 实机运行，正式状态仍为试点待审。
+
+## 16. 可移植程序化石材 PBR 初稿
+
+山石 v3 造型辨识度已通过用户三列预览截图的人工检查；正式材质仍待验收。新增 `tools/art_pipeline/blender/rock_pbr.py`，以 Blender 5.0 自带 Python/NumPy 在 UV 平面生成四张可单独导出的 PNG：青灰石材 Base Color、局部苔藓 Base Color、Roughness、OpenGL 法线贴图。材质在 Blender 中映射到 Principled BSDF；按向上的面法线和噪声，少量面使用苔藓材质。输出贴图和质量元数据写入本地运行目录，附在 JSON 检查报告中。
+
+**这些是程序化 PBR 输入贴图，不是高模烘焙后的工业级 PBR 扫描材质。** 目前没有真实几何 AO、置换和高质量裂隙细节；三维网格的低面数观感也不能单靠法线贴图完全修复。
+
+`process_static_asset.py` 的 `--rock-pbr --texture-size 512 --texture-seed <整数>` 仅在山石生产阶段显式调用。Windows `run_rock_pilot.ps1` 自动验证四张纹理文件存在且不为空，并将预览与贴图链接集中放进 `review.html`。原有 `--prototype-rock-material` 继续为历史灰盒流程保留，两种材质选项不得同时使用。
+
+正式导入 UE5 前必须将 FBX 与 PNG 作为独立资源导入，人工或经验证的 Editor 自动化负责正确连接 Base Color/Roughness/Normal；法线颜色空间使用 OpenGL 约定，与 UE 的绿通道方向要在点光源和斜面上校验。自动贴图生成、FBX 导出、材质重建和 UE5 导入验收是四个独立检查点，不能互相代替。
+
+本阶段仅提交基础生成代码与静态契约测试，**尚无本地 Blender 5.0 PBR 实机输出及 UE5 集成证据**。先用一块卧石做外观审核，再扩展到块石和立石。
