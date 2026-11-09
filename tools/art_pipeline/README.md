@@ -81,3 +81,9 @@ The runner finds Blender 5.0 via `blender.exe` in PATH, `BLENDER_EXE` environmen
 Outputs go under a uniquely named `art/workspace/rock_pilot_...` folder; this directory is gitignored, so large generated assets are **not pushed to GitHub**. Open each `processed/previews/*.png` to review and inspect the corresponding `processed/reports/*.json`. The scripts do not change the official asset registry or mark anything `HUMAN_APPROVED` automatically.
 
 **Validation boundary:** the repository contains an earlier Blender 5.0.0 OBJ calibration-cube pass. The user reported a successful Blender 5.0.0 Windows PowerShell run on 2026-11-09: 1/1 rock asset, 0 failures, and the runner found all expected output files. This confirms process-level smoke testing only; PNG appearance, QA report contents, FBX correctness, and UE integration still require review. The material is only a muted greybox (stone/moss flat colors), not final PBR texture; UE in-game checks remain pending.
+
+### Rock pilot v2 preview adjustments (2026-11-09)
+
+The first user-submitted preview was too pale, small in frame, and visually soft/crumpled; its art review **failed** while the process-level smoke test succeeded. The generator now emphasizes broad fractured masses instead of high-frequency noise. The rock pilot explicitly applies muted blue-grey/moss flat-color materials using `--prototype-rock-material`, and the static processor uses lower key-light intensity, tighter framing, and a preview-only ground plane. The material flag is opt-in and must **not** be used for ordinary textured production models.
+
+A new run is required: existing images do not change after `git pull`. The v2 preview appearance, FBX, and report have not yet been verified on the user's Blender 5.0 installation. Do not assume flat-color greybox material is game-ready PBR.
