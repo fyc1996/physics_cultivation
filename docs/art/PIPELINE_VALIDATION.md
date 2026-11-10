@@ -427,3 +427,49 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 当前这次 v2 提交**尚未在用户的 Blender 5.2.3 实机执行**，仍只确认
 v1 技术 QA 通过、v1 造型轮廓可用、v1 材质需复审。只待 v2 截图，
 不把未看到的结果当成功。
+
+
+## 2026-11-10 — 普通木箱 A001 v2 视觉原型通过；A002 加固箱生成链路已接入（待实跑）
+
+用户上传了 A001 第二张等距渲染截图 `ENV_CRATE_WOOD_A001(1).png`。
+与上一版相比，侧板波浪状木纹减轻，棕色更沉稳，横向侧板与四角
+立柱及上盖板材结构明确；确认 **A001 视觉原型通过（结构/材质方向）**，
+终止无意义的纹理微调与重复建模。对该截图的单角度观察不等于检查
+所有隐藏面，且目前没有本轮 v2 的完整运行终端/QA JSON；**没有**
+设置注册表 `HUMAN_APPROVED`、`UE_IMPORTED`、`IN_GAME_VERIFIED`。
+
+开始第二款 P0 木箱 `ENV_CRATE_WOOD_A002`（**110 x 76 x 83 cm**）：
+启用 `wood_crate_profiles.json` 的 `reinforced` 类型，角柱 7 cm，
+五排侧板、四块上盖板及三块底板；与 A001 的朴素结构显著区分：
+
+- 前后各两根交叉木质斜撑（4 件），左右侧面各一根对角撑（2 件），
+  上盖两根沿深度方向的压条（2 件）；
+- 墙面木板向内退 2 cm、上盖下移 2.4 cm，斜撑和上盖压条凸起至原
+  目标外廓，**不扩大** 110×76×83 cm 外形；
+- 加固条保持独立闭合木实体、沿自身长度设置木纹 U 方向，不跨
+  木板焊接顶点；预计 **39 件独立木材构件**；
+- 继续使用 A001 已审核的 `procedural_wood_uv_atlas_v2` 木材 PBR，
+  复用碰撞/UV/零非流形/FBX/BLEND/独立贴图/日志与离线审核页。
+
+`run_crate_pilot.ps1` 新增 `-CrateType ordinary|reinforced`，默认值仍
+为 `ordinary`、不会默认生成 A002；每次只运行用户选中的**一款**。
+新 QA 校验该款独立资产 ID、生成报告 crate_type、
+预计构件数（A001 25，A002 39）、加固构件数（0、8）、
+尺寸、0 条非流形、碰撞、UV、木材 v2 PBR 三张贴图及非空产物。
+`-ReuseRawRunDir` 也检查资产类型，不会把 A001 OBJ 混入 A002。
+
+已在连接的私有 GitHub `main` 提交配置、生成器、一键脚本及
+Blender-free 契约测试。通过源码静态核对：A002 XZ/YZ 斜撑截面不超出
+角柱范围；未实际在用户 Windows Blender 5.2.3 生成 A002，
+**不可据此宣称模型 QA 或视觉通过**。
+
+首次只运行 A002 一款：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_crate_pilot.ps1 -CrateType reinforced -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+终端通过后打开**新批次** `art/workspace/crate_pilot_*/review.html`
+并提供 A002 预览截图，审核交叉撑结构、侧面变化、顶盖压条及古朴风格；
+失败则保留当批日志和 QA，不盲目重复生成。P0 总数仍为 40，
+普通木箱 A001 原 OBJ、山石、石阶与 NPC 训练均不改。
