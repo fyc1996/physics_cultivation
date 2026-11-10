@@ -143,7 +143,8 @@ def box(name, position, scale, surface="weathered_wood", bevel=.015,
         mod = obj.modifiers.new("Handworn_edges", "BEVEL")
         mod.width = min(bevel, min(scale) * .23)
         mod.segments = 2
-        mod.affect = "EDGES" if hasattr(mod, "affect") else None
+        if hasattr(mod, "affect"):
+            mod.affect = "EDGES"
         obj.modifiers.new("Weighted_normals", "WEIGHTED_NORMAL")
     return tag(obj, asset_id, instance, anchor)
 
@@ -212,7 +213,8 @@ def render_setup(resolution, cycles):
     if cycles:
         scene.render.engine = "CYCLES"
         scene.cycles.samples = 28
-        scene.cycles.use_denoising = True
+        if hasattr(scene.cycles, "use_denoising"):
+            scene.cycles.use_denoising = True
     else:
         # Blender 5.2 uses BLENDER_EEVEE; avoid hard-coded obsolete
         # BLENDER_EEVEE_NEXT for version-specific builds.
@@ -308,8 +310,8 @@ def rounded_paver(name, cx, cy, z, rx, ry, thickness, surface,
     ]
     vertices += [(cx + dx * 1.02, cy + dy * 1.02, z - thickness)
                  for dx, dy in outline]
-    faces = [tuple(reversed(tuple(range(count)))),
-             tuple(range(count, count * 2))]
+    faces = [tuple(range(count)),
+             tuple(reversed(tuple(range(count, count * 2))))]
     for i in range(count):
         j = (i + 1) % count
         faces.append((i, j, j + count, i + count))
@@ -341,7 +343,6 @@ def build_road():
                 ico("Moss_in_stone_joint",
                     (x + dx * .86, y + dy * .76, zz - .02),
                     (.08, .16, .06), "moss", detail=1,
-                    asset_id="ENV_ROAD_STONE_A003", anchor=anchor,
                     rough=.12)
 
 
@@ -367,6 +368,16 @@ def build_river():
             k = j * (nx + 1) + i
             faces.append((k, k + 1, k + nx + 2, k + nx + 1))
     surface_mesh("Flowing_creek_water", vertices, faces, "water")
+    # Near-camera hero stones supply a usable upgraded P0 small-rock group.
+    for i in range(9):
+        x = 2.6 + rng.uniform(-1.5, 1.3)
+        y = -8 + rng.uniform(0, 13)
+        z = terrain_height(x, y) + .24
+        ico("Hero_roadside_eroded_boulder",
+            (x, y, z), (rng.uniform(.9, 2.0), rng.uniform(.7, 1.7),
+                        rng.uniform(.55, 1.2)),
+            "dry_stone", detail=3, rough=.30,
+            asset_id="ENV_ROCK_SMALL_A001", anchor=(2.6, -8.0, 0))
     for y in range(-10, 32, 2):
         x = river_center(y)
         for sign in (-1, 1):
@@ -423,7 +434,7 @@ def build_steps_and_cliff():
         z = 1.18 + i * .19
         rounded_paver("Rugged_mountain_path_step", x, y, z,
                       1.04 + rng.random() * .26, .64, .24,
-                      "dry_stone", "ENV_ROAD_STONE_A003", instance=1,
+                      "dry_stone", "ENV_ROAD_STONE_A003", instance=0,
                       anchor=(11.0, 8.0, 1.0))
     aid = "ENV_CAVE_ENTRANCE_A001"
     center = (13.6, 31, 4.5)
@@ -509,7 +520,7 @@ def add_roof(base, width, depth, ridge, instance=0, pitch=.49):
                     (-dx, -dy, -.012), (dx, -dy, tile_wave),
                     (dx, dy, tile_wave), (-dx, dy, -.012)
                 ):
-                    z = top - side * xx * .49 + bump + irregular
+                    z = top - xx * .49 + bump + irregular
                     tile_top.append((center_x + side * xx, y + yy, z))
                 bottom = [(a, b, c - .052) for a, b, c in tile_top]
                 off = len(tile_vertices)
