@@ -118,3 +118,26 @@ git pull --ff-only
 ---
 
 **阅读建议：** 新对话先看本文件的当前状态与下一步；技术争议或历史失败再查 [PIPELINE_VALIDATION.md](PIPELINE_VALIDATION.md)，不要将历史章节中当时的计划当作尚未完成的当前任务。
+
+
+## 6. 2026-11-10 实施补记：普通木箱 A001 源码已开始接入（待实机）
+
+遵照本交接文档的下一阶段决策，第三类木箱试点已增加如下代码入口：
+[两款配置](../../tools/art_pipeline/config/wood_crate_profiles.json)、
+[普通木箱生成器](../../tools/art_pipeline/blender/generate_wood_crate.py)、
+[木材 PBR](../../tools/art_pipeline/blender/wood_pbr.py)、
+[一键脚本](../../tools/art_pipeline/run_crate_pilot.ps1) 和
+[标准库契约测试](../../tools/art_pipeline/tests/test_wood_crate_profiles.py)。
+`process_static_asset.py` 新增 `--wood-crate-pbr`，复用此前加工、
+预览、碰撞代理、FBX/BLEND 和 QA 结构。
+
+P0 两款木箱固定为 `ENV_CRATE_WOOD_A001`（普通货箱，92×68×72 cm，
+本次**唯一启用**）和 `ENV_CRATE_WOOD_A002`（加固箱，仅保留暂定参数，
+不可当作已产出）。40 款预算不变。先按 README 运行普通 A001，提供
+最新 `crate_pilot_*/review.html` 预览截图；审核后再决定 A002。
+
+**目前只证实 GitHub 代码提交，不证实用户本地 Blender 实跑或截图、
+QA、FBX/材质、UE5 通过。** 旧山石/石阶外形原型无需重复建模；NPC
+训练仍暂停。技术细节详见
+[流水线运行说明](../../tools/art_pipeline/README.md)
+与 [验证记录](PIPELINE_VALIDATION.md)。
