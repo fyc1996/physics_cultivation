@@ -133,6 +133,8 @@ class MarketStallContracts(unittest.TestCase):
         self.assertIn('$expectedParts = 4 + 8 + $expectedCounterBoards', self.runner)
         self.assertIn('$generation.metrics.roof_side_rafters -ne 2', self.runner)
         self.assertIn('$generation.metrics.roof_boards -ne $expectedRoofBoards', self.runner)
+        self.assertIn('Stall canopy roof peak lies outside the configured height', self.runner)
+        self.assertIn('Stall canopy footprint crosses the posts', self.runner)
         self.assertIn("Processed stall dimension drift exceeds 7 percent", self.runner)
         self.assertNotIn("cli.py", self.runner)
 
