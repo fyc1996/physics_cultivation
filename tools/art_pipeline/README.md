@@ -306,3 +306,51 @@ git pull --ff-only
 ```
 
 This patch has **not** yet been validated on the local Blender executable. Review new source dimensions in the generator JSON, final dimensions in QA JSON, the PNG preview, and later FBX/UE5 imports. Do not lower QA thresholds to make the test pass.
+
+
+## Third asset class: wooden market crates — ordinary A001 pilot (2026-11-10)
+
+The P0 plan still contains **two wooden-crate models out of 40**. Only
+`ENV_CRATE_WOOD_A001` (ordinary market cargo crate, **92 x 68 x 72 cm**)
+is enabled for the first local visual checkpoint. The provisional A002 reinforced
+crate profile is reserved but intentionally **not generated yet**.
+
+Entry points:
+
+- `config/wood_crate_profiles.json` — dimensions, real board/post thickness,
+  row counts, lid/bottom subdivisions, visible seams and small edge bevels.
+- `blender/generate_wood_crate.py` — independent closed timber solids, hand-aligned
+  longitudinal UVs, seeded 2x2 grain variation atlas, geometry/OBJ report.
+- `blender/wood_pbr.py` — muted grey-brown **wood-specific** PBR; three portable
+  512-pixel PNGs: `BaseColor`, `Roughness`, `Normal_OpenGL`. Uses the existing
+  stone module's generic Blender image/shader helpers, **not** its stone textures.
+- `blender/process_static_asset.py --wood-crate-pbr` — existing OBJ processing,
+  Eevee studio preview, coarse UCX box, FBX/BLEND, QA report and phase markers.
+- `run_crate_pilot.ps1` — local one-asset runner, error/stage/crash logs,
+  dimensions and file gates, `run_summary.json`, self-contained `review.html`.
+- `tests/test_wood_crate_profiles.py` — standard-library source/config/UV
+  orientation contracts that run without Blender.
+
+From **Windows PowerShell** after syncing `main`:
+
+```powershell
+.\tools\art_pipeline\run_crate_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+The runner writes uniquely named
+`art/workspace/crate_pilot_<timestamp>_<suffix>/review.html` and a per-asset
+`processed/previews/ENV_CRATE_WOOD_A001.png`, `reports/*.json`, three
+`textures/T_*.png`, FBX, BLEND, logs, and `run_summary.json` to the
+**gitignored** local workspace. Share one full `review.html` screenshot to
+inspect plank direction, joints, board gap visibility, age, dimensions and
+tonal compatibility with the stone assets. Keep the reports if the local
+quality gate fails.
+
+**Acceptance boundary:** Code has been added to GitHub but this ordinary
+crate has **not** been run on the user's local Blender 5.2.3 installation,
+no screenshot/technical report has been supplied, and neither wooden
+crate is HUMAN_APPROVED, UE_IMPORTED or IN_GAME_VERIFIED. UV atlas
+overlaps are intentional for a material and require *separate* lightmap UVs
+later. The box collision is provisional; normal-map green direction and
+FBX material channels still need a real UE5 import test. Do not run
+A002 or resume NPC training as part of this pilot.
