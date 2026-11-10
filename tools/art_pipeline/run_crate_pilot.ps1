@@ -178,10 +178,23 @@ try {
         throw "Wooden plank assembly part count mismatch"
     }
     $qa = Get-Content -LiteralPath $qaFile -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($qa.asset_id -ne $assetId -or $qa.metrics.non_manifold_edges -ne 0 -or
-        $qa.metrics.collision_generated -ne $true -or $qa.metrics.uv_layers -lt 1 -or
-        $qa.metrics.materials -lt 1) {
-        throw "Processed crate mesh topology, collision, UV or material QA failed"
+    # Keep strict gates, but report exact failing fields. A combined message
+    # concealed whether the old run had a topology, collision, UV, or shader
+    # issue and caused avoidable extra Blender generation.
+    if ($qa.asset_id -ne $assetId) {
+        throw "Crate QA asset_id mismatch: expected $assetId, got $($qa.asset_id)"
+    }
+    if ($null -eq $qa.metrics.non_manifold_edges -or $qa.metrics.non_manifold_edges -ne 0) {
+        throw "Crate QA non_manifold_edges must be 0; got $($qa.metrics.non_manifold_edges)"
+    }
+    if ($qa.metrics.collision_generated -ne $true) {
+        throw "Crate QA collision_generated must be true; got $($qa.metrics.collision_generated)"
+    }
+    if ($null -eq $qa.metrics.uv_layers -or $qa.metrics.uv_layers -lt 1) {
+        throw "Crate QA uv_layers must be >= 1; got $($qa.metrics.uv_layers)"
+    }
+    if ($null -eq $qa.metrics.materials -or $qa.metrics.materials -lt 1) {
+        throw "Crate QA materials must be >= 1; got $($qa.metrics.materials)"
     }
     for ($axis = 0; $axis -lt 3; $axis++) {
         $expected = [double]$targetDims[$axis]
