@@ -4,7 +4,7 @@
 **仓库：** `fyc1996/physics_cultivation`（私有），工作分支 `main`  
 **本文件用途：** 作为美术资产自动化开发的**当前交接入口**，帮助新对话接手下一类资产。不替代正式产品范围、原始实测日志或最终艺术验收。
 
-> **一句话状态（2026-11-10 更新）：** 山石三型、石阶 A001/A003、木箱 A001/A002 的用户预览截图均已通过各自的**视觉原型**检查；木箱自动 QA 与 UE5 仍需以本机日志/引擎实测为准。货架 ENV_SHELF_MARKET_A001 已通过 Blender 自动 QA 和正背双角度视觉原型；当前进入 P0 坊市摊位 ENV_STALL_MARKET_A001 代码试点。Blender 生成、木材 PBR v2、QA 和离线 review.html 均为本地流程；不自动签发 HUMAN_APPROVED / UE5 验收。**
+> **一句话状态（2026-11-10 更新）：** 山石三型、石阶 A001/A003、木箱 A001/A002 的用户预览截图均已通过各自的**视觉原型**检查；木箱自动 QA 与 UE5 仍需以本机日志/引擎实测为准。货架 ENV_SHELF_MARKET_A001 已通过 Blender 自动 QA 和正背双角度视觉原型；摊位 A001 v2 已完成视觉原型审核；用户现要求将其余31款P0资产先全部编码、批量生成后再一次性审核。Blender 生成、木材 PBR v2、QA 和离线 review.html 均为本地流程；不自动签发 HUMAN_APPROVED / UE5 验收。**
 
 ## 1. 项目定位与已经确认的约束
 
@@ -371,3 +371,51 @@ A001 v2 实际模型。下一步先 `git pull --ff-only`，再原命令
 `ENV_STALL_MARKET_A002`（原配置 `cloth_awning_reserved`，仍为禁用），
 应在开始该款时独立设计验证布棚/材质，不将其误标为已完成。
 货架、木箱、石材保持冻结，NPC 不重启，P0 总量 40 款不变。
+
+
+## 2026-11-10 — 用户改为 P0 剩余资产一次性编码、集中审核
+
+用户明确希望**先补齐物品生成代码，最后一次性审核**，不再每一款
+需要截图和单独执行 Blender。经过核对
+[40 款资产预算](ENVIRONMENT_ASSETS.md)，其中已有**9 款视觉原型**
+（大型山石 3、候选石阶 A001/A003、木箱 2、货架 1、木摊位 A001），
+现为其余 **31 款**实现一次性生成/审核入口。9 款不重复加工，也不
+把历史备用石阶 A002 列入 40 款。
+
+**已提交代码：**
+[31 款配置](../../tools/art_pipeline/config/p0_remaining_assets.json)、
+[16 类共用 Blender 生成器](../../tools/art_pipeline/blender/generate_p0_remaining.py)、
+[多材质 PBR](../../tools/art_pipeline/blender/p0_multi_pbr.py)、
+[批量调度/逐款严格 QA/断点复用/离线审核](../../tools/art_pipeline/run_p0_batch.py)、
+[单条 Windows PowerShell](../../tools/art_pipeline/run_p0_remaining_batch.ps1)、
+[标准库契约测试](../../tools/art_pipeline/tests/test_p0_remaining_batch.py)。
+详见 [一次性审核计划](P0_BATCH_REVIEW.md)。
+
+**覆盖范围：** 中小岩石 3、松树 2、竹 1、灌木 3、草丛 3、
+建筑模块 9、石板路 3、木桥 1、布棚摊位 A002 1、招牌 1、
+洞府入口 1、修炼平台 1、灵草 2，共 31 款。新增 A002 布棚
+仅在新 P0 批量生成器中开放，旧单款木摊位试验配置仍保留禁用；
+不会影响已通过视觉原型的 A001 木摊位。
+
+**命令（本地只需一次，之后只有失败项需定点复跑）：**
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_p0_remaining_batch.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+固定本地输出 `art/workspace/p0_remaining_batch_v1/`，其
+`review.html` 将31款按16类集中列出正背预览及各资产 QA，
+`p0_remaining_review_bundle.zip` 包含所有预览和对应生成/QA
+JSON、材质 PNG、失败日志，可**一次性上传供集中审核**，
+避免单独发31组截图。已成功的资产由流水线 SHA256 指纹和真实
+QA 校验后复用；失败资产写入新的 attempt_NNN，不覆盖已有模型，
+某一款失败不阻断其他31款。
+
+**验证边界：** 目前只确认代码、预算表和静态契约检查。
+31 款**尚未在用户 Blender 5.2.3 上实际执行**，没有真实
+渲染、FBX/BLEND、QA 或最终美术验收证据。草木是封闭网格原型，
+布棚是刚性片材，桥梁/平台碰撞仍为盒形粗代理；UV2/LOD/UE5
+材质与可行走性没有验证。切勿将其写成正式
+`HUMAN_APPROVED`、`UE_IMPORTED`、`IN_GAME_VERIFIED`。
+保持木箱、货架、石材等9款原有结果冻结，NPC 训练暂停，
+P0严格保持40款。
