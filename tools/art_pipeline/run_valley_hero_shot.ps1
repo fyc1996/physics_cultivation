@@ -75,7 +75,8 @@ $required = @(
     (Join-Path $out "02_hero.png"),
     (Join-Path $out "scene_hero.blend"),
     (Join-Path $out "run_summary.json"),
-    (Join-Path $out "review.html")
+    (Join-Path $out "review.html"),
+    (Join-Path $out "valley_hero_a001_review_bundle.zip")
 )
 foreach ($candidate in $required) {
     if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) {
@@ -88,6 +89,7 @@ foreach ($candidate in $required) {
 $review = Join-Path $out "review.html"
 Write-Host "A001 Hero Shot review: $review"
 Write-Host "A001 editable Blender scene: $(Join-Path $out 'scene_hero.blend')"
+Write-Host "ONE-FILE upload: $(Join-Path $out 'valley_hero_a001_review_bundle.zip')"
 Write-Host "No P0 registry state changed; UE5 and render-quality approval pending."
 if (-not $NoOpenReview) {
     Start-Process -FilePath $review
