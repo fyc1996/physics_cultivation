@@ -34,7 +34,9 @@ try {
     Pop-Location
 }
 $review = Join-Path $repoRoot "art\workspace\p0_remaining_batch_v1\review.html"
-if (-not $DryRun -and -not $NoOpenReview -and
+# Do not open a stale first-batch HTML if tests abort before any
+# regeneration. A completed successful V2 run always writes a fresh index.
+if ($exitCode -eq 0 -and -not $DryRun -and -not $NoOpenReview -and
     (Test-Path -LiteralPath $review -PathType Leaf)) {
     Start-Process -FilePath $review
 }
