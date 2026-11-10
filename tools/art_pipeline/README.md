@@ -354,3 +354,24 @@ overlaps are intentional for a material and require *separate* lightmap UVs
 later. The box collision is provisional; normal-map green direction and
 FBX material channels still need a real UE5 import test. Do not run
 A002 or resume NPC training as part of this pilot.
+
+
+### A001 first local run failed a post-processing QA gate (2026-11-10)
+
+The first real Windows Blender 5.2.3 local run reached `QA_REPORT_WRITTEN`
+and the contract tests passed, but the runner marked **FAILED** with a
+combined topology/collision/UV/material gate error. This is **not** a
+successful A001 pilot yet. The user has not supplied the corresponding QA
+JSON values, so the culprit is not established.
+
+To inspect the saved batch **without launching Blender** or altering existing
+files, sync main and call:
+
+```powershell
+.\tools\art_pipeline\diagnose_crate_failure.ps1 -RunDir 'D:\AI\physics_cultivation\art\workspace\crate_pilot_20261110_132306_c3fbb3'
+```
+
+This prints per-gate values and saves `diagnostic_summary.txt` in the batch
+folder. The runner now also names the exact failed field in future batches,
+without reducing validation thresholds. Use the diagnosis to target a source
+fix before spending another Blender run.
