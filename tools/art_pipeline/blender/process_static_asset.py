@@ -19,6 +19,8 @@ def args_from_cli():
     p.add_argument('--collision', choices=('box', 'none'), default='box')
     p.add_argument('--fbx-scale', type=float, default=1.0)
     p.add_argument('--preview-resolution', type=int, default=768)
+    p.add_argument('--preview-back-view', action='store_true',
+                   help='Render a second orthographic preview from the rear (+Y) side')
     p.add_argument('--prototype-rock-material', action='store_true',
                    help='Apply greybox rock palette after OBJ import; not for production textured meshes')
     p.add_argument('--rock-pbr', action='store_true',
@@ -168,11 +170,12 @@ def make_box_collision(obj):
     collision.matrix_world=obj.matrix_world.copy(); collision.hide_render=True; collision.display_type='WIRE'
     return collision
 
-def render_preview(obj, path, resolution, pbr_preview=False):
+def render_preview(obj, path, resolution, pbr_preview=False, back_view=False):
     scene=bpy.context.scene; dims=[max(float(v),0.01) for v in obj.dimensions]; longest=max(dims)
     target=Vector((0,0,dims[2]*(0.42 if pbr_preview else 0.50)))
     cd=bpy.data.cameras.new('PIPELINE_Camera'); cam=bpy.data.objects.new('PIPELINE_Camera',cd); scene.collection.objects.link(cam)
-    cam.location=(longest*2.4,-longest*2.4,longest*1.8); cam.data.type='ORTHO'
+    view_y = longest * (2.4 if back_view else -2.4)
+    cam.location=(longest*2.4,view_y,longest*1.8); cam.data.type='ORTHO'
     cam.data.ortho_scale=longest*(1.66 if pbr_preview else 1.85)
     cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler(); scene.camera=cam
     ld=bpy.data.lights.new('PIPELINE_Area','AREA'); light=bpy.data.objects.new('PIPELINE_Area',ld); scene.collection.objects.link(light)
@@ -275,11 +278,19 @@ def main():
     if uv_generated: warnings.append('UV Smart Project generated; inspect seams and texel density')
     if non_manifold: warnings.append(f'{non_manifold} non-manifold edges detected')
     collision=make_box_collision(obj) if a.collision=='box' else None
-    preview=out/'previews'/f'{a.asset_id}.png'; fbx=out/f'{obj.name}.fbx'; blend=out/f'{obj.name}.blend'; report_path=out/'reports'/f'{a.asset_id}.json'
+    preview=out/'previews'/f'{a.asset_id}.png'
+    preview_back=out/'previews'/f'{a.asset_id}_Back.png' if a.preview_back_view else None
+    fbx=out/f'{obj.name}.fbx'; blend=out/f'{obj.name}.blend'; report_path=out/'reports'/f'{a.asset_id}.json'
     checkpoint('PREVIEW_RENDER_BEGIN')
     render_preview(obj,preview,a.preview_resolution,
                    pbr_preview=(a.rock_pbr or a.stone_step_pbr or a.wood_crate_pbr))
     checkpoint('PREVIEW_RENDER_DONE')
+    if preview_back:
+        checkpoint('BACK_PREVIEW_RENDER_BEGIN')
+        render_preview(obj,preview_back,a.preview_resolution,
+                       pbr_preview=(a.rock_pbr or a.stone_step_pbr or a.wood_crate_pbr),
+                       back_view=True)
+        checkpoint('BACK_PREVIEW_RENDER_DONE')
     bpy.ops.object.select_all(action='DESELECT'); obj.select_set(True)
     if collision: collision.select_set(True)
     bpy.context.view_layer.objects.active=obj
@@ -293,6 +304,7 @@ def main():
     report={'schema_version':1,'asset_id':a.asset_id,'processed_at':datetime.now(timezone.utc).isoformat(),
       'source_file':str(src),'blender_version':bpy.app.version_string,
       'outputs':{'blend':str(blend),'fbx':str(fbx),'preview':str(preview),
+                 'preview_back':str(preview_back) if preview_back else None,
                  'textures':pbr_info['files'] if pbr_info else {}},
       'pbr':pbr_info,
       'metrics':{'dimensions_cm':[round(float(v)*100.0*a.fbx_scale,2) for v in obj.dimensions],
