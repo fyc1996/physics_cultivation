@@ -55,6 +55,7 @@ MATERIAL_COLORS = {
     "bark": ((.12, .095, .075, 1), (.245, .185, .125, 1)),
     "sky_mountain": ((.30, .37, .36, 1), (.48, .52, .51, 1)),
     "water": ((.055, .12, .11, 1), (.14, .21, .18, 1)),
+    "foam": ((.62, .70, .67, 1), (.89, .93, .88, 1)),
     "lantern": ((.42, .18, .06, 1), (.79, .49, .19, 1)),
 }
 
@@ -374,6 +375,39 @@ def build_road():
                     rough=.12)
 
 
+def build_far_mountains():
+    # True continuous high-valley ridge instead of only isolated giant
+    # ico boulders. Strong asymmetric peaks and rock-frequency strata.
+    columns, rows = 86, 43
+    verts = []
+    for j in range(rows + 1):
+        depth = j / rows
+        y = 44 + depth * 43
+        for i in range(columns + 1):
+            x = -33 + i / columns * 81
+            peaks = (
+                18 * math.exp(-((x + 17) / 9.5) ** 2) +
+                28 * math.exp(-((x - 1.0) / 8.1) ** 2) +
+                21 * math.exp(-((x - 20) / 6.8) ** 2) +
+                26 * math.exp(-((x - 35) / 8.5) ** 2)
+            )
+            ridges = (
+                2.3 * noise.noise(Vector((x * .22, y * .12, 7.3))) +
+                .90 * noise.noise(Vector((x * .77, y * .32, 1.8)))
+            )
+            z = (2.7 + peaks + ridges) * (
+                .24 + .76 * math.sin(math.pi * (depth * .63 + .11))
+            )
+            verts.append((x, y, z))
+    faces = []
+    for j in range(rows):
+        for i in range(columns):
+            k = j * (columns + 1) + i
+            faces.append((k, k + 1, k + columns + 2, k + columns + 1))
+    surface_mesh("Distant_continuous_ridged_mountain_range",
+                 verts, faces, "sky_mountain")
+
+
 def river_center(y):
     return 7.7 + .5 * math.sin(y * .14)
 
@@ -396,6 +430,16 @@ def build_river():
             k = j * (nx + 1) + i
             faces.append((k, k + 1, k + nx + 2, k + nx + 1))
     surface_mesh("Flowing_creek_water", vertices, faces, "water")
+    for n in range(48):
+        y = rng.uniform(-10, 30)
+        x = river_center(y) + rng.uniform(-1.5, 1.5)
+        if 1.5 < y < 6.5:
+            # The bridge casts the primary break in visible water.
+            continue
+        length = rng.uniform(.15, .70)
+        box("Small_whitewater_ripple",
+            (x, y, -.375), (rng.uniform(.03, .09), length, .008),
+            "foam", bevel=.001)
     # Near-camera hero stones supply a usable upgraded P0 small-rock group.
     for i in range(9):
         x = 2.6 + rng.uniform(-1.5, 1.3)
@@ -960,6 +1004,7 @@ def build_hero_scene():
     cloth_stall_front()
     village_props()
     build_steps_and_cliff()
+    build_far_mountains()
     scene_trees_and_dressing()
     add_distance_mist()
 
