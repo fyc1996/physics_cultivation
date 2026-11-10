@@ -112,7 +112,7 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             "scene_hero.blend", "run_summary.json", "review.html",
             "hero_replacements", "write_review(", "render_image(",
             "bpy.ops.export_scene.fbx(", "bpy.ops.wm.save_as_mainfile",
-            "if output.exists() and any(output.iterdir()):",
+            "p.name not in (\"contracts.log\", \"blender.log\")",
             "bpy.ops.render.render(write_still=True)",
             "No P0 ID not in the existing asset budget",
         ):
