@@ -591,3 +591,35 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 ```
 实跑后优先提供新批次 art/workspace/stall_pilot_*/review.html 正背双角度截图；
 不再启动木箱、货架、石材的二次生成或 NPC 训练，P0 总计仍为 40 款。
+
+## 2026-11-10 21:06 — 摊位 A001 首次本机尝试：仅被既有货架测试误拦截
+
+用户在 Windows PowerShell 同步 `main` 到 `9387524` 后运行
+`run_stall_pilot.ps1 -Seed 42 -RunTests`，启动的 Blender 版本为
+**5.2.3 LTS**。新批次目录：
+`art/workspace/stall_pilot_20261110_210646_9ea440/`。
+
+`-RunTests` 阶段出现 **2 个断言失败**，均出自已有的
+`test_wood_shelf_profiles.WoodShelfContracts.test_windows_ps51_review_html_is_ascii_safe`，
+针对货架 `run_shelf_pilot.ps1` 与货架
+`repair_shelf_review.ps1` 两个脚本。原错误断言是
+`self.assertIn('encoding="utf-8"', script)`：它将一个从未约定的
+字符串误当作 PowerShell 的 UTF-8 写盘契约。两份脚本实际上
+已具备浏览器 `<meta charset="utf-8">`、PowerShell
+`[System.Text.Encoding]::UTF8`、ASCII-only 源码、
+`$($dimensionText)` 安全插值和 HTML 数字实体。因此是
+**测试用例错误**，不影响已审核的木箱/货架模型。
+
+已直接修正该测试为分别验证
+`<meta charset="utf-8">` 和
+`[System.Text.Encoding]::UTF8`，同时保留其原先的
+ASCII、插值、数字实体检查，**未移除/跳过测试、未放宽任何 Blender
+模型 QA 门禁**。通过 GitHub 连接复核了两份货架 PS1 和摊位 PS1 的
+实际字符串；本环境未在用户的 Windows Python 下执行完整
+unittest 套件，需下一轮本机 -RunTests 验证。
+
+**本次失败发生在 Blender 生成摊位之前**：只有空白批次目录和
+`registry-tests.log`，没有可复用的 A001 摊位 OBJ/FBX/BLEND，
+故修复后需正常重新运行第一轮摊位生产命令；不用再碰货架原型，
+不用运行货架修复脚本。摊位 A002 仍禁用，其他 P0/UE5/NPC 状态不变。
+
