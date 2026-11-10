@@ -483,8 +483,9 @@ The shared processor accepts --wood-pbr as a generic alias while retaining
 wood_prop tags the same portable v2 matte wood atlas for non-crate props;
 the default remains wood_crate, so A001/A002 crate processing is unchanged.
 Each shelf run creates an isolated shelf_pilot_* directory with raw OBJ,
-generation and processing logs/checkpoints, a strict JSON QA report, front/rear previews,
-FBX, BLEND, three standalone wood maps, front/rear 512 previews and an offline review.html.
+generation and processing logs/checkpoints, a strict JSON QA report, two
+orthographic 512 previews (front and rear), FBX, BLEND, three standalone
+wood maps and an offline review.html.
 
 Run one local Blender 5.2.3 pilot:
 
