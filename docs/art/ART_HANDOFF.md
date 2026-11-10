@@ -452,3 +452,37 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 不可将源码修改宣称为19款技术/视觉验收通过；
 木箱、货架、旧摊位和石材仍冻结，NPC暂停，
 UE5导入、专用桥梁碰撞/洞府通行及UV2另行验收。
+
+
+## 2026-11-10 最新：P0第二次集中审核完毕，5款 V3 生成代码待本机复核
+
+第二份 `p0_remaining_review_bundle(1).zip` 已实际核对：
+31/31 `READY_FOR_REVIEW`、0失败，
+12款来自 `attempt_001`、19款来自 `attempt_002`；
+所有处理报告零非流形、UV有效、碰撞代理存在，
+`quality_status=REVIEW_REQUIRED`。
+62张正/背预览中**26款达到当前视觉原型可留用标准**；
+仅两款松树、一款竹丛、两款灵草**尚需局部改进**。
+详情：
+[P0 V2 集中审图报告](P0_BATCH_VISUAL_REVIEW_V2_2026-11-10.md)。
+
+新 V3 代码已在 GitHub main 定点修改 `tree`、
+`bamboo`、`herb`，增加松冠不规则侧枝、密集竹节/披针叶、
+灵草贴地阔叶丛与自然蕨形（去大土盘）。
+新 manifest版本分组明确为**V1 12款、V2 14款、V3 5款**；
+批次脚本对前26款仅在依赖 Git SHA、
+上一批次源指纹、每项已保存的 QA 全部匹配时复用，
+5款 V3 不使用 V2 旧预览。NPC继续暂停，
+P0仍为40款，不改旧9款视觉原型。
+
+下一步**只运行原批次命令一次**：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_p0_remaining_batch.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+然后一次性上传 `art/workspace/p0_remaining_batch_v1/p0_remaining_review_bundle.zip`，
+仅需复核5款 V3。**尚未收到 V3 Blender QA/预览**
+不可将静态代码检查误写为已经视觉通过。
+UE5引擎、Lightmap UV2、布棚/植被透明与风摆、
+洞府/桥梁专用碰撞均未正式验收。
