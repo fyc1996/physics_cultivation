@@ -209,25 +209,36 @@ class P0RemainingBatchTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "mesh/collision/material"):
                 self.batch.validate_attempt(spec, root)
 
-    def test_visual_revision_budget_and_old_qa_lock(self):
+    def test_reviewed_v1_v2_reuse_and_v3_five_target_split(self):
         specs = self.batch.validate_budget(self.data)
-        retained = {s["asset_id"] for s in specs if s["visual_revision"] == 1}
-        revised = {s["asset_id"] for s in specs if s["visual_revision"] == 2}
-        self.assertEqual(retained, self.batch.RETAINED_V1)
-        self.assertEqual(len(retained), 12)
-        self.assertEqual(len(revised), 19)
-        self.assertFalse(retained.intersection(revised))
+        retained_v1 = {s["asset_id"] for s in specs if s["visual_revision"] == 1}
+        retained_v2 = {s["asset_id"] for s in specs if s["visual_revision"] == 2}
+        revise_v3 = {s["asset_id"] for s in specs if s["visual_revision"] == 3}
+        self.assertEqual(retained_v1, self.batch.RETAINED_V1)
+        self.assertEqual(retained_v2, self.batch.RETAINED_V2)
+        self.assertEqual(revise_v3, self.batch.REVISE_V3)
+        self.assertEqual((len(retained_v1), len(retained_v2), len(revise_v3)),
+                         (12, 14, 5))
+        self.assertEqual(len(retained_v1 | retained_v2 | revise_v3), 31)
+        self.assertFalse(retained_v1 & retained_v2)
+        self.assertFalse(retained_v2 & revise_v3)
         self.assertTrue(self.batch.may_reuse_retained_v1(
             "ENV_WALL_A001", self.batch.BASELINE_V1_FINGERPRINT, True
         ))
         self.assertFalse(self.batch.may_reuse_retained_v1(
             "ENV_CAVE_ENTRANCE_A001", self.batch.BASELINE_V1_FINGERPRINT, True
         ))
-        self.assertFalse(self.batch.may_reuse_retained_v1(
-            "ENV_WALL_A001", "changed-fingerprint", True
+        self.assertTrue(self.batch.may_reuse_retained_v2(
+            "ENV_CAVE_ENTRANCE_A001", self.batch.BASELINE_V2_FINGERPRINT, True
         ))
-        self.assertFalse(self.batch.may_reuse_retained_v1(
-            "ENV_WALL_A001", self.batch.BASELINE_V1_FINGERPRINT, False
+        self.assertFalse(self.batch.may_reuse_retained_v2(
+            "ENV_PINE_A001", self.batch.BASELINE_V2_FINGERPRINT, True
+        ))
+        self.assertFalse(self.batch.may_reuse_retained_v2(
+            "ENV_CAVE_ENTRANCE_A001", "stale", True
+        ))
+        self.assertFalse(self.batch.may_reuse_retained_v2(
+            "ENV_CAVE_ENTRANCE_A001", self.batch.BASELINE_V2_FINGERPRINT, False
         ))
 
     def test_crlf_safe_reviewed_v1_dependency_lock(self):
@@ -292,6 +303,45 @@ class P0RemainingBatchTests(unittest.TestCase):
         del blocked["metrics"]["part_counts"]["Cave_Dark_Opening"]
         self.batch.validate_visual_revision(cave, blocked)
 
+    def test_v3_semantic_gates_reject_old_pine_bamboo_and_potted_herbs(self):
+        specimens = {s["asset_id"]: s for s in self.data["specs"]}
+        cases = (
+            ("ENV_PINE_A001",
+             {"Pine_Lateral_Bough": 9,
+              "Pine_Secondary_Bough": 54,
+              "Flat_Pine_Needle_Spray": 54, "Pine_Crown_Fan": 36},
+             "Pine_Crown_Fan"),
+            ("ENV_BAMBOO_A001",
+             {"Jointed_Bamboo_Culm": 8, "Bamboo_Node_Collar": 48,
+              "Lanceolate_Bamboo_Leaf": 240},
+             "Lanceolate_Bamboo_Leaf"),
+            ("ENV_SPIRIT_HERB_A001",
+             {"Herb_Root_Knot": 3, "Moonleaf_Low_Rosette_Blade": 6,
+              "Rounded_Moonleaf": 12, "Moonleaf_Jade_Bud": 3},
+             "Moonleaf_Low_Rosette_Blade"),
+            ("ENV_SPIRIT_HERB_A002",
+             {"Herb_Root_Knot": 3, "Jade_Fern_Arching_Rachis": 18,
+              "Jade_Fern_Pinna": 108},
+             "Jade_Fern_Pinna"),
+        )
+        for aid, expected, crucial in cases:
+            spec = specimens[aid]
+            valid = {"visual_revision": 3,
+                     "metrics": {"part_counts": dict(expected)}}
+            with self.subTest(asset=aid):
+                self.batch.validate_visual_revision(spec, valid)
+                changed = json.loads(json.dumps(valid))
+                changed["metrics"]["part_counts"].pop(crucial)
+                with self.assertRaisesRegex(RuntimeError, "visual V2 component missing"):
+                    self.batch.validate_visual_revision(spec, changed)
+        bad_soil = {"visual_revision": 3,
+                    "metrics": {"part_counts": dict(cases[2][1],
+                              Herb_Loose_Soil=1)}}
+        with self.assertRaisesRegex(RuntimeError, "soil display disc"):
+            self.batch.validate_visual_revision(
+                specimens["ENV_SPIRIT_HERB_A001"], bad_soil
+            )
+
     def test_new_closed_blade_and_cloth_mesh_topology(self):
         # Execute only the two pure face-index helpers from the actual
         # generator AST. The topological invariant is two incident faces
@@ -325,6 +375,7 @@ class P0RemainingBatchTests(unittest.TestCase):
             "def leaf(", "def branch(", "def cloth_panel(",
             "closed_ring_faces", "closed_sheet_faces",
             "Pine_Lateral_Bough", "Flat_Pine_Needle_Spray",
+            "Pine_Secondary_Bough", "Pine_Crown_Fan",
             "Bamboo_Node_Collar", "Lanceolate_Bamboo_Leaf",
             "Grounded_Shrub_Branch", "Shrub_Individual_Leaf",
             "Curved_Grass_Blade", "Rounded_Moonleaf", "Jade_Fern_Pinna",
