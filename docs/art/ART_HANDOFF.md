@@ -164,3 +164,14 @@ QA 数值：生成阶段非流形边 0、加工后 12；尺寸、材质、UV、
 **此修复尚无本机新 QA 回报，不可标记已成功。** 详见
 [验证记录](PIPELINE_VALIDATION.md) 和
 [工具说明](../../tools/art_pipeline/README.md)。
+
+
+**A001 技术 QA 成功更新（2026-11-10 13:39）：** 用户通过 Blender
+5.2.3 LTS 执行 `run_crate_pilot.ps1 -Seed 42 -RunTests -ReuseRawRunDir ...`，
+契约测试通过、复用旧 OBJ 成功、加工流程与最终自动 QA 门禁通过，
+新批次 `crate_pilot_20261110_133959_a08f43` 已生成 `review.html`。
+此前生成器 0 / 加工器 12 条非流形边的失败不再阻断此次流水线。
+**现阶段仅 READY_FOR_REVIEW；尚无新批次截图或完整 QA JSON 回传，
+没有视觉原型批准、正式 HUMAN_APPROVED 或 UE5 验收。**
+下一步先请用户提供该批次的 `review.html` 截图评审普通木箱 A001；
+A002 仍为未生成的保留配置，P0 40 款总数不变。
