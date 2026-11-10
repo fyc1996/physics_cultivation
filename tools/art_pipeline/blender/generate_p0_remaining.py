@@ -64,6 +64,49 @@ def lookup(asset_id):
     return matches[0]
 
 
+def closed_ring_faces(section_count):
+    """Pure manifold faces for four-vertex loft rings, including both caps."""
+    if section_count < 2:
+        raise ValueError("A leaf loft needs at least two sections")
+    faces = [(3, 2, 1, 0)]
+    for k in range(section_count - 1):
+        for edge in range(4):
+            nxt = (edge + 1) % 4
+            faces.append((
+                k * 4 + edge, k * 4 + nxt,
+                (k + 1) * 4 + nxt, (k + 1) * 4 + edge,
+            ))
+    end_base = (section_count - 1) * 4
+    faces.append(tuple(end_base + x for x in range(4)))
+    return faces
+
+
+def closed_sheet_faces(cols, rows):
+    """Pure closed top+bottom grid and four sewn sides for rigid fabric."""
+    if cols < 2 or rows < 2:
+        raise ValueError("Fabric sheet needs a two-dimensional grid")
+    stride = rows * cols
+    faces = []
+    for j in range(rows - 1):
+        for i in range(cols - 1):
+            v = j * cols + i
+            faces.append((v, v + 1, v + cols + 1, v + cols))
+            faces.append((
+                stride + v + cols, stride + v + cols + 1,
+                stride + v + 1, stride + v,
+            ))
+    for i in range(cols - 1):
+        faces.append((i + 1, i, stride + i, stride + i + 1))
+        v = (rows - 1) * cols + i
+        faces.append((v, v + 1, stride + v + 1, stride + v))
+    for j in range(rows - 1):
+        v = j * cols
+        faces.append((v, v + cols, stride + v + cols, stride + v))
+        v = j * cols + cols - 1
+        faces.append((v + cols, v, stride + v, stride + v + cols))
+    return faces
+
+
 class Builder:
     def __init__(self, spec, seed):
         self.spec = spec
@@ -176,16 +219,7 @@ class Builder:
                 tuple(centre + lateral - thick),
                 tuple(centre - lateral - thick),
             ))
-        faces = [(3, 2, 1, 0)]
-        for k in range(len(sections) - 1):
-            for edge in range(4):
-                nxt = (edge + 1) % 4
-                faces.append((
-                    k * 4 + edge, k * 4 + nxt,
-                    (k + 1) * 4 + nxt, (k + 1) * 4 + edge,
-                ))
-        end_base = (len(sections) - 1) * 4
-        faces.append(tuple(end_base + x for x in range(4)))
+        faces = closed_ring_faces(len(sections))
         mesh = bpy.data.meshes.new(name + "_Mesh")
         mesh.from_pydata(vertices, [], faces)
         mesh.update()
@@ -225,25 +259,7 @@ class Builder:
                         z -= thick
                     vertices.append((x, y, z))
         stride = rows * cols
-        faces = []
-        for j in range(rows - 1):
-            for i in range(cols - 1):
-                v = j * cols + i
-                faces.append((v, v + 1, v + cols + 1, v + cols))
-                faces.append((
-                    stride + v + cols, stride + v + cols + 1,
-                    stride + v + 1, stride + v,
-                ))
-        # Close along front, back and both lateral fabric hem seams.
-        for i in range(cols - 1):
-            faces.append((i + 1, i, stride + i, stride + i + 1))
-            v = (rows - 1) * cols + i
-            faces.append((v, v + 1, stride + v + 1, stride + v))
-        for j in range(rows - 1):
-            v = j * cols
-            faces.append((v, v + cols, stride + v + cols, stride + v))
-            v = j * cols + cols - 1
-            faces.append((v + cols, v, stride + v, stride + v + cols))
+        faces = closed_sheet_faces(cols, rows)
         mesh = bpy.data.meshes.new(name + "_Mesh")
         mesh.from_pydata(vertices, [], faces)
         mesh.update()
