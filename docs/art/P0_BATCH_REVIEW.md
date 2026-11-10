@@ -160,3 +160,45 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 与单文件 `p0_remaining_review_bundle.zip`。
 下一步仍只需**上传一个 V2 ZIP**。不得把代码修复当作
 第二轮技术/外观自动成功或 UE5 验收。
+
+
+## V2 一次性上传后第二次集中审核及5款 V3 定点修复（2026-11-10）
+
+收到第二份 `p0_remaining_review_bundle(1).zip`。该包含
+31份生成/加工 QA JSON、62张正反预览及逐材质 PBR，机器报告
+31/31 `READY_FOR_REVIEW`、0 `FAILED`，恰有
+12项 `attempt_001` 与19项 `attempt_002`；
+每份 QA `non_manifold_edges=0`、`uv_layers=1`、
+`collision_generated=true`，而且全部仍是
+`quality_status=REVIEW_REQUIRED`。
+**未附带 FBX/BLEND/UE5 工程，仍不能签发正式引擎验收。**
+
+按图片视觉评审：**26款原型可保留（12款V1+14款V2），
+5款需再改：两款松树、一款竹丛、两款灵草**。它们仍然有规整
+分层、竹叶稀疏、灵草茎杆过直和土盘过显的问题。
+具体逐款理由见
+[P0 V2 视觉审核报告](P0_BATCH_VISUAL_REVIEW_V2_2026-11-10.md)。
+
+已对 **仅此5款** 的生成器进行 V3 局部调整：
+不规则松枝及宽针叶云冠、8根粗细错落带节竹杆与成簇叶片、
+贴地阔叶/玉芽月叶草、外拱羽状蕨类，去掉大土盘。
+将 31 款 `visual_revision` 固定为 V1 12、V2 14、V3 5，
+加入真正的 V3 构件数量 QA 和旧 V2 文件指纹锁
+`74a7a982f73fe28c9320a7acce7384f48f1d6a8971cc3540359cd2b74a71c27e`。
+旧 V1 的SHA锁、五份加工/PBR依赖的Git blob SHA锁
+以及已经存储的实际 QA 复核仍保留；只对V3 5款跑 Blender，
+证据过期时才重新生成受影响款。
+
+**唯一一键命令不变：**
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_p0_remaining_batch.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+本地固定目录 `art/workspace/p0_remaining_batch_v1/`；
+脚本重新汇总全部31款的 `review.html` 和
+`p0_remaining_review_bundle.zip`，统一上传一个 ZIP，
+只需审核 **5款 V3**。V3 目前只有代码和静态/数学检查，
+**尚未在用户 Blender 实跑**。现有26款视觉可保留，
+仍不得自动改 `HUMAN_APPROVED`、`UE_IMPORTED`
+或 `IN_GAME_VERIFIED`，NPC继续暂停。
