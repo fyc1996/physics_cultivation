@@ -659,3 +659,31 @@ the 31-asset roster, limits, and one-file submission workflow.
 This is code only until the user's local Blender has actually run;
 no final visual approval, lightmap UV2, tailored bridge collision,
 cloth simulation, wind animation, LOD or UE5 import is implied.
+
+
+### First 31-asset bundle inspected; review-aware V2 correction (2026-11-10)
+
+The user's first consolidated `p0_remaining_review_bundle.zip` contained
+31/31 READY_FOR_REVIEW results, 0 failed, 62 front/back images and one
+generator + processor QA JSON per item. All 31 processed reports had
+zero non-manifold edges, one UV layer and preserved material slots;
+`quality_status=REVIEW_REQUIRED` remains accurate.
+
+Full per-asset visual findings are in
+[the P0 batch visual report](../../docs/art/P0_BATCH_VISUAL_REVIEW_2026-11-10.md):
+**12 retained** as visually useful prototypes and **19 needing one
+consolidated geometry revision**. New code addresses V2 foliage shape,
+organic stone forms, gable ridge pitch, a truly open cave arch, tapered
+road transition, cloth awning and neutral market sign. Closed leaf and
+cloth primitive faces are tested in Blender-free topology checks, and
+semantic QA rejects old inverted roofs, closed cave portals, rigid awning
+slats and insufficient plant leaf structures.
+
+The 12 retained V1 assets are allowed to reuse their old results only
+when the first ZIP's SHA256 pipeline fingerprint, the unchanged five
+supporting Git blobs and existing on-disk QA evidence all match.
+The changed 19 variants must run Blender again. Both groups will be
+combined automatically in the same `review.html` and regenerated
+`p0_remaining_review_bundle.zip` on the original command.
+**V2 has not yet run on the user's Windows Blender**, and is not final
+visual or UE5/gameplay approval.
