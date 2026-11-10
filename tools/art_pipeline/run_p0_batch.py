@@ -227,6 +227,8 @@ def validate_visual_revision(spec, source):
         raise RuntimeError("Visual design revision does not match the manifest")
     if requested == 1:
         return
+    if requested not in (2, 3):
+        raise RuntimeError("Unsupported P0 visual revision")
     family, variant = spec["family"], spec["variant"]
     parts = source["metrics"].get("part_counts") or {}
     checks = source["metrics"].get("design_checks") or {}
@@ -237,6 +239,35 @@ def validate_visual_revision(spec, source):
                 f"{spec['asset_id']} visual V2 component missing: "
                 f"{name} >= {at_least}"
             )
+
+    if requested == 3:
+        if spec["asset_id"] not in REVISE_V3:
+            raise RuntimeError("Unreviewed asset attempted a V3 silhouette")
+        if family == "pine":
+            require("Pine_Lateral_Bough", 9)
+            require("Pine_Secondary_Bough", 54)
+            require("Flat_Pine_Needle_Spray", 54)
+            require("Pine_Crown_Fan", 30)
+        elif family == "bamboo":
+            require("Jointed_Bamboo_Culm", 8)
+            require("Bamboo_Node_Collar", 48)
+            require("Lanceolate_Bamboo_Leaf", 240)
+        elif family == "herb":
+            require("Herb_Root_Knot", 3)
+            if "Herb_Loose_Soil" in parts:
+                raise RuntimeError("Old large soil display disc returned")
+            if variant == "moonleaf":
+                require("Moonleaf_Low_Rosette_Blade", 6)
+                require("Rounded_Moonleaf", 12)
+                require("Moonleaf_Jade_Bud", 3)
+            elif variant == "jadefern":
+                require("Jade_Fern_Arching_Rachis", 18)
+                require("Jade_Fern_Pinna", 108)
+            else:
+                raise RuntimeError("Unknown spirit herb V3 variant")
+        else:
+            raise RuntimeError("V3 is restricted to pine, bamboo and herbs")
+        return
 
     if family == "small_rock":
         require("Water_Worn_Boulder" if variant == "stream_stones"
