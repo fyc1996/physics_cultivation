@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "design_status": "PROTOTYPE_ONLY",
+  "coordinate_system": "X width, Y depth (front=-Y), Z up; units centimetres in config, Blender metres in geometry",
+  "p0_scope_note": "The P0 budget already contains exactly two market stalls; this pilot generates only first variant A001, not A002.",
+  "profiles": {
+    "wooden_counter": {
+      "asset_id": "ENV_STALL_MARKET_A001",
+      "label": "坊市木制交易摊位 A001",
+      "purpose": "Open serving counter and lower storage shelf, four posts and a restrained single-slope wooden canopy",
+      "enabled_for_pilot": true,
+      "target_dimensions_cm": [
+        230,
+        140,
+        230
+      ],
+      "corner_post_cm": 7.5,
+      "roof_drop_cm": 18,
+      "roof_thickness_cm": 3.2,
+      "roof_board_count": 10,
+      "counter_top_cm": 96,
+      "lower_shelf_top_cm": 34,
+      "counter_board_count": 6,
+      "lower_board_count": 4,
+      "deck_thickness_cm": 3.6,
+      "deck_gap_cm": 0.65,
+      "rail_width_cm": 4.2,
+      "rail_height_cm": 8,
+      "header_height_cm": 9,
+      "fascia_height_cm": 12,
+      "fascia_thickness_cm": 3,
+      "edge_bevel_cm": 0.28
+    },
+    "cloth_awning_reserved": {
+      "asset_id": "ENV_STALL_MARKET_A002",
+      "enabled_for_pilot": false,
+      "label": "P0 stall A002 reserved; no procedural generation or cloth PBR work until A001 screenshot review"
+    }
+  }
+}
