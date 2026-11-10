@@ -25,8 +25,12 @@ def args_from_cli():
                    help='Generate six standalone rock PBR PNGs (prototype only)')
     p.add_argument('--stone-step-pbr', action='store_true',
                    help='Reuse rock PBR textures with reduced moss for stone steps')
-    p.add_argument('--wood-crate-pbr', action='store_true',
-                   help='Generate a separate wood-grain PBR material and three portable texture PNGs')
+    p.add_argument('--wood-crate-pbr', '--wood-pbr', dest='wood_crate_pbr',
+                   action='store_true',
+                   help='Generate the portable procedural wood PBR material and texture PNGs')
+    p.add_argument('--wood-surface-preset', choices=('wood_crate', 'wood_prop'),
+                   default='wood_crate',
+                   help='Tag the wood PBR for its intended prop family')
     p.add_argument('--texture-size', type=int, choices=(256, 512, 1024), default=512)
     p.add_argument('--texture-seed', type=int, default=42)
     return p.parse_args(raw)
@@ -262,7 +266,8 @@ def main():
             sys.path.insert(0, script_dir)
         from wood_pbr import apply_wood_pbr
         pbr_info = apply_wood_pbr(
-            obj, a.asset_id, out, seed=a.texture_seed, size=a.texture_size
+            obj, a.asset_id, out, seed=a.texture_seed, size=a.texture_size,
+            surface_preset=a.wood_surface_preset
         )
         warnings.append('Wood atlas UVs overlap by design; UE lightmap UVs must be authored separately')
         warnings.append('Wood PBR is a prototype; review grain direction and UE material channels')
