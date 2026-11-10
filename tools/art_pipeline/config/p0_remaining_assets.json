@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "One future batch for all P0 remaining environment asset slots, not preexisting user-reviewed items",
-  "review_policy": "Batch V2: retain 12 original assets with verified historical QA evidence; re-generate 19 that failed first consolidated visual prototype review.",
+  "review_policy": "V3 consolidation: visually retain 12 V1 and 14 V2; regenerate only 2 pines, 1 bamboo and 2 spirit herbs with QA evidence; no UE5 acceptance.",
   "scope": {
     "existing_visual_prototypes": [
       "ENV_ROCK_LARGE_A001",
@@ -24,7 +24,10 @@
     ],
     "first_batch_visual_review": "docs/art/P0_BATCH_VISUAL_REVIEW_2026-11-10.md",
     "retain_v1_count": 12,
-    "revise_v2_count": 19
+    "revise_v2_count": 19,
+    "retain_v2_count": 14,
+    "revise_v3_count": 5,
+    "second_batch_visual_review": "docs/art/P0_BATCH_VISUAL_REVIEW_V2_2026-11-10.md"
   },
   "counts": {
     "small_rock": 3,
@@ -107,7 +110,7 @@
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
       "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
-      "visual_revision": 2
+      "visual_revision": 3
     },
     {
       "asset_id": "ENV_PINE_A002",
@@ -123,7 +126,7 @@
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
       "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
-      "visual_revision": 2
+      "visual_revision": 3
     },
     {
       "asset_id": "ENV_BAMBOO_A001",
@@ -139,7 +142,7 @@
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
       "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
-      "visual_revision": 2
+      "visual_revision": 3
     },
     {
       "asset_id": "ENV_SHRUB_A001",
@@ -523,7 +526,7 @@
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
       "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
-      "visual_revision": 2
+      "visual_revision": 3
     },
     {
       "asset_id": "ENV_SPIRIT_HERB_A002",
@@ -539,7 +542,7 @@
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
       "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
-      "visual_revision": 2
+      "visual_revision": 3
     }
   ]
 }
