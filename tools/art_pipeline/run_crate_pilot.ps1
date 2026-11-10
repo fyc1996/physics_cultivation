@@ -4,6 +4,7 @@
 param(
     [int]$Seed = 42,
     [string]$BlenderPath = "",
+    [string]$ReuseRawRunDir = "",
     [switch]$RunTests
 )
 
@@ -140,14 +141,51 @@ $savedCrash = $null
 $automaticQa = ""
 
 try {
-    Write-Host "Generating $assetId ordinary crate (seed $Seed)..."
-    Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
-        "--background", "--factory-startup", "--python-exit-code", "3",
-        "--python", $generator,
-        "--", "--output", $rawObj,
-        "--asset-id", $assetId, "--crate-type", "ordinary",
-        "--seed", "$Seed", "--checkpoint-file", $generationStage
-    ) -Log $generationLog
+    if ($ReuseRawRunDir) {
+        # The prior run already passed generator manifold/UV/dimensions QA.
+        # Reuse its *actual OBJ bytes* but give processing new output paths.
+        # No generator Blender invocation and no overwriting prior artifacts.
+        $previousRun = (Resolve-Path -LiteralPath $ReuseRawRunDir).Path
+        $oldRawDir = Join-Path (Join-Path $previousRun $assetId) "raw"
+        $oldObj = Join-Path $oldRawDir ($assetId + ".obj")
+        $oldReport = Join-Path $oldRawDir ($assetId + ".generation.json")
+        Assert-NonEmptyFile $oldObj
+        Assert-NonEmptyFile $oldReport
+        $sourceGeneration = Get-Content -LiteralPath $oldReport -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($sourceGeneration.asset_id -ne $assetId -or
+            $sourceGeneration.generator -ne "blender_procedural_wood_crate_v1" -or
+            $sourceGeneration.crate_type -ne "ordinary" -or
+            [int]$sourceGeneration.seed -ne $Seed -or
+            $sourceGeneration.metrics.non_manifold_edges -ne 0 -or
+            $sourceGeneration.metrics.uv_layers -lt 1) {
+            throw "Refusing to reuse raw OBJ: previous generator ID, seed, topology or UV did not match"
+        }
+        for ($axis = 0; $axis -lt 3; $axis++) {
+            if ([Math]::Abs([double]$sourceGeneration.metrics.dimensions_cm[$axis] -
+                            [double]$targetDims[$axis]) -gt 0.1) {
+                throw "Refusing to reuse source OBJ: generated dimensions mismatch axis $axis"
+            }
+        }
+        Copy-Item -LiteralPath $oldObj -Destination $rawObj -ErrorAction Stop
+        Copy-Item -LiteralPath $oldReport -Destination $generationReport -ErrorAction Stop
+        $oldHash = (Get-FileHash -LiteralPath $oldObj -Algorithm SHA256).Hash
+        $newHash = (Get-FileHash -LiteralPath $rawObj -Algorithm SHA256).Hash
+        if ($oldHash -ne $newHash) { throw "Copied OBJ SHA256 does not match the source" }
+        "SOURCE_REUSED_FROM $previousRun OBJ_SHA256=$oldHash" |
+            Set-Content -LiteralPath $generationStage -Encoding UTF8
+        "Generation intentionally skipped: copied $oldObj (SHA256 $oldHash)" |
+            Set-Content -LiteralPath $generationLog -Encoding UTF8
+        Write-Host "Reusing validated source OBJ; only Blender processing runs: $oldObj"
+    } else {
+        Write-Host "Generating $assetId ordinary crate (seed $Seed)..."
+        Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
+            "--background", "--factory-startup", "--python-exit-code", "3",
+            "--python", $generator,
+            "--", "--output", $rawObj,
+            "--asset-id", $assetId, "--crate-type", "ordinary",
+            "--seed", "$Seed", "--checkpoint-file", $generationStage
+        ) -Log $generationLog
+    }
     Assert-NonEmptyFile $rawObj
     Assert-NonEmptyFile $generationReport
 
@@ -216,6 +254,13 @@ try {
             throw "Missing PBR output entry: $mapKey"
         }
     }
+    if (-not $qa.metrics.mesh_cleanup -or
+        $qa.metrics.mesh_cleanup.merge_by_distance_applied -ne $false) {
+        throw "Crate cleanup unexpectedly welded separate timber shells"
+    }
+    if ($qa.metrics.mesh_cleanup.non_manifold_after_cleanup -ne 0) {
+        throw "Crate cleanup QA still has non-manifold edges"
+    }
     if ($qa.quality_status -notin @("REVIEW_REQUIRED", "PASS")) {
         throw "Unexpected processor quality status"
     }
@@ -246,6 +291,7 @@ $result = [pscustomobject]@{
     asset_id = $assetId
     crate_type = "ordinary"
     seed = $Seed
+    reuse_raw_run_dir = $ReuseRawRunDir
     target_dimensions_cm = $targetDims
     status = $status
     automatic_qa = $automaticQa
