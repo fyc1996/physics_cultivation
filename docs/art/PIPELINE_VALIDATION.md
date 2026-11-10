@@ -364,3 +364,31 @@ Blender 调用**，只调用一次通用加工器，检查原全部 QA 门禁并
 继续隔离 OBJ 导入阶段，而不是放宽质量条件。只有 QA 通过后才可
 邀请提交木箱 A001 预览页截图进行**视觉原型审核**；UE5 正式
 材质、碰撞、模型验收仍未进行。
+
+
+## 2026-11-10 13:39 — 普通木箱 A001 复用 OBJ 的 Blender 5.2.3 自动 QA 成功
+
+用户在 Windows PowerShell 执行 `run_crate_pilot.ps1 -Seed 42 -RunTests
+-ReuseRawRunDir 'D:\AI\physics_cultivation\art\workspace\crate_pilot_20261110_132306_c3fbb3'
+-BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'`，
+实机输出确认：
+
+- 已同步 `main` 至 `a009919`，实际运行 **Blender 5.2.3 LTS**；
+- `Registry and wood-crate contract tests passed`；
+- `Reusing validated source OBJ; only Blender processing runs`，
+  已从旧失败批次复用普通木箱 A001 的原始 OBJ，未再次生成木板；
+- `Wood crate generated; automated QA checked`，没有再触发加工后
+  非流形边、尺寸、UV、箱形碰撞、材质或必备文件门禁；
+- 新批次输出位置：
+  `art/workspace/crate_pilot_20261110_133959_a08f43/`，
+  含 `run_summary.json`、`review.html` 及 A001 的预览/加工文件。
+
+**证据级别：** 用户提供了最终退出后的完整 PowerShell 终端文字，
+足以确认本次自动 QA 跑通（结合 runner 的严格质量门禁），**尚未收到**
+本批次完整 QA JSON 正文或预览截图，因此不进一步宣称 FBX 导入结果、
+纹理肉眼质量、正式美术状态或 UE5 引擎内碰撞/材质通过。
+
+**下一检查点：** 用户打开
+`art/workspace/crate_pilot_20261110_133959_a08f43/review.html`，
+发送一张含普通木箱全貌的截图供视觉原型审核。暂不生成加固箱 A002，
+不重做山石/石阶、不恢复 NPC 训练。
