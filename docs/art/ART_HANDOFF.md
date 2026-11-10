@@ -211,8 +211,8 @@ A002 `ENV_CRATE_WOOD_A002` 启用独立配置（110×76×83 cm，角柱
 和基础木箱一起共 **39 件独立闭合木构件**。
 `run_crate_pilot.ps1` 可通过 `-CrateType reinforced` 选择 A002，
 默认仍 ordinary；QA 强制校验 A002 ID、39 件/8 件加强条、三轴尺寸、
-非流形 0、UV、箱碰撞、PBR v2 与产物。首轮仅需要运行一次 A002，
-提交新批次的 `review.html` 截图，**尚无本地 Blender 实跑结果**。
+非流形 0、UV、箱碰撞、PBR v2 与产物。用户随后已提交 A002 预览截图并
+确认**视觉原型通过**；但未收到对应终端/QA JSON，自动 QA 状态尚未证实。
 不要把 A001 的视觉原型通过当作正式 `HUMAN_APPROVED` 或 UE5 审核，
 P0 40 款、石材与暂停中的 NPC 都不改变。
 
