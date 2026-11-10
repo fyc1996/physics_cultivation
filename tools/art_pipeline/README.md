@@ -1,6 +1,6 @@
 # AI Art Pipeline — Foundation
 
-> **Current art pipeline progress and new-chat context (2026-11-10):** [ART_HANDOFF.md](../../docs/art/ART_HANDOFF.md). Rock and step visuals have prototype-level approvals; next pilot is two types of wooden crates. This README contains the operational details and chronological older guidance, which may describe previous checkpoints; **do not treat historical 'next steps' as today's plan.**
+> **Current art pipeline progress and new-chat context (2026-11-10):** [ART_HANDOFF.md](../../docs/art/ART_HANDOFF.md). Older P0 visual prototypes are frozen; the active workflow is the one-shot 31-asset batch below. This README contains the operational details and chronological older guidance, which may describe previous checkpoints; **do not treat historical 'next steps' as today's plan.**
 
 
 Dependency-free asset registry and Blender background processor for static game assets. AI services are optional authoring-time providers; the game remains fully offline.
@@ -611,3 +611,51 @@ Windows `run_summary.json`, QA JSON or full terminal transcript.
 Do not infer a fresh automated QA success from those images or mark
 `HUMAN_APPROVED`, `UE_IMPORTED` or `IN_GAME_VERIFIED`.
 Reserved P0 stall A002 remains disabled and has not been generated.
+
+
+## P0 one-shot remaining-assets batch (31 / 40) — 2026-11-10
+
+The owner requested **one coding pass followed by a single consolidated
+review**, instead of repeated Blender runs and individual screenshots.
+Nine earlier P0 prototypes already have visual review evidence and are
+**not regenerated**. The remaining 31 assets across 16 categories are
+driven by `config/p0_remaining_assets.json` using
+`blender/generate_p0_remaining.py` (watertight closed timber, stone,
+vegetation and other primitive meshes) and
+`blender/p0_multi_pbr.py` (separate color/roughness/OpenGL normal maps
+for each explicit OBJ/MTL surface tag). This is a prototype system; the
+wood map generator stays compatible with the reviewed v2 wood algorithm.
+
+The shared processor accepts **opt-in `--p0-multi-pbr`** for this batch.
+Historic rock/step/wood PBR paths, generators and prior art-review
+states are not changed. A P0 generator/processor failure is isolated to
+one attempt folder and does not abort the rest of the batch.
+
+**Run once on Windows with Blender 5.2.3:**
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_p0_remaining_batch.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+Results are written to the ignored
+`art/workspace/p0_remaining_batch_v1/`: `run_summary.json`,
+`review.html` (front/back grouped cards), and
+**`p0_remaining_review_bundle.zip`** (one file for ChatGPT upload,
+containing review previews, JSON QA and material maps but excluding
+larger FBX/BLEND). Raw OBJ/MTL, FBX/BLEND, logs and images remain
+under per-asset `assets/<asset_id>/attempt_NNN/`. The launcher opens
+the local HTML page automatically. On rerun, existing assets are
+reused **only when the pipeline SHA256 fingerprint matches and real
+saved QA/evidence still passes**; new failed/stale runs get a new
+attempt folder without overwriting prior evidence.
+
+The full standard-library art pipeline test suite is run once up front
+when `-RunTests` is set. If any asset fails, the grouped review still
+lists the failure and links to logs; the process exits nonzero
+rather than claiming 31/31 success.
+
+Read [P0 batch review plan](../../docs/art/P0_BATCH_REVIEW.md) for
+the 31-asset roster, limits, and one-file submission workflow.
+This is code only until the user's local Blender has actually run;
+no final visual approval, lightmap UV2, tailored bridge collision,
+cloth simulation, wind animation, LOD or UE5 import is implied.
