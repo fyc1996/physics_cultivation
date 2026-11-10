@@ -1129,7 +1129,8 @@ def write_review(output, args, evidence):
         "</div>",
         "<p><a href='scene_hero.blend'>编辑 Blender 场景</a> "
         "| <a href='run_summary.json'>输出报告</a></p>",
-        "<p>FBX 为按原 P0 ID 导出的几何候选，"
+        "<p>FBX 是按旧 P0 ID 标记的场景装配几何候选，"
+        "尚未按原模块尺寸归一，不能直接覆盖正式资产。"
         "程序材质尚未烘焙为 UE5 PBR。"
         "此图为第一轮需人工对标的场景，并非声称已经复刻参考渲染。</p>",
         "<p><strong>待审核重点：</strong>相机角度与近景商铺比例、"
