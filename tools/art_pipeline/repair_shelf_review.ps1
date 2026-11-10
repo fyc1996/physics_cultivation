@@ -50,9 +50,9 @@ $fbx = Join-Path $processedDir ("SM_" + $assetId + ".fbx")
 $blend = Join-Path $processedDir ("SM_" + $assetId + ".blend")
 $textureDir = Join-Path $processedDir "textures"
 $textureNames = @(
-    "T_" + $assetId + "_BaseColor.png",
-    "T_" + $assetId + "_Roughness.png",
-    "T_" + $assetId + "_Normal_OpenGL.png"
+    ("T_" + $assetId + "_BaseColor.png")
+    ("T_" + $assetId + "_Roughness.png")
+    ("T_" + $assetId + "_Normal_OpenGL.png")
 )
 # Use an explicitly constructed list: Powershell array literals do not
 # guarantee that a concatenation expression inside @() flattens as expected.
