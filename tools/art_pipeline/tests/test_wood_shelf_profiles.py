@@ -97,6 +97,9 @@ class WoodShelfContracts(unittest.TestCase):
         self.assertIn("'--wood-crate-pbr', '--wood-pbr'", self.processor)
         self.assertIn("'--wood-surface-preset', choices=('wood_crate', 'wood_prop')", self.processor)
         self.assertIn("surface_preset=a.wood_surface_preset", self.processor)
+        self.assertIn("'--preview-back-view'", self.processor)
+        self.assertIn("back_view=True", self.processor)
+        self.assertIn("preview_back", self.processor)
         self.assertIn("weld_shared_vertices=not a.wood_crate_pbr", self.processor)
         self.assertIn("pbr_preview=(a.rock_pbr or a.stone_step_pbr or a.wood_crate_pbr)", self.processor)
         self.assertIn('surface_preset: str = "wood_crate"', self.wood)
@@ -110,6 +113,7 @@ class WoodShelfContracts(unittest.TestCase):
             '"--shelf-type", "market_display"', '"--wood-pbr"',
             '"--wood-surface-preset", "wood_prop"',
             "Assert-NonEmptyFile", "run_summary.json", "review.html",
+            "preview_back_path", "$previewBack", "Rear three-quarter view",
             "generation.stage.log", "processing.stage.log",
             "non_manifold_edges", "collision_generated", "uv_layers",
             "materials", "mesh_cleanup", "merge_by_distance_applied",
