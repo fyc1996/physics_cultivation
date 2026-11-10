@@ -740,3 +740,339 @@ def cloth_stall_front():
     for y_edge, z in ((y - 1.40, 3.0), (y + 1.42, 2.62)):
         box("Cross_ridge_under_canopy", (x, y_edge, z),
             (4.1, .15, .10), "dark_wood", .01, aid, 0, center)
+
+
+def old_pine(location, height, asset_id, instance):
+    """Curved woody trunk, horizontal lateral boughs and staggered flat needle pads.
+
+    Branch rotation and pad spread vary by position and seed, not by evenly
+    spaced levels. One long old pine and one compact tree share ID provenance.
+    """
+    x, y, base = location
+    anchor = location
+    old = asset_id == "ENV_PINE_A001"
+    trunk_points = []
+    for i in range(9):
+        t = i / 8
+        trunk_points.append((
+            x + .40 * t * t + math.sin(t * 5) * .19,
+            y + .18 * t + math.sin(t * 3.2) * .17,
+            base + height * (.02 + .89 * t),
+        ))
+    for i in range(8):
+        rod("Old_pine_curved_tapered_trunk",
+            trunk_points[i], trunk_points[i + 1],
+            .26 * (1 - .57 * i / 8),
+            "bark", verts=12,
+            asset_id=asset_id, instance=instance, anchor=anchor)
+    count = 15 if old else 12
+    for i in range(count):
+        t = .24 + .68 * (i / count)
+        pivot_index = min(8, max(0, int(t * 8)))
+        a = Vector(trunk_points[pivot_index])
+        angle = 2.39996 * i + rng.uniform(-.20, .20)
+        spread = (4.7 if old else 3.4) * (1 - .42 * t)
+        spread *= rng.uniform(.78, 1.24)
+        bend = Vector((
+            math.cos(angle) * spread,
+            math.sin(angle) * spread * .75,
+            height * rng.uniform(-.06, .10),
+        ))
+        tip = a + bend
+        rod("Long_spreading_pine_branch", a, tip,
+            .12 * (1 - .4 * t), "bark", verts=9,
+            asset_id=asset_id, instance=instance, anchor=anchor)
+        for j, frac in enumerate((.55, .76, .93)):
+            center = a.lerp(tip, frac)
+            for side in (-1, 1):
+                offset_angle = angle + side * rng.uniform(.35, .75)
+                offset = rng.uniform(.32, .77)
+                side_tip = center + Vector((
+                    math.cos(offset_angle) * offset,
+                    math.sin(offset_angle) * offset * .75,
+                    rng.uniform(-.10, .20),
+                ))
+                rod("Thin_pine_needle_spray_branch", center, side_tip,
+                    .031, "bark", verts=7,
+                    asset_id=asset_id, instance=instance, anchor=anchor)
+                size = rng.uniform(.95, 1.42)
+                # Wide, thin overlapping canopy clouds (not vertical balls).
+                cluster = ico(
+                    "Broad_staggered_pine_needle_pad", side_tip,
+                    (2.0 * size, 1.21 * size, .32 + .06 * rng.random()),
+                    "pine_needles", detail=2, rough=.085,
+                    asset_id=asset_id, instance=instance, anchor=anchor)
+                cluster.rotation_euler[2] = offset_angle
+                # Leaf tips break smooth ico edges at near-camera scales.
+                if j == 2:
+                    for k in range(3):
+                        phi = offset_angle + (k - 1) * .40
+                        end = side_tip + Vector((
+                            math.cos(phi) * .75,
+                            math.sin(phi) * .65, .04,
+                        ))
+                        rod("Pine_small_shoots", side_tip, end,
+                            .026, "pine_needles", verts=5,
+                            asset_id=asset_id, instance=instance, anchor=anchor)
+
+
+def bamboo_grove(origin, count=17):
+    aid = "ENV_BAMBOO_A001"
+    x0, y0, z0 = origin
+    for i in range(count):
+        azimuth = 2.399963 * i
+        radial = 1.15 * math.sqrt((i + .2) / count)
+        x = x0 + math.cos(azimuth) * radial
+        y = y0 + math.sin(azimuth) * radial * .65
+        h = rng.uniform(3.6, 5.7)
+        radius = rng.uniform(.048, .085)
+        rod("Fine_jointed_bamboo_culm", (x, y, z0),
+            (x + .04, y, z0 + h), radius,
+            "foliage", verts=10, asset_id=aid,
+            anchor=origin)
+        for node in range(1, 8):
+            zz = z0 + h * node / 8
+            ico("Raised_bamboo_joint", (x, y, zz),
+                (radius * 2.6, radius * 2.6, .057),
+                "foliage", detail=1, rough=.02,
+                asset_id=aid, anchor=origin)
+        for branch in range(5):
+            level = .45 + branch * .10
+            theta = azimuth + branch * 1.13
+            pos = Vector((x, y, z0 + h * level))
+            tip = pos + Vector((
+                math.cos(theta) * .63,
+                math.sin(theta) * .59,
+                .15,
+            ))
+            rod("Bamboo_leafy_fork", pos, tip,
+                .018, "foliage", verts=6, asset_id=aid, anchor=origin)
+            for leaf_no in range(5):
+                theta2 = theta + (leaf_no - 2) * .28
+                leaf_tip = tip + Vector((
+                    math.cos(theta2) * rng.uniform(.5, .80),
+                    math.sin(theta2) * rng.uniform(.42, .72),
+                    rng.uniform(-.04, .15),
+                ))
+                rod("Slender_lanceolate_bamboo_leaf", tip, leaf_tip,
+                    .028, "foliage", verts=5,
+                    asset_id=aid, anchor=origin, taper=.04)
+
+
+def scene_trees_and_dressing():
+    old_pine((9.4, 23, 4.0), 8.8, "ENV_PINE_A001", 0)
+    old_pine((14, 14, 1.3), 10.1, "ENV_PINE_A001", 1)
+    old_pine((2.5, 32, 1.8), 7.6, "ENV_PINE_A002", 0)
+    bamboo_grove((3.4, 23.0, 0.2))
+    bamboo_grove((16.2, 23.7, 1.0))
+    for i in range(65):
+        x = rng.uniform(-12, 18)
+        y = rng.uniform(5, 33)
+        if abs(x + 2.1) < 2.6 or abs(x - river_center(y)) < 1.9:
+            continue
+        z = terrain_height(x, y) + .25
+        ico("Shrub_canopy_uneven_groundcover",
+            (x, y, z),
+            (rng.uniform(.38, .90),
+             rng.uniform(.27, .77), rng.uniform(.22, .58)),
+            "foliage", detail=1, rough=.17)
+    # A pale distant mountain waterfall, as scene VFX not a new static P0 ID.
+    vertices = []
+    for y in (52.1, 52.4):
+        for z in (4, 6, 8, 10, 12, 14):
+            vertices.append((-1.25 + math.sin(z * 2.0) * .18, y, z))
+    faces = []
+    for i in range(5):
+        faces.append((i, i + 1, 7 + i, 6 + i))
+    surface_mesh("Distant_faint_mountain_waterfall",
+                 vertices, faces, "water")
+
+
+def build_hero_scene():
+    build_ground()
+    build_river()
+    build_road()
+    build_bridge()
+    shop_building((-9.6, 2.1, 0), 9.7, 7.2, floors=2, instance=0)
+    shop_building((-5.8, 14.7, .22), 8.2, 6.5, floors=1, instance=1)
+    cloth_stall_front()
+    village_props()
+    build_steps_and_cliff()
+    scene_trees_and_dressing()
+
+
+def render_image(path):
+    bpy.context.scene.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+    if not path.is_file() or path.stat().st_size < 10000:
+        raise RuntimeError("Blender did not create a useful scene preview: " + str(path))
+
+
+def export_replacement_candidates(folder):
+    """Exports existing P0 IDs under a separate, non-destructive candidate tree.
+
+    Blender procedural shader nodes may not survive FBX import into Unreal.
+    Therefore these exports are GEOMETRY CANDIDATES, never engine-ready PBR.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    export_qa = {}
+    for aid in HERO_IDS:
+        originals = [obj for obj in groups.get((aid, 0), ())
+                     if obj.type == "MESH"]
+        if not originals:
+            continue
+        pivot = Vector(anchors.get(aid, (0, 0, 0)))
+        duplicates = []
+        for source in originals:
+            duplicate = source.copy()
+            duplicate.data = source.data.copy()
+            bpy.context.collection.objects.link(duplicate)
+            duplicate.name = "SM_" + aid + "_" + source.name
+            duplicate.matrix_world = source.matrix_world.copy()
+            duplicate.location -= pivot
+            duplicates.append(duplicate)
+        bpy.ops.object.select_all(action="DESELECT")
+        for duplicate in duplicates:
+            duplicate.select_set(True)
+        bpy.context.view_layer.objects.active = duplicates[0]
+        fbx = folder / ("SM_" + aid + "_HERO_CANDIDATE.fbx")
+        try:
+            bpy.ops.export_scene.fbx(
+                filepath=str(fbx), use_selection=True,
+                axis_forward="-Y", axis_up="Z", apply_unit_scale=True,
+                use_mesh_modifiers=True, path_mode="AUTO",
+                add_leaf_bones=False,
+            )
+            if not fbx.is_file() or fbx.stat().st_size < 1000:
+                raise RuntimeError("Candidate FBX not written: " + str(fbx))
+            export_qa[aid] = {
+                "object_count": len(duplicates),
+                "fbx": str(fbx),
+                "fbx_bytes": fbx.stat().st_size,
+                "target_status": "ART_TARGET_NOT_APPROVED",
+                "shader_limit": "Procedural Blender node PBR not baked for UE5",
+            }
+        finally:
+            bpy.ops.object.select_all(action="DESELECT")
+            for duplicate in duplicates:
+                bpy.data.objects.remove(duplicate, do_unlink=True)
+    expected = set(HERO_IDS)
+    if set(export_qa) != expected:
+        raise RuntimeError(
+            "Missing upgraded P0 geometry groups: " +
+            str(sorted(expected - set(export_qa)))
+        )
+    return export_qa
+
+
+def write_review(output, args, evidence):
+    reference_html = ""
+    if args.reference_image:
+        reference = args.reference_image.expanduser().resolve()
+        if not reference.is_file() or reference.suffix.lower() not in (
+            ".png", ".jpg", ".jpeg", ".webp",
+        ):
+            raise RuntimeError("Expected an existing reference PNG/JPEG/WebP: " +
+                               str(reference))
+        copied = output / ("reference_A001" + reference.suffix.lower())
+        shutil.copy2(reference, copied)
+        reference_html = (
+            "<figure><img src='" + copied.name + "' alt='User target A001'>"
+            "<figcaption>Target A001 (user supplied)</figcaption></figure>"
+        )
+    cards = [
+        "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>",
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>",
+        "<title>Valley market A001 Hero Shot — art comparison</title>",
+        "<style>body{background:#20241f;color:#e6e9e5;"
+        "font:15px system-ui;margin:28px auto;max-width:1400px;padding:0 24px}"
+        "h1{font-size:24px}.images{display:grid;"
+        "grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}"
+        "figure{margin:0}img{width:100%;border:1px solid #565e54}"
+        "figcaption{color:#c2c9c1;margin:9px 0}a{color:#b3d9c4}"
+        "code{font-size:13px}</style></head><body>",
+        "<h1>山谷坊市 · A001 目标图驱动 Hero Shot 首版</h1>",
+        "<p>同一相机、同一画幅：先空间白盒，再将既有 P0 ID 替换成"
+        "高细节候选几何。若目标图尚未在本机指定，直接拿你最初"
+        "上传的参考图与右侧新版渲染并排查看。</p>",
+        "<div class='images'>",
+        reference_html,
+        "<figure><img src='01_blockout.png'>"
+        "<figcaption>01 同镜头空间白盒（构图与尺度）</figcaption></figure>",
+        "<figure><img src='02_hero.png'>"
+        "<figcaption>02 升级后：建筑叠瓦、石路、桥、溪、松树与岩体</figcaption></figure>",
+        "</div>",
+        "<p><a href='scene_hero.blend'>编辑 Blender 场景</a> "
+        "| <a href='run_summary.json'>输出报告</a></p>",
+        "<p>FBX 为按原 P0 ID 导出的几何候选，"
+        "程序材质尚未烘焙为 UE5 PBR。"
+        "此图为第一轮需人工对标的场景，并非声称已经复刻参考渲染。</p>",
+        "<p><strong>待审核重点：</strong>相机角度与近景商铺比例、"
+        "屋檐与瓦片真实度、石板路错缝、溪水湿石、"
+        "远山与雾气层级、树冠形态。请集中指出差距最大的区域。</p>",
+        "</body></html>",
+    ]
+    (output / "review.html").write_text("\n".join(cards), encoding="utf-8")
+
+
+def main():
+    settings = args_parse()
+    if settings.resolution < 512 or settings.resolution > 2048:
+        raise ValueError("Output resolution must be 512..2048 pixels")
+    output = settings.output.expanduser().resolve()
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError("Never overwrite a previous Hero Shot review: " +
+                              str(output))
+    output.mkdir(parents=True, exist_ok=True)
+    report = {
+        "reference": "User-supplied valley market A001 target; "
+                     "local reference file optional",
+        "stage": "REFERENCE_LED_HERO_CANDIDATE_NOT_APPROVED",
+        "existing_p0_ids": HERO_IDS,
+        "added_new_p0_ids": [],
+        "npc_training_started": False,
+        "ue5_import_verified": False,
+        "render_resolution": settings.resolution,
+        "output": str(output),
+    }
+    # First build camera-correct layout blockout and render it separately.
+    reset()
+    render_setup(settings.resolution, settings.cycles)
+    blockout_scene()
+    render_image(output / "01_blockout.png")
+    # Clear only the in-memory scene; blockout PNG remains as evidence.
+    reset()
+    render_setup(settings.resolution, settings.cycles)
+    build_hero_scene()
+    report["hero_meshes"] = sum(o.type == "MESH" for o in bpy.data.objects)
+    report["scene_camera"] = list(bpy.context.scene.camera.location)
+    report["camera_lens_mm"] = bpy.context.scene.camera.data.lens
+    report["geometry_groups"] = {
+        aid: len(groups.get((aid, 0), ())) for aid in HERO_IDS
+    }
+    if any(count < 1 for count in report["geometry_groups"].values()):
+        raise RuntimeError("A required existing P0 ID lacks hero geometry")
+    bpy.ops.wm.save_as_mainfile(filepath=str(output / "scene_hero.blend"))
+    render_image(output / "02_hero.png")
+    if not settings.skip_export:
+        report["replacement_candidate_exports"] = export_replacement_candidates(
+            output / "hero_replacements"
+        )
+    else:
+        report["replacement_candidate_exports"] = "SKIPPED_BY_REQUEST"
+    (output / "run_summary.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    write_review(output, settings, report)
+    print("Hero Shot A001 stage outputs:", output, flush=True)
+    print("Offline review:", output / "review.html", flush=True)
+    print("STATUS: reference-driven first scene; not target-art approved", flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        traceback.print_exc()
+        sys.exit(3)
