@@ -751,3 +751,40 @@ PS1为ASCII-only及新静态测试契约。**本机Blender批次尚未运行，
 `art/workspace/p0_remaining_batch_v1/p0_remaining_review_bundle.zip`
 而非31次截图。若生成失败，ZIP同样会包含失败日志，优先
 只修受影响的资产。旧9款保持冻结、NPC暂停、UE5验收另行进行。
+
+
+## 2026-11-10 — P0 31款首轮实际 ZIP 证据与批量 V2 代码修正
+
+用户按一次性审核约定提供
+`p0_remaining_review_bundle.zip`（28.31 MB）。
+归档包含283项：31份生成 JSON、31份加工 JSON、
+62张正背预览图、程序化PBR贴图、HTML审核页及
+`run_summary.json`。总结标记 `attempted=31`、
+`READY_FOR_REVIEW=31`、`FAILED=0`；
+逐份核对31张处理报告：`non_manifold_edges=0`、
+`uv_layers=1`、`materials>=1`、
+`mesh_cleanup.merge_by_distance_applied=false`，
+31/31采用 `p0_surface_pbr_v1`；仍全部标记
+`quality_status=REVIEW_REQUIRED`，有 UV2/UE5
+通道警告。**不包含OBJ/FBX/BLEND实物或UE5项目**，
+因此不能独立复验网格物理数据或宣布引擎通过。
+
+62张图集中视觉审核结论：**12款原型保留、19款需修改**；
+具体列表及优先级：
+[P0_BATCH_VISUAL_REVIEW_2026-11-10.md](P0_BATCH_VISUAL_REVIEW_2026-11-10.md)。
+关键问题包括双坡屋顶中央反凹、洞府实体封口、松树/灌木球团、
+竹草叶形机械、布棚硬板感、招牌十字图案与灵草变体不够区分。
+
+本轮直接更新通用 `generate_p0_remaining.py`，新增
+`closed_ring_faces` 与 `closed_sheet_faces` 两个
+可单元测试的封闭面索引生成函数、弯曲薄叶/分叉枝/厚度很薄的
+布片闭合网格、植被和洞府与屋檐定点修复。
+`p0_remaining_assets.json` 把已审12款标记V1保留、
+19款标记V2修改；`run_p0_batch.py` 增加实际几何部件
+与屋顶坡向语义 QA，检验新叶/布片拓扑，并通过已上传ZIP的
+V1源指纹与旧处理器/PBR Git blob SHA 固定校验，决定是否复用
+旧12款。**新代码仅通过仓库源码/几何索引审查，
+尚未获得 Windows Blender 新批次验证。**
+下一步只运行原一键命令（支持断点），再上传新的
+`p0_remaining_review_bundle.zip` 一次性复核；
+不改旧9款、不运行NPC、不自动升级资产状态机。
