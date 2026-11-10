@@ -130,6 +130,11 @@ def validate_budget(data):
     tallies = {name: sum(s["family"] == name for s in specs) for name in LABELS}
     if tallies != data["counts"]:
         raise RuntimeError("P0 family budget differs from the manifest")
+    if (len([s for s in specs if s.get("visual_revision") == 1]) != 12 or
+            len([s for s in specs if s.get("visual_revision") == 2]) != 19):
+        raise RuntimeError("The reviewed 12-retained/19-revise split changed")
+    if {s["asset_id"] for s in specs if s["visual_revision"] == 1} != RETAINED_V1:
+        raise RuntimeError("The V1 retention list does not match the audited manifest")
     for s in specs:
         if not s["enabled"] or s["preview_views"] != 2:
             raise RuntimeError("Every remaining P0 asset requires double-view review")
@@ -174,6 +179,74 @@ def evidence_paths(attempt, asset_id, surfaces):
     return paths
 
 
+def validate_visual_revision(spec, source):
+    """Semantic gates for V2 geometry, independent of mesh manifold QA."""
+    requested = spec.get("visual_revision", 1)
+    reported = source.get("visual_revision", 1)
+    if requested != reported:
+        raise RuntimeError("Visual design revision does not match the manifest")
+    if requested == 1:
+        return
+    family, variant = spec["family"], spec["variant"]
+    parts = source["metrics"].get("part_counts") or {}
+    checks = source["metrics"].get("design_checks") or {}
+
+    def require(name, at_least=1):
+        if parts.get(name, 0) < at_least:
+            raise RuntimeError(
+                f"{spec['asset_id']} visual V2 component missing: "
+                f"{name} >= {at_least}"
+            )
+
+    if family == "small_rock":
+        require("Water_Worn_Boulder" if variant == "stream_stones"
+                else "Weathered_Rock", 5 if variant == "stream_stones" else 2)
+        if source["metrics"]["faces"] < 600:
+            raise RuntimeError("Stone mesh V2 lacks the resolved weathered facets")
+    elif family == "pine":
+        require("Pine_Lateral_Bough", 10)
+        require("Flat_Pine_Needle_Spray", 20)
+    elif family == "bamboo":
+        require("Bamboo_Node_Collar", 30)
+        require("Lanceolate_Bamboo_Leaf", 90)
+    elif family == "shrub":
+        require("Grounded_Shrub_Branch", 8)
+        require("Shrub_Individual_Leaf", 24)
+    elif family == "grass":
+        require("Curved_Grass_Blade", 17)
+        if "Grass_Blade" in parts:
+            raise RuntimeError("Old conical grass returned")
+    elif family == "roof" and variant == "gable_tile":
+        require("Gable_Ridge")
+        pitches = checks.get("gable_side_pitch_rad")
+        if (not pitches or len(pitches) != 2 or
+                pitches[0][0] != -1 or pitches[0][1] <= 0 or
+                pitches[1][0] != 1 or pitches[1][1] >= 0):
+            raise RuntimeError("Gable roof pitch slopes toward the ridge incorrectly")
+    elif family == "road" and variant == "transition":
+        require("Road_Transition_Pebble", 11)
+    elif family == "stall":
+        require("Muted_Woven_Cloth_Panel", 4)
+        require("Front_Fabric_Valance", 4)
+        if "Muted_Cloth_Awning" in parts:
+            raise RuntimeError("Hard-panel awning returned")
+    elif family == "sign":
+        require("Small_Octagonal_Seal")
+        require("Sign_Panel_Trim", 2)
+        if "Sign_Emblem_Cross" in parts:
+            raise RuntimeError("Unreviewed cross sign returned")
+    elif family == "cave":
+        require("Recessed_Cave_Return", 2)
+        require("Stone_Threshold")
+        if "Cave_Dark_Opening" in parts:
+            raise RuntimeError("Cave opening is blocked by a black plane")
+    elif family == "herb":
+        if variant == "moonleaf":
+            require("Rounded_Moonleaf", 18)
+        else:
+            require("Jade_Fern_Pinna", 80)
+
+
 def validate_attempt(spec, attempt):
     asset_id = spec["asset_id"]
     raw = attempt / "raw"
@@ -186,6 +259,7 @@ def validate_attempt(spec, attempt):
             source.get("variant") != spec["variant"] or
             source.get("seed") != spec["seed"]):
         raise RuntimeError(f"{asset_id} generation metadata or seed mismatch")
+    validate_visual_revision(spec, source)
     if (source["metrics"]["non_manifold_edges"] != 0 or
             source["metrics"]["uv_layers"] < 1 or
             source["metrics"]["parts"] < 1 or
