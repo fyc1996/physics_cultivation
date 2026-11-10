@@ -551,3 +551,43 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 
 成功后打开**旧批次** `review.html`，提交同时包含正/背双角度预览的
 截图，继续仅做视觉原型检查。**尚无货架的视觉原型或 UE5 验收证据。**
+
+## 2026-11-10 20:50 — 货架 A001 正背双角度视觉原型通过；开始摊位 A001
+
+用户本轮上传两张 Blender 本地预览：ENV_SHELF_MARKET_A001.png（开放式正面）
+和 ENV_SHELF_MARKET_A001_Back.png（带背面 X 撑）。结合前一轮 Blender 5.2.3
+终端的 Wood shelf generated; automated QA gates passed，足以确认**货架 A001
+自动技术 QA 已通过，双角度外观原型也通过**：三层承板可辨认，正面上货
+空间开放，背面 X 撑/侧撑自然，木纹及色调与已审核木箱一致。
+此处仅记作 VISUAL_PROTOTYPE_PASSED，**没有修改注册表中的 HUMAN_APPROVED**；
+也没有 UE5 导入/材质/碰撞实测，尤其货架及摊位的通用盒碰撞仍是粗略代理。
+两张图片由用户上传供审核，未作为可直接交付的 UE 模型文件写入 GitHub。
+
+按 P0 ENVIRONMENT_ASSETS.md 既定 2 款摊位预算，下一类仅启动
+ENV_STALL_MARKET_A001 木制交易摊位（230×140×230 cm），A002 cloth_awning_reserved
+保留不可生成。A001 造型：高低前后木柱、96 cm 木制柜台及其下面的储物层、
+前方挡板、前后横梁、侧面檩条、10 块从前向后斜下的木棚顶板；
+采用 18 cm 单坡屋面落差。共 **37 件闭合木构件**：
+4 柱 + 8 柜台/低层承重梁 + 6 柜台板 + 4 下层板 + 1 挡板 +
+2 顶部横梁 + 2 侧檩条 + 10 棚顶板。木棚顶不使用布料
+或额外付费资源，木纹沿每块木材局部长轴。
+
+实现路径：tools/art_pipeline/config/wood_stall_profiles.json、
+tools/art_pipeline/blender/generate_wood_stall.py、
+tools/art_pipeline/run_stall_pilot.ps1、
+tools/art_pipeline/tests/test_wood_stall_profiles.py。
+沿用现有 wood_prop PBR v2、Blender 静态资产处理器、箱形碰撞、
+严格零非流形/UV/尺寸/材质门禁、FBX/BLEND、三张 PBR 纹理和
+正背双预览、独立 review.html。PowerShell 脚本特意保持纯 ASCII，
+用 HTML 数字实体显示中文，并以 $($dimensionText) 显式界定变量，
+防止货架初轮遇到的 PowerShell 5.1 编码错误。
+
+仅进行过配置、几何数学及源码静态检查（屋檐最大 Z=230cm、
+Y 半幅仅约 62.73cm，目标外形 Y 半幅 70cm，檩条顶高低于 230cm）；
+**尚未在用户的 Blender 中生成摊位，未通过摊位的真实自动 QA 或视觉审核**。
+一键命令：
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_stall_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+实跑后优先提供新批次 art/workspace/stall_pilot_*/review.html 正背双角度截图；
+不再启动木箱、货架、石材的二次生成或 NPC 训练，P0 总计仍为 40 款。
