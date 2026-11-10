@@ -53,16 +53,25 @@ BASELINE_SUPPORT_BLOBS = {
 }
 
 
-def git_blob_sha(path):
-    data = Path(path).read_bytes()
+def git_blob_sha_bytes(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") +
                         bytes([0]) + data).hexdigest()
 
 
 def supports_legacy_reuse():
+    # Windows Git may check out the same committed Python source with CRLF
+    # (core.autocrlf=true). Compare both raw and LF-normalized bytes to
+    # the exact recorded Git blobs; never relax content comparison.
     files = (PROCESSOR, MULTI_PBR, WOOD_PBR, STONE_PBR, CRATE_HELPER)
-    return all(git_blob_sha(path) == BASELINE_SUPPORT_BLOBS[path.name]
-               for path in files)
+    for path in files:
+        data = Path(path).read_bytes()
+        candidates = (
+            git_blob_sha_bytes(data),
+            git_blob_sha_bytes(data.replace(bytes([13, 10]), bytes([10]))),
+        )
+        if BASELINE_SUPPORT_BLOBS[path.name] not in candidates:
+            return False
+    return True
 
 
 def may_reuse_retained_v1(asset_id, saved_hash, dependency_lock):
