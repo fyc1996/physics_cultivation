@@ -100,13 +100,27 @@ class WoodCrateContracts(unittest.TestCase):
         for signature in (
             "def make_wood_maps(", "rng = np.random.default_rng(seed)",
             "grain =", "roughness", "normal_opengl", "base_color",
-            "procedural_wood_uv_atlas_v1", "variation_tiles",
+            "procedural_wood_uv_atlas_v2", "variation_tiles",
             "normal_convention", "T_{asset_id}_BaseColor.png",
         ):
             with self.subTest(signature=signature):
                 self.assertIn(signature, self.wood)
         self.assertNotIn("apply_rock_pbr(", self.wood)
         self.assertIn("from rock_pbr import _save_image, _pbr_material", self.wood)
+
+    def test_wood_review_v2_is_less_wavy_and_less_embossed(self):
+        # The visual review found v1 grain too ripple-like and pale. Keep the
+        # first art adjustment modest and the runner's actual PBR version gate
+        # in sync; no geometry, rock or step adjustments.
+        self.assertIn("matte_aged_wood_review_v2", self.wood)
+        self.assertIn("normal_strength", self.wood)
+        self.assertIn('default_value = 0.55', self.wood)
+        self.assertIn("0.010 * np.sin", self.wood)
+        self.assertIn("band_arg * 18", self.wood)
+        self.assertIn("0.085 * grain", self.wood)
+        self.assertIn("((0.435, 1.00), (0.333, 0.91), (0.250, 0.78))", self.wood)
+        self.assertIn('normal_strength - 0.55', self.runner)
+        self.assertNotIn("procedural_wood_uv_atlas_v1", self.runner)
 
     def test_processor_selects_exclusive_wood_pbr(self):
         self.assertIn("'--wood-crate-pbr'", self.processor)
@@ -124,7 +138,7 @@ class WoodCrateContracts(unittest.TestCase):
             "blender.crash.txt", "generation.stage.log",
             "processing.stage.log", "generation.log", "processing.log",
             "non_manifold_edges", "collision_generated", "uv_layers",
-            "dimension drift exceeds 7 percent", "procedural_wood_uv_atlas_v1",
+            "dimension drift exceeds 7 percent", "procedural_wood_uv_atlas_v2",
             "T_${assetId}_Normal_OpenGL.png", "READY_FOR_REVIEW",
         ):
             with self.subTest(signature=signature):
