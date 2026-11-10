@@ -461,10 +461,10 @@ new, gitignored `art/workspace/crate_pilot_*/review.html` directory,
 with its own per-phase logs and QA reports. If using `-ReuseRawRunDir`,
 the source variant and seed must match, preventing A001/A002 mixing.
 
-**Verification boundary:** A002 code and source-level dimensions were
-reviewed, but A002 has **not run** on the user's Blender, has no screenshot,
-and is neither visually nor UE5 approved. Submit the A002 review image
-after the first successful local run; do not resume NPC experiments.
+**Verification boundary (updated after the user's screenshot):** A002's
+visual prototype has passed screenshot review. No matching terminal output or
+QA JSON was supplied, so automated Blender QA is not independently confirmed;
+UE5 import/gameplay approval is still pending. Do not resume NPC experiments.
 
 
 
