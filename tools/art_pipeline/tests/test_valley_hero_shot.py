@@ -68,6 +68,9 @@ class ValleyHeroSceneContracts(unittest.TestCase):
         self.assertIn('"_HERO_CANDIDATE.fbx"', self.source)
         self.assertIn('if set(export_qa) != expected:', self.source)
         self.assertIn('"ART_TARGET_NOT_APPROVED"', self.source)
+        self.assertIn('"dimension_matched_drop_in": False', self.source)
+        self.assertIn('"scene_assembly_dimensions_m": extent', self.source)
+        self.assertIn("def ensure_uv(", self.source)
 
     def test_gable_slope_always_lower_than_center_ridge(self):
         fn = next(node for node in self.tree.body
