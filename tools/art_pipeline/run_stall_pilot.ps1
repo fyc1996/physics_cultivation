@@ -183,7 +183,7 @@ try {
     $expectedCounterBoards = [int]$p.counter_board_count
     $expectedStorageBoards = [int]$p.lower_board_count
     $expectedRoofBoards = [int]$p.roof_board_count
-    $expectedParts = 4 + 8 + $expectedCounterBoards + $expectedStorageBoards + 1 + 2 + 2 + $expectedRoofBoards
+    $expectedParts = 4 + 8 + $expectedCounterBoards + $expectedStorageBoards + 1 + 2 + 2 + $expectedRoofBoards + 2
     if ($generation.metrics.parts -ne $expectedParts -or
         $generation.metrics.uprights -ne 4 -or
         $generation.metrics.deck_support_rails -ne 8 -or
@@ -192,7 +192,8 @@ try {
         $generation.metrics.fascia -ne 1 -or
         $generation.metrics.roof_headers -ne 2 -or
         $generation.metrics.roof_side_rafters -ne 2 -or
-        $generation.metrics.roof_boards -ne $expectedRoofBoards) {
+        $generation.metrics.roof_boards -ne $expectedRoofBoards -or
+        $generation.metrics.canopy_edge_boards -ne 2) {
         throw "Wood stall assembly count mismatch: expected $expectedParts independent timbers"
     }
     if ([Math]::Abs([double]$generation.metrics.roof_drop_cm - [double]$p.roof_drop_cm) -gt 0.01) {
@@ -201,8 +202,16 @@ try {
     if ([Math]::Abs([double]$generation.metrics.roof_upper_z_cm - [double]$targetDims[2]) -gt 0.1) {
         throw "Stall canopy roof peak lies outside the configured height"
     }
-    if ([double]$generation.metrics.roof_y_extent_cm -ge ([double]$targetDims[1] / 2)) {
-        throw "Stall canopy footprint crosses the posts on the depth axis"
+    if ([Math]::Abs([double]$generation.metrics.roof_y_extent_cm - ([double]$targetDims[1] / 2)) -gt 0.1) {
+        throw "Stall canopy does not match the configured outer roof depth"
+    }
+    if ([Math]::Abs([double]$generation.metrics.eave_overhang_x_cm -
+                    [double]$p.eave_overhang_x_cm) -gt 0.01 -or
+        [Math]::Abs([double]$generation.metrics.eave_overhang_y_cm -
+                    [double]$p.eave_overhang_y_cm) -gt 0.01 -or
+        [Math]::Abs([double]$generation.metrics.counter_fascia_height_cm -
+                    [double]$p.fascia_height_cm) -gt 0.01) {
+        throw "Stall A001 front apron/eave provenance mismatch"
     }
     for ($axis = 0; $axis -lt 3; $axis++) {
         $expected = [double]$targetDims[$axis]
