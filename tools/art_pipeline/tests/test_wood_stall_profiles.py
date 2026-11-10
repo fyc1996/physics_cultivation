@@ -184,7 +184,7 @@ class MarketStallContracts(unittest.TestCase):
     def test_wood_material_and_prior_runners_are_unchanged(self):
         self.assertIn("'--wood-crate-pbr', '--wood-pbr'", self.processor)
         self.assertIn("'--wood-surface-preset', choices=('wood_crate', 'wood_prop')", self.processor)
-        self.assertIn("weld_shared_vertices=not a.wood_crate_pbr", self.processor)
+        self.assertIn("weld_shared_vertices=not (a.wood_crate_pbr or a.p0_multi_pbr)", self.processor)
         self.assertIn('"generator": "procedural_wood_uv_atlas_v2"', self.wood)
         self.assertIn('"normal_strength": 0.55', self.wood)
         self.assertIn('"--wood-crate-pbr"', CRATE_RUNNER.read_text(encoding="utf-8"))
