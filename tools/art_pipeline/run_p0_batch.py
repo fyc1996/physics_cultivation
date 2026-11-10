@@ -236,7 +236,7 @@ def validate_visual_revision(spec, source):
     def require(name, at_least=1):
         if parts.get(name, 0) < at_least:
             raise RuntimeError(
-                f"{spec['asset_id']} visual V2 component missing: "
+                f"{spec['asset_id']} visual revision component missing: "
                 f"{name} >= {at_least}"
             )
 
