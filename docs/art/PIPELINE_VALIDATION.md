@@ -660,3 +660,28 @@ unittest 套件，需下一轮本机 -RunTests 验证。
 然后发送新目录的 `review.html` 正背截图。旧 v1 图片已检查，
 但**不能**自动代表 v2 成功。A002 暂缓，货架、木箱、石材及暂停的
 NPC 保持不动；P0 仍 40 款，不作正式美术/UE5 批准。
+
+## 2026-11-10 21:23 — 摊位 A001 v2 首次运行被脆弱文案测试拦截；已修复
+
+用户本机同步到 `48147f3`，检测到 Blender **5.2.3 LTS**，创建
+`art/workspace/stall_pilot_20261110_212305_0b0b00/`，但
+`run_stall_pilot.ps1 -RunTests` 在进入 Blender 生成器之前退出。
+唯一报告的失败用例是
+`test_wood_stall_profiles.MarketStallContracts.test_unchanged_two_stall_p0_budget`。
+该测试错误地要求自由文本 `p0_scope_note` 包含精确短语
+`"two market stalls"`，而 v2 更新后配置为 `"exactly two stalls"`；
+**资产预算和配置本身没有发生变化**：只有 A001
+`wooden_counter`、A002 `cloth_awning_reserved` 两个槽位，
+且仅 A001 启用生成。
+
+已将该条脆弱断言改成基于 JSON **结构** 的强制检查：
+`len(profiles)==2`，且唯一启用类型为 `wooden_counter`；
+原先的资产 ID、A002 禁用、230×140×230 cm 尺寸以及 v2 的
+39 件、屋檐/柜台、材质和拓扑门禁完全保留。通过连接的 GitHub
+源码独立复核了所有本轮契约字符串、两槽预算和配置数据；
+未在用户 Windows 上执行回归套件，因此仍需再次运行 `-RunTests`。
+
+**本次没有开始 Blender 生成 A001 v2**，失败批次只有测试日志，
+没有 v2 OBJ 可以复用。下轮运行原脚本即可，先执行测试，再生成；
+不改木材 PBR、已经审核的木箱/货架/石材，不启动 A002 或 NPC，
+不升级任何 `HUMAN_APPROVED` / UE5 状态。
