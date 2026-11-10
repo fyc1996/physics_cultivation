@@ -312,3 +312,33 @@ dress-up 需求记录；若需要独立可交付模型，应显式评估原 P1/�
 本章、`STYLE_GUIDE.md`、`ENVIRONMENT_ASSETS.md` 和 `ART_HANDOFF.md`
 作为唯一持续更新的执行依据；旧验证报告保留历史事实。
 
+### 19.5 首轮实现进度：A001 可编辑 Hero Shot 场景代码（2026-11-11）
+
+已新增**生产代码**而没有增加阶段文档：`tools/art_pipeline/blender/valley_hero_shot.py`
+会在同一相机/同一画幅先生成空间白盒，再用新的手铺瓦片屋顶、
+灰泥木构/门窗、前景破旧石板路、木桥、溪流与湿石、真正的洞府拱口、
+不规则松枝/竹子和远峰谷雾构建首版场景。
+它不覆盖旧P0源原型；输出的**15个既有P0 ID** 的独立
+`SM_<ID>_HERO_CANDIDATE.fbx` 是可替换的**几何候选**，
+不等于经烘焙 UE5 PBR/UV2 或正式注册表批准。
+脚本同场景导出`scene_hero.blend`、两张同机位PNG、
+`review.html`和`valley_hero_a001_review_bundle.zip`。
+命令为：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_valley_hero_shot.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+可选 `-ReferenceImage '<本地用户原始参考图路径>'` 将真实参考图
+**复制到该批次目录**并在 review.html 同屏展示，不指定也能完成
+模型和双阶段预览。参考图片目前仍来自对话附件，不能称已入库。
+出错只影响本次隔离的`art/workspace/valley_hero_shot_a001/<批次>`，
+不会污染旧批次或状态机；`-RunTests`调用无需 Blender 的代码与P0预算测试。
+
+**当前证据仅为GitHub代码、Blender5.2 API核对与静态契约检查。**
+真实模型、材质观感、同镜头相似度、全部15个FBX、可走碰撞及UE5
+仍需用户Blender运行后查看ZIP才能判断。场景里陶罐/灯笼等只是
+局部布景几何，没有被默默计入新的P0资产款数；如果日后独立交付
+这些道具仍应按原P1预算管理。后续先审核**一镜头**，再扩大到40款；
+不承诺仅靠本轮程序几何已达到原图的半写实电影级品质。
+
