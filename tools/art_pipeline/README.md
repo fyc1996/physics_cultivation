@@ -594,3 +594,20 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 This v2 is **not yet verified by the user's Blender** and is neither
 visually approved nor UE5 approved. Submit the new review.html front
 and rear screenshots. Do not start reserved A002 before that review.
+
+
+### A001 stall v2 screenshot review accepted (2026-11-10)
+
+The user's follow-up front/rear renders
+`ENV_STALL_MARKET_A001(2).png` and
+`ENV_STALL_MARKET_A001_Back(2).png` show the revised 9 cm roof eave
+and the deeper, visible merchant-facing apron. The stall now reads
+as a rustic serving counter rather than a two-tier shelf with a roof.
+**Visual prototype: passed.** Freeze geometry and wood PBR v2 for
+the prototype phase.
+
+Only screenshots were provided in this step, not the corresponding
+Windows `run_summary.json`, QA JSON or full terminal transcript.
+Do not infer a fresh automated QA success from those images or mark
+`HUMAN_APPROVED`, `UE_IMPORTED` or `IN_GAME_VERIFIED`.
+Reserved P0 stall A002 remains disabled and has not been generated.
