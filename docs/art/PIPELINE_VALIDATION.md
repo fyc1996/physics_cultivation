@@ -511,3 +511,43 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 ```
 
 不改 A001/A002 木箱、山石、石阶，不增加 P0 总数，不恢复 NPC 训练。
+
+
+## 2026-11-10 20:31 — 货架 A001 Blender/QA 通过；仅离线 HTML 在 PowerShell 5.1 失败
+
+用户本机 Windows PowerShell 执行首轮货架，记录：
+- `main` 同步到 `8e1b9cb`，Blender **5.2.3 LTS**；
+- `Registry, crate and wood-shelf contract tests passed.`；
+- `Generating ENV_SHELF_MARKET_A001 three-tier market shelf (seed 42)...`；
+- `Wood shelf generated; automated QA gates passed.`，报告的正面预览文件：
+  `art/workspace/shelf_pilot_20261110_203118_e13b6d/ENV_SHELF_MARKET_A001/processed/previews/ENV_SHELF_MARKET_A001.png`。
+- 随后 runner 构造 `review.html` 的可插值 PowerShell here-string 时，
+  报 `VariableIsUndefined`，错误变量 `$dimensionText锛夈`。
+  该文字是中文标点被 Windows PowerShell 5.1 的非 UTF-8 解析误读后的
+  变量片段，属于**HTML 生成阶段的编码/插值故障**，不代表 Blender 或 QA 失败。
+  由于成功信号已由严格 QA 分支打印，且 `run_summary.json` 写入在
+  HTML 构建之前，本次不应再运行 Blender，也不应删除/覆盖旧批次。
+
+已定点修复 `run_shelf_pilot.ps1`：所有源文件内中文文案改为 HTML
+数字实体（仅供浏览器解码），脚本保持 ASCII；对
+`$dimensionText` 用 `$($dimensionText)` 明确分隔变量，兼容
+Windows PowerShell 5.1/PowerShell 7。
+
+新增**仅审核页恢复脚本**
+`tools/art_pipeline/repair_shelf_review.ps1 -RunDir <旧批次目录>`：
+读取既有 `run_summary.json`、生成报告和加工 QA，复核
+`READY_FOR_REVIEW`、资产 ID、33 件木构件、0 非流形、碰撞、UV、
+木材 v2 的 `wood_prop` 与尺寸，并检查正/背两张预览、OBJ、FBX、
+BLEND、三张贴图非空。**仅新建缺失的 `review.html`**，
+不启动 Blender、不重新生成模型、不修改贴图、报告或资产注册表；
+若批次未通过 QA 或 HTML 已存在则拒绝覆盖。新增标准库回归测试，
+校验 PS1 文件 ASCII-only 和已有证据恢复门禁。
+
+只需运行下列命令修复旧批次（不重复生成）：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\repair_shelf_review.ps1 -RunDir 'D:\AI\physics_cultivation\art\workspace\shelf_pilot_20261110_203118_e13b6d'
+```
+
+成功后打开**旧批次** `review.html`，提交同时包含正/背双角度预览的
+截图，继续仅做视觉原型检查。**尚无货架的视觉原型或 UE5 验收证据。**
