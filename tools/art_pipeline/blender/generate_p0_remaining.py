@@ -115,6 +115,7 @@ class Builder:
         self.parts = []
         self.surfaces = {}
         self.part_counts = {}
+        self.design_checks = {}
 
     def material(self, surface):
         if surface not in SURFACE_COLORS:
@@ -347,6 +348,7 @@ class Builder:
             "dimensions_cm": [round(float(v) * 100, 3) for v in obj.dimensions],
             "parts": len(self.parts),
             "part_counts": self.part_counts,
+            "design_checks": self.design_checks,
             "non_manifold_edges": non_manifold,
             "uv_layers": len(obj.data.uv_layers),
             "faces": len(obj.data.polygons),
@@ -579,6 +581,7 @@ def wall(b, kind):
 def roof(b, kind):
     w, d, h = b.w, b.d, b.h
     if kind == "gable_tile":
+        side_pitch = []
         # The original sign was reversed, creating a butterfly/valley roof.
         # With negative side*angle, each outer eave slopes DOWN away from
         # the central raised ridge at Y=0 (traditional gable silhouette).
@@ -587,12 +590,14 @@ def roof(b, kind):
                          (0, side * d * .22, h * .62),
                          (w, d * .59, h * .075), "stone")
             deck.rotation_euler.x = -side * .36
+            side_pitch.append([side, round(float(deck.rotation_euler.x), 4)])
             for i in range(10):
                 x = (i / 9 - .5) * w * .92
                 trim = b.box("Roof_Tile_Rib",
                              (x, side * d * .22, h * .66),
                              (w * .031, d * .64, h * .035), "stone", "Y")
                 trim.rotation_euler.x = -side * .36
+        b.design_checks["gable_side_pitch_rad"] = side_pitch
         b.box("Gable_Ridge", (0, 0, h * .90),
               (w, d * .085, h * .10), "stone")
         for x in (-w * .45, w * .45):
@@ -949,6 +954,7 @@ def main():
         "asset_id": spec["asset_id"],
         "family": spec["family"],
         "variant": spec["variant"],
+        "visual_revision": spec.get("visual_revision", 1),
         "seed": args.seed,
         "blender_version": bpy.app.version_string,
         "source_obj": str(source),
