@@ -148,7 +148,11 @@ class WoodShelfContracts(unittest.TestCase):
                 self.assertTrue(script.isascii())
                 self.assertIn("$($dimensionText)", script)
                 self.assertIn("&#", script)
-                self.assertIn('encoding="utf-8"', script)
+                # HTML advertises UTF-8 via meta charset, while PowerShell
+                # itself writes output using [System.Text.Encoding]::UTF8.
+                # "encoding=..." was never a real PS1 contract.
+                self.assertIn('<meta charset="utf-8">', script)
+                self.assertIn('[System.Text.Encoding]::UTF8', script)
         self.assertIn("WriteAllText($review", runner)
         self.assertIn("WriteAllText($reviewPath", repair)
 
