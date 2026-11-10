@@ -253,9 +253,9 @@ BaseColor/Roughness/Normal PNG、JSON QA 与离线审核页。
 
 **唯一一次本机运行命令（代码提交后仍待用户 Blender 5.2.3 实测）：**
 
-\`\`\`powershell
-Set-Location 'D:\\AI\\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\\tools\\art_pipeline\\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\\Blender Foundation\\Blender 5.2\\blender.exe'
-\`\`\`
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
 
 成功后提交新目录 art/workspace/shelf_pilot_*/review.html 的货架全貌
 截图，检查三层比例、前方开放度、侧面斜撑是否抢眼、背部结构、木纹
