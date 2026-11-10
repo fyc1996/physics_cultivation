@@ -17,6 +17,7 @@ import random
 import shutil
 import sys
 import traceback
+import zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -1126,6 +1127,35 @@ def write_review(output, args, evidence):
     (output / "review.html").write_text("\n".join(cards), encoding="utf-8")
 
 
+def package_review_evidence(output):
+    """One small ZIP for a single consolidated art-direction review."""
+    review_files = [
+        output / "review.html", output / "run_summary.json",
+        output / "01_blockout.png", output / "02_hero.png",
+    ]
+    review_files += list(output.glob("reference_A001.*"))
+    for path in review_files:
+        if not path.is_file() or path.stat().st_size < 100:
+            raise RuntimeError("Review evidence missing or empty: " + str(path))
+    archive_path = output / "valley_hero_a001_review_bundle.zip"
+    with zipfile.ZipFile(archive_path, "w",
+                         compression=zipfile.ZIP_DEFLATED,
+                         compresslevel=5) as bundle:
+        bundle.writestr(
+            "REVIEW_SCOPE.txt",
+            "Target: user supplied valley-market scene reference A001.\n"
+            "01_blockout.png and 02_hero.png use the same camera.\n"
+            "Optional reference_A001 image is the actual user-supplied target.\n"
+            "This is a FIRST reference-led scene candidate, not a matching-quality claim.\n"
+            "Full editable scene and geometry-only FBX candidates are in the local folder.\n"
+            "Blender procedural materials need baking/rebuild for UE5.\n"
+            "No P0 inventory or official approval status was modified.\n",
+        )
+        for file in sorted(review_files):
+            bundle.write(file, arcname=file.name)
+    return archive_path
+
+
 def main():
     settings = args_parse()
     if settings.resolution < 512 or settings.resolution > 2048:
@@ -1199,6 +1229,8 @@ def main():
         encoding="utf-8",
     )
     write_review(output, settings, report)
+    archive_path = package_review_evidence(output)
+    print("One-file art review:", archive_path, flush=True)
     print("Hero Shot A001 stage outputs:", output, flush=True)
     print("Offline review:", output / "review.html", flush=True)
     print("STATUS: reference-driven first scene; not target-art approved", flush=True)
