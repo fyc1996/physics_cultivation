@@ -242,7 +242,7 @@ test_wood_shelf_profiles.py。生成器复用木箱生成器中已经验证的�
 木构件、倒角与长轴 UV helper；通用加工器保留木材 PBR v2，增加
 --wood-pbr 别名及 wood_prop 材质用途标记，不改变木箱 runner
 默认的 wood_crate preset。处理器仍关闭木构件跨壳焊接、要求
-0 非流形边，输出盒形碰撞代理、512 预览、FBX、BLEND、三张独立
+0 非流形边，输出盒形碰撞代理、正/背双角度 512 预览、FBX、BLEND、三张独立
 BaseColor/Roughness/Normal PNG、JSON QA 与离线审核页。
 
 **质量门禁：** 资产 ID/生成器版本/seed、33 件构件分类计数、三轴目标
