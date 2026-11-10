@@ -452,3 +452,291 @@ def build_steps_and_cliff():
             "sky_mountain", detail=4, rough=.29)
 
 
+
+
+def gable_z(x, half_width, ridge_height, pitch=.49):
+    # Positive ridge and explicitly lower lateral eaves; never a valley roof.
+    return ridge_height - abs(x) * pitch
+
+
+def add_roof(base, width, depth, ridge, instance=0, pitch=.49):
+    """Actual overlapping 3D tile shapes, rather than a flat painted slab.
+
+    Gable runs along Y; both roof slopes descend toward +/-X eaves.
+    Instanced tile geometry is joined in one mesh for render/export speed.
+    """
+    x0, y0, _ = base
+    half = width / 2 + .58
+    back = y0 + depth / 2 + .40
+    front = y0 - depth / 2 - .72
+    anchor = base
+    aid = "ENV_ROOF_A001"
+    for side in (-1, 1):
+        # Enclosed roof slab underneath the tiles.
+        inner = .045
+        near, far = (side * inner, side * half)
+        rz1 = gable_z(inner, half, ridge) - .06
+        rz2 = gable_z(half, half, ridge) - .06
+        verts = [
+            (x0 + near, front, rz1), (x0 + far, front, rz2),
+            (x0 + far, back, rz2), (x0 + near, back, rz1),
+            (x0 + near, front, rz1 - .16), (x0 + far, front, rz2 - .16),
+            (x0 + far, back, rz2 - .16), (x0 + near, back, rz1 - .16),
+        ]
+        faces = [(0, 1, 2, 3), (4, 7, 6, 5),
+                 (0, 4, 5, 1), (1, 5, 6, 2),
+                 (2, 6, 7, 3), (3, 7, 4, 0)]
+        surface_mesh("Timber_covered_roof_deck", verts, faces, "dark_wood",
+                     aid, instance, anchor)
+    tile_vertices = []
+    tile_faces = []
+    slope_rows = 17
+    along_rows = max(14, int(depth * 4.1))
+    for side in (-1, 1):
+        for i in range(slope_rows):
+            x = .16 + (i + .5) / slope_rows * (half - .15)
+            for j in range(along_rows):
+                # Slight staggering between tile courses; nonuniform ridge.
+                y = front + (j + (.5 if i % 2 else .23)) / along_rows * (back - front)
+                dx = half / slope_rows * .57
+                dy = (back - front) / along_rows * .57
+                center_x = x0 + side * x
+                top = gable_z(x, half, ridge) + .055
+                irregular = rng.uniform(-.014, .014)
+                tile_wave = rng.uniform(.025, .060)
+                tile_top = []
+                for xx, yy, bump in (
+                    (-dx, -dy, -.012), (dx, -dy, tile_wave),
+                    (dx, dy, tile_wave), (-dx, dy, -.012)
+                ):
+                    z = top - side * xx * .49 + bump + irregular
+                    tile_top.append((center_x + side * xx, y + yy, z))
+                bottom = [(a, b, c - .052) for a, b, c in tile_top]
+                off = len(tile_vertices)
+                tile_vertices.extend(tile_top + bottom)
+                tile_faces.extend(
+                    tuple(off + v for v in face)
+                    for face in (
+                        (0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1),
+                        (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0),
+                    )
+                )
+    surface_mesh("Hundreds_of_separate_clay_barrel_tiles",
+                 tile_vertices, tile_faces, "roof_tile",
+                 aid, instance, anchor)
+    # Visible ridge crest, eave drip edge and timber rafter ends.
+    box("Traditional_ridge_crest", (x0, (front + back) / 2, ridge + .10),
+        (.23, back - front, .24), "roof_tile", .045, aid, instance, anchor)
+    for side in (-1, 1):
+        x = x0 + side * half
+        box("Layered_hipped_eave_trim",
+            (x, (front + back) / 2, gable_z(half, half, ridge) - .14),
+            (.26, back - front, .27), "dark_wood", .018,
+            aid, instance, anchor)
+        for j in range(14):
+            y = front + (j + .5) / 14 * (back - front)
+            box("Exposed_eave_rafter_end",
+                (x - side * .14, y,
+                 gable_z(half, half, ridge) - .26),
+                (.48, .11, .21), "weathered_wood",
+                .012, aid, instance, anchor)
+
+
+def window_lattice(x, y, z, w, h, aid="ENV_OPENING_A002",
+                   instance=0, anchor=None):
+    box("Lattice_outer_frame", (x, y, z), (w, .13, h),
+        "dark_wood", .017, aid, instance, anchor)
+    box("Window_sunken_plaster", (x, y - .077, z),
+        (w * .87, .06, h * .85), "plaster", .006, aid, instance, anchor)
+    for i in range(6):
+        ix = x - w * .41 + i * w * .82 / 5
+        box("Lattice_fine_vertical", (ix, y - .137, z),
+            (.047, .08, h * .82), "weathered_wood",
+            .004, aid, instance, anchor)
+    for i in range(5):
+        iz = z - h * .37 + i * h * .74 / 4
+        box("Lattice_fine_horizontal", (x, y - .145, iz),
+            (w * .82, .070, .049), "dark_wood",
+            .004, aid, instance, anchor)
+
+
+def door_frame(x, y, h, anchor, instance=0):
+    aid = "ENV_OPENING_A001"
+    w = 1.75
+    box("Solid_timber_door", (x, y, h * .49),
+        (w * .90, .16, h * .89), "dark_wood",
+        .017, aid, instance, anchor)
+    for i in range(8):
+        ix = x + (i - 3.5) * w * .104
+        box("Individual_door_board", (ix, y - .14, h * .49),
+            (w * .088, .07, h * .85), "weathered_wood",
+            .006, aid, instance, anchor)
+    for sx in (-1, 1):
+        box("Deep_jamb", (x + sx * w / 2, y, h * .5),
+            (.17, .40, h), "dark_wood", .012, aid, instance, anchor)
+    box("Door_carved_lintel", (x, y, h * .99),
+        (w + .32, .43, .22), "weathered_wood",
+        .024, aid, instance, anchor)
+    ico("Old_brass_door_pull", (x + .49, y - .19, h * .47),
+        (.095, .07, .13), "lantern", detail=2,
+        asset_id=aid, instance=instance, anchor=anchor)
+
+
+def shop_building(origin, width, depth, floors, instance):
+    x, y, z0 = origin
+    anchor = origin
+    height = 6.25 if floors == 2 else 4.3
+    w = width
+    d = depth
+    y_front = y - d / 2
+    wall_id = "ENV_WALL_A001"
+    frame_id = "ENV_STRUCTURE_A001"
+    # Ground floor slab, plaster insets and timber posts.
+    box("Stone_shop_plinth", (x, y, z0 + .13),
+        (w + .28, d + .34, .28), "dry_stone", .025,
+        wall_id, instance, anchor)
+    for side in (-1, 1):
+        box("Aged_whitewashed_side_wall",
+            (x + side * w * .48, y, z0 + height / 2),
+            (.27, d, height - .20), "plaster", .020,
+            wall_id, instance, anchor)
+    box("Plaster_rear_courtyard_wall", (x, y + d * .48, z0 + height / 2),
+        (w, .28, height - .15), "plaster", .015, wall_id, instance, anchor)
+    box("Weathered_main_facade_plaster",
+        (x, y_front + .06, z0 + height * .59),
+        (w * .98, .22, height * .80), "plaster", .009,
+        wall_id, instance, anchor)
+    # Separate wood and whitewashed panels create a credible frontage.
+    for xi in range(5):
+        xx = x - w * .45 + xi * w * .225
+        box("Old_wood_half_timber_post",
+            (xx, y_front - .10, z0 + height * .50),
+            (.23, .36, height), "weathered_wood", .02,
+            frame_id, instance, anchor)
+    for level in (z0 + .16, z0 + 3.20, z0 + height - .22):
+        box("Structural_floor_plate",
+            (x, y_front - .08, level),
+            (w + .35, .40, .27), "dark_wood", .026,
+            frame_id, instance, anchor)
+    for yy in (y_front + .24, y + d * .42):
+        for side in (-1, 1):
+            xx = x + side * w * .47
+            rod("Knee_brace_timber",
+                (xx - side * .72, yy, z0 + height * .81),
+                (xx, yy, z0 + height * .67),
+                .10, "dark_wood", asset_id=frame_id,
+                instance=instance, anchor=anchor)
+    # Shop entrance and windows: front doors lower level, lattice upstairs.
+    door_frame(x - w * .25, y_front - .27, min(3.0, height * .53),
+               anchor, instance)
+    window_lattice(x + w * .22, y_front - .28, z0 + 1.90,
+                   w * .36, 1.48, instance=instance, anchor=anchor)
+    if floors == 2:
+        for dx in (-w * .23, w * .24):
+            window_lattice(x + dx, y_front - .27, z0 + 4.61,
+                           w * .31, 1.26, instance=instance, anchor=anchor)
+        # Low upper-level wood balcony and roof support brackets.
+        box("Upper_balcony_sill",
+            (x, y_front - .50, z0 + 3.28),
+            (w * .88, .70, .18), "weathered_wood",
+            .022, frame_id, instance, anchor)
+        for i in range(11):
+            xx = x - w * .40 + i * w * .08
+            box("Open_wood_balustrade",
+                (xx, y_front - .82, z0 + 3.70),
+                (.06, .07, .82), "dark_wood",
+                .005, frame_id, instance, anchor)
+    ridge = z0 + height + (1.55 if floors == 2 else 1.35)
+    add_roof(origin, width, depth, ridge, instance)
+    # Older shops have more deep eaves near the camera.
+    for i in range(6):
+        xx = x - w * .43 + i * w * .172
+        rod("Scalloped_eave_bracket",
+            (xx, y_front - .30, z0 + height - .18),
+            (xx, y_front - .81, z0 + height + .13),
+            .052, "dark_wood", asset_id=frame_id,
+            instance=instance, anchor=anchor)
+
+
+def lantern(pos, radius=.38):
+    x, y, z = pos
+    box("Lantern_eaves_rope", (x, y, z + .32),
+        (.035, .035, .64), "dark_wood", .004)
+    ico("Old_amber_paper_lantern", (x, y, z), (radius * 1.45,
+        radius * 1.26, radius * 1.9),
+        "lantern", detail=2, rough=.04)
+    for ang in (0, math.pi / 2):
+        rod("Lantern_fine_timber_cage",
+            (x - math.cos(ang) * radius * .56,
+             y - math.sin(ang) * radius * .50, z - radius * .64),
+            (x - math.cos(ang) * radius * .56,
+             y - math.sin(ang) * radius * .50, z + radius * .64),
+            .019, "dark_wood")
+    bpy.ops.object.light_add(type="POINT", location=pos)
+    lamp = bpy.context.object
+    lamp.name = "Warm_lantern_accent_not_neon"
+    lamp.data.energy = 65
+    lamp.data.color = (1.0, .66, .34)
+    lamp.data.shadow_soft_size = .46
+
+
+def village_props():
+    # These are scene dressing, NOT silently counted as new P0 entries.
+    for x, y, h in ((-11.5, -.1, 2.7), (-6.5, 11.3, 2.1),
+                    (-2.0, 17.1, 2.0)):
+        lantern((x, y, h))
+    # Pottery/jars/crates add reference-image human scale and lived-in feel.
+    for i in range(28):
+        x = rng.uniform(-11.5, -4.0)
+        y = rng.choice((.4, 1.3, 10.6, 12.4)) + rng.uniform(-.5, .5)
+        z = .35 + rng.uniform(.05, .18)
+        if rng.random() < .58:
+            ico("Aged_ceramic_market_jar", (x, y, z),
+                (.43, .44, .74), "wet_stone", detail=2, rough=.07)
+        else:
+            box("Timber_merchant_crate_stacking", (x, y, z),
+                (.58, .48, .64), "weathered_wood", .027)
+    for i in range(14):
+        x = rng.uniform(-10, -4)
+        y = rng.uniform(-2, 13)
+        if -5.7 < x < -3.8:
+            continue
+        box("Lived_in_little_wood_shelf", (x, y, .50),
+            (.7, .5, .87), "dark_wood", .016)
+
+
+def cloth_stall_front():
+    center = (-5.2, 8.8, 0)
+    x, y, _ = center
+    aid = "ENV_STALL_MARKET_A002"
+    for side in (-1, 1):
+        for fb in (-1, 1):
+            box("Joined_market_stall_post",
+                (x + side * 1.84, y + fb * 1.05, 1.35),
+                (.18, .18, 2.70), "weathered_wood", .015,
+                aid, 0, center)
+    box("Vendor_counter_with_visible_apron",
+        (x, y - .29, 1.03), (3.70, 1.82, .27),
+        "dark_wood", .022, aid, 0, center)
+    box("Deep_customer_fascia_board",
+        (x, y - 1.09, .84), (3.59, .105, .40),
+        "weathered_wood", .014, aid, 0, center)
+    verts, faces = [], []
+    cols, rows = 24, 19
+    for j in range(rows):
+        yy = y - 1.42 + j / (rows - 1) * 2.95
+        for i in range(cols):
+            xx = x - 2.03 + i / (cols - 1) * 4.06
+            u, v = i / (cols - 1), j / (rows - 1)
+            z = (3.05 - .42 * v - .11 * math.sin(math.pi * v)
+                 + .034 * math.sin(u * math.tau * 6))
+            verts.append((xx, yy, z))
+    for j in range(rows - 1):
+        for i in range(cols - 1):
+            k = j * cols + i
+            faces.append((k, k + 1, k + cols + 1, k + cols))
+    surface_mesh("Fine_weathered_sagging_canvas_awning", verts, faces,
+                 "old_cloth", aid, 0, center)
+    for y_edge, z in ((y - 1.40, 3.0), (y + 1.42, 2.62)):
+        box("Cross_ridge_under_canopy", (x, y_edge, z),
+            (4.1, .15, .10), "dark_wood", .01, aid, 0, center)
