@@ -109,3 +109,54 @@ ZIP 仅面向视觉/报告审核，不打包较大的 FBX 和 BLEND，后者仍�
 
 **当前真实状态：** 31 款代码与配置已在仓库中；
 尚未获得 Windows Blender 实跑、31 款真实产物或一次性美术审核结果。
+
+
+## 集中审图 V1 结果与 V2 定点修复（2026-11-10）
+
+已收到用户本地一次性生成的
+`p0_remaining_review_bundle.zip`，内含31份生成/QA JSON和62张
+正/反预览图；`run_summary.json` 中31项全部为
+`READY_FOR_REVIEW`（0 FAILED）。独立检查每份 QA：
+31/31 `non_manifold_edges=0`、`uv_layers=1`、
+`mesh_cleanup.merge_by_distance_applied=false`；
+31/31 `quality_status=REVIEW_REQUIRED`，仍有 UE5
+Lightmap UV2、粗盒碰撞及材质通道待验证的统一警告。
+完整逐款审图结论见
+[P0_BATCH_VISUAL_REVIEW_2026-11-10.md](P0_BATCH_VISUAL_REVIEW_2026-11-10.md)：
+**12款保留原型、19款需要修改**。原有9款历史视觉原型继续冻结。
+
+**V2 已在 GitHub main 代码中定点修正19款：**
+
+- 小型岩石3：更密但低面数的自然风化外形与非对称扁石比例；
+- 松树2：偏枝和扁平针叶簇，不再叠三四个绿球；
+- 竹1：竹节、分叉短枝、细长披针叶；
+- 灌木3、草3：贴地多枝、单独薄叶与有弧度的草片；
+- 双坡屋顶1：反转错误坡向，真实屋脊中央高于两侧屋檐；
+- 石板过渡路1：由整齐矩形板变为收窄边缘配散石；
+- 布棚摊位A002：由硬条形顶板换为有褶皱下垂的封闭薄布网格；
+- 招牌1：去除不符合古朴坊市风格的十字符号，保留木匾及小八角章；
+- 洞府入口1：移除堵门黑色实体、保留可见的开口轮廓；
+- 灵草2：月叶草与羽叶灵草叶脉轮廓区别更明显，去盆栽式圆盘。
+
+**V2 断点复用安全边界：** 此次明确标记12个已保留的资产
+`visual_revision=1`，其余19个 `visual_revision=2`；
+只在原 V1 指纹匹配、原处理器/PBR/木构件 helper 的五份 Git
+blob SHA 完全匹配、且该款已有实际完整 QA 证据通过时，
+复用那12款 `attempt_001`。任一条件失败则重新生成，
+**绝不会将19款的旧 V1 视觉结果误判为 V2**。
+新增闭合叶片/布片的纯 Python 边邻接拓扑测试，
+以及洞府通口、双坡屋面、植物叶形、布棚材质结构的语义 QA。
+这部分仍是 **GitHub 代码级/拓扑数学检查，尚待用户在 Blender 5.2.3 实测 V2**。
+
+原批量命令不变：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_p0_remaining_batch.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+该命令将在同一目录 `p0_remaining_batch_v1` 继续，
+保留旧成果，原则上只为19个修改目标生成
+`attempt_002`，完毕后自动更新统一 `review.html`
+与单文件 `p0_remaining_review_bundle.zip`。
+下一步仍只需**上传一个 V2 ZIP**。不得把代码修复当作
+第二轮技术/外观自动成功或 UE5 验收。
