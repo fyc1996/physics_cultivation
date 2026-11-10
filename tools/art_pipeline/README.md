@@ -499,3 +499,32 @@ or gameplay-verified. The runner only reads a matching local registry row
 when present and does not mutate the registry. The shelf has not yet been
 executed on the user's machine; submit its new review screenshot before
 starting the next market prop.
+
+
+
+### Recover a passed shelf batch when Windows PowerShell 5.1 fails while formatting review HTML
+
+The first local `ENV_SHELF_MARKET_A001` Blender 5.2.3 run
+(`shelf_pilot_20261110_203118_e13b6d`) **passed all automated QA
+gates**, but Windows PowerShell 5.1 mis-decoded a Chinese closing
+punctuation mark placed after `$dimensionText` inside an expandable
+HTML here-string and raised `VariableIsUndefined` after the summary
+had been saved.
+
+The pilot runner is now **ASCII-only** (Chinese HTML displayed using
+browser numeric entities), and variables that meet punctuation are
+explicitly delimited with `$($dimensionText)`. This avoids Windows
+PowerShell 5.1's ANSI fallback for unmarked UTF-8 script files.
+
+Repair the **existing** batch; do not rerun Blender:
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\repair_shelf_review.ps1 -RunDir 'D:\AI\physics_cultivation\art\workspace\shelf_pilot_20261110_203118_e13b6d'
+```
+
+The recovery script validates the existing run summary and all required
+QA evidence and exported artifacts, then writes **only the missing**
+`review.html`. It will refuse a failed/incomplete run or existing page;
+it never launches Blender or modifies the registry, 3D assets, textures
+or original QA JSON. Submit a screenshot of the recovered front/back
+review for visual prototype evaluation (not formal or UE approval).
