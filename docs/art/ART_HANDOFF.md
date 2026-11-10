@@ -323,3 +323,18 @@ QA 严格性。首次摊位输出目录
 `run_stall_pilot.ps1 -Seed 42 -RunTests`（先 git pull），
 取得本机测试和模型结果后才可开展摊位视觉审核；无需重跑货架。
 
+**摊位 A001 首图审查及 v2 小改（2026-11-10）：**
+用户已上传 `ENV_STALL_MARKET_A001.png` 和
+`ENV_STALL_MARKET_A001_Back.png`，保留木色/比例但
+**v1 视觉原型暂缓通过**：前挡板被承重梁遮住，摊位读起来像带
+顶棚的双层货架；棚顶没明显出檐。已在
+`wood_stall_profiles.json`、`generate_wood_stall.py`、
+`run_stall_pilot.ps1` 和 `test_wood_stall_profiles.py`
+仅修改 A001：四角木柱向内缩 9 cm、屋顶保持外廓总宽深并出檐；
+挡板加高到 24 cm 且向顾客面前移；顶棚前后加两块朴素檐板；
+**总构件数 37→39**、外廓仍 **230×140×230 cm**，木材 PBR
+不变。屋顶数学边界已检查、runner 增加专项 QA、
+契约测试同步调整；**尚未在 Blender 实测新模型**。
+下一步仅再次运行 `run_stall_pilot.ps1 -Seed 42 -RunTests`，
+提交新 `review.html` 双角度截图，不启动 A002、不改货架、木箱、
+石材、不恢复 NPC 训练。不把图片/代码自动当作 UE5 正式通过。
