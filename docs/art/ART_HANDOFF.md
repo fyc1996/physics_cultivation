@@ -309,3 +309,17 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 之后把 stall_pilot_*/review.html 中正背两角度截图发来。
 新摊位 Blender 实跑尚未验证，不可宣布 QA 或外观批准。
 木箱 A001/A002、货架 A001、石材原型保持冻结，NPC 训练继续暂停。
+
+**摊位 A001 21:06 首次运行修复（2026-11-10）：**
+用户执行一键脚本时 Blender 5.2.3 可启动，但 -RunTests 在调用
+生成器**之前**失败，且仅有货架旧用例
+`test_windows_ps51_review_html_is_ascii_safe` 中 2 个
+`encoding="utf-8"` 误断言失败。实际货架两个 PS1 已采用
+`<meta charset="utf-8">`、`[System.Text.Encoding]::UTF8`、
+ASCII-only 源码及安全 HTML 插值；已改为验证真实格式，保留原
+QA 严格性。首次摊位输出目录
+`stall_pilot_20261110_210646_9ea440` 只有测试日志，
+**未生成任何摊位模型**。下一步用户运行原单条
+`run_stall_pilot.ps1 -Seed 42 -RunTests`（先 git pull），
+取得本机测试和模型结果后才可开展摊位视觉审核；无需重跑货架。
+
