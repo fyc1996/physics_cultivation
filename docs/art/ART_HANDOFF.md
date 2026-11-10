@@ -151,3 +151,16 @@ QA、FBX/材质、UE5 通过。** 旧山石/石阶外形原型无需重复建模
 [木箱失败诊断工具](../../tools/art_pipeline/diagnose_crate_failure.ps1)
 供读取原批次并逐项查看指标。原批次：
 `crate_pilot_20261110_132306_c3fbb3`；先提交诊断输出，再定点修复。
+
+
+**A001 后续诊断与低成本复加工（2026-11-10）：** 旧批次读取到具体
+QA 数值：生成阶段非流形边 0、加工后 12；尺寸、材质、UV、
+箱碰撞均通过，OBJ/PNG/FBX/BLEND/木材三纹理非空。源码中
+全局 `remove_doubles` 是可能把独立接触木板误焊为非流形网格的
+原因。已在 `--wood-crate-pbr` 路径取消跨木板焊接，
+保留严格非流形门禁和清理前后指标，石材路径不变；
+`run_crate_pilot.ps1` 新增 `-ReuseRawRunDir` 可复用旧 OBJ，
+仅重新 Blender 加工一次、生成新目录与审核页。
+**此修复尚无本机新 QA 回报，不可标记已成功。** 详见
+[验证记录](PIPELINE_VALIDATION.md) 和
+[工具说明](../../tools/art_pipeline/README.md)。
