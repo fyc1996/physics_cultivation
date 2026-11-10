@@ -10,7 +10,7 @@
 
 - 产品：`《物理修仙沙盒》`，**完全离线运行**的单人 UE5 3D 修仙沙盒；长期目标包括大量自主 NPC，但**当前 NPC 模型训练已暂停**，不要未经要求恢复。项目整体状态见 [阶段复盘](../product/STAGE_REVIEW.md)。
 - 风格：**半写实国风 3D 修仙**，真实比例的传统木石结构，低至中饱和自然配色、青灰石、灰褐木、苔绿、柔和光照；不是二次元、艳丽手游或浮夸仙侠。以 [美术风格规范](STYLE_GUIDE.md) 为准。
-- P0：第一批山谷坊市环境预算 **40 款独立模型/模块**，见 [场景资产清单](ENVIRONMENT_ASSETS.md)。其中大型山石 3 款、**石阶 2 款**、**木箱 2 款**。测试用的三种石阶候选**不代表石阶预算从 2 增到 3**。
+- P0：第一批山谷坊市环境预算 **40 款独立模型/模块**，见 [场景资产清单](ENVIRONMENT_ASSETS.md)。其中大型山石 3 款、**石阶 2 款**、**木箱 2 款**、**货架 1 款**。测试用的三种石阶候选**不代表石阶预算从 2 增到 3**。
 - 用户期望：**本地自动化优先、尽可能零人工 Blender 建模、无需付费生成服务**。助手通过已连接的 GitHub 仓库提交生成器、测试、文档；用户在 Windows 本地 `git pull --ff-only` 后**执行一条 PowerShell 命令**，发 PNG 或 `review.html` 截图供助手审核，继续迭代。
 - 本地仓库：`D:\AI\physics_cultivation`。Blender **5.2.3 LTS**，用户确认可执行文件为 `D:\Blender Foundation\Blender 5.2\blender.exe`，Windows，GPU 为 AMD RX 6750 GRE 12GB。
 - **本机产物不在 GitHub：** `art/workspace/rock_pilot_*`、`art/workspace/step_pilot_*` 下的截图、FBX、BLEND、贴图、日志与审核页是 Git 忽略的本地文件；代码提交不能被当成这些二进制产物已上传。最初的整体山谷坊市美术参考图亦未见已入库的文件，不要编造链接。
