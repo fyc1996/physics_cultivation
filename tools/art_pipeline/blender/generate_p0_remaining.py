@@ -345,76 +345,191 @@ class Builder:
 def rocks(b, kind):
     count = {"low_boulder": 2, "upright_boulder": 2, "stream_stones": 5}[kind]
     for i in range(count):
-        x = (i / max(count - 1, 1) - 0.5) * b.w * 0.56
-        z = b.h * (0.38 + 0.04 * (i % 2))
-        b.oval("Weathered_Rock", (x, b.rng.uniform(-0.08, 0.08) * b.d, z),
-               (b.w * (0.7 if count <= 2 else 0.31),
-                b.d * (0.9 if count <= 2 else 0.45),
-                b.h * (0.85 if count <= 2 else 0.68)), "stone", rough=0.22)
+        x = (i / max(count - 1, 1) - .5) * b.w * (
+            .48 if count <= 2 else .73
+        )
+        shape = 1.0 + .11 * math.sin(i * 2.27 + .4)
+        if kind == "low_boulder":
+            dims = (b.w * .76 * shape, b.d * .73, b.h * .73)
+        elif kind == "upright_boulder":
+            dims = (b.w * .68 * shape, b.d * .78, b.h * .90)
+        else:
+            dims = (b.w * .39 * shape, b.d * .53, b.h * (.49 + .06 * (i % 3)))
+        height = dims[2]
+        stone = b.oval(
+            "Water_Worn_Boulder" if kind == "stream_stones" else "Weathered_Rock",
+            (x, b.rng.uniform(-.12, .12) * b.d, height * .48),
+            dims, "stone", rough=.35, subdivisions=3,
+        )
+        stone.rotation_euler = (
+            b.rng.uniform(-.12, .12),
+            b.rng.uniform(-.14, .14),
+            b.rng.uniform(-.40, .40),
+        )
 
 
 def tree(b, kind):
     height = b.h
-    b.tube("Pine_Trunk", (0, 0, height * 0.49), b.w * 0.045, height * 0.86,
-           "bark", top_radius=b.w * 0.025)
-    tiers = 4 if kind == "lean_pine" else 3
-    for tier in range(tiers):
-        level = 0.50 + tier * (0.36 / max(tiers - 1, 1))
-        size = (1.05 - 0.13 * tier)
-        for arm in range(4):
-            phi = arm * (math.pi / 2) + 0.26 * tier
-            x = math.cos(phi) * b.w * 0.17 * size
-            y = math.sin(phi) * b.d * 0.17 * size
-            b.oval("Pine_Needle_Cluster", (x, y, height * level),
-                   (b.w * 0.48 * size, b.d * 0.48 * size, height * 0.19),
-                   "foliage", rough=0.08)
+    lean = .06 if kind == "lean_pine" else -.025
+    trunk = b.tube(
+        "Irregular_Pine_Trunk", (0, 0, height * .465),
+        b.w * .036, height * .93, "bark",
+        top_radius=b.w * .017, vertices=12,
+    )
+    trunk.rotation_euler.y = lean
+    tiers = 5 if kind == "lean_pine" else 4
+    for level in range(tiers):
+        z = height * (.43 + level * (.43 / max(tiers - 1, 1)))
+        spread = (.36 if kind == "lean_pine" else .29) * (
+            1.0 - .13 * level
+        )
+        arms = 5 if level < tiers - 1 else 3
+        for arm in range(arms):
+            phi = (arm + .23 * (level % 2)) * (2 * math.pi / arms)
+            phi += b.rng.uniform(-.16, .16)
+            radial = b.w * spread * b.rng.uniform(.74, 1.08)
+            base = (math.sin(lean) * z * .52,
+                    0, z - height * .025)
+            tip = (base[0] + math.cos(phi) * radial,
+                   math.sin(phi) * b.d * spread,
+                   z + height * (.03 + .012 * (arm % 2)))
+            b.branch("Pine_Lateral_Bough", base, tip,
+                     b.w * (.008 + .002 * (level == 0)), "bark")
+            # Flattened, overlapping needle sprays on short lateral
+            # branches replace the three identical green ball tiers.
+            for index, fraction in enumerate((.52, .80, 1.0)):
+                cx = base[0] + (tip[0] - base[0]) * fraction
+                cy = base[1] + (tip[1] - base[1]) * fraction
+                cz = base[2] + (tip[2] - base[2]) * fraction
+                extent = 1.0 - .06 * level + .08 * (index % 2)
+                b.oval(
+                    "Flat_Pine_Needle_Spray",
+                    (cx, cy, cz),
+                    (b.w * .22 * extent, b.d * .11 * extent,
+                     height * .038),
+                    "foliage", rough=.08,
+                    rot=(.05, .03, phi),
+                    subdivisions=2,
+                )
+    # A few upper twigs break the silhouette without building another
+    # perfectly spherical crown blob.
+    for i in range(5):
+        phi = i * math.tau / 5
+        b.leaf(
+            "Pine_Apex_Spray",
+            (0, 0, height * .87),
+            (math.cos(phi) * b.w * .105,
+             math.sin(phi) * b.d * .10,
+             height * (.95 + .016 * (i % 2))),
+            b.w * .027, "foliage", bend=.07,
+        )
 
 
 def bamboo(b):
     for i in range(6):
         a = i * 2.4
-        x = math.sin(a) * b.w * 0.31
-        y = math.cos(a) * b.d * 0.29
-        tall = b.h * (0.75 + 0.04 * (i % 4))
-        b.tube("Bamboo_Culm", (x, y, tall / 2), b.w * 0.011,
-               tall, "herb", top_radius=b.w * 0.008, vertices=10)
-        for j in range(3):
-            z = tall * (0.46 + 0.15 * j)
-            leaf_dir = a + j * 1.2
-            b.oval("Bamboo_Lanceolate_Leaf",
-                   (x + math.cos(leaf_dir) * b.w * 0.13,
-                    y + math.sin(leaf_dir) * b.d * 0.13, z),
-                   (b.w * 0.25, b.d * 0.07, b.h * 0.047), "foliage",
-                   rot=(0, 0, leaf_dir))
+        x = math.sin(a) * b.w * .29
+        y = math.cos(a) * b.d * .27
+        tall = b.h * (.76 + .045 * (i % 4))
+        rad = b.w * .010
+        b.tube("Jointed_Bamboo_Culm", (x, y, tall / 2), rad,
+               tall, "herb", top_radius=rad * .73, vertices=10)
+        for j in range(1, 6):
+            z = tall * j / 6
+            b.tube("Bamboo_Node_Collar", (x, y, z),
+                   rad * 1.16, b.h * .006,
+                   "herb", top_radius=rad * 1.16, vertices=10)
+        for j in range(4):
+            z = tall * (.48 + .125 * j)
+            azimuth = a + j * .91
+            base = (x, y, z)
+            twig_tip = (
+                x + math.cos(azimuth) * b.w * .075,
+                y + math.sin(azimuth) * b.d * .075,
+                z + tall * .026,
+            )
+            b.branch("Bamboo_Side_Twig", base, twig_tip,
+                     rad * .34, "herb")
+            for k in range(4):
+                phi = azimuth + (k - 1.5) * .49
+                root = (
+                    twig_tip[0] + math.cos(phi) * b.w * .025,
+                    twig_tip[1] + math.sin(phi) * b.d * .025,
+                    twig_tip[2] + tall * .008 * k,
+                )
+                tip = (
+                    root[0] + math.cos(phi) * b.w * (.16 + .025 * (k % 2)),
+                    root[1] + math.sin(phi) * b.d * .17,
+                    root[2] + tall * (.045 + .01 * (k % 2)),
+                )
+                b.leaf("Lanceolate_Bamboo_Leaf", root, tip,
+                       b.w * .037, "foliage", bend=.10)
 
 
 def shrub(b, kind):
-    count = {"broad_shrub": 8, "sparse_shrub": 5, "creeping_shrub": 10}[kind]
-    b.tube("Shrub_Woody_Stem", (0, 0, b.h * 0.30), b.w * 0.026,
-           b.h * 0.61, "bark", top_radius=b.w * 0.013)
-    for i in range(count):
-        phi = i * 2.399
-        radius = math.sqrt((i + 0.3) / count)
-        x = math.cos(phi) * b.w * 0.30 * radius
-        y = math.sin(phi) * b.d * 0.30 * radius
-        z = b.h * (0.48 + 0.26 * (i % 3) / 3)
-        b.oval("Shrub_Foliage", (x, y, z),
-               (b.w * 0.36, b.d * 0.36, b.h * 0.45),
-               "foliage", rough=0.065)
+    branch_count = {"broad_shrub": 13, "sparse_shrub": 8,
+                    "creeping_shrub": 17}[kind]
+    horizontal = .36 if kind != "creeping_shrub" else .43
+    tallness = (.75 if kind == "broad_shrub" else
+                .86 if kind == "sparse_shrub" else .42)
+    for i in range(branch_count):
+        phi = i * 2.39996
+        radial = math.sqrt((i + .48) / branch_count)
+        z = b.h * (.22 + .48 * (1 - .37 * radial) *
+                   (i % 4 + 1) / 4) * tallness / .75
+        root = (
+            math.cos(phi) * b.w * .025,
+            math.sin(phi) * b.d * .025,
+            b.h * .06,
+        )
+        end = (
+            math.cos(phi) * b.w * horizontal * (.58 + .40 * radial),
+            math.sin(phi) * b.d * horizontal * (.58 + .40 * radial),
+            min(z, b.h * .83),
+        )
+        b.branch("Grounded_Shrub_Branch", root, end,
+                 b.w * (.006 + .003 * (i % 3)), "bark")
+        for j in range(5 if kind != "sparse_shrub" else 3):
+            t = .47 + .13 * j
+            cx = root[0] + (end[0] - root[0]) * t
+            cy = root[1] + (end[1] - root[1]) * t
+            cz = root[2] + (end[2] - root[2]) * t
+            direction = phi + ((j % 2) * 2 - 1) * .85
+            tip = (
+                cx + math.cos(direction) * b.w * .18,
+                cy + math.sin(direction) * b.d * .16,
+                cz + b.h * (.06 + .025 * (j % 2)),
+            )
+            b.leaf("Shrub_Individual_Leaf", (cx, cy, cz), tip,
+                   b.w * (.045 + .012 * (j % 3)),
+                   "foliage", bend=.11)
 
 
 def grass(b, kind):
-    count = {"meadow_tuft": 17, "tall_grass": 22, "riverbank_grass": 28}[kind]
+    count = {"meadow_tuft": 17, "tall_grass": 22,
+             "riverbank_grass": 28}[kind]
     for i in range(count):
         theta = i * 2.399963
-        radial = math.sqrt((i + 0.4) / count)
-        x = math.cos(theta) * b.w * 0.35 * radial
-        y = math.sin(theta) * b.d * 0.35 * radial
-        zlen = b.h * (0.54 + 0.36 * (i % 5) / 4)
-        obj = b.tube("Grass_Blade", (x, y, zlen / 2),
-                     max(0.003, b.w * 0.010), zlen,
-                     "foliage" if i % 4 else "herb", top_radius=0.001,
-                     vertices=5, rot=(0.08 * math.cos(theta), 0.08 * math.sin(theta), theta))
+        radial = math.sqrt((i + .4) / count)
+        group = i % (3 if kind == "riverbank_grass" else 2)
+        x = (math.cos(theta) * b.w * .27 * radial +
+             (group - .8) * b.w * .085)
+        y = math.sin(theta) * b.d * .30 * radial
+        zlen = b.h * (.55 + .36 * (i % 5) / 4)
+        lean = .12 + .10 * (i % 3) / 2
+        if kind == "riverbank_grass":
+            lean += .065
+        tip = (
+            x + math.cos(theta) * b.w * lean,
+            y + math.sin(theta) * b.d * lean,
+            zlen,
+        )
+        b.leaf(
+            "Curved_Grass_Blade", (x, y, .006), tip,
+            b.w * (.026 + .008 * (i % 3)),
+            "foliage" if i % 5 else "herb",
+            thickness=.0018, bend=.21,
+        )
 
 
 def wall(b, kind):
@@ -696,27 +811,54 @@ def platform(b):
 
 def herb(b, kind):
     w, d, h = b.w, b.d, b.h
-    b.tube("Herb_Root_Soil", (0, 0, h * .058),
-           w * .32, h * .115, "earth", vertices=16)
-    stalks = 5 if kind == "moonleaf" else 8
-    for i in range(stalks):
-        angle = i * math.tau / stalks
-        radius = w * (.10 + (i % 2) * .052)
-        x = math.cos(angle) * radius
-        y = math.sin(angle) * radius
-        stemh = h * (.62 + .12 * (i % 3))
-        b.tube("Herb_Stem", (x, y, stemh * .52),
-               w * .012, stemh, "herb", top_radius=w * .007,
-               vertices=8)
-        for j in range(2):
-            leafz = stemh * (.58 + .22 * j)
-            a = angle + (j - .5) * 1.0
-            b.oval("Spirit_Herb_Leaf",
-                   (x + math.cos(a) * w * .16,
-                    y + math.sin(a) * d * .15, leafz),
-                   (w * .38, d * .18, h * .08),
-                   "herb" if kind == "moonleaf" else "jade",
-                   rot=(0, .12, a))
+    # A ground-hugging irregular root patch, not a cut wooden flowerpot.
+    b.oval("Herb_Loose_Soil", (0, 0, h * .018),
+           (w * .48, d * .40, h * .042), "earth",
+           rough=.24, subdivisions=3)
+    if kind == "moonleaf":
+        for i in range(6):
+            phi = i * math.tau / 6 + .11 * (i % 2)
+            x = math.cos(phi) * w * .11
+            y = math.sin(phi) * d * .11
+            end = (x * 1.12, y * 1.12, h * (.57 + .075 * (i % 3)))
+            b.branch("Moonleaf_Upright_Stem", (x, y, h * .022),
+                     end, w * .010, "herb")
+            for j in range(3):
+                t = .40 + j * .20
+                cx, cy, cz = x * 1.12 * t, y * 1.12 * t, end[2] * t
+                direction = phi + (-1 if j % 2 else 1) * .89
+                tip = (cx + math.cos(direction) * w * .24,
+                       cy + math.sin(direction) * d * .23,
+                       cz + h * .11)
+                b.leaf("Rounded_Moonleaf", (cx, cy, cz), tip,
+                       w * .135, "herb", thickness=.003, bend=.07)
+    else:
+        # Jade fern has long arching fronds with repeated paired pinnae.
+        # The overall silhouette is deliberately distinct from moonleaf.
+        for i in range(8):
+            phi = i * math.tau / 8
+            radial = .18 + .035 * (i % 3)
+            base = (math.cos(phi) * w * .045,
+                    math.sin(phi) * d * .045, h * .025)
+            tip = (math.cos(phi) * w * radial,
+                   math.sin(phi) * d * radial,
+                   h * (.73 + .13 * (i % 3) / 2))
+            b.branch("Jade_Fern_Frond_Rachis", base, tip,
+                     w * .006, "herb")
+            for j in range(5):
+                t = .30 + j * .14
+                z = base[2] + (tip[2] - base[2]) * t
+                cx = base[0] + (tip[0] - base[0]) * t
+                cy = base[1] + (tip[1] - base[1]) * t
+                leafscale = 1.0 - .105 * j
+                for side in (-1, 1):
+                    spread = phi + side * (math.pi / 2)
+                    end = (cx + math.cos(spread) * w * .20 * leafscale,
+                           cy + math.sin(spread) * d * .19 * leafscale,
+                           z + h * .038)
+                    b.leaf("Jade_Fern_Pinna", (cx, cy, z), end,
+                           w * .032 * leafscale, "jade",
+                           thickness=.002, bend=.10)
 
 
 BUILDERS = {
