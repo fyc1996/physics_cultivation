@@ -1,4 +1,4 @@
-"""Blender-free contract checks for P0 ordinary wooden-crate pilot.
+"""Blender-free contract checks for P0 ordinary and reinforced wooden crates.
 
 These tests do NOT claim a successful Blender/FBX/UE5 execution; actual PNG
 and QA reports must come from the user's local Windows installation.
@@ -150,7 +150,7 @@ class WoodCrateContracts(unittest.TestCase):
         self.assertIn('$sourceGeneration.crate_type -ne $CrateType', self.runner)
         self.assertIn('$generation.crate_type -ne $CrateType', self.runner)
         self.assertIn('crate_type = $CrateType', self.runner)
-        self.assertIn('"reinforced" } else { "普通木箱 A001"', self.runner)
+        self.assertIn('{ "加固储物木箱 A002" } else { "普通木箱 A001" }', self.runner)
         self.assertIn('$reviewFocus = if ($CrateType -eq "reinforced")', self.runner)
         self.assertIn('$expectedParts += $expectedReinforcements', self.runner)
         self.assertIn('READY_FOR_REVIEW', self.runner)
@@ -192,7 +192,7 @@ class WoodCrateContracts(unittest.TestCase):
         for signature in (
             "ENV_CRATE_WOOD_A001", "D:\\Blender Foundation\\Blender 5.2\\blender.exe",
             "Using Blender: $blenderExe", "$env:BLENDER_EXE",
-            '"--crate-type", "ordinary"', '"--wood-crate-pbr"',
+            '"--crate-type", $CrateType', '"--wood-crate-pbr"',
             "Assert-NonEmptyFile", "run_summary.json", "review.html",
             "blender.crash.txt", "generation.stage.log",
             "processing.stage.log", "generation.log", "processing.log",
