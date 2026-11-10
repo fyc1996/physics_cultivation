@@ -136,6 +136,9 @@ def box(name, position, scale, surface="weathered_wood", bevel=.015,
     obj = bpy.context.object
     obj.name = name
     obj.dimensions = scale
+    # Bevel distance is defined in mesh-local units: bake nonuniform scale
+    # first so the requested 1-3 cm worn edge remains 1-3 cm in the scene.
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if rotation:
         obj.rotation_euler = rotation
     obj.data.materials.append(mat(surface))
@@ -497,6 +500,8 @@ def add_roof(base, width, depth, ridge, instance=0, pitch=.49):
         faces = [(0, 1, 2, 3), (4, 7, 6, 5),
                  (0, 4, 5, 1), (1, 5, 6, 2),
                  (2, 6, 7, 3), (3, 7, 4, 0)]
+        if side == -1:
+            faces = [tuple(reversed(face)) for face in faces]
         surface_mesh("Timber_covered_roof_deck", verts, faces, "dark_wood",
                      aid, instance, anchor)
     tile_vertices = []
@@ -525,12 +530,15 @@ def add_roof(base, width, depth, ridge, instance=0, pitch=.49):
                 bottom = [(a, b, c - .052) for a, b, c in tile_top]
                 off = len(tile_vertices)
                 tile_vertices.extend(tile_top + bottom)
+                faces_for_tile = (
+                    (0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1),
+                    (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0),
+                )
+                if side == -1:
+                    faces_for_tile = tuple(tuple(reversed(face))
+                                           for face in faces_for_tile)
                 tile_faces.extend(
-                    tuple(off + v for v in face)
-                    for face in (
-                        (0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1),
-                        (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0),
-                    )
+                    tuple(off + v for v in face) for face in faces_for_tile
                 )
     surface_mesh("Hundreds_of_separate_clay_barrel_tiles",
                  tile_vertices, tile_faces, "roof_tile",
