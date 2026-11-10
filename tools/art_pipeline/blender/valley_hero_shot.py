@@ -1057,10 +1057,23 @@ def export_replacement_candidates(folder):
             )
             if not fbx.is_file() or fbx.stat().st_size < 1000:
                 raise RuntimeError("Candidate FBX not written: " + str(fbx))
+            # First-level exports capture the on-screen assembly grouped
+            # by old P0 provenance. They are NOT size-normalized drop-in
+            # replacements for the originally budgeted single modules.
+            coords = [
+                duplicate.matrix_world @ Vector(corner)
+                for duplicate in duplicates for corner in duplicate.bound_box
+            ]
+            extent = [round(max(v[axis] for v in coords) -
+                            min(v[axis] for v in coords), 4)
+                      for axis in range(3)]
             export_qa[aid] = {
                 "object_count": len(duplicates),
+                "scene_assembly_dimensions_m": extent,
                 "fbx": str(fbx),
                 "fbx_bytes": fbx.stat().st_size,
+                "original_p0_id_provenance": aid,
+                "dimension_matched_drop_in": False,
                 "target_status": "ART_TARGET_NOT_APPROVED",
                 "shader_limit": "Procedural Blender node PBR not baked for UE5",
             }
@@ -1177,6 +1190,7 @@ def main():
         "stage": "REFERENCE_LED_HERO_CANDIDATE_NOT_APPROVED",
         "existing_p0_ids": HERO_IDS,
         "added_new_p0_ids": [],
+        "geometry_export_scope": "SCENE_ASSEMBLY_WITH_P0_PROVENANCE_NOT_DROP_IN",
         "npc_training_started": False,
         "ue5_import_verified": False,
         "render_resolution": settings.resolution,
