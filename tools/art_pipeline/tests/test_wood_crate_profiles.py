@@ -5,6 +5,7 @@ and QA reports must come from the user's local Windows installation.
 """
 import ast
 import json
+import math
 import unittest
 from types import SimpleNamespace
 from pathlib import Path
@@ -28,15 +29,21 @@ class WoodCrateContracts(unittest.TestCase):
         cls.processor = PROCESSOR.read_text(encoding="utf-8")
         cls.runner = RUNNER.read_text(encoding="utf-8")
 
-    def test_two_p0_slots_only_first_is_enabled(self):
+    def test_two_p0_slots_are_enabled_with_separate_ids(self):
         self.assertEqual(self.payload["schema_version"], 1)
         types = self.payload["crate_types"]
         self.assertEqual(set(types), {"ordinary", "reinforced"})
         self.assertEqual(types["ordinary"]["asset_id"], "ENV_CRATE_WOOD_A001")
         self.assertEqual(types["reinforced"]["asset_id"], "ENV_CRATE_WOOD_A002")
         self.assertTrue(types["ordinary"]["enabled_for_pilot"])
-        self.assertFalse(types["reinforced"]["enabled_for_pilot"])
+        self.assertTrue(types["reinforced"]["enabled_for_pilot"])
         self.assertEqual(types["ordinary"]["target_dimensions_cm"], [92, 68, 72])
+        self.assertEqual(types["reinforced"]["target_dimensions_cm"], [110, 76, 83])
+        self.assertNotIn("reinforcement", types["ordinary"])
+        r = types["reinforced"]["reinforcement"]
+        self.assertTrue(r["front_back_x_braces"])
+        self.assertTrue(r["side_diagonal_braces"])
+        self.assertEqual(r["lid_cross_cleats"], 2)
 
     def test_plank_dimensions_are_constructible(self):
         for name, p in self.payload["crate_types"].items():
@@ -93,8 +100,60 @@ class WoodCrateContracts(unittest.TestCase):
         ):
             with self.subTest(signature=signature):
                 self.assertIn(signature, self.generator)
-        self.assertIn('choices=("ordinary",)', self.generator)
+        self.assertIn('choices=("ordinary", "reinforced")', self.generator)
         self.assertNotIn('bpy.ops.uv.smart_project', self.generator)
+
+    def test_reinforced_brace_geometry_is_bounded_and_distinct(self):
+        p = self.payload["crate_types"]["reinforced"]
+        w, d, h = (v / 100.0 for v in p["target_dimensions_cm"])
+        post = p["corner_post_cm"] / 100.0
+        bottom = p["bottom_thickness_cm"] / 100.0
+        lid = p["lid_thickness_cm"] / 100.0
+        r = p["reinforcement"]
+        width = r["brace_width_cm"] / 100.0
+        depth = r["brace_depth_cm"] / 100.0
+        inset = r["brace_inset_cm"] / 100.0
+        self.assertLess(depth, p["wall_thickness_cm"] / 100.0)
+        self.assertLess(r["lid_cleat_height_cm"], p["lid_thickness_cm"])
+        xhalf = w / 2 - post - inset
+        yhalf = d / 2 - post - inset
+        zlo = bottom + 0.09
+        zhi = h - lid - 0.07
+        rise = zhi - zlo
+        self.assertGreater(rise, width * 4)
+        for span, bound in ((xhalf, w / 2 - post), (yhalf, d / 2 - post)):
+            theta = math.atan2(rise, 2 * span)
+            # Cross-section is rotated with the timber; no brace may
+            # exceed the posts or alter the configured overall bounds.
+            outer_extent = span + width / 2 * abs(math.sin(theta))
+            self.assertLess(outer_extent, bound)
+            self.assertGreater(span, width * 2)
+        self.assertGreater(zlo - width / 2, 0)
+        self.assertLess(zhi + width / 2, h)
+        self.assertLess(w / 2 - post - inset + r["lid_cleat_width_cm"] / 200, w / 2)
+        self.assertIn('def add_diagonal_brace(', self.generator)
+        self.assertIn('"Front_Back_X_Brace"', self.generator)
+        self.assertIn('"Side_Diagonal_Brace"', self.generator)
+        self.assertIn('"Lid_Cross_Cleat"', self.generator)
+        self.assertIn('checkpoint("REINFORCEMENT_DONE")', self.generator)
+        self.assertIn('"reinforcement_parts": reinforcement_parts', self.generator)
+        self.assertIn('reinforcement_layout', self.generator)
+        self.assertIn('face_recess = rein["brace_depth_cm"]', self.generator)
+        self.assertIn('lid_recess = rein["lid_cleat_height_cm"]', self.generator)
+        self.assertIn('if rein:', self.generator)
+        self.assertEqual(4 + 4 * p["wall_rows"] +
+                         p["lid_planks"] + p["bottom_planks"] + 8, 39)
+
+    def test_runner_uses_single_selected_crate_with_provenance(self):
+        self.assertIn('$CrateType = "ordinary"', self.runner)
+        self.assertIn('$p = $config.crate_types.PSObject.Properties[$CrateType].Value', self.runner)
+        self.assertIn('$sourceGeneration.crate_type -ne $CrateType', self.runner)
+        self.assertIn('$generation.crate_type -ne $CrateType', self.runner)
+        self.assertIn('crate_type = $CrateType', self.runner)
+        self.assertIn('"reinforced" } else { "普通木箱 A001"', self.runner)
+        self.assertIn('$reviewFocus = if ($CrateType -eq "reinforced")', self.runner)
+        self.assertIn('$expectedParts += $expectedReinforcements', self.runner)
+        self.assertIn('READY_FOR_REVIEW', self.runner)
 
     def test_wood_material_is_separate_from_stone(self):
         for signature in (
@@ -139,12 +198,14 @@ class WoodCrateContracts(unittest.TestCase):
             "processing.stage.log", "generation.log", "processing.log",
             "non_manifold_edges", "collision_generated", "uv_layers",
             "dimension drift exceeds 7 percent", "procedural_wood_uv_atlas_v2",
+            "ENV_CRATE_WOOD_A002", '"--crate-type", $CrateType',
             "T_${assetId}_Normal_OpenGL.png", "READY_FOR_REVIEW",
         ):
             with self.subTest(signature=signature):
                 self.assertIn(signature, self.runner)
         self.assertEqual(self.runner.count('"--checkpoint-file"'), 2)
-        self.assertNotIn("ENV_CRATE_WOOD_A002", self.runner)
+        self.assertIn('[ValidateSet("ordinary", "reinforced")]', self.runner)
+        self.assertIn('$expectedReinforcements = if ($CrateType -eq "reinforced") { 8 } else { 0 }', self.runner)
 
     def test_existing_failed_batch_can_be_diagnosed_without_blender(self):
         diagnostic = DIAGNOSTIC.read_text(encoding="utf-8")
