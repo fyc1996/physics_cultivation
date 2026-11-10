@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "One future batch for all P0 remaining environment asset slots, not preexisting user-reviewed items",
-  "review_policy": "Single grouped offline index, front/back images, per-item QA and fail-isolated resumable batches; never auto-approve",
+  "review_policy": "Batch V2: retain 12 original assets with verified historical QA evidence; re-generate 19 that failed first consolidated visual prototype review.",
   "scope": {
     "existing_visual_prototypes": [
       "ENV_ROCK_LARGE_A001",
@@ -21,7 +21,10 @@
       "P1 resources",
       "UE5 project creation",
       "existing approved-visual geometry changes"
-    ]
+    ],
+    "first_batch_visual_review": "docs/art/P0_BATCH_VISUAL_REVIEW_2026-11-10.md",
+    "retain_v1_count": 12,
+    "revise_v2_count": 19
   },
   "counts": {
     "small_rock": 3,
@@ -55,7 +58,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_ROCK_SMALL_A002",
@@ -70,7 +74,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_ROCK_SMALL_A003",
@@ -85,7 +90,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_PINE_A001",
@@ -100,7 +106,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_PINE_A002",
@@ -115,7 +122,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_BAMBOO_A001",
@@ -130,7 +138,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_SHRUB_A001",
@@ -145,7 +154,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_SHRUB_A002",
@@ -160,7 +170,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_SHRUB_A003",
@@ -175,7 +186,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_GRASS_A001",
@@ -190,7 +202,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_GRASS_A002",
@@ -205,7 +218,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_GRASS_A003",
@@ -220,7 +234,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_WALL_A001",
@@ -235,7 +250,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_WALL_A002",
@@ -250,7 +266,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_WALL_A003",
@@ -265,7 +282,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_ROOF_A001",
@@ -280,7 +298,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_ROOF_A002",
@@ -295,7 +314,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_OPENING_A001",
@@ -310,7 +330,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_OPENING_A002",
@@ -325,7 +346,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_STRUCTURE_A001",
@@ -340,7 +362,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_STRUCTURE_A002",
@@ -355,7 +378,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_ROAD_STONE_A001",
@@ -370,7 +394,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_ROAD_STONE_A002",
@@ -385,7 +410,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_ROAD_STONE_A003",
@@ -400,7 +426,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_BRIDGE_WOOD_A001",
@@ -415,7 +442,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_STALL_MARKET_A002",
@@ -430,7 +458,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_SIGN_MARKET_A001",
@@ -445,7 +474,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_CAVE_ENTRANCE_A001",
@@ -460,7 +490,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_TRAINING_PLATFORM_A001",
@@ -475,7 +506,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 1
     },
     {
       "asset_id": "ENV_SPIRIT_HERB_A001",
@@ -490,7 +522,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     },
     {
       "asset_id": "ENV_SPIRIT_HERB_A002",
@@ -505,7 +538,8 @@
       "seed": 42,
       "preview_views": 2,
       "material_mode": "multi_pbr_v1",
-      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW"
+      "quality_tier": "PROTOTYPE_PENDING_BATCH_REVIEW",
+      "visual_revision": 2
     }
   ]
 }
