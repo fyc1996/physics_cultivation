@@ -164,7 +164,10 @@ class P0RemainingBatchTests(unittest.TestCase):
         self.assertIn("UE5", page)
 
     def test_bad_qa_evidence_cannot_pass(self):
-        spec = self.data["specs"][0]
+        # Use a reviewed V1-retained item so the test reaches topology QA,
+        # rather than being rejected earlier by the new V2 visual-revision gate.
+        spec = next(item for item in self.data["specs"]
+                    if item["visual_revision"] == 1)
         aid = spec["asset_id"]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -204,6 +207,110 @@ class P0RemainingBatchTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(RuntimeError, "mesh/collision/material"):
                 self.batch.validate_attempt(spec, root)
+
+    def test_visual_revision_budget_and_old_qa_lock(self):
+        specs = self.batch.validate_budget(self.data)
+        retained = {s["asset_id"] for s in specs if s["visual_revision"] == 1}
+        revised = {s["asset_id"] for s in specs if s["visual_revision"] == 2}
+        self.assertEqual(retained, self.batch.RETAINED_V1)
+        self.assertEqual(len(retained), 12)
+        self.assertEqual(len(revised), 19)
+        self.assertFalse(retained.intersection(revised))
+        self.assertTrue(self.batch.may_reuse_retained_v1(
+            "ENV_WALL_A001", self.batch.BASELINE_V1_FINGERPRINT, True
+        ))
+        self.assertFalse(self.batch.may_reuse_retained_v1(
+            "ENV_CAVE_ENTRANCE_A001", self.batch.BASELINE_V1_FINGERPRINT, True
+        ))
+        self.assertFalse(self.batch.may_reuse_retained_v1(
+            "ENV_WALL_A001", "changed-fingerprint", True
+        ))
+        self.assertFalse(self.batch.may_reuse_retained_v1(
+            "ENV_WALL_A001", self.batch.BASELINE_V1_FINGERPRINT, False
+        ))
+
+    def test_new_semantic_qa_rejects_old_gable_and_blocked_cave(self):
+        roof = next(s for s in self.data["specs"]
+                    if s["asset_id"] == "ENV_ROOF_A001")
+        good_roof = {
+            "visual_revision": 2,
+            "metrics": {
+                "part_counts": {"Gable_Ridge": 1},
+                "design_checks": {"gable_side_pitch_rad": [[-1, .36], [1, -.36]]},
+            },
+        }
+        self.batch.validate_visual_revision(roof, good_roof)
+        bad_roof = json.loads(json.dumps(good_roof))
+        bad_roof["metrics"]["design_checks"]["gable_side_pitch_rad"] = [
+            [-1, -.36], [1, .36]
+        ]
+        with self.assertRaisesRegex(RuntimeError, "Gable roof pitch"):
+            self.batch.validate_visual_revision(roof, bad_roof)
+
+        cave = next(s for s in self.data["specs"]
+                    if s["asset_id"] == "ENV_CAVE_ENTRANCE_A001")
+        blocked = {
+            "visual_revision": 2,
+            "metrics": {
+                "part_counts": {
+                    "Recessed_Cave_Return": 2, "Stone_Threshold": 1,
+                    "Cave_Dark_Opening": 1,
+                }
+            },
+        }
+        with self.assertRaisesRegex(RuntimeError, "black plane"):
+            self.batch.validate_visual_revision(cave, blocked)
+        del blocked["metrics"]["part_counts"]["Cave_Dark_Opening"]
+        self.batch.validate_visual_revision(cave, blocked)
+
+    def test_new_closed_blade_and_cloth_mesh_topology(self):
+        # Execute only the two pure face-index helpers from the actual
+        # generator AST. The topological invariant is two incident faces
+        # per undirected edge; no Blender is required to detect regressions.
+        from collections import Counter
+        source = ast.parse(self.generator_text)
+        names = {"closed_ring_faces", "closed_sheet_faces"}
+        funcs = [n for n in source.body
+                 if isinstance(n, ast.FunctionDef) and n.name in names]
+        self.assertEqual({n.name for n in funcs}, names)
+        node = ast.Module(body=funcs, type_ignores=[])
+        ast.fix_missing_locations(node)
+        namespace = {}
+        exec(compile(node, str(GENERATOR), "exec"), namespace)
+        for label, faces in (
+            ("leaf", namespace["closed_ring_faces"](4)),
+            ("cloth", namespace["closed_sheet_faces"](4, 13)),
+        ):
+            with self.subTest(label=label):
+                edges = Counter()
+                for face in faces:
+                    self.assertEqual(len(set(face)), len(face))
+                    for a, b in zip(face, face[1:] + face[:1]):
+                        self.assertNotEqual(a, b)
+                        edges[tuple(sorted((a, b)))] += 1
+                self.assertTrue(edges)
+                self.assertEqual(set(edges.values()), {2})
+
+    def test_natural_family_shape_and_cultural_sign_contracts(self):
+        for text in (
+            "def leaf(", "def branch(", "def cloth_panel(",
+            "closed_ring_faces", "closed_sheet_faces",
+            "Pine_Lateral_Bough", "Flat_Pine_Needle_Spray",
+            "Bamboo_Node_Collar", "Lanceolate_Bamboo_Leaf",
+            "Grounded_Shrub_Branch", "Shrub_Individual_Leaf",
+            "Curved_Grass_Blade", "Rounded_Moonleaf", "Jade_Fern_Pinna",
+            "deck.rotation_euler.x = -side * .36",
+            "Recessed_Cave_Return",
+            "Muted_Woven_Cloth_Panel",
+            "Road_Transition_Pebble",
+            "Small_Octagonal_Seal",
+        ):
+            with self.subTest(text=text):
+                self.assertIn(text, self.generator_text)
+        for stale in ("Cave_Dark_Opening", '"Sign_Emblem_Cross"',
+                      "Pine_Needle_Cluster", '"Grass_Blade"'):
+            with self.subTest(stale=stale):
+                self.assertNotIn(stale, self.generator_text)
 
     def test_dry_run_does_not_require_blender_or_write_outputs(self):
         with mock.patch.object(self.batch, "REPORT_DIR") as ignored:
