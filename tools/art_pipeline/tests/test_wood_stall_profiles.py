@@ -94,8 +94,8 @@ class MarketStallContracts(unittest.TestCase):
         for fragment in (
             "from generate_wood_crate import add_timber",
             "def canopy_geometry(", "def generate_stall(",
-            '"Front_Upright"', '"Rear_Upright"', '"Counter_Board"',
-            '"Lower_Storage_Board"', '"Front_Counter_Fascia"',
+            '"Front_Upright"', '"Rear_Upright"', '"Counter"',
+            '"Lower_Storage"', 'level_name + "_Board"', '"Front_Counter_Fascia"',
             '"Canopy_Side_Rafter"', '"Sloped_Canopy_Plank"',
             "rotation_euler.x = angle",
             "roof_drop_cm", "roof_y_extent_cm", "roof_upper_z_cm",
