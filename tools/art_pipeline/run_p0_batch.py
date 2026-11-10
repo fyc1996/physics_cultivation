@@ -44,6 +44,24 @@ RETAINED_V1 = frozenset({
 BASELINE_V1_FINGERPRINT = (
     "8a07938ef5c18c69e376290aa7523c454c357f02c7b09139ac4757fced9b1730"
 )
+# Second uploaded V2 review archive: the original 19 edited variants passed
+# Blender QA; 14 new silhouettes passed human prototype screenshot review.
+# Only pine (2), bamboo (1) and herbs (2) still require a visual V3.
+RETAINED_V2 = frozenset({
+    "ENV_ROCK_SMALL_A001", "ENV_ROCK_SMALL_A002", "ENV_ROCK_SMALL_A003",
+    "ENV_SHRUB_A001", "ENV_SHRUB_A002", "ENV_SHRUB_A003",
+    "ENV_GRASS_A001", "ENV_GRASS_A002", "ENV_GRASS_A003",
+    "ENV_ROOF_A001", "ENV_ROAD_STONE_A003",
+    "ENV_STALL_MARKET_A002", "ENV_SIGN_MARKET_A001",
+    "ENV_CAVE_ENTRANCE_A001",
+})
+BASELINE_V2_FINGERPRINT = (
+    "74a7a982f73fe28c9320a7acce7384f48f1d6a8971cc3540359cd2b74a71c27e"
+)
+REVISE_V3 = frozenset({
+    "ENV_PINE_A001", "ENV_PINE_A002", "ENV_BAMBOO_A001",
+    "ENV_SPIRIT_HERB_A001", "ENV_SPIRIT_HERB_A002",
+})
 BASELINE_SUPPORT_BLOBS = {
     "process_static_asset.py": "27de7bc5377c5144935c214130ae0cf60091dfed",
     "p0_multi_pbr.py": "51b8495f362d5988e46520c597a44792305e1db5",
@@ -79,6 +97,14 @@ def may_reuse_retained_v1(asset_id, saved_hash, dependency_lock):
         dependency_lock
         and asset_id in RETAINED_V1
         and saved_hash == BASELINE_V1_FINGERPRINT
+    )
+
+
+def may_reuse_retained_v2(asset_id, saved_hash, dependency_lock):
+    return (
+        dependency_lock
+        and asset_id in RETAINED_V2
+        and saved_hash == BASELINE_V2_FINGERPRINT
     )
 
 
@@ -140,10 +166,15 @@ def validate_budget(data):
     if tallies != data["counts"]:
         raise RuntimeError("P0 family budget differs from the manifest")
     if (len([s for s in specs if s.get("visual_revision") == 1]) != 12 or
-            len([s for s in specs if s.get("visual_revision") == 2]) != 19):
-        raise RuntimeError("The reviewed 12-retained/19-revise split changed")
+            len([s for s in specs if s.get("visual_revision") == 2]) != 14 or
+            len([s for s in specs if s.get("visual_revision") == 3]) != 5):
+        raise RuntimeError("Reviewed P0 split must be 12 V1 + 14 V2 + 5 V3")
     if {s["asset_id"] for s in specs if s["visual_revision"] == 1} != RETAINED_V1:
-        raise RuntimeError("The V1 retention list does not match the audited manifest")
+        raise RuntimeError("V1 retention list differs from reviewed manifest")
+    if {s["asset_id"] for s in specs if s["visual_revision"] == 2} != RETAINED_V2:
+        raise RuntimeError("V2 retention list differs from reviewed manifest")
+    if {s["asset_id"] for s in specs if s["visual_revision"] == 3} != REVISE_V3:
+        raise RuntimeError("V3 targeted changes differ from reviewed manifest")
     for s in specs:
         if not s["enabled"] or s["preview_views"] != 2:
             raise RuntimeError("Every remaining P0 asset requires double-view review")
@@ -343,11 +374,15 @@ def run_one(spec, blender, output_root, pipe_hash, dependency_lock=False):
         locked_v1 = may_reuse_retained_v1(
             asset_id, saved.get("pipeline_fingerprint"), dependency_lock
         )
-        if (current or locked_v1) and saved.get("status") == "READY_FOR_REVIEW":
+        locked_v2 = may_reuse_retained_v2(
+            asset_id, saved.get("pipeline_fingerprint"), dependency_lock
+        )
+        if (current or locked_v1 or locked_v2) and saved.get("status") == "READY_FOR_REVIEW":
             attempt = asset_dir / saved["attempt"]
             try:
                 validate_attempt(spec, attempt)
-                tag = "RETAINED-V1" if locked_v1 and not current else "REUSE"
+                tag = ("RETAINED-V1" if locked_v1 and not current else
+                       "RETAINED-V2" if locked_v2 and not current else "REUSE")
                 print(f"[{tag}] {asset_id} passed QA; no Blender rerun", flush=True)
                 return saved
             except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
@@ -434,10 +469,10 @@ def review_html(manifest, results, path):
         ".meta{color:#c8d0c7;font-size:12px}.fail{color:#ffc6b6}"
         "a{color:#b6ddc1}code{font-size:12px}.tags{color:#a8c0b4}"
         "summary{cursor:pointer} .status{font-weight:700}</style></head><body>",
-        "<h1>P0 山谷坊市 · 剩余 31 款资产 V2 集中审核</h1>",
-        "<p>已完成视觉原型的 9 款资源不会重复生成。"
-        "首轮集中审图的 12 款 V1 模型保留，19 款 V2 已修改代码，"
-        "下列页面展示复用和新生成的正反视图及独立 QA。</p>",
+        "<h1>P0 山谷坊市 · 31 款环境资产 V3 集中复核</h1>",
+        "<p>原有 9 款已审核视觉原型不参与生成；"
+        "本轮保留 12 款 V1 和 14 款 V2 产物，仅重生成 5 款自然资产。"
+        "以下展示 31 款正反视图与各自独立 QA。</p>",
         f"<p class='status'>READY_FOR_REVIEW: {counts['READY_FOR_REVIEW']} / 31　"
         f"FAILED: {counts['FAILED']} / 31</p>",
         "<p class='meta'>状态只表示自动生成/QA；还没有任何一款因此获得正式"
@@ -453,7 +488,8 @@ def review_html(manifest, results, path):
             attempt = html.escape(item["attempt"])
             root = f"assets/{aid}/{attempt}"
             revision = revisions.get(item["asset_id"], 1)
-            rev_label = "V1 retained" if revision == 1 else "V2 revised"
+            rev_label = {1: "V1 retained", 2: "V2 retained",
+                         3: "V3 targeted"}.get(revision, "Unknown revision")
             desc = f"{item['variant']} | {rev_label} | {state}"
             chunks.append("<article class='card'>")
             chunks.append(f"<h3>{aid}</h3><div class='meta'>{html.escape(desc)}</div>")
@@ -579,7 +615,7 @@ def main(argv=None):
     support_lock = supports_legacy_reuse()
     print(
         f"Reviewed V1 artifact retention: {'enabled' if support_lock else 'disabled (dependency drift)'}; "
-        "12 retained / 19 require new Blender generation.",
+        "12 V1 + 14 V2 retained / 5 require new Blender generation.",
         flush=True,
     )
     # Existing valid successes skip all Blender subprocess calls; any stale
