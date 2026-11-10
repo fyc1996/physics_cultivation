@@ -1,7 +1,9 @@
 """Procedural single-slope wooden market stall A001 for Blender 5.2 LTS.
 
-Assemble 37 independent watertight timbers: four posts, a serving counter,
-a lower storage shelf, front fascia, top headers and sloped wooden canopy.
+Assemble 39 independent watertight timbers: four posts, a serving counter,
+a lower storage shelf, a deeper front fascia, top headers, sloped wooden
+canopy and two simple eave trim boards. The roof overhangs inset posts but
+remains inside the same configured 230 x 140 x 230 cm asset bounds.
 Uses the approved crate's timber bevel and longitudinal UV helper, and
 the proven shared processor/wood PBR v2. A002 is a reserved budget slot.
 """
@@ -71,46 +73,62 @@ def load_profile(stall_type):
             counter > lower + deck + rail_h + 20 and
             h - drop > counter + 90):
         raise ValueError("Counter, storage and awning must have usable spacing")
-    if not (5 <= drop <= 0.18 * (d - 2 * post)):
+    eave_x = profile["eave_overhang_x_cm"]
+    eave_y = profile["eave_overhang_y_cm"]
+    frame_w, frame_d = w - 2 * eave_x, d - 2 * eave_y
+    if not (3 <= eave_x <= 1.5 * post and 3 <= eave_y <= 1.5 * post and
+            frame_w > 4 * post and frame_d > 4 * post):
+        raise ValueError("Canopy eave insets leave insufficient upright frame")
+    if not (5 <= drop <= 0.18 * (frame_d - post)):
         raise ValueError("Roof pitch must be modest and avoid disproportionate overhang")
     if not (3 <= profile["counter_board_count"] <= 12 and
             2 <= profile["lower_board_count"] <= 8 and
             5 <= profile["roof_board_count"] <= 16):
         raise ValueError("Invalid plank counts")
     if not (0 < profile["fascia_thickness_cm"] < post and
-            5 <= profile["fascia_height_cm"] <= 2 * rail_h):
+            12 <= profile["fascia_height_cm"] <= 4 * rail_h):
         raise ValueError("Invalid front serving fascia")
-    inner_d = d - 2 * post
-    inner_w = w - 2 * post
+    if not (8 <= profile["canopy_front_fascia_height_cm"] <= 20 and
+            3 <= profile["canopy_rear_edge_height_cm"] <= 12 and
+            1 <= profile["canopy_edge_thickness_cm"] < roof_t):
+        raise ValueError("Invalid eave fascia or rear edge dimensions")
+    inner_d = frame_d - 2 * post
+    inner_w = frame_w - 2 * post
     for count, breadth in (
         (profile["counter_board_count"], inner_d),
         (profile["lower_board_count"], inner_d),
-        (profile["roof_board_count"], inner_w),
+        (profile["roof_board_count"], w),
     ):
         if (breadth - (count - 1) * gap) / count <= deck:
             raise ValueError("Plank segment too thin for this profile")
     return profile
 
 
-def canopy_geometry(width, depth, height, post, drop, thickness):
-    """Purely calculate a roof plane within the original post footprint.
+def canopy_geometry(width, depth, height, post, drop, thickness, eave_y):
+    """Calculate a pitched roof overhanging the inset post frame.
 
-    Roof U grain runs from front to back along local Y. A rotation about X
-    tips the front (+Z) upward and the back downward, with corners inside
-    the frame's Y bounds. Front roof upper face meets the front post tops.
+    The sloped plank's projected total Y footprint (including thickness)
+    equals the declared asset depth; the front upper edge reaches Z=height.
+    The front and rear eave trims guarantee exact X/Y/Z bounds even when
+    Blender bevels shave extrema from the sloped plank corners.
     """
-    depth_between_posts = depth - 2 * post
-    angle = -math.atan2(drop, depth_between_posts)
-    sloped_span = math.hypot(depth_between_posts, drop)
-    # A rotated board adds thickness to both Y and Z bounds; post insets
-    # guarantee the Y overhang stays inside the configured target depth.
-    y_extent = depth_between_posts / 2 + thickness * abs(math.sin(angle)) / 2
-    roof_center_z = height - drop / 2 - thickness * math.cos(angle) / 2
-    roof_z_max = roof_center_z + (
-        sloped_span * abs(math.sin(angle)) / 2
-        + thickness * math.cos(angle) / 2
-    )
+    frame_depth = depth - 2 * eave_y
+    post_center_span = frame_depth - post
+    angle = -math.atan2(drop, post_center_span)
+    sloped_span = (depth - thickness * abs(math.sin(angle))) / math.cos(angle)
+    y_extent = (sloped_span * math.cos(angle) +
+                thickness * abs(math.sin(angle))) / 2
+    vertical_span = (sloped_span * abs(math.sin(angle)) +
+                     thickness * math.cos(angle))
+    roof_center_z = height - vertical_span / 2
+    roof_z_max = roof_center_z + vertical_span / 2
     return angle, sloped_span, roof_center_z, y_extent, roof_z_max
+
+
+def canopy_underside_height(y_world, angle, roof_center_z, thickness):
+    """Pure underside Z at a world-space Y (supports sit under sloped roof)."""
+    return (roof_center_z + math.tan(angle) * y_world -
+            thickness / (2 * math.cos(angle)))
 
 
 def generate_stall(profile, seed, checkpoint):
@@ -133,18 +151,26 @@ def generate_stall(profile, seed, checkpoint):
     bevel = profile["edge_bevel_cm"] / 100.0
     counter_top = profile["counter_top_cm"] / 100.0
     storage_top = profile["lower_shelf_top_cm"] / 100.0
-    inner_w = width - 2 * post
-    inner_d = depth - 2 * post
+    eave_x = profile["eave_overhang_x_cm"] / 100.0
+    eave_y = profile["eave_overhang_y_cm"] / 100.0
+    frame_w = width - 2 * eave_x
+    frame_d = depth - 2 * eave_y
+    inner_w = frame_w - 2 * post
+    inner_d = frame_d - 2 * post
     rail_len_x = inner_w + 0.012
     rail_len_y = inner_d + 0.012
-    rail_x = width / 2 - post - rail_w / 2
-    rail_y = depth / 2 - post - rail_w / 2
+    rail_x = frame_w / 2 - post - rail_w / 2
+    rail_y = frame_d / 2 - post - rail_w / 2
+    angle, roof_slope_len, roof_center_z, roof_y_extent, roof_z_max = canopy_geometry(
+        width, depth, height, post, drop, roof_t, eave_y
+    )
 
     solids = []
     parts = {"uprights": 0, "deck_support_rails": 0,
              "counter_boards": 0, "lower_storage_boards": 0,
              "fascia": 0, "roof_headers": 0,
-             "roof_side_rafters": 0, "roof_boards": 0}
+             "roof_side_rafters": 0, "roof_boards": 0,
+             "canopy_edge_boards": 0}
 
     def timber(name, center, dims, grain):
         obj = add_timber(name, center, dims, grain, rng.randrange(4), bevel)
@@ -153,11 +179,14 @@ def generate_stall(profile, seed, checkpoint):
 
     for sx in (-1, 1):
         for sy in (-1, 1):
-            upright_h = height if sy == -1 else height - drop
+            post_y = sy * (frame_d - post) / 2
+            upright_h = canopy_underside_height(
+                post_y, angle, roof_center_z, roof_t
+            ) + 0.005
             timber(
                 "Front_Upright" if sy == -1 else "Rear_Upright",
-                (sx * (width - post) / 2,
-                 sy * (depth - post) / 2,
+                (sx * (frame_w - post) / 2,
+                 post_y,
                  upright_h / 2),
                 (post, post, upright_h), "Z",
             )
@@ -202,7 +231,7 @@ def generate_stall(profile, seed, checkpoint):
     fascia_h = profile["fascia_height_cm"] / 100.0
     timber(
         "Front_Counter_Fascia",
-        (0, -depth / 2 + post + fascia_t / 2,
+        (0, -frame_d / 2 + post - fascia_t / 2,
          counter_top - deck_t - fascia_h / 2),
         (inner_w + 0.012, fascia_t, fascia_h), "X",
     )
@@ -211,24 +240,25 @@ def generate_stall(profile, seed, checkpoint):
 
     # Two headers connect the higher front posts and lower rear posts.
     for sy in (-1, 1):
-        end_h = height if sy == -1 else height - drop
+        post_y = sy * (frame_d - post) / 2
+        end_h = canopy_underside_height(
+            post_y, angle, roof_center_z, roof_t
+        ) + 0.005
         timber(
             "Canopy_Front_Header" if sy == -1 else "Canopy_Rear_Header",
-            (0, sy * (depth - post) / 2, end_h - header_h / 2),
+            (0, post_y, end_h - header_h / 2),
             (inner_w + 0.012, post, header_h), "X",
         )
         parts["roof_headers"] += 1
-
-    angle, roof_slope_len, roof_center_z, roof_y_extent, roof_z_max = canopy_geometry(
-        width, depth, height, post, drop, roof_t
-    )
     # Side rafters follow the same modest roof pitch and remain below the
     # canopy top. Their local long Y axis also aligns wood grain.
     for sx in (-1, 1):
         rafter = timber(
             "Canopy_Side_Rafter",
-            (sx * rail_x, 0, height - drop / 2 - header_h / 2),
-            (rail_w, roof_slope_len, rail_h), "Y",
+            (sx * rail_x, 0,
+             canopy_underside_height(0, angle, roof_center_z, roof_t)
+             - rail_h / 2 + 0.005),
+            (rail_w, roof_slope_len - 0.02, rail_h), "Y",
         )
         rafter.rotation_euler.x = angle
         parts["roof_side_rafters"] += 1
@@ -237,9 +267,9 @@ def generate_stall(profile, seed, checkpoint):
     # A set of front-to-back roof planks, sloping from the raised storefront
     # toward the rear. These are closed solids, not single-sided card planes.
     roof_count = profile["roof_board_count"]
-    plank_w = (inner_w - (roof_count - 1) * gap) / roof_count
+    plank_w = (width - (roof_count - 1) * gap) / roof_count
     for index in range(roof_count):
-        x = -inner_w / 2 + plank_w / 2 + index * (plank_w + gap)
+        x = -width / 2 + plank_w / 2 + index * (plank_w + gap)
         plank = timber(
             "Sloped_Canopy_Plank",
             (x, 0, roof_center_z),
@@ -248,6 +278,30 @@ def generate_stall(profile, seed, checkpoint):
         plank.rotation_euler.x = angle
         parts["roof_boards"] += 1
     checkpoint("ROOF_PLANKS_DONE")
+
+    # Plain horizontal edging is a useful merchant-stall silhouette:
+    # a hanging wooden valance at the customer-facing eave and a narrow
+    # drip-edge at the rear. Both keep the original asset's bounding box
+    # exact even with the sloped planks' beveled end corners.
+    eave_edge_t = profile["canopy_edge_thickness_cm"] / 100.0
+    front_edge_h = profile["canopy_front_fascia_height_cm"] / 100.0
+    rear_edge_h = profile["canopy_rear_edge_height_cm"] / 100.0
+    timber(
+        "Canopy_Front_Valance",
+        (0, -depth / 2 + eave_edge_t / 2,
+         height - front_edge_h / 2),
+        (width, eave_edge_t, front_edge_h), "X",
+    )
+    parts["canopy_edge_boards"] += 1
+    rear_roof_top = height - roof_slope_len * abs(math.sin(angle))
+    timber(
+        "Canopy_Rear_Drip_Edge",
+        (0, depth / 2 - eave_edge_t / 2,
+         rear_roof_top - rear_edge_h / 2),
+        (width, eave_edge_t, rear_edge_h), "X",
+    )
+    parts["canopy_edge_boards"] += 1
+    checkpoint("CANOPY_EAVE_TRIM_DONE")
 
     # Each timber remains an independent manifold shell after joining; do
     # not weld neighboring parts by position in the shared wood processor.
@@ -285,6 +339,9 @@ def generate_stall(profile, seed, checkpoint):
         "uv_layers": len(obj.data.uv_layers),
         "faces": len(obj.data.polygons),
         "roof_drop_cm": profile["roof_drop_cm"],
+        "eave_overhang_x_cm": profile["eave_overhang_x_cm"],
+        "eave_overhang_y_cm": profile["eave_overhang_y_cm"],
+        "counter_fascia_height_cm": profile["fascia_height_cm"],
         "roof_y_extent_cm": round(roof_y_extent * 100, 3),
         "roof_upper_z_cm": round(roof_z_max * 100, 3),
         "wood_grain_uv": "U follows each timber long axis including sloped canopy planks",
