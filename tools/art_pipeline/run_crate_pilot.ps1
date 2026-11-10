@@ -245,8 +245,10 @@ try {
             throw "Processed crate dimension drift exceeds 7 percent on axis $axis : $processed vs $expected cm"
         }
     }
-    if (-not $qa.pbr -or $qa.pbr.generator -ne "procedural_wood_uv_atlas_v1" -or
-        $qa.pbr.surface_preset -ne "wood_crate" -or $qa.pbr.variation_tiles -ne 4) {
+    if (-not $qa.pbr -or $qa.pbr.generator -ne "procedural_wood_uv_atlas_v2" -or
+        $qa.pbr.surface_preset -ne "wood_crate" -or $qa.pbr.variation_tiles -ne 4 -or
+        $qa.pbr.visual_preset -ne "matte_aged_wood_review_v2" -or
+        [Math]::Abs([double]$qa.pbr.normal_strength - 0.55) -gt 0.001) {
         throw "Unexpected wood PBR generator or material preset"
     }
     foreach ($mapKey in @("base_color", "roughness", "normal_opengl")) {
