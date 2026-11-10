@@ -4,7 +4,7 @@
 **仓库：** `fyc1996/physics_cultivation`（私有），工作分支 `main`  
 **本文件用途：** 作为美术资产自动化开发的**当前交接入口**，帮助新对话接手下一类资产。不替代正式产品范围、原始实测日志或最终艺术验收。
 
-> **一句话状态（2026-11-10 更新）：** 山石三型、石阶 A001/A003、木箱 A001/A002 的用户预览截图均已通过各自的**视觉原型**检查；木箱自动 QA 与 UE5 仍需以本机日志/引擎实测为准。当前进入 P0 坊市货架 ENV_SHELF_MARKET_A001（120×45×165 cm）自动化试点。Blender 生成、木材 PBR v2、QA 和离线 review.html 均为本地流程；不自动签发 HUMAN_APPROVED / UE5 验收。**
+> **一句话状态（2026-11-10 更新）：** 山石三型、石阶 A001/A003、木箱 A001/A002 的用户预览截图均已通过各自的**视觉原型**检查；木箱自动 QA 与 UE5 仍需以本机日志/引擎实测为准。货架 ENV_SHELF_MARKET_A001 已通过 Blender 自动 QA 和正背双角度视觉原型；当前进入 P0 坊市摊位 ENV_STALL_MARKET_A001 代码试点。Blender 生成、木材 PBR v2、QA 和离线 review.html 均为本地流程；不自动签发 HUMAN_APPROVED / UE5 验收。**
 
 ## 1. 项目定位与已经确认的约束
 
@@ -283,3 +283,29 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 然后发旧批次 `review.html` 正面/背面截图；货架**自动 QA 成功**，
 但尚未视觉审核或 UE5 验收，注册表状态未升级。木箱、山石、石阶、
 NPC 均不改变。
+
+## 8. 当前制作阶段：坊市木制摊位 A001（2026-11-10）
+
+货架 ENV_SHELF_MARKET_A001 用户本次提供正面与背面两张实机渲染，结合此前
+Blender 5.2.3 的 QA 成功日志，**技术 QA 成功且视觉原型通过**，结束该货架
+的形态/材质微调。未同步正式 HUMAN_APPROVED 或 UE5 验收。
+
+下一资产是 P0 已预算的两款摊位中的第一款 ENV_STALL_MARKET_A001，
+尺寸 230×140×230cm，37 件独立闭合木构件。前面为 96cm 高的交易
+柜台和挡板，下方为储物层，上方 18cm 单坡木屋面由前高后低的木柱、
+横梁及侧檩条支撑。木纹、质感直接沿用已过视觉审核的 wood_prop
+木材 PBR v2。A002 只保留禁用配置，等待 A001 截图通过再开发。
+
+GitHub main 已新增 wood_stall_profiles.json、generate_wood_stall.py、
+run_stall_pilot.ps1、test_wood_stall_profiles.py。runner 一次只跑 A001，
+严格核对源 OBJ、37 件数、尺寸/UV/非流形、PBR、碰撞代理、两角度预览、
+FBX/BLEND/独立纹理与 QA，保留日志和阶段记录；不写入资产注册表。
+PowerShell 源文件为 ASCII-only，HTML 中文用实体转码避免 PS5.1 乱码。
+
+下一步用户本机只需执行：
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_stall_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+之后把 stall_pilot_*/review.html 中正背两角度截图发来。
+新摊位 Blender 实跑尚未验证，不可宣布 QA 或外观批准。
+木箱 A001/A002、货架 A001、石材原型保持冻结，NPC 训练继续暂停。
