@@ -788,3 +788,41 @@ V1源指纹与旧处理器/PBR Git blob SHA 固定校验，决定是否复用
 下一步只运行原一键命令（支持断点），再上传新的
 `p0_remaining_review_bundle.zip` 一次性复核；
 不改旧9款、不运行NPC、不自动升级资产状态机。
+
+
+## 2026-11-10 — 第二轮P0 ZIP：31/31 自动QA，26款留用与5款 V3 定点迭代
+
+用户第二次集中提交 `p0_remaining_review_bundle(1).zip`；
+完整核对：
+- `run_summary.json` 为31款`READY_FOR_REVIEW`、
+  0失败，12项旧 `attempt_001` 与19项新版
+  `attempt_002`，基线指纹
+  `74a7a982f73fe28c9320a7acce7384f48f1d6a8971cc3540359cd2b74a71c27e`。
+- 31份处理 QA `quality_status=REVIEW_REQUIRED`，
+  `non_manifold_edges=0`、`uv_layers=1`、
+  `collision_generated=true`、
+  `mesh_cleanup.merge_by_distance_applied=false`。
+  两张预览/款均存在，仍未收到 FBX/BLEND 和 UE5 实测。
+- 两角度视觉审核结果 **26款保留、5款暂不通过**。
+  5款仅是 `ENV_PINE_A001`、`ENV_PINE_A002`、
+  `ENV_BAMBOO_A001`、`ENV_SPIRIT_HERB_A001`、
+  `ENV_SPIRIT_HERB_A002`。逐项依据见
+  [V2报告](P0_BATCH_VISUAL_REVIEW_V2_2026-11-10.md)。
+
+已更新共用生成器中 `tree`、`bamboo` 和 `herb`
+三个函数，将松树改宽阔非对称云冠、竹子改密集有节分枝、
+灵草改贴地阔叶和拱形蕨叶；旧材质、共享
+`process_static_asset.py`、PBR及26款视觉可留用资产
+均不修改。更新
+`p0_remaining_assets.json` 将视觉版本定义为12(V1)+
+14(V2)+5(V3)；`run_p0_batch.py` 增加已上传
+V2批次指纹和实际旧QA及依赖SHA一致性检查，
+只允许26款历史原型复用，新5款强制重新生成。
+V3 QA 另验证松冠次级枝/云冠叶、竹节/竹叶与两类灵草
+新构件计数，并测试旧造型不可能冒充新版本。
+
+**验证边界：** 旧V2自动QA实际通过且视觉复核已完成；
+但V3未在用户本地 Blender 5.2.3 执行，
+不宣称 V3 5款已具备技术或视觉批准。下一步仍
+只运行相同的一键脚本，上传更新的单个 ZIP；
+不改变原 P0 40款预算，旧9款不重做，NPC暂停。
