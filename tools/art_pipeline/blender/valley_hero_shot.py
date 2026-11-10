@@ -480,8 +480,8 @@ def build_steps_and_cliff():
             (1.5, 1.95, 1.37), "dry_stone",
             detail=3, rough=.25, asset_id=aid, anchor=center)
     for x, y, z, size in (
-        (16, 23, 9, (12, 17, 18)),
-        (18, 38, 13, (16, 17, 26)),
+        (23, 23, 9, (12, 17, 18)),
+        (24, 39, 13, (16, 17, 26)),
         (21, 48, 17, (19, 19, 34)),
         (-10, 48, 13, (15, 15, 27)),
         (0, 58, 20, (16, 20, 42)),
@@ -932,6 +932,24 @@ def scene_trees_and_dressing():
                  vertices, faces, "water")
 
 
+def add_distance_mist():
+    """Distance-only valley fog, never obscuring the nearest hero facade."""
+    m = bpy.data.materials.new("HERO_valley_distance_mist")
+    m.use_nodes = True
+    nodes = m.node_tree.nodes
+    nodes.clear()
+    volume = nodes.new("ShaderNodeVolumePrincipled")
+    volume.inputs["Density"].default_value = .012
+    volume.inputs["Color"].default_value = (.73, .80, .79, 1)
+    output = nodes.new("ShaderNodeOutputMaterial")
+    m.node_tree.links.new(volume.outputs["Volume"], output.inputs["Volume"])
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 52, 13))
+    fog = bpy.context.object
+    fog.name = "Misty_far_valley_depth_layer"
+    fog.dimensions = (82, 56, 35)
+    fog.data.materials.append(m)
+
+
 def build_hero_scene():
     build_ground()
     build_river()
@@ -943,6 +961,7 @@ def build_hero_scene():
     village_props()
     build_steps_and_cliff()
     scene_trees_and_dressing()
+    add_distance_mist()
 
 
 def render_image(path):
