@@ -42,7 +42,14 @@ class MarketStallContracts(unittest.TestCase):
         self.assertFalse(self.config["profiles"]["cloth_awning_reserved"]["enabled_for_pilot"])
         self.assertEqual(self.config["profiles"]["cloth_awning_reserved"]["asset_id"],
                          "ENV_STALL_MARKET_A002")
-        self.assertIn("two market stalls", self.config["p0_scope_note"])
+        # Budget and pilot isolation are encoded by actual profile slots,
+        # not by editable English prose in the human-readable scope note.
+        self.assertEqual(len(self.config["profiles"]), 2)
+        self.assertEqual(
+            [name for name, value in self.config["profiles"].items()
+             if value["enabled_for_pilot"]],
+            ["wooden_counter"],
+        )
 
     def test_canopy_bounds_from_real_pure_generator_function(self):
         source = ast.parse(self.generator)
