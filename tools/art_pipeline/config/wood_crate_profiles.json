@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "design_status": "PROTOTYPE_ONLY",
+  "coordinate_system": "X width, Y depth (front = -Y), Z up; Blender metres, dimensions in cm",
+  "p0_scope_note": "P0 includes exactly two wooden crate models within the existing 40 assets. Only ordinary A001 is enabled for the first screenshot review.",
+  "crate_types": {
+    "ordinary": {
+      "asset_id": "ENV_CRATE_WOOD_A001",
+      "label": "坊市普通木制货箱",
+      "purpose": "坊市摊位旁的可重复摆放货箱",
+      "enabled_for_pilot": true,
+      "target_dimensions_cm": [92, 68, 72],
+      "corner_post_cm": 6.0,
+      "wall_thickness_cm": 3.2,
+      "bottom_thickness_cm": 3.0,
+      "lid_thickness_cm": 3.4,
+      "wall_rows": 4,
+      "lid_planks": 3,
+      "bottom_planks": 2,
+      "seam_gap_cm": 0.55,
+      "edge_bevel_cm": 0.28
+    },
+    "reinforced": {
+      "asset_id": "ENV_CRATE_WOOD_A002",
+      "label": "坊市加固储物箱（后续原型）",
+      "purpose": "较大型加固储存，尚未开始生成器与视觉审核",
+      "enabled_for_pilot": false,
+      "target_dimensions_cm": [110, 76, 83],
+      "corner_post_cm": 7.0,
+      "wall_thickness_cm": 3.5,
+      "bottom_thickness_cm": 3.2,
+      "lid_thickness_cm": 3.6,
+      "wall_rows": 5,
+      "lid_planks": 4,
+      "bottom_planks": 3,
+      "seam_gap_cm": 0.5,
+      "edge_bevel_cm": 0.3
+    }
+  }
+}
