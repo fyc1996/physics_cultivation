@@ -375,3 +375,32 @@ This prints per-gate values and saves `diagnostic_summary.txt` in the batch
 folder. The runner now also names the exact failed field in future batches,
 without reducing validation thresholds. Use the diagnosis to target a source
 fix before spending another Blender run.
+
+
+### Wood-crate topology follow-up: reprocess the first OBJ without regenerating timber (2026-11-10)
+
+The user's saved diagnostic confirms: generator mesh non-manifold edges **0**,
+processed mesh **12**; all three dimensions, UV, material and box collision
+checks passed, and PNG/FBX/BLEND/three wood PBR files were nonempty.
+
+Probable culprit: generic `clean_mesh` welded all co-located vertices,
+including **distinct touching timber shells**. For `--wood-crate-pbr` only,
+the processor now leaves those independent shells unwelded, still recalculates
+face normals, still requires zero non-manifold edges, and records before/after
+mesh counts in `metrics.mesh_cleanup`. Rock/step cleanup remains unchanged.
+This fix is **not yet Blender-verified**.
+
+The existing source OBJ can be reused with one processor invocation:
+
+```powershell
+.\tools\art_pipeline\run_crate_pilot.ps1 -Seed 42 -RunTests -ReuseRawRunDir 'D:\AI\physics_cultivation\art\workspace\crate_pilot_20261110_132306_c3fbb3' -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+`-ReuseRawRunDir` checks the original asset/seed/topology/UV/dimensions,
+copies the OBJ and generation JSON into **a new output directory**, verifies
+the copied OBJ SHA256, skips generator Blender completely and runs only the
+shared processor with the standard PBR, preview/FBX/BLEND/report gates.
+The old run folder is never overwritten. Successful `READY_FOR_REVIEW`
+is still just a technical preflight, not art or UE5 approval. If the new
+processed edge count remains nonzero, inspect `metrics.mesh_cleanup` for
+the pre-cleanup count before modifying OBJ import handling.
