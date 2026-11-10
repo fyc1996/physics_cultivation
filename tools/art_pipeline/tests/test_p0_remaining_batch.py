@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+from contextlib import ExitStack
 import tempfile
 import unittest
 from pathlib import Path
@@ -228,6 +229,34 @@ class P0RemainingBatchTests(unittest.TestCase):
         self.assertFalse(self.batch.may_reuse_retained_v1(
             "ENV_WALL_A001", self.batch.BASELINE_V1_FINGERPRINT, False
         ))
+
+    def test_crlf_safe_reviewed_v1_dependency_lock(self):
+        # Git for Windows commonly checks out files as CRLF. Reuse remains
+        # safe if only line separators differ; any source-byte change
+        # beyond CRLF normalization must disable the 12-item exception.
+        keys = ("PROCESSOR", "MULTI_PBR", "WOOD_PBR", "STONE_PBR",
+                "CRATE_HELPER")
+        with tempfile.TemporaryDirectory() as tmp:
+            baseline = {}
+            paths = {}
+            for key in keys:
+                original = getattr(self.batch, key)
+                path = Path(tmp) / original.name
+                lf = ("# identical baseline " + key + "\n").encode("ascii")
+                path.write_bytes(lf.replace(b"\n", b"\r\n"))
+                baseline[path.name] = self.batch.git_blob_sha_bytes(lf)
+                paths[key] = path
+            with ExitStack() as stack:
+                for key, path in paths.items():
+                    stack.enter_context(mock.patch.object(self.batch, key, path))
+                stack.enter_context(mock.patch.object(
+                    self.batch, "BASELINE_SUPPORT_BLOBS", baseline
+                ))
+                self.assertTrue(self.batch.supports_legacy_reuse())
+                paths["PROCESSOR"].write_bytes(
+                    paths["PROCESSOR"].read_bytes() + b"# changed\r\n"
+                )
+                self.assertFalse(self.batch.supports_legacy_reuse())
 
     def test_new_semantic_qa_rejects_old_gable_and_blocked_cave(self):
         roof = next(s for s in self.data["specs"]
