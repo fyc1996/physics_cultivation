@@ -500,7 +500,7 @@ HUMAN_APPROVED、UE_IMPORTED 或 IN_GAME_VERIFIED。
 runner 单款运行、保留生成/加工日志与阶段检查点，验证资产 ID、
 生成器版本、33 件部件计数、三轴尺寸、零非流形、UV、材质、盒形
 碰撞、PBR v2 的 wood_prop 元数据、三张贴图及 FBX/BLEND/预览文件
-非空，并产出独立离线 review.html。若本机 JSONL 注册表存在同 ID，
+非空，并产出正/背双角度预览及独立离线 review.html。若本机 JSONL 注册表存在同 ID，
 只读取并核对尺寸，不改变任何注册表状态。测试是 Blender-free 契约
 检查；代码已提交，但**尚未在用户 Blender 5.2.3 上运行**。
 
