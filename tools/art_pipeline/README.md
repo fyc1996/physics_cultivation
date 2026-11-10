@@ -687,3 +687,38 @@ combined automatically in the same `review.html` and regenerated
 `p0_remaining_review_bundle.zip` on the original command.
 **V2 has not yet run on the user's Windows Blender**, and is not final
 visual or UE5/gameplay approval.
+
+
+### Second grouped P0 review: retain 26, regenerate only five natural assets (2026-11-10)
+
+The second user-provided `p0_remaining_review_bundle(1).zip`
+contained **31/31 READY_FOR_REVIEW** assets, **0 failures**,
+12 previous V1 attempts and 19 V2 rebuilt models. All 31 saved
+processed QA JSONs report zero non-manifold edges, one UV layer,
+generated collision proxies and `quality_status=REVIEW_REQUIRED`.
+After front/back visual inspection, **26 models are acceptable
+prototype shapes**; the remaining five are two pines, the bamboo
+cluster, and two spirit herbs. The full review is at
+[the V2 visual audit](../../docs/art/P0_BATCH_VISUAL_REVIEW_V2_2026-11-10.md).
+
+Only three generator functions changed for V3:
+`tree` uses asymmetrical wider side branches and cloud needle pads;
+`bamboo` uses denser jointed culms and leaf clusters;
+`herb` uses a broad ground rosette vs arching fern pinnae without
+a large floating soil disc. The manifest now explicitly records
+**12 V1 retained + 14 V2 retained + 5 V3 targeted**.
+The batch runner pins both previous pipeline fingerprints and the
+five stable processor/PBR helper Git blobs; saved QA is re-validated
+before any reuse. The five changed models must run Blender again,
+and only they need another visual inspection.
+
+Re-run the existing single Windows command; do not regenerate old
+wood/stone/NPC visuals:
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_p0_remaining_batch.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+Upload the one renewed `p0_remaining_review_bundle.zip` for
+a targeted five-asset V3 review. V3 Blender/QA results are **pending**;
+no automatic registry or UE5 approval is implied.
