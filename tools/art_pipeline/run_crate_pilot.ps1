@@ -1,0 +1,296 @@
+# Windows PowerShell 5.1 / PowerShell 7. One ordinary crate only until review.
+# Reuses the established generator -> OBJ -> shared processor -> QA + HTML workflow.
+[CmdletBinding()]
+param(
+    [int]$Seed = 42,
+    [string]$BlenderPath = "",
+    [switch]$RunTests
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+
+function Find-Blender {
+    if ($BlenderPath) {
+        if (-not (Test-Path -LiteralPath $BlenderPath -PathType Leaf)) {
+            throw "Blender executable not found: $BlenderPath"
+        }
+        return (Resolve-Path -LiteralPath $BlenderPath).Path
+    }
+    if ($env:BLENDER_EXE) {
+        if (-not (Test-Path -LiteralPath $env:BLENDER_EXE -PathType Leaf)) {
+            throw "BLENDER_EXE points to a missing file: $env:BLENDER_EXE"
+        }
+        return (Resolve-Path -LiteralPath $env:BLENDER_EXE).Path
+    }
+    $preferredPaths = @(
+        "D:\Blender Foundation\Blender 5.2\blender.exe",
+        "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+    )
+    foreach ($preferred in $preferredPaths) {
+        if (Test-Path -LiteralPath $preferred -PathType Leaf) {
+            return (Resolve-Path -LiteralPath $preferred).Path
+        }
+    }
+    $found = Get-Command "blender.exe" -ErrorAction SilentlyContinue
+    if ($found) { return $found.Source }
+    throw "Blender 5.2 not found. Supply -BlenderPath or set BLENDER_EXE."
+}
+
+function Invoke-LoggedCommand {
+    param([string]$Executable, [string[]]$Arguments, [string]$Log)
+    # Blender may produce routine stderr. Exit codes, not stream classes,
+    # decide pass/fail. Each phase retains its own complete log.
+    $oldPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        & $Executable @Arguments *> $Log
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $oldPreference
+    }
+    if ($exitCode -ne 0) {
+        $lines = @(Get-Content -LiteralPath $Log |
+            Select-String -Pattern '^FAIL:', '^ERROR:', '^Traceback', 'GENERATION_FAILED', 'ASSET_PROCESSING_FAILED' |
+            Select-Object -Last 12 | ForEach-Object { $_.Line })
+        if ($lines.Count -eq 0) {
+            $lines = @(Get-Content -LiteralPath $Log -Tail 12)
+        }
+        foreach ($line in $lines) {
+            $short = [string]$line
+            if ($short.Length -gt 260) { $short = $short.Substring(0, 260) + "... (see log)" }
+            Write-Warning $short
+        }
+        throw "Native command exited $exitCode : $Log"
+    }
+}
+
+function Assert-NonEmptyFile {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "Missing required output file: $Path"
+    }
+    if ((Get-Item -LiteralPath $Path).Length -le 0) {
+        throw "Required output file is empty: $Path"
+    }
+}
+
+$blenderExe = Find-Blender
+Write-Host "Using Blender: $blenderExe"
+& $blenderExe --version | Select-Object -First 1
+if ($LASTEXITCODE -ne 0) { throw "Blender --version failed" }
+
+$runName = "crate_pilot_{0}_{1}" -f (Get-Date -Format "yyyyMMdd_HHmmss"), ([guid]::NewGuid().ToString("N").Substring(0, 6))
+$runDir = Join-Path $repoRoot ("art\workspace\" + $runName)
+New-Item -ItemType Directory -Path $runDir -Force | Out-Null
+Write-Host "Wooden crate pilot output: $runDir"
+
+if ($RunTests) {
+    $python = Get-Command "python.exe" -ErrorAction SilentlyContinue
+    if (-not $python) { throw "Python not found; install it or omit -RunTests." }
+    Invoke-LoggedCommand -Executable $python.Source -Arguments @(
+        "-m", "unittest", "discover", "-s",
+        (Join-Path $repoRoot "tools\art_pipeline\tests"), "-v"
+    ) -Log (Join-Path $runDir "registry-tests.log")
+    Write-Host "Registry and wood-crate contract tests passed."
+}
+
+$configFile = Join-Path $PSScriptRoot "config\wood_crate_profiles.json"
+$generator = Join-Path $PSScriptRoot "blender\generate_wood_crate.py"
+$processor = Join-Path $PSScriptRoot "blender\process_static_asset.py"
+foreach ($required in @($configFile, $generator, $processor)) { Assert-NonEmptyFile $required }
+$config = Get-Content -LiteralPath $configFile -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($config.schema_version -ne 1 -or -not $config.crate_types.ordinary.enabled_for_pilot) {
+    throw "Ordinary wood-crate pilot profile missing or disabled"
+}
+$p = $config.crate_types.ordinary
+$assetId = [string]$p.asset_id
+if ($assetId -ne "ENV_CRATE_WOOD_A001") { throw "Unexpected crate profile asset ID" }
+$targetDims = @($p.target_dimensions_cm)
+if ($targetDims.Count -ne 3) { throw "Wood crate target dimensions missing" }
+
+$assetDir = Join-Path $runDir $assetId
+$rawDir = Join-Path $assetDir "raw"
+$processedDir = Join-Path $assetDir "processed"
+New-Item -Path $rawDir -ItemType Directory -Force | Out-Null
+$rawObj = Join-Path $rawDir ($assetId + ".obj")
+$generationReport = Join-Path $rawDir ($assetId + ".generation.json")
+$preview = Join-Path $processedDir ("previews\" + $assetId + ".png")
+$qaFile = Join-Path $processedDir ("reports\" + $assetId + ".json")
+$fbx = Join-Path $processedDir ("SM_" + $assetId + ".fbx")
+$blend = Join-Path $processedDir ("SM_" + $assetId + ".blend")
+$generationStage = Join-Path $assetDir "generation.stage.log"
+$processingStage = Join-Path $assetDir "processing.stage.log"
+$generationLog = Join-Path $assetDir "generation.log"
+$processingLog = Join-Path $assetDir "processing.log"
+$textureNames = @(
+    "T_${assetId}_BaseColor.png",
+    "T_${assetId}_Roughness.png",
+    "T_${assetId}_Normal_OpenGL.png"
+)
+$texturePaths = @($textureNames | ForEach-Object {
+    Join-Path (Join-Path $processedDir "textures") $_
+})
+$start = Get-Date
+$status = "FAILED"
+$errorMessage = ""
+$lastStage = ""
+$savedCrash = $null
+$automaticQa = ""
+
+try {
+    Write-Host "Generating $assetId ordinary crate (seed $Seed)..."
+    Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
+        "--background", "--factory-startup", "--python-exit-code", "3",
+        "--python", $generator,
+        "--", "--output", $rawObj,
+        "--asset-id", $assetId, "--crate-type", "ordinary",
+        "--seed", "$Seed", "--checkpoint-file", $generationStage
+    ) -Log $generationLog
+    Assert-NonEmptyFile $rawObj
+    Assert-NonEmptyFile $generationReport
+
+    Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
+        "--background", "--factory-startup", "--python-exit-code", "3",
+        "--python", $processor,
+        "--", "--input", $rawObj,
+        "--asset-id", $assetId, "--output-dir", $processedDir,
+        "--preview-resolution", "512",
+        "--checkpoint-file", $processingStage,
+        "--wood-crate-pbr", "--texture-size", "512",
+        "--texture-seed", "$Seed"
+    ) -Log $processingLog
+
+    foreach ($required in @($preview, $qaFile, $fbx, $blend) + $texturePaths) {
+        Assert-NonEmptyFile $required
+    }
+    $generation = Get-Content -LiteralPath $generationReport -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($generation.generator -ne "blender_procedural_wood_crate_v1" -or
+        $generation.crate_type -ne "ordinary" -or $generation.asset_id -ne $assetId) {
+        throw "Generator report metadata invalid"
+    }
+    if ($generation.metrics.non_manifold_edges -ne 0 -or $generation.metrics.uv_layers -lt 1) {
+        throw "Generated crate has open topology or no wood UV"
+    }
+    $expectedParts = 4 + 4 * [int]$p.wall_rows + [int]$p.lid_planks + [int]$p.bottom_planks
+    if ($generation.metrics.parts -ne $expectedParts) {
+        throw "Wooden plank assembly part count mismatch"
+    }
+    $qa = Get-Content -LiteralPath $qaFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($qa.asset_id -ne $assetId -or $qa.metrics.non_manifold_edges -ne 0 -or
+        $qa.metrics.collision_generated -ne $true -or $qa.metrics.uv_layers -lt 1 -or
+        $qa.metrics.materials -lt 1) {
+        throw "Processed crate mesh topology, collision, UV or material QA failed"
+    }
+    for ($axis = 0; $axis -lt 3; $axis++) {
+        $expected = [double]$targetDims[$axis]
+        $generated = [double]$generation.metrics.dimensions_cm[$axis]
+        $processed = [double]$qa.metrics.dimensions_cm[$axis]
+        if ([Math]::Abs($generated - $expected) -gt 0.1) {
+            throw "Generator dimension mismatch axis $axis : $generated vs $expected cm"
+        }
+        if ([Math]::Abs($processed - $expected) -gt ($expected * 0.07)) {
+            throw "Processed crate dimension drift exceeds 7 percent on axis $axis : $processed vs $expected cm"
+        }
+    }
+    if ($qa.pbr.generator -ne "procedural_wood_uv_atlas_v1" -or
+        $qa.pbr.surface_preset -ne "wood_crate" -or
+        $qa.pbr.variation_tiles -ne 4 -or
+        $qa.pbr.files.Count -ne $null) {
+        # The explicit path and generator checks below are authoritative;
+        # PowerShell's PSCustomObject has no dictionary Count for .files.
+        if ($qa.pbr.generator -ne "procedural_wood_uv_atlas_v1" -or
+            $qa.pbr.surface_preset -ne "wood_crate" -or $qa.pbr.variation_tiles -ne 4) {
+            throw "Unexpected PBR generator or material preset"
+        }
+    }
+    foreach ($mapKey in @("base_color", "roughness", "normal_opengl")) {
+        if (-not $qa.pbr.files.PSObject.Properties[$mapKey]) {
+            throw "Missing PBR output entry: $mapKey"
+        }
+    }
+    if ($qa.quality_status -notin @("REVIEW_REQUIRED", "PASS")) {
+        throw "Unexpected processor quality status"
+    }
+    $automaticQa = [string]$qa.quality_status
+    $status = "READY_FOR_REVIEW"
+    Write-Host "Wood crate generated; automated QA checked. Preview: $preview"
+} catch {
+    $errorMessage = $_.Exception.Message
+    foreach ($stageFile in @($processingStage, $generationStage)) {
+        if (Test-Path -LiteralPath $stageFile -PathType Leaf) {
+            $line = Get-Content -LiteralPath $stageFile -Tail 1
+            if ($line) { $lastStage = [string]$line; break }
+        }
+    }
+    if (-not $lastStage) { $lastStage = "NO_STAGE_RECORDED" }
+    $crash = Join-Path $env:TEMP "blender.crash.txt"
+    if (Test-Path -LiteralPath $crash -PathType Leaf) {
+        if ((Get-Item -LiteralPath $crash).LastWriteTime -ge $start.AddSeconds(-3)) {
+            $savedCrash = Join-Path $assetDir "blender.crash.txt"
+            Copy-Item -LiteralPath $crash -Destination $savedCrash -Force
+        }
+    }
+    Write-Warning ("Wood crate FAILED: " + $errorMessage)
+    Write-Warning ("Last stage: " + $lastStage)
+}
+
+$result = [pscustomobject]@{
+    asset_id = $assetId
+    crate_type = "ordinary"
+    seed = $Seed
+    target_dimensions_cm = $targetDims
+    status = $status
+    automatic_qa = $automaticQa
+    error = $errorMessage
+    last_stage = $lastStage
+    crash_report = $savedCrash
+    preview_path = $preview
+    fbx_path = $fbx
+    blend_path = $blend
+    qa_report_path = $qaFile
+    generation_report_path = $generationReport
+    texture_paths = $texturePaths
+    logs = @($generationLog, $processingLog)
+}
+$summary = Join-Path $runDir "run_summary.json"
+ConvertTo-Json -InputObject @($result) -Depth 7 | Set-Content -LiteralPath $summary -Encoding UTF8
+
+# Offline HTML works from file:// without scripts or remote CDNs.
+$review = Join-Path $runDir "review.html"
+if ($status -eq "READY_FOR_REVIEW") {
+    $card = @"
+<article><h2>$assetId &middot; ordinary</h2>
+<img src="$assetId/processed/previews/$assetId.png" alt="Wooden crate preview">
+<p>Automatic QA: $automaticQa. This is not a human or UE5 approval.</p>
+<p><a href="$assetId/processed/reports/$assetId.json">QA report</a> &middot;
+<a href="$assetId/raw/$assetId.generation.json">Generation report</a></p>
+<p><a href="$assetId/processed/textures/T_${assetId}_BaseColor.png">Wood BaseColor</a> &middot;
+<a href="$assetId/processed/textures/T_${assetId}_Roughness.png">Roughness</a> &middot;
+<a href="$assetId/processed/textures/T_${assetId}_Normal_OpenGL.png">Normal OpenGL</a></p>
+</article>
+"@
+} else {
+    $card = "<article><h2>$assetId &middot; ordinary</h2><p>FAILED. Inspect generation.log, processing.log and run_summary.json.</p></article>"
+}
+$html = @"
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Wood crate prototype review</title>
+<style>body{font-family:system-ui,sans-serif;background:#202524;color:#e9ede9;margin:24px;max-width:900px}
+h1{font-size:24px}article{background:#303735;padding:18px;border-radius:12px}
+img{width:100%;max-width:650px;display:block;border-radius:8px}
+a{color:#afd7c0}small{color:#c4cbc6}</style></head>
+<body><h1>&#22346;&#24066;&#26408;&#31665; A001 &#183; &#31163;&#32447;&#21407;&#22411;&#23457;&#26680;</h1>
+<p>Ordinary crate only (92 &times; 68 &times; 72 cm). Review silhouette,
+board seams, longitudinal wood grain, bevel wear and contact shadows.</p>
+$card
+<p><small>Local Blender preview only. Not HUMAN_APPROVED, not UE_IMPORTED, and not
+IN_GAME_VERIFIED. A002 reinforced crate awaits the A001 visual checkpoint.</small></p>
+</body></html>
+"@
+[System.IO.File]::WriteAllText($review, $html, [System.Text.Encoding]::UTF8)
+Write-Host "Run summary: $summary"
+Write-Host "Offline review page: $review"
+Write-Host "No asset registry state changed; UE5 and visual approval remain pending."
+if ($status -eq "FAILED") { exit 1 }
