@@ -4,7 +4,7 @@
 **仓库：** `fyc1996/physics_cultivation`（私有），工作分支 `main`  
 **本文件用途：** 作为美术资产自动化开发的**当前交接入口**，帮助新对话接手下一类资产。不替代正式产品范围、原始实测日志或最终艺术验收。
 
-> **一句话状态：** 本地程序化山石、石阶两类 3D 资产已完成“形态原型 + 视觉集中审核”的主要试点；自动化 Blender 加工、程序 PBR、FBX/BLEND 导出、QA 和离线 `review.html` 已有可运行链路。**没有 UE5 游戏内验收，也没有任何资源被自动认定为最终美术定稿。下一类优先制作木箱 / 坊市杂物。**
+> **一句话状态（2026-11-10 更新）：** 山石三型、石阶 A001/A003、木箱 A001/A002 的用户预览截图均已通过各自的**视觉原型**检查；木箱自动 QA 与 UE5 仍需以本机日志/引擎实测为准。当前进入 P0 坊市货架 ENV_SHELF_MARKET_A001（120×45×165 cm）自动化试点。Blender 生成、木材 PBR v2、QA 和离线 review.html 均为本地流程；不自动签发 HUMAN_APPROVED / UE5 验收。**
 
 ## 1. 项目定位与已经确认的约束
 
@@ -215,3 +215,50 @@ A002 `ENV_CRATE_WOOD_A002` 启用独立配置（110×76×83 cm，角柱
 提交新批次的 `review.html` 截图，**尚无本地 Blender 实跑结果**。
 不要把 A001 的视觉原型通过当作正式 `HUMAN_APPROVED` 或 UE5 审核，
 P0 40 款、石材与暂停中的 NPC 都不改变。
+
+
+
+## 7. 当前阶段：坊市木货架 A001（2026-11-10）
+
+**前置审核状态：** 用户已提交 A002 加固木箱截图，确认交叉撑、侧面斜撑、
+顶盖压条及低饱和木色达到视觉原型要求；A001 普通木箱也已通过视觉
+原型审核。两款木箱停止迭代。A002 本轮没有附自动 QA 终端/JSON，
+因此截图只证明视觉原型，不替代其技术 QA 或 UE5 验收。
+
+**下一款 P0 资产：** ENV_SHELF_MARKET_A001，坊市三层开放式木制陈列架，
+目标尺寸 **120×45×165 cm**。该款已包含在 P0 货架 1 款预算中，
+P0 总数仍为 **40 款**，没有增加新预算。结构采用：
+
+- 四根 6 cm 角柱，顶部四边框梁；
+- 三层承板，每层三块沿宽度方向的木板；
+- 每层四根承重横梁；
+- 背部 X 形交叉撑，左右侧各一根斜向膝撑；前面保持开放，便于摆货与取放；
+- 共 **33 件独立闭合木构件**（4 立柱 + 12 层板支撑梁 + 9 承板 +
+  4 顶框梁 + 4 斜撑），木纹 UV 沿每件木材自身长轴方向。
+
+**已提交的代码入口：** wood_shelf_profiles.json、
+generate_wood_shelf.py、run_shelf_pilot.ps1、
+test_wood_shelf_profiles.py。生成器复用木箱生成器中已经验证的闭合
+木构件、倒角与长轴 UV helper；通用加工器保留木材 PBR v2，增加
+--wood-pbr 别名及 wood_prop 材质用途标记，不改变木箱 runner
+默认的 wood_crate preset。处理器仍关闭木构件跨壳焊接、要求
+0 非流形边，输出盒形碰撞代理、512 预览、FBX、BLEND、三张独立
+BaseColor/Roughness/Normal PNG、JSON QA 与离线审核页。
+
+**质量门禁：** 资产 ID/生成器版本/seed、33 件构件分类计数、三轴目标
+尺寸（生成阶段 ±0.1 cm）、0 非流形边、至少一层 UV、至少一个材质、
+碰撞代理、清理前后非流形数据、木 PBR v2 的 wood_prop 标记与三张
+贴图非空。脚本若检测到本地 JSONL 注册表存在该 ID，会读取最新状态并
+核对尺寸，但**不会创建、迁移或批准注册表状态**。
+
+**唯一一次本机运行命令（代码提交后仍待用户 Blender 5.2.3 实测）：**
+
+\`\`\`powershell
+Set-Location 'D:\\AI\\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\\tools\\art_pipeline\\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\\Blender Foundation\\Blender 5.2\\blender.exe'
+\`\`\`
+
+成功后提交新目录 art/workspace/shelf_pilot_*/review.html 的货架全貌
+截图，检查三层比例、前方开放度、侧面斜撑是否抢眼、背部结构、木纹
+方向与坊市风格。当前**没有**用户本机 Blender 执行记录、生成 QA、
+预览图或 UE5 验收；不得把代码静态核对说成实机成功。A001/A002 木箱、
+山石、石阶保持不动，NPC 训练继续暂停。
