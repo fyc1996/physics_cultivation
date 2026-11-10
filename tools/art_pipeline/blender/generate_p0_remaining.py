@@ -19,6 +19,7 @@ from pathlib import Path
 
 import bpy
 import bmesh
+from mathutils import Vector, noise
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -107,16 +108,155 @@ class Builder:
             obj.rotation_euler = rot
         return self.track(obj, name, surface)
 
-    def oval(self, name, center, size, surface="foliage", rough=0.0, rot=None):
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=center)
+    def oval(self, name, center, size, surface="foliage", rough=0.0,
+             rot=None, subdivisions=2):
+        bpy.ops.mesh.primitive_ico_sphere_add(
+            subdivisions=subdivisions, radius=1, location=center
+        )
         obj = bpy.context.object
         if rough:
-            for i, vert in enumerate(obj.data.vertices):
-                j = (1 + rough * (self.rng.random() - 0.5))
+            # Coherent low-frequency surface deformation, not independent
+            # per-vertex spikes that turn small natural rocks into gemstones.
+            offset = Vector((self.rng.random() * 7, self.rng.random() * 7, 1.3))
+            for vert in obj.data.vertices:
+                n = noise.noise(vert.co * 2.15 + offset)
+                j = 1 + rough * (0.72 * n + 0.10 *
+                                (self.rng.random() - 0.5))
                 vert.co *= j
         obj.scale = (size[0] / 2, size[1] / 2, size[2] / 2)
         if rot:
             obj.rotation_euler = rot
+        return self.track(obj, name, surface)
+
+    def branch(self, name, root, tip, radius, surface="bark"):
+        """Low-polygon closed tapered branch aimed between two 3D points."""
+        start = Vector(root)
+        end = Vector(tip)
+        direction = end - start
+        if direction.length < 0.001:
+            raise ValueError("Zero-length plant branch")
+        obj = self.tube(
+            name, tuple((start + end) * .5), radius, direction.length,
+            surface, top_radius=max(radius * .49, .001), vertices=8
+        )
+        obj.rotation_euler = direction.to_track_quat("Z", "Y").to_euler()
+        return obj
+
+    def leaf(self, name, start, end, width, surface="foliage",
+             thickness=0.002, bend=0.12):
+        """Closed tapered curved blade with aligned lengthwise UVs.
+
+        Four cross-sections make a real blade silhouette and modest bend.
+        No degenerate tip vertices, single-sided cards or alpha clip needed.
+        The meshes remain separate watertight solids in the shared processor.
+        """
+        a = Vector(start)
+        b = Vector(end)
+        direction = b - a
+        if direction.length < .006 or width <= .001 or thickness <= 0:
+            raise ValueError("Degenerate plant leaf")
+        direction.normalize()
+        side = direction.cross(Vector((0, 0, 1)))
+        if side.length < .05:
+            side = direction.cross(Vector((0, 1, 0)))
+        side.normalize()
+        up = side.cross(direction).normalized()
+        sections = (0.0, .28, .65, 1.0)
+        breadths = (.25, 1.0, .84, .10)
+        vertices = []
+        for fraction, breadth in zip(sections, breadths):
+            centre = a.lerp(b, fraction) + up * (
+                bend * width * math.sin(math.pi * fraction)
+            )
+            lateral = side * (width * breadth * .5)
+            thick = up * (thickness * .5)
+            vertices.extend((
+                tuple(centre - lateral + thick),
+                tuple(centre + lateral + thick),
+                tuple(centre + lateral - thick),
+                tuple(centre - lateral - thick),
+            ))
+        faces = [(3, 2, 1, 0)]
+        for k in range(len(sections) - 1):
+            for edge in range(4):
+                nxt = (edge + 1) % 4
+                faces.append((
+                    k * 4 + edge, k * 4 + nxt,
+                    (k + 1) * 4 + nxt, (k + 1) * 4 + edge,
+                ))
+        end_base = (len(sections) - 1) * 4
+        faces.append(tuple(end_base + x for x in range(4)))
+        mesh = bpy.data.meshes.new(name + "_Mesh")
+        mesh.from_pydata(vertices, [], faces)
+        mesh.update()
+        uv = mesh.uv_layers.new(name="UVMap")
+        for polygon in mesh.polygons:
+            for li in polygon.loop_indices:
+                idx = mesh.loops[li].vertex_index
+                uv.data[li].uv = (
+                    sections[idx // 4] * .94 + .03,
+                    (.03 if idx % 4 in (0, 3) else .97),
+                )
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(obj)
+        return self.track(obj, name, surface)
+
+    def cloth_panel(self, name, x_mid, width, depth, front_height,
+                    rear_height, sag, surface="fabric"):
+        """Closed shallow folded cloth sheet: U across and V front-to-back.
+
+        Fabric is a watertight *static* mesh, not a cloth simulator. Sags
+        between timber supports, has a pitched eave and small stitched folds.
+        """
+        cols, rows = 4, 13
+        thick = .009
+        vertices = []
+        for layer in (0, 1):
+            for j in range(rows):
+                v = j / (rows - 1)
+                y = (v - .5) * depth
+                for i in range(cols):
+                    u = i / (cols - 1)
+                    x = x_mid + (u - .5) * width
+                    z = (front_height * (1 - v) + rear_height * v
+                         - sag * math.sin(math.pi * v)
+                         + .009 * math.cos(math.pi * u * 3))
+                    if layer == 1:
+                        z -= thick
+                    vertices.append((x, y, z))
+        stride = rows * cols
+        faces = []
+        for j in range(rows - 1):
+            for i in range(cols - 1):
+                v = j * cols + i
+                faces.append((v, v + 1, v + cols + 1, v + cols))
+                faces.append((
+                    stride + v + cols, stride + v + cols + 1,
+                    stride + v + 1, stride + v,
+                ))
+        # Close along front, back and both lateral fabric hem seams.
+        for i in range(cols - 1):
+            faces.append((i + 1, i, stride + i, stride + i + 1))
+            v = (rows - 1) * cols + i
+            faces.append((v, v + 1, stride + v + 1, stride + v))
+        for j in range(rows - 1):
+            v = j * cols
+            faces.append((v, v + cols, stride + v + cols, stride + v))
+            v = j * cols + cols - 1
+            faces.append((v + cols, v, stride + v, stride + v + cols))
+        mesh = bpy.data.meshes.new(name + "_Mesh")
+        mesh.from_pydata(vertices, [], faces)
+        mesh.update()
+        uv = mesh.uv_layers.new(name="UVMap")
+        for polygon in mesh.polygons:
+            for li in polygon.loop_indices:
+                idx = mesh.loops[li].vertex_index % stride
+                uv.data[li].uv = (
+                    .02 + .96 * ((idx % cols) / (cols - 1)),
+                    .02 + .96 * ((idx // cols) / (rows - 1)),
+                )
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(obj)
         return self.track(obj, name, surface)
 
     def plank_line(self, name, total, count, mid, along="X", surface="wood", thickness=0.035):
