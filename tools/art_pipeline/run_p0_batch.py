@@ -383,7 +383,7 @@ def build_review_bundle(output_root, results, destination):
             for name in ("generation.log", "processing.log",
                          "generation.stage.log", "processing.stage.log"):
                 candidate = attempt / name
-                if candidate.is_file():
+                if candidate.is_file() and candidate.stat().st_size > 0:
                     included.add(candidate)
     for file in included:
         nonempty(file)
