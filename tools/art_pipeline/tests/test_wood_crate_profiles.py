@@ -6,6 +6,7 @@ and QA reports must come from the user's local Windows installation.
 import ast
 import json
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 
 
@@ -150,6 +151,76 @@ class WoodCrateContracts(unittest.TestCase):
         ):
             with self.subTest(specific=specific):
                 self.assertIn(specific, self.runner)
+
+    def test_cleanup_preserves_timber_shells_but_rock_can_weld(self):
+        # Execute the real clean_mesh implementation with a tiny bmesh stub.
+        # This catches accidental reintroduction of a global crate weld without
+        # requiring bpy on a developer or CI machine.
+        tree = ast.parse(self.processor)
+        fn = next(node for node in tree.body
+                  if isinstance(node, ast.FunctionDef) and node.name == "clean_mesh")
+        module = ast.Module(body=[fn], type_ignores=[])
+        ast.fix_missing_locations(module)
+        calls = []
+
+        class FakeBM:
+            def __init__(self):
+                self.verts = [object(), object()]
+                self.faces = [object()]
+                self.edges = [SimpleNamespace(is_manifold=True)]
+
+            def from_mesh(self, mesh):
+                pass
+
+            def to_mesh(self, mesh):
+                pass
+
+            def free(self):
+                pass
+
+        def weld(bm, verts, dist):
+            calls.append("remove_doubles")
+            bm.edges[0].is_manifold = False  # simulated touching shells
+
+        def recalc(bm, faces):
+            calls.append("recalc_normals")
+
+        fake_bmesh = SimpleNamespace(
+            new=FakeBM, ops=SimpleNamespace(
+                remove_doubles=weld, recalc_face_normals=recalc
+            )
+        )
+        scope = {"bmesh": fake_bmesh}
+        exec(compile(module, str(PROCESSOR), "exec"), scope)
+        mesh = SimpleNamespace(update=lambda: None)
+        obj = SimpleNamespace(data=mesh)
+
+        count, details = scope["clean_mesh"](obj, weld_shared_vertices=False)
+        self.assertEqual(count, 0)
+        self.assertFalse(details["merge_by_distance_applied"])
+        self.assertEqual(details["non_manifold_before_cleanup"], 0)
+        self.assertEqual(details["non_manifold_after_cleanup"], 0)
+        self.assertNotIn("remove_doubles", calls)
+        self.assertIn("recalc_normals", calls)
+
+        calls.clear()
+        count, details = scope["clean_mesh"](obj)
+        self.assertEqual(count, 1)
+        self.assertTrue(details["merge_by_distance_applied"])
+        self.assertEqual(calls, ["remove_doubles", "recalc_normals"])
+
+    def test_reuse_mode_skips_generator_but_keeps_strict_gates(self):
+        self.assertIn('[string]$ReuseRawRunDir = ""', self.runner)
+        self.assertIn("if ($ReuseRawRunDir)", self.runner)
+        self.assertIn("Copy-Item -LiteralPath $oldObj -Destination $rawObj", self.runner)
+        self.assertIn("Get-FileHash -LiteralPath $oldObj -Algorithm SHA256", self.runner)
+        self.assertIn("Generation intentionally skipped", self.runner)
+        self.assertIn("Refusing to reuse raw OBJ", self.runner)
+        self.assertIn("if ($sourceGeneration.asset_id -ne $assetId", self.runner)
+        self.assertIn("if ($qa.metrics.mesh_cleanup.non_manifold_after_cleanup -ne 0)", self.runner)
+        self.assertIn("mesh_cleanup = clean_mesh(", self.processor)
+        self.assertIn("weld_shared_vertices=not a.wood_crate_pbr", self.processor)
+        self.assertIn("'merge_by_distance_applied': bool(weld_shared_vertices)", self.processor)
 
     def test_no_blender_5_deprecated_use_nodes_writes(self):
         for path in (GENERATOR, WOOD):
