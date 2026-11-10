@@ -290,3 +290,36 @@ A001、A003，也不恢复 NPC 训练。在既有 OBJ → 通用 Blender 静态�
 任何 UE5 项目内检验。离线 UV 复用图集不能充当光照贴图 UV；碰撞代理
 尚不代表物理可用性。下一步：用户本机运行**一款普通木箱**并发
 `review.html` 截图，审核板材工艺、木纹方向、色彩和体积。
+
+
+## 2026-11-10 13:23 — 普通木箱 A001 首次 Blender 5.2.3 实跑，最终 QA 未通过
+
+用户已在 Windows `D:\\AI\\physics_cultivation` 将 GitHub main 同步至
+`ab9357d`，终端确认 Blender `5.2.3 LTS`，标准库/木箱契约测试通过。
+单款 `ENV_CRATE_WOOD_A001` 运行进入 `QA_REPORT_WRITTEN`，说明
+生成器及通用加工器至少执行到 QA 报告写盘阶段，没有看到本次原生崩溃。
+**但批处理门禁明确失败**，终端只显示
+`Processed crate mesh topology, collision, UV or material QA failed`。
+
+本次本机目录：
+`art/workspace/crate_pilot_20261110_132306_c3fbb3/`。
+**尚未取得该目录的 QA JSON 正文或真实预览截图**，因此不能断言
+是哪一个指标失败，更不能通过降低条件把其标成成功。
+`review.html` 虽已生成，当前状态为 `FAILED`，不是原型审核通过。
+
+针对这一诊断盲点，已新增**不启动 Blender、不重复加工**的
+`tools/art_pipeline/diagnose_crate_failure.ps1`，从已有 batch
+`run_summary.json` 和 `processed/reports/*.json` 逐项打印网格非流形边数、
+UV 层数、材质数、碰撞代理布尔值、尺寸及产物体积；同目录写出
+`diagnostic_summary.txt`。未来 `run_crate_pilot.ps1` 也将逐项抛出
+具体失败值，而不是合并错误，保持原门禁严格性。
+
+**下一步先诊断这次已有失败批次，勿重复启动 Blender：**
+
+```powershell
+.\tools\art_pipeline\diagnose_crate_failure.ps1 -RunDir 'D:\AI\physics_cultivation\art\workspace\crate_pilot_20261110_132306_c3fbb3'
+```
+
+根据真正失败的字段再决定对生成器、通用处理器还是 QA 契约做定点修复。
+保留此次日志和模型，以免丢失第一轮技术证据。UE5 验收和正式人工
+美术状态均未改变。
