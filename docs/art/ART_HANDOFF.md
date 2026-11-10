@@ -351,3 +351,23 @@ v2 配置写为 `"exactly two stalls"`。已将断言改成真实结构校验
 A001 v2 实际模型。下一步先 `git pull --ff-only`，再原命令
 `run_stall_pilot.ps1 -Seed 42 -RunTests`；真实 Blender / QA
 仍待用户回报，视觉原型也尚未通过。
+
+
+**摊位 A001 v2 双角度视觉原型通过（2026-11-10）：** 用户提交新版
+`ENV_STALL_MARKET_A001(2).png`、`ENV_STALL_MARKET_A001_Back(2).png`。
+与旧版相比，**木棚顶有明显出檐**，前柜台的 **24 cm 挡板更可见**，
+由“带棚货架”改善为具有顾客侧交易台面的朴素坊市摊位。
+四柱、下层储物、棚顶比例、低饱和木材 PBR 风格与前述木箱/货架相容；
+本轮**视觉原型结论 `VISUAL_PROTOTYPE_PASSED`**，冻结 A001
+结构与材质，不再为细微木纹/榫接反复返工。
+
+**证据边界：** 只收到两张图片，**没有**新版
+`run_stall_pilot.ps1` 完整终端或 `run_summary.json`、QA JSON。
+图片说明新模型已能被渲染，但不能代替 39 件构件计数、
+非流形边、UV、碰撞、纹理导出等技术门禁；这些指标仍待报告确认。
+不改资产注册表，未达到正式 `HUMAN_APPROVED` 或 UE5
+`UE_IMPORTED`/`IN_GAME_VERIFIED`。本轮不需要再生成 A001；
+下一独立资产候选是既有 P0 第二款摊位
+`ENV_STALL_MARKET_A002`（原配置 `cloth_awning_reserved`，仍为禁用），
+应在开始该款时独立设计验证布棚/材质，不将其误标为已完成。
+货架、木箱、石材保持冻结，NPC 不重启，P0 总量 40 款不变。
