@@ -5,6 +5,46 @@
 
 Dependency-free asset registry and Blender background processor for static game assets. AI services are optional authoring-time providers; the game remains fully offline.
 
+## Active: Valley Market Hero Shot A001 (first scene-quality candidate)
+
+The user's supplied square valley-market render is the current reference
+for **final visual quality**. Earlier P0 40/40 results remain **technical
+blockout evidence only**, not finished art.
+
+This workflow **does not rerun the entire 40-item P0 batch**. It creates
+one Blender scene containing:
+- a coarse layout image at a candidate reference viewpoint;
+- a second image from that exact same Blender camera, with stone paving,
+  layered traditional roof tiles, timber/whitewashed shops, bridge,
+  river and wet rocks, weathered cliff/cave, pines, bamboo and valley mist;
+- an editable `scene_hero.blend` and separately grouped FBX geometry
+  candidates with provenance matching **15 existing P0 asset IDs**.
+
+A one-command Windows run:
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_valley_hero_shot.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+The script isolates each run under
+`art/workspace/valley_hero_shot_a001/<run>/`, and opens
+`review.html` after checking the output files. Upload the **single**
+`valley_hero_a001_review_bundle.zip` (both PNGs + JSON and HTML)
+to review overall art direction. To show the actual supplied target
+beside those two images, optionally add
+`-ReferenceImage 'D:\path\to\the\user_target.png'`;
+the original chat attachment has not yet been copied into GitHub.
+
+**Important:** The camera is an initial 3D approximation of the source
+composition, not an exact camera reconstruction from a single picture.
+The 15 FBX files are **scene-level assemblies**, not dimension-normalized
+drop-in replacements for the original 40-entry asset registry;
+Blender procedural shading must be baked or rebuilt for Unreal.
+The script is committed but **has not been run on the user's Blender**,
+so no claim of visual similarity, successful UE5 import or final
+approval is made. Older individual generators/QA and all P0 asset IDs
+remain intact; no new planning documents or NPC work were started.
+
 ## Scope
 - cli.py: append-only JSONL asset registry and guarded state transitions.
 - blender/process_static_asset.py: GLB/GLTF, FBX or OBJ static mesh import; merge, normalize, origin, normals, provisional UV/material, box collision proxy, preview, FBX, BLEND and JSON report.
