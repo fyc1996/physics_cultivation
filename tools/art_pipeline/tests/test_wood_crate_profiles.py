@@ -15,6 +15,7 @@ GENERATOR = ROOT / "blender" / "generate_wood_crate.py"
 WOOD = ROOT / "blender" / "wood_pbr.py"
 PROCESSOR = ROOT / "blender" / "process_static_asset.py"
 RUNNER = ROOT / "run_crate_pilot.ps1"
+DIAGNOSTIC = ROOT / "diagnose_crate_failure.ps1"
 
 
 class WoodCrateContracts(unittest.TestCase):
@@ -129,6 +130,26 @@ class WoodCrateContracts(unittest.TestCase):
                 self.assertIn(signature, self.runner)
         self.assertEqual(self.runner.count('"--checkpoint-file"'), 2)
         self.assertNotIn("ENV_CRATE_WOOD_A002", self.runner)
+
+    def test_existing_failed_batch_can_be_diagnosed_without_blender(self):
+        diagnostic = DIAGNOSTIC.read_text(encoding="utf-8")
+        self.assertIn("run_summary.json", diagnostic)
+        self.assertIn("processed", diagnostic)
+        self.assertIn("non_manifold_edges", diagnostic)
+        self.assertIn("collision_generated", diagnostic)
+        self.assertIn("uv_layers", diagnostic)
+        self.assertIn("materials", diagnostic)
+        self.assertIn("diagnostic_summary.txt", diagnostic)
+        self.assertIn("Get-ChildItem", diagnostic)
+        self.assertNotIn('"--python"', diagnostic)
+        for specific in (
+            "Crate QA non_manifold_edges must be 0",
+            "Crate QA collision_generated must be true",
+            "Crate QA uv_layers must be >= 1",
+            "Crate QA materials must be >= 1",
+        ):
+            with self.subTest(specific=specific):
+                self.assertIn(specific, self.runner)
 
     def test_no_blender_5_deprecated_use_nodes_writes(self):
         for path in (GENERATOR, WOOD):
