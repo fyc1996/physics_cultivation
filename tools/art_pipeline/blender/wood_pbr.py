@@ -1,4 +1,4 @@
-"""Portable wooden-crate material: four grain-direction UV variants.
+"""Portable matte wood material: four grain-direction UV variants for crates and props.
 
 The generator maps every visible long face so grain follows the physical
 timber axis. Material UV tiles are intentionally reused across planks; this
@@ -94,7 +94,10 @@ def make_wood_maps(size: int, seed: int):
     }
 
 
-def apply_wood_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
+def apply_wood_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int,
+                   surface_preset: str = "wood_crate"):
+    if surface_preset not in {"wood_crate", "wood_prop"}:
+        raise ValueError(f"Unsupported wood surface preset: {surface_preset}")
     if not obj.data.uv_layers:
         raise ValueError("Wood PBR requires the generator's longitudinal UVs")
     texture_dir = output_dir / "textures"
@@ -139,7 +142,7 @@ def apply_wood_pbr(obj, asset_id: str, output_dir: Path, seed: int, size: int):
 
     return {
         "generator": "procedural_wood_uv_atlas_v2",
-        "surface_preset": "wood_crate",
+        "surface_preset": surface_preset,
         "size": size,
         "seed": seed,
         "material": material.name,
