@@ -448,20 +448,25 @@ def wall(b, kind):
 def roof(b, kind):
     w, d, h = b.w, b.d, b.h
     if kind == "gable_tile":
+        # The original sign was reversed, creating a butterfly/valley roof.
+        # With negative side*angle, each outer eave slopes DOWN away from
+        # the central raised ridge at Y=0 (traditional gable silhouette).
         for side in (-1, 1):
             deck = b.box("Gable_Tiled_Roof",
                          (0, side * d * .22, h * .62),
                          (w, d * .59, h * .075), "stone")
-            deck.rotation_euler.x = side * .36
+            deck.rotation_euler.x = -side * .36
             for i in range(10):
                 x = (i / 9 - .5) * w * .92
                 trim = b.box("Roof_Tile_Rib",
                              (x, side * d * .22, h * .66),
                              (w * .031, d * .64, h * .035), "stone", "Y")
-                trim.rotation_euler.x = side * .36
-        b.box("Gable_Ridge", (0, 0, h * .90), (w, d * .085, h * .10), "stone")
+                trim.rotation_euler.x = -side * .36
+        b.box("Gable_Ridge", (0, 0, h * .90),
+              (w, d * .085, h * .10), "stone")
         for x in (-w * .45, w * .45):
-            b.box("Gable_Timber_End", (x, 0, h * .26), (w * .06, d * .80, h * .09), "wood", "Y")
+            b.box("Gable_Timber_End", (x, 0, h * .26),
+                  (w * .06, d * .80, h * .09), "wood", "Y")
     else:
         deck = b.box("Mono_Pitched_Roof", (0, 0, h * .70),
                      (w, d * .95, h * .08), "stone")
@@ -535,16 +540,33 @@ def road(b, kind):
         for ix in range(5):
             if kind == "corner" and iy > 1 and ix > 1:
                 continue
+            # A003 should visibly taper from a broad paved way toward a
+            # looser soil/pebble path instead of duplicating A001's grid.
+            if kind == "transition":
+                if iy == 0 and ix != 2:
+                    continue
+                if iy == 1 and ix in (0, 4):
+                    continue
             x = (ix / 4 - .5) * w * .82
             y = (iy / 3 - .5) * d * .81
+            if kind == "transition":
+                x += .025 * w * math.sin(ix * 1.9 + iy * 2.1)
             zw = h * (.43 + .055 * (ix + 2 * iy) % 3)
-            b.box("Rough_Stone_Paving", (x, y, zw * .48),
-                  (w * .18, d * .22, zw), "stone")
+            stone = b.box("Rough_Stone_Paving", (x, y, zw * .48),
+                          (w * .18, d * .22, zw), "stone")
+            if kind == "transition":
+                stone.rotation_euler.z = .015 * math.sin(ix * 2.2 + iy)
     if kind == "transition":
-        for i in range(6):
-            x = (i / 5 - .5) * w * .82
-            b.oval("Road_Transition_Pebble", (x, d * .42, h * .10),
-                   (w * .12, d * .12, h * .20), "stone", rough=.15)
+        for i in range(11):
+            theta = i * 2.399
+            radius = math.sqrt((i + .3) / 11)
+            x = math.cos(theta) * w * .34 * radius
+            y = -d * (.40 + .07 * ((i % 3) / 2))
+            b.oval("Road_Transition_Pebble",
+                   (x, y, h * .13),
+                   (w * (.085 + .025 * (i % 3)),
+                    d * (.075 + .02 * (i % 2)), h * .21),
+                   "stone", rough=.12, subdivisions=3)
 
 
 def bridge(b):
@@ -568,10 +590,15 @@ def bridge(b):
 
 def cloth_stall(b):
     w, d, h = b.w, b.d, b.h
+    # A002 is visually distinct from the approved all-wood A001:
+    # the canopy has a pitched, sagging closed cloth surface, hems and
+    # visible fold lines rather than twelve hard timber-like strips.
     for sx in (-1, 1):
         for sy in (-1, 1):
-            b.box("Stall_Post", (sx * w * .40, sy * d * .37, h * .50),
-                  (w * .043, d * .06, h), "wood", "Z")
+            post_height = h * (.925 if sy == -1 else .855)
+            b.box("Stall_Post",
+                  (sx * w * .40, sy * d * .37, post_height / 2),
+                  (w * .043, d * .06, post_height), "wood", "Z")
     for y in (-d * .27, d * .27):
         b.box("Market_Counter_Rail", (0, y, h * .38),
               (w * .80, d * .044, h * .052), "wood")
@@ -581,15 +608,25 @@ def cloth_stall(b):
               (w * .81, d * .098, h * .025), "wood")
     b.box("Customer_Fascia", (0, -d * .30, h * .335),
           (w * .82, d * .023, h * .15), "wood")
-    for i in range(12):
-        x = (i / 11 - .5) * w * .99
-        slab = b.box("Muted_Cloth_Awning",
-                     (x, 0, h * (.87 + .01 * (i % 3))),
-                     (w * .078, d * .99, h * .013), "fabric", "Y")
-        slab.rotation_euler.x = .16
-    for y in (-d * .39, d * .39):
-        b.box("Awning_Edge_Beam", (0, y, h * .83),
-              (w, d * .032, h * .06), "wood")
+    for y, z in ((-d * .39, h * .916), (d * .39, h * .846)):
+        b.box("Awning_Edge_Beam", (0, y, z),
+              (w * .88, d * .041, h * .04), "wood")
+    panel_count = 4
+    panel_w = (w * .98 - (panel_count - 1) * .009) / panel_count
+    for i in range(panel_count):
+        x = -w * .49 + panel_w * .5 + i * (panel_w + .009)
+        b.cloth_panel(
+            "Muted_Woven_Cloth_Panel", x, panel_w, d * .98,
+            front_height=h * .960,
+            rear_height=h * .868,
+            sag=h * .028,
+            surface="fabric",
+        )
+    # Slightly softer hanging textile front valance, above the open counter.
+    for i in range(panel_count):
+        x = -w * .49 + panel_w * .5 + i * (panel_w + .009)
+        b.box("Front_Fabric_Valance", (x, -d * .483, h * .885),
+              (panel_w, d * .013, h * .12), "fabric", "X", bevel=.0005)
 
 
 def sign(b):
@@ -604,28 +641,39 @@ def sign(b):
     for x in (-w * .38, w * .38):
         b.box("Sign_Lateral_Border", (x, -d * .36, h * .49),
               (w * .040, d * .13, h * .49), "wood", "Z")
-    b.box("Sign_Emblem_Vertical", (0, -d * .38, h * .53),
-          (w * .042, d * .08, h * .26), "jade", "Z")
-    b.box("Sign_Emblem_Cross", (0, -d * .39, h * .54),
-          (w * .25, d * .07, h * .040), "jade")
+    # No cross symbol, fabricated unreadable characters or neon rune.
+    # The blank dark timber plaque can receive properly authored Chinese
+    # text/decal once the game's in-engine signage system is available.
+    for z in (h * .305, h * .675):
+        b.box("Sign_Panel_Trim", (0, -d * .365, z),
+              (w * .75, d * .07, h * .025), "wood")
+    b.tube("Small_Octagonal_Seal", (0, -d * .382, h * .49),
+           w * .043, d * .05, "jade", vertices=8,
+           rot=(math.pi / 2, 0, 0))
 
 
 def cave(b):
     w, d, h = b.w, b.d, b.h
-    b.box("Cave_Dark_Opening", (0, d * .28, h * .37),
-          (w * .51, d * .025, h * .75), "void")
-    b.box("Cave_Base", (0, 0, h * .07),
-          (w * .95, d * .80, h * .14), "stone")
+    # True unoccluded passage: never place a dark plane across the portal.
+    # Unreal collision for a traversable tunnel still requires custom
+    # concave/compound collision; generic box UCX is only a proxy.
+    b.box("Stone_Threshold", (0, 0, h * .025),
+          (w * .80, d * .65, h * .05), "stone")
     for side in (-1, 1):
+        # Recessed short interior jambs suggest depth, without a back wall.
+        b.box("Recessed_Cave_Return", (side * w * .365, d * .18, h * .43),
+              (w * .145, d * .57, h * .82), "stone", "Z")
         for i in range(4):
             x = side * w * (.31 + .06 * (i % 2))
             z = h * (.20 + .18 * i)
             b.oval("Portal_Rugged_Jamb", (x, 0, z),
-                   (w * .29, d * .74, h * .28), "stone", rough=.12)
+                   (w * .27, d * .74, h * .28),
+                   "stone", rough=.15, subdivisions=3)
     for i in range(7):
         x = (i / 6 - .5) * w * .75
         b.oval("Cave_Rock_Lintel", (x, 0, h * .87),
-               (w * .24, d * .75, h * .24), "stone", rough=.13)
+               (w * .24, d * .75, h * .24),
+               "stone", rough=.15, subdivisions=3)
 
 
 def platform(b):
