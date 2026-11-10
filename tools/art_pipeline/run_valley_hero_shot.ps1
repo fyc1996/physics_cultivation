@@ -1,0 +1,94 @@
+# One-shot Blender 5.2.3 Hero Shot from the user's valley market A001 art target.
+# Produces an isolated same-camera blockout, upgraded hero render, editable
+# BLEND, and 15 geometry FBX candidates under existing P0 identifiers.
+# This is NOT final asset or Unreal approval. Windows PowerShell 5.1/7.
+[CmdletBinding()]
+param(
+    [string]$BlenderPath = "D:\Blender Foundation\Blender 5.2\blender.exe",
+    [int]$Resolution = 960,
+    [string]$ReferenceImage = "",
+    [switch]$Cycles,
+    [switch]$RunTests,
+    [switch]$SkipExport,
+    [switch]$NoOpenReview
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$scriptPath = Join-Path $PSScriptRoot "blender\valley_hero_shot.py"
+$testPath = Join-Path $PSScriptRoot "tests\test_valley_hero_shot.py"
+if (-not (Test-Path -LiteralPath $BlenderPath -PathType Leaf)) {
+    throw "Blender not found at $BlenderPath"
+}
+if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+    throw "Hero scene builder missing: $scriptPath"
+}
+if ($Resolution -lt 512 -or $Resolution -gt 2048) {
+    throw "Resolution must be 512..2048"
+}
+$runStamp = Get-Date -Format "yyyyMMdd_HHmmss"
+$unique = [guid]::NewGuid().ToString("N").Substring(0, 6)
+$out = Join-Path $root "art\workspace\valley_hero_shot_a001\$($runStamp)_$unique"
+New-Item -ItemType Directory -Force -Path $out | Out-Null
+if ($RunTests) {
+    $python = Get-Command "python.exe" -ErrorAction Stop
+    $testLog = Join-Path $out "contracts.log"
+    & $python.Source -m unittest discover -s (Join-Path $PSScriptRoot "tests") -p "test_valley_hero_shot.py" -v *> $testLog
+    if ($LASTEXITCODE -ne 0) {
+        Get-Content -LiteralPath $testLog -Tail 30 | ForEach-Object { Write-Warning $_ }
+        throw "Hero scene static tests failed; see $testLog"
+    }
+    Write-Host "Hero scene source and asset-budget contracts passed."
+}
+$cmd = @(
+    "--background",
+    "--factory-startup",
+    "--python-exit-code", "3",
+    "--python", $scriptPath,
+    "--",
+    "--output", $out,
+    "--resolution", $Resolution
+)
+if ($Cycles) { $cmd += "--cycles" }
+if ($SkipExport) { $cmd += "--skip-export" }
+if ($ReferenceImage -ne "") {
+    if (-not (Test-Path -LiteralPath $ReferenceImage -PathType Leaf)) {
+        throw "Reference image missing: $ReferenceImage"
+    }
+    $cmd += @("--reference-image", $ReferenceImage)
+}
+$blenderLog = Join-Path $out "blender.log"
+Push-Location $root
+try {
+    Write-Host "Building same-camera whitebox and reference-led Hero Shot..."
+    & $BlenderPath @cmd *> $blenderLog
+    $exitCode = $LASTEXITCODE
+} finally {
+    Pop-Location
+}
+if ($exitCode -ne 0) {
+    Get-Content -LiteralPath $blenderLog -Tail 35 | ForEach-Object { Write-Warning $_ }
+    throw "Blender exited $exitCode; full log: $blenderLog"
+}
+$required = @(
+    (Join-Path $out "01_blockout.png"),
+    (Join-Path $out "02_hero.png"),
+    (Join-Path $out "scene_hero.blend"),
+    (Join-Path $out "run_summary.json"),
+    (Join-Path $out "review.html")
+)
+foreach ($candidate in $required) {
+    if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) {
+        throw "Required Hero Shot output missing: $candidate"
+    }
+    if ((Get-Item -LiteralPath $candidate).Length -le 0) {
+        throw "Required Hero Shot output empty: $candidate"
+    }
+}
+$review = Join-Path $out "review.html"
+Write-Host "A001 Hero Shot review: $review"
+Write-Host "A001 editable Blender scene: $(Join-Path $out 'scene_hero.blend')"
+Write-Host "No P0 registry state changed; UE5 and render-quality approval pending."
+if (-not $NoOpenReview) {
+    Start-Process -FilePath $review
+}
