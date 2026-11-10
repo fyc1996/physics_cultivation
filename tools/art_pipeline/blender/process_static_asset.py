@@ -76,12 +76,36 @@ def set_origin_bottom_center(obj):
     bpy.ops.object.origin_set(type='ORIGIN_CURSOR'); obj.location=(0,0,0)
     bpy.context.scene.cursor.location=cursor
 
-def clean_mesh(obj):
-    bm=bmesh.new(); bm.from_mesh(obj.data)
-    if bm.verts: bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-    if bm.faces: bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+def clean_mesh(obj, weld_shared_vertices=True):
+    """Recalculate normals and inspect manifoldness without damaging crate shells.
+
+    Generic rock/step meshes retain their existing merge-by-distance pass.
+    A wood crate is an assembly of separate closed timber solids: vertices
+    from neighboring planks or posts can coincide in space while belonging
+    to *different* valid solid shells. Globally welding those vertices can
+    join unrelated faces into non-manifold edges. Keep shells disconnected
+    for that material preset; continue to enforce zero non-manifold edges.
+    """
+    bm=bmesh.new()
+    bm.from_mesh(obj.data)
+    before_non_manifold=sum(not edge.is_manifold for edge in bm.edges)
+    before_vertices=len(bm.verts)
+    if weld_shared_vertices and bm.verts:
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    if bm.faces:
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     count=sum(not edge.is_manifold for edge in bm.edges)
-    bm.to_mesh(obj.data); bm.free(); obj.data.update(); return count
+    after_vertices=len(bm.verts)
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    return count, {
+        'non_manifold_before_cleanup': before_non_manifold,
+        'non_manifold_after_cleanup': count,
+        'vertices_before_cleanup': before_vertices,
+        'vertices_after_cleanup': after_vertices,
+        'merge_by_distance_applied': bool(weld_shared_vertices),
+    }
 
 def ensure_uv_material(obj):
     made_uv=False
@@ -211,7 +235,10 @@ def main():
     warnings=normalize(obj,a.target_dimensions_cm); set_origin_bottom_center(obj)
     checkpoint('SOURCE_NORMALIZED')
     checkpoint('MESH_QA_UV_BEGIN')
-    non_manifold=clean_mesh(obj); uv_generated=ensure_uv_material(obj)
+    non_manifold, mesh_cleanup = clean_mesh(
+        obj, weld_shared_vertices=not a.wood_crate_pbr
+    )
+    uv_generated=ensure_uv_material(obj)
     checkpoint('MESH_QA_UV_DONE')
     if a.prototype_rock_material:
         warnings.append(apply_prototype_rock_material(obj))
@@ -268,6 +295,7 @@ def main():
         'uv_layers':len(obj.data.uv_layers),'materials':len(obj.data.materials),
         'material_slots':[mat.name for mat in obj.data.materials if mat],
         'non_manifold_edges':non_manifold,
+        'mesh_cleanup':mesh_cleanup,
         'collision_generated':collision is not None},'warnings':warnings,
       'quality_status':'REVIEW_REQUIRED' if warnings else 'PASS',
       'limitations':['Static meshes only; no skeletal animation support.','UV generation is provisional and requires review.',
