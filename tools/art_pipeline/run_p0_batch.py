@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import traceback
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -357,6 +358,52 @@ def review_html(manifest, results, path):
     path.write_text("\n".join(chunks), encoding="utf-8")
 
 
+def build_review_bundle(output_root, results, destination):
+    """Package all lightweight review evidence for one upload to ChatGPT.
+
+    Contains previews, material PNGs, QA and generation JSON; deliberately
+    excludes FBX/BLEND binaries, crashes and native logs from the art upload.
+    A linked local review.html is also included for side-by-side comparison.
+    """
+    included = {output_root / "review.html", output_root / "run_summary.json"}
+    for item in results:
+        attempt = (output_root / "assets" / item["asset_id"] /
+                   item["attempt"])
+        if item["status"] == "READY_FOR_REVIEW":
+            stem = item["asset_id"]
+            included.add(attempt / "raw" / f"{stem}.generation.json")
+            included.add(attempt / "processed" / "reports" / f"{stem}.json")
+            included.add(attempt / "processed" / "previews" / f"{stem}.png")
+            included.add(attempt / "processed" / "previews" / f"{stem}_Back.png")
+            for surface in item.get("surface_tags", []):
+                for channel in ("BaseColor", "Roughness", "Normal_OpenGL"):
+                    included.add(attempt / "processed" / "textures" /
+                                 f"T_{stem}_{surface}_{channel}.png")
+        else:
+            for name in ("generation.log", "processing.log",
+                         "generation.stage.log", "processing.stage.log"):
+                candidate = attempt / name
+                if candidate.is_file():
+                    included.add(candidate)
+    for file in included:
+        nonempty(file)
+    staging = destination.with_suffix(".tmp")
+    with zipfile.ZipFile(staging, mode="w", compression=zipfile.ZIP_DEFLATED,
+                         compresslevel=4, allowZip64=True) as archive:
+        archive.writestr(
+            "README_REVIEW.txt",
+            "P0 remaining 31-asset combined prototype review.\n"
+            "This ZIP contains previews, JSON evidence and PBR prototype maps.\n"
+            "FBX and BLEND files remain in the local art/workspace batch folder.\n"
+            "The HTML's FBX/BLEND download links only work in that local folder.\n"
+            "Do not assume visual, UE5 or gameplay approval from this bundle.\n"
+        )
+        for path in sorted(included):
+            archive.write(path, arcname=path.relative_to(output_root).as_posix())
+    staging.replace(destination)
+    return destination
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--blender", type=Path, required=True)
@@ -419,8 +466,15 @@ def main(argv=None):
     print(f"  FAILED = {len(failed)}")
     print(f"  Offline review: {REPORT_DIR / 'review.html'}")
     print(f"  Summary JSON: {REPORT_DIR / 'run_summary.json'}")
+    if len(results) == len(specs):
+        bundle_path = build_review_bundle(
+            REPORT_DIR, results, REPORT_DIR / "p0_remaining_review_bundle.zip"
+        )
+        print(f"  ONE-FILE upload for grouped review: {bundle_path}")
+    else:
+        print("  Debug subset only; no complete 31-asset review bundle.")
     print("  All states are PROTOTYPE ONLY; no UE5 or registry writes.")
-    if failed:
+    if failed or len(results) != len(specs):
         return 1
     return 0
 
