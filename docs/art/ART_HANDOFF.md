@@ -262,3 +262,24 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 方向与坊市风格。当前**没有**用户本机 Blender 执行记录、生成 QA、
 预览图或 UE5 验收；不得把代码静态核对说成实机成功。A001/A002 木箱、
 山石、石阶保持不动，NPC 训练继续暂停。
+
+
+
+**货架 A001 20:31 实机补记（2026-11-10）：** 用户已在 Windows
+Blender 5.2.3 LTS 成功执行契约测试、货架生成与自动 QA，终端显示
+`Wood shelf generated; automated QA gates passed.`。批次为
+`shelf_pilot_20261110_203118_e13b6d`。最后写入 `review.html`
+时，PowerShell 5.1 将中文标点按错误编码并入 `$dimensionText`，
+导致 `VariableIsUndefined`；**不是模型加工 QA 失败**。
+已修复 runner（ASCII HTML 数字实体与括号化变量），并新增
+`repair_shelf_review.ps1`：只读验证旧批次 QA/图片/三张贴图，
+仅创建缺失的 `review.html`，不再消耗 Blender 生成时间。
+用户下一步运行：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\repair_shelf_review.ps1 -RunDir 'D:\AI\physics_cultivation\art\workspace\shelf_pilot_20261110_203118_e13b6d'
+```
+
+然后发旧批次 `review.html` 正面/背面截图；货架**自动 QA 成功**，
+但尚未视觉审核或 UE5 验收，注册表状态未升级。木箱、山石、石阶、
+NPC 均不改变。
