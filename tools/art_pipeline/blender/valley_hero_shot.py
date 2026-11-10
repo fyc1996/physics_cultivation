@@ -537,12 +537,12 @@ def build_steps_and_cliff():
 
 
 
-def gable_z(x, half_width, ridge_height, pitch=.49):
+def gable_z(x, half_width, ridge_height, pitch=.33):
     # Positive ridge and explicitly lower lateral eaves; never a valley roof.
     return ridge_height - abs(x) * pitch
 
 
-def add_roof(base, width, depth, ridge, instance=0, pitch=.49):
+def add_roof(base, width, depth, ridge, instance=0, pitch=.33):
     """Actual overlapping 3D tile shapes, rather than a flat painted slab.
 
     Gable runs along Y; both roof slopes descend toward +/-X eaves.
@@ -594,7 +594,7 @@ def add_roof(base, width, depth, ridge, instance=0, pitch=.49):
                     (-dx, -dy, -.012), (dx, -dy, tile_wave),
                     (dx, dy, tile_wave), (-dx, dy, -.012)
                 ):
-                    z = top - xx * .49 + bump + irregular
+                    z = top - xx * pitch + bump + irregular
                     tile_top.append((center_x + side * xx, y + yy, z))
                 bottom = [(a, b, c - .052) for a, b, c in tile_top]
                 off = len(tile_vertices)
