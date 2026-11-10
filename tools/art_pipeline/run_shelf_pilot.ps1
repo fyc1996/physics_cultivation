@@ -181,11 +181,15 @@ try {
         throw "Generated wood shelf has open topology or no longitudinal UV"
     }
     $levelCount = @($p.shelf_levels_cm).Count
-    $expectedParts = 4 + (4 * $levelCount) + ($levelCount * [int]$p.boards_per_shelf) + 4 + 4
+    $expectedSupportRails = 4 * $levelCount
+    $expectedShelfBoards = $levelCount * [int]$p.boards_per_shelf
+    $expectedParts = 4 + $expectedSupportRails + $expectedShelfBoards + 4 + 4
     if ($generation.metrics.parts -ne $expectedParts -or
         $generation.metrics.uprights -ne 4 -or
-        $generation.metrics.shelf_support_rails -ne 12 -or
-        $generation.metrics.shelf_boards -ne 9 -or
+        $generation.metrics.shelf_levels -ne $levelCount -or
+        $generation.metrics.boards_per_shelf -ne [int]$p.boards_per_shelf -or
+        $generation.metrics.shelf_support_rails -ne $expectedSupportRails -or
+        $generation.metrics.shelf_boards -ne $expectedShelfBoards -or
         $generation.metrics.top_frame_rails -ne 4 -or
         $generation.metrics.braces -ne 4) {
         throw "Wood shelf assembly count mismatch: expected $expectedParts pieces with 4 braces"
