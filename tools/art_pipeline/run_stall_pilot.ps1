@@ -198,6 +198,12 @@ try {
     if ([Math]::Abs([double]$generation.metrics.roof_drop_cm - [double]$p.roof_drop_cm) -gt 0.01) {
         throw "Stall canopy slope does not match the configured roof drop"
     }
+    if ([Math]::Abs([double]$generation.metrics.roof_upper_z_cm - [double]$targetDims[2]) -gt 0.1) {
+        throw "Stall canopy roof peak lies outside the configured height"
+    }
+    if ([double]$generation.metrics.roof_y_extent_cm -ge ([double]$targetDims[1] / 2)) {
+        throw "Stall canopy footprint crosses the posts on the depth axis"
+    }
     for ($axis = 0; $axis -lt 3; $axis++) {
         $expected = [double]$targetDims[$axis]
         $generated = [double]$generation.metrics.dimensions_cm[$axis]
