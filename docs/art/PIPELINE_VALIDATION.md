@@ -392,3 +392,38 @@ Blender 调用**，只调用一次通用加工器，检查原全部 QA 门禁并
 `art/workspace/crate_pilot_20261110_133959_a08f43/review.html`，
 发送一张含普通木箱全貌的截图供视觉原型审核。暂不生成加固箱 A002，
 不重做山石/石阶、不恢复 NPC 训练。
+
+
+## 2026-11-10 — A001 首张预览图视觉审核与仅材质 v2 调整（待实机复核）
+
+用户提供了 `ENV_CRATE_WOOD_A001.png`（上轮
+`crate_pilot_20261110_133959_a08f43` 的普通木箱等距预览）；
+图中箱体为方正的无五金普通木箱，四角有立柱、四周横向木板、
+上盖纵向木板，未看到破面、浮空、极端比例错误。
+
+**视觉结论（非正式美术批准）：**
+
+- **基本结构/用途辨识：可用。** 无需重造箱体或重新生成 25 个木构件；
+- **需要材质微调：** v1 侧板木纹过密且规则波浪纹过强，容易像水波或
+  压制纹；纹理抢过真实木板接缝；木色偏浅偏新，不够古朴；
+- P0 普通木箱保持质朴，不引入复杂装饰/金属配件；不启动 A002；
+  这张单角度图也不能证明隐藏面、UE5 碰撞、光照/材质连接无误。
+
+**已提交的仅材质定点变更**（`wood_pbr.py`，v2）：
+降低木纹波浪摆幅与高频条纹密度、压低合成高度法线起伏，
+默认木材法线强度专属调至 `0.55`（石材共享材质辅助函数默认不变），
+木色改为稍深低饱和褐色并加入小幅图块明暗变化，
+生成器标识升级 `procedural_wood_uv_atlas_v2`；
+`run_crate_pilot.ps1` 强制检查材质新版本，静态契约测试同步更新。
+**不改 Blender 木箱几何/UV、OBJ、QA 非流形门禁、石材生成、NPC 或 UE5。**
+
+接下来只复用上一成功批次的原始 OBJ、重新执行一次通用 Blender
+加工器并审核新预览：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_crate_pilot.ps1 -Seed 42 -RunTests -ReuseRawRunDir 'D:\AI\physics_cultivation\art\workspace\crate_pilot_20261110_133959_a08f43' -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+当前这次 v2 提交**尚未在用户的 Blender 5.2.3 实机执行**，仍只确认
+v1 技术 QA 通过、v1 造型轮廓可用、v1 材质需复审。只待 v2 截图，
+不把未看到的结果当成功。
