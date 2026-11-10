@@ -332,7 +332,7 @@ class P0RemainingBatchTests(unittest.TestCase):
                 self.batch.validate_visual_revision(spec, valid)
                 changed = json.loads(json.dumps(valid))
                 changed["metrics"]["part_counts"].pop(crucial)
-                with self.assertRaisesRegex(RuntimeError, "visual V2 component missing"):
+                with self.assertRaisesRegex(RuntimeError, "visual revision component missing"):
                     self.batch.validate_visual_revision(spec, changed)
         bad_soil = {"visual_revision": 3,
                     "metrics": {"part_counts": dict(cases[2][1],
