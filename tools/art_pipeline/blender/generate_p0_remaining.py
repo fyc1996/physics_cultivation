@@ -1,0 +1,624 @@
+"""Generate any one of the 31 remaining P0 environment props (Blender 5.2).
+
+Data-driven, bounded primitive composition; no network or external assets.
+Each component is a closed mesh shell with an explicit surface tag. The OBJ
+and companion MTL preserve those tags for the shared multi-surface PBR pass.
+The model deliberately remains an ART PROTOTYPE; Blender/UE QA is separate.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import random
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import bpy
+import bmesh
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+from generate_wood_crate import add_timber
+
+MANIFEST = HERE.parent / "config" / "p0_remaining_assets.json"
+SURFACE_COLORS = {
+    "wood": (0.435, 0.333, 0.250),
+    "bark": (0.285, 0.225, 0.185),
+    "stone": (0.34, 0.40, 0.40),
+    "foliage": (0.18, 0.29, 0.20),
+    "herb": (0.30, 0.44, 0.31),
+    "plaster": (0.66, 0.64, 0.58),
+    "fabric": (0.48, 0.37, 0.32),
+    "earth": (0.35, 0.28, 0.22),
+    "void": (0.064, 0.072, 0.070),
+    "jade": (0.34, 0.51, 0.46),
+}
+MAX_POLYGONS = 50000
+
+
+def arguments():
+    raw = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--asset-id", required=True)
+    ap.add_argument("--output", required=True, type=Path)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--checkpoint-file", type=Path)
+    return ap.parse_args(raw)
+
+
+def lookup(asset_id):
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if data["schema_version"] != 1 or data["scope"]["remaining_count"] != 31:
+        raise RuntimeError("Unsupported or incomplete P0 manifest")
+    matches = [p for p in data["specs"] if p["asset_id"] == asset_id]
+    if len(matches) != 1 or not matches[0]["enabled"]:
+        raise ValueError("Unknown/disabled P0 remaining asset: " + asset_id)
+    if asset_id in data["scope"]["existing_visual_prototypes"]:
+        raise RuntimeError("Refusing to regenerate a frozen visual prototype")
+    return matches[0]
+
+
+class Builder:
+    def __init__(self, spec, seed):
+        self.spec = spec
+        self.w, self.d, self.h = (v / 100 for v in spec["target_dimensions_cm"])
+        self.rng = random.Random(seed)
+        self.parts = []
+        self.surfaces = {}
+        self.part_counts = {}
+
+    def material(self, surface):
+        if surface not in SURFACE_COLORS:
+            raise ValueError("Unexpected procedural material: " + surface)
+        if surface not in self.surfaces:
+            mat = bpy.data.materials.new("P0_SURFACE_" + surface)
+            mat.diffuse_color = (*SURFACE_COLORS[surface], 1)
+            self.surfaces[surface] = mat
+        return self.surfaces[surface]
+
+    def track(self, obj, name, surface):
+        obj.name = name
+        obj.data.materials.clear()
+        obj.data.materials.append(self.material(surface))
+        self.parts.append(obj)
+        self.part_counts[name] = self.part_counts.get(name, 0) + 1
+        return obj
+
+    def box(self, name, center, size, surface="wood", grain="X", bevel=0.002):
+        if min(size) <= 0:
+            raise RuntimeError("Box has nonpositive dimensions: " + name)
+        obj = add_timber(name, center, size, grain, self.rng.randrange(4), bevel)
+        return self.track(obj, name, surface)
+
+    def tube(self, name, center, radius, height, surface="bark",
+             top_radius=None, vertices=12, rot=None):
+        bpy.ops.mesh.primitive_cone_add(
+            vertices=vertices, radius1=radius,
+            radius2=(radius if top_radius is None else top_radius),
+            depth=height, end_fill_type="NGON", location=center,
+        )
+        obj = bpy.context.object
+        if rot is not None:
+            obj.rotation_euler = rot
+        return self.track(obj, name, surface)
+
+    def oval(self, name, center, size, surface="foliage", rough=0.0, rot=None):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=center)
+        obj = bpy.context.object
+        if rough:
+            for i, vert in enumerate(obj.data.vertices):
+                j = (1 + rough * (self.rng.random() - 0.5))
+                vert.co *= j
+        obj.scale = (size[0] / 2, size[1] / 2, size[2] / 2)
+        if rot:
+            obj.rotation_euler = rot
+        return self.track(obj, name, surface)
+
+    def plank_line(self, name, total, count, mid, along="X", surface="wood", thickness=0.035):
+        gap = 0.006
+        size = (total - gap * (count - 1)) / count
+        for i in range(count):
+            offset = -total / 2 + size / 2 + (size + gap) * i
+            c = list(mid)
+            axis = "XYZ".index(along)
+            c[axis] += offset
+            dims = [total, total, thickness]
+            dims[0 if along == "X" else 1] = size
+            if along == "X":
+                dims[1] = self.d * 0.65
+            else:
+                dims[0] = self.w * 0.7
+            self.box(name, c, dims, surface, "Y" if along == "X" else "X")
+
+    def finalise(self):
+        if not self.parts:
+            raise RuntimeError("Generator created no parts")
+        # Bake object rotations AND translations into vertex positions so
+        # joined mesh local coordinates and bounding-box calculations align.
+        for part in self.parts:
+            bpy.ops.object.select_all(action="DESELECT")
+            part.select_set(True)
+            bpy.context.view_layer.objects.active = part
+            bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+            if not part.data.uv_layers:
+                layer = part.data.uv_layers.new(name="UVMap")
+                for polygon in part.data.polygons:
+                    for li in polygon.loop_indices:
+                        co = part.data.vertices[part.data.loops[li].vertex_index].co
+                        layer.data[li].uv = (co.x * 0.3 + 0.5, co.z * 0.3 + 0.5)
+        bpy.ops.object.select_all(action="DESELECT")
+        for part in self.parts:
+            part.select_set(True)
+        bpy.context.view_layer.objects.active = self.parts[0]
+        bpy.ops.object.join()
+        obj = bpy.context.object
+        obj.name = "SRC_" + self.spec["asset_id"]
+        obj.data.name = obj.name + "_Mesh"
+        # Fit target asset dimensions exactly, preserve occupied fraction
+        # within the geometry, and put bottom center at world Z=0.
+        verts = obj.data.vertices
+        lo = [min(v.co[i] for v in verts) for i in range(3)]
+        hi = [max(v.co[i] for v in verts) for i in range(3)]
+        spans = [hi[i] - lo[i] for i in range(3)]
+        if min(spans) <= 1e-5:
+            raise RuntimeError("Degenerate generated asset bounding box")
+        targets = (self.w, self.d, self.h)
+        for v in verts:
+            for i in range(3):
+                v.co[i] = (v.co[i] - lo[i]) * targets[i] / spans[i] - (
+                    targets[i] * 0.5 if i < 2 else 0
+                )
+        obj.data.update()
+        bpy.context.view_layer.update()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        non_manifold = sum(not e.is_manifold for e in bm.edges)
+        bm.free()
+        if non_manifold:
+            raise RuntimeError(f"Generated asset has {non_manifold} non-manifold edges")
+        if not obj.data.uv_layers:
+            raise RuntimeError("No UV layers on generated asset")
+        if len(obj.data.polygons) > MAX_POLYGONS:
+            raise RuntimeError("Generated asset exceeds the polygon budget")
+        if not all(mat and mat.name.startswith("P0_SURFACE_") for mat in obj.data.materials):
+            raise RuntimeError("Surface material tags lost during mesh join")
+        metrics = {
+            "dimensions_cm": [round(float(v) * 100, 3) for v in obj.dimensions],
+            "parts": len(self.parts),
+            "part_counts": self.part_counts,
+            "non_manifold_edges": non_manifold,
+            "uv_layers": len(obj.data.uv_layers),
+            "faces": len(obj.data.polygons),
+            "surface_tags": sorted(self.surfaces),
+        }
+        for actual, target in zip(metrics["dimensions_cm"], self.spec["target_dimensions_cm"]):
+            if abs(actual - target) > 0.1:
+                raise RuntimeError(f"Failed exact dimensions {metrics['dimensions_cm']}")
+        return obj, metrics
+
+
+def rocks(b, kind):
+    count = {"low_boulder": 2, "upright_boulder": 2, "stream_stones": 5}[kind]
+    for i in range(count):
+        x = (i / max(count - 1, 1) - 0.5) * b.w * 0.56
+        z = b.h * (0.38 + 0.04 * (i % 2))
+        b.oval("Weathered_Rock", (x, b.rng.uniform(-0.08, 0.08) * b.d, z),
+               (b.w * (0.7 if count <= 2 else 0.31),
+                b.d * (0.9 if count <= 2 else 0.45),
+                b.h * (0.85 if count <= 2 else 0.68)), "stone", rough=0.22)
+
+
+def tree(b, kind):
+    height = b.h
+    b.tube("Pine_Trunk", (0, 0, height * 0.49), b.w * 0.045, height * 0.86,
+           "bark", top_radius=b.w * 0.025)
+    tiers = 4 if kind == "lean_pine" else 3
+    for tier in range(tiers):
+        level = 0.50 + tier * (0.36 / max(tiers - 1, 1))
+        size = (1.05 - 0.13 * tier)
+        for arm in range(4):
+            phi = arm * (math.pi / 2) + 0.26 * tier
+            x = math.cos(phi) * b.w * 0.17 * size
+            y = math.sin(phi) * b.d * 0.17 * size
+            b.oval("Pine_Needle_Cluster", (x, y, height * level),
+                   (b.w * 0.48 * size, b.d * 0.48 * size, height * 0.19),
+                   "foliage", rough=0.08)
+
+
+def bamboo(b):
+    for i in range(6):
+        a = i * 2.4
+        x = math.sin(a) * b.w * 0.31
+        y = math.cos(a) * b.d * 0.29
+        tall = b.h * (0.75 + 0.04 * (i % 4))
+        b.tube("Bamboo_Culm", (x, y, tall / 2), b.w * 0.011,
+               tall, "herb", top_radius=b.w * 0.008, vertices=10)
+        for j in range(3):
+            z = tall * (0.46 + 0.15 * j)
+            leaf_dir = a + j * 1.2
+            b.oval("Bamboo_Lanceolate_Leaf",
+                   (x + math.cos(leaf_dir) * b.w * 0.13,
+                    y + math.sin(leaf_dir) * b.d * 0.13, z),
+                   (b.w * 0.25, b.d * 0.07, b.h * 0.047), "foliage",
+                   rot=(0, 0, leaf_dir))
+
+
+def shrub(b, kind):
+    count = {"broad_shrub": 8, "sparse_shrub": 5, "creeping_shrub": 10}[kind]
+    b.tube("Shrub_Woody_Stem", (0, 0, b.h * 0.30), b.w * 0.026,
+           b.h * 0.61, "bark", top_radius=b.w * 0.013)
+    for i in range(count):
+        phi = i * 2.399
+        radius = math.sqrt((i + 0.3) / count)
+        x = math.cos(phi) * b.w * 0.30 * radius
+        y = math.sin(phi) * b.d * 0.30 * radius
+        z = b.h * (0.48 + 0.26 * (i % 3) / 3)
+        b.oval("Shrub_Foliage", (x, y, z),
+               (b.w * 0.36, b.d * 0.36, b.h * 0.45),
+               "foliage", rough=0.065)
+
+
+def grass(b, kind):
+    count = {"meadow_tuft": 17, "tall_grass": 22, "riverbank_grass": 28}[kind]
+    for i in range(count):
+        theta = i * 2.399963
+        radial = math.sqrt((i + 0.4) / count)
+        x = math.cos(theta) * b.w * 0.35 * radial
+        y = math.sin(theta) * b.d * 0.35 * radial
+        zlen = b.h * (0.54 + 0.36 * (i % 5) / 4)
+        obj = b.tube("Grass_Blade", (x, y, zlen / 2),
+                     max(0.003, b.w * 0.010), zlen,
+                     "foliage" if i % 4 else "herb", top_radius=0.001,
+                     vertices=5, rot=(0.08 * math.cos(theta), 0.08 * math.sin(theta), theta))
+
+
+def wall(b, kind):
+    w, d, h = b.w, b.d, b.h
+    if kind == "plastered_frame":
+        b.box("Plastered_Wall", (0, 0, h / 2), (w * .90, d * .42, h * .90), "plaster")
+        for x in (-w * .45, w * .45):
+            b.box("Timber_Jamb", (x, 0, h / 2), (w * .05, d * .8, h), "wood", "Z")
+        for z in (h * .08, h * .92):
+            b.box("Timber_Frame_Beam", (0, 0, z), (w, d * .75, h * .05), "wood")
+    elif kind == "stone_masonry":
+        rows, cols = 6, 7
+        for row in range(rows):
+            for col in range(cols):
+                x = ((col + .5 + (row % 2) * .18) / cols - .5) * w * .98
+                z = (row + .5) / rows * h
+                b.box("Masonry_Stone", (x, 0, z),
+                      (w / cols * .92, d * (.7 + .08 * (col % 3)), h / rows * .91),
+                      "stone")
+    else:
+        for i in range(16):
+            x = (i / 15 - .5) * (w - w / 16)
+            b.box("Wood_Palisade_Slat", (x, 0, h * .50),
+                  (w / 17, d * .74, h * (0.94 + .045 * (i % 3) / 3)),
+                  "wood", "Z")
+        for z in (h * .22, h * .78):
+            b.box("Palisade_Cross_Rail", (0, -d * .20, z),
+                  (w, d * .24, h * .065), "wood")
+
+
+def roof(b, kind):
+    w, d, h = b.w, b.d, b.h
+    if kind == "gable_tile":
+        for side in (-1, 1):
+            deck = b.box("Gable_Tiled_Roof",
+                         (0, side * d * .22, h * .62),
+                         (w, d * .59, h * .075), "stone")
+            deck.rotation_euler.x = side * .36
+            for i in range(10):
+                x = (i / 9 - .5) * w * .92
+                trim = b.box("Roof_Tile_Rib",
+                             (x, side * d * .22, h * .66),
+                             (w * .031, d * .64, h * .035), "stone", "Y")
+                trim.rotation_euler.x = side * .36
+        b.box("Gable_Ridge", (0, 0, h * .90), (w, d * .085, h * .10), "stone")
+        for x in (-w * .45, w * .45):
+            b.box("Gable_Timber_End", (x, 0, h * .26), (w * .06, d * .80, h * .09), "wood", "Y")
+    else:
+        deck = b.box("Mono_Pitched_Roof", (0, 0, h * .70),
+                     (w, d * .95, h * .08), "stone")
+        deck.rotation_euler.x = .25
+        for i in range(9):
+            x = (i / 8 - .5) * w * .9
+            rib = b.box("Roof_Rib", (x, 0, h * .73),
+                        (w * .032, d, h * .055), "stone", "Y")
+            rib.rotation_euler.x = .25
+        for y in (-d * .38, d * .38):
+            b.box("Wood_Roof_Purlin", (0, y, h * .26),
+                  (w * .88, d * .055, h * .10), "wood")
+
+
+def opening(b, kind):
+    w, d, h = b.w, b.d, b.h
+    if kind == "timber_door":
+        for x in (-w * .46, w * .46):
+            b.box("Door_Frame_Post", (x, 0, h / 2),
+                  (w * .08, d, h), "wood", "Z")
+        b.box("Door_Lintel", (0, 0, h * .97), (w, d, h * .065), "wood")
+        for i in range(6):
+            x = (i / 5 - .5) * w * .75
+            b.box("Door_Panel", (x, d * .025, h * .45),
+                  (w * .13, d * .48, h * .80), "wood", "Z")
+        for z in (h * .24, h * .68):
+            b.box("Door_Crossbar", (0, -d * .18, z),
+                  (w * .84, d * .14, h * .05), "wood")
+        b.box("Door_Latch", (w * .25, -d * .25, h * .48),
+              (w * .06, d * .11, h * .05), "stone")
+    else:
+        for x in (-w * .46, w * .46):
+            b.box("Window_Side_Frame", (x, 0, h / 2),
+                  (w * .08, d, h), "wood", "Z")
+        for z in (h * .05, h * .95):
+            b.box("Window_Frame_Header", (0, 0, z),
+                  (w, d, h * .095), "wood")
+        for i in range(5):
+            x = (i / 4 - .5) * w * .74
+            b.box("Window_Lattice_Vertical", (x, 0, h / 2),
+                  (w * .023, d * .35, h * .82), "wood", "Z")
+        for i in range(4):
+            z = (i + 1) / 5 * h
+            b.box("Window_Lattice_Horizontal", (0, 0, z),
+                  (w * .80, d * .34, h * .026), "wood")
+
+
+def structure(b, kind):
+    w, d, h = b.w, b.d, b.h
+    if kind == "post_capital":
+        b.box("Stone_Foundation", (0, 0, h * .035), (w, d, h * .07), "stone")
+        b.box("Timber_Upright", (0, 0, h * .51),
+              (w * .53, d * .54, h * .9), "wood", "Z")
+        for z, frac in ((h * .92, .73), (h * .975, .93)):
+            b.box("Capital_Block", (0, 0, z), (w * frac, d * frac, h * .05), "wood")
+    else:
+        b.box("Main_Beam", (0, 0, h * .77), (w, d * .4, h * .24), "wood")
+        for sx in (-1, 1):
+            brace = b.box("Diagonal_Knee_Brace",
+                          (sx * w * .34, 0, h * .46),
+                          (w * .37, d * .20, h * .08), "wood")
+            brace.rotation_euler.y = sx * .60
+        for sx in (-1, 1):
+            b.box("End_Block", (sx * w * .46, 0, h * .77),
+                  (w * .075, d * .62, h * .35), "wood", "Z")
+
+
+def road(b, kind):
+    w, d, h = b.w, b.d, b.h
+    for iy in range(4):
+        for ix in range(5):
+            if kind == "corner" and iy > 1 and ix > 1:
+                continue
+            x = (ix / 4 - .5) * w * .82
+            y = (iy / 3 - .5) * d * .81
+            zw = h * (.43 + .055 * (ix + 2 * iy) % 3)
+            b.box("Rough_Stone_Paving", (x, y, zw * .48),
+                  (w * .18, d * .22, zw), "stone")
+    if kind == "transition":
+        for i in range(6):
+            x = (i / 5 - .5) * w * .82
+            b.oval("Road_Transition_Pebble", (x, d * .42, h * .10),
+                   (w * .12, d * .12, h * .20), "stone", rough=.15)
+
+
+def bridge(b):
+    w, d, h = b.w, b.d, b.h
+    for i in range(16):
+        x = (i / 15 - .5) * w * .93
+        b.box("Bridge_Deck_Plank", (x, 0, h * .38),
+              (w * .055, d * .76, h * .075), "wood", "Y")
+    for y in (-d * .41, d * .41):
+        b.box("Bridge_Long_Beam", (0, y, h * .31),
+              (w * .93, d * .085, h * .14), "wood")
+        b.box("Bridge_Handrail", (0, y, h * .90),
+              (w * .97, d * .06, h * .075), "wood")
+        for x in (-w * .43, -w * .02, w * .43):
+            b.box("Bridge_Rail_Post", (x, y, h * .59),
+                  (w * .035, d * .075, h * .60), "wood", "Z")
+    for x in (-w * .42, w * .42):
+        b.box("Bridge_Sill", (x, 0, h * .14),
+              (w * .04, d * .9, h * .22), "wood", "Y")
+
+
+def cloth_stall(b):
+    w, d, h = b.w, b.d, b.h
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            b.box("Stall_Post", (sx * w * .40, sy * d * .37, h * .50),
+                  (w * .043, d * .06, h), "wood", "Z")
+    for y in (-d * .27, d * .27):
+        b.box("Market_Counter_Rail", (0, y, h * .38),
+              (w * .80, d * .044, h * .052), "wood")
+    for i in range(6):
+        y = (i / 5 - .5) * d * .60
+        b.box("Counter_Deck", (0, y, h * .43),
+              (w * .81, d * .098, h * .025), "wood")
+    b.box("Customer_Fascia", (0, -d * .30, h * .335),
+          (w * .82, d * .023, h * .15), "wood")
+    for i in range(12):
+        x = (i / 11 - .5) * w * .99
+        slab = b.box("Muted_Cloth_Awning",
+                     (x, 0, h * (.87 + .01 * (i % 3))),
+                     (w * .078, d * .99, h * .013), "fabric", "Y")
+        slab.rotation_euler.x = .16
+    for y in (-d * .39, d * .39):
+        b.box("Awning_Edge_Beam", (0, y, h * .83),
+              (w, d * .032, h * .06), "wood")
+
+
+def sign(b):
+    w, d, h = b.w, b.d, b.h
+    for x in (-w * .36, w * .36):
+        b.box("Sign_Support", (x, 0, h * .58),
+              (w * .052, d * .32, h * .75), "wood", "Z")
+    b.box("Sign_Header", (0, 0, h * .91),
+          (w, d * .40, h * .065), "wood")
+    b.box("Sign_Panel", (0, 0, h * .49),
+          (w * .80, d * .65, h * .48), "wood")
+    for x in (-w * .38, w * .38):
+        b.box("Sign_Lateral_Border", (x, -d * .36, h * .49),
+              (w * .040, d * .13, h * .49), "wood", "Z")
+    b.box("Sign_Emblem_Vertical", (0, -d * .38, h * .53),
+          (w * .042, d * .08, h * .26), "jade", "Z")
+    b.box("Sign_Emblem_Cross", (0, -d * .39, h * .54),
+          (w * .25, d * .07, h * .040), "jade")
+
+
+def cave(b):
+    w, d, h = b.w, b.d, b.h
+    b.box("Cave_Dark_Opening", (0, d * .28, h * .37),
+          (w * .51, d * .025, h * .75), "void")
+    b.box("Cave_Base", (0, 0, h * .07),
+          (w * .95, d * .80, h * .14), "stone")
+    for side in (-1, 1):
+        for i in range(4):
+            x = side * w * (.31 + .06 * (i % 2))
+            z = h * (.20 + .18 * i)
+            b.oval("Portal_Rugged_Jamb", (x, 0, z),
+                   (w * .29, d * .74, h * .28), "stone", rough=.12)
+    for i in range(7):
+        x = (i / 6 - .5) * w * .75
+        b.oval("Cave_Rock_Lintel", (x, 0, h * .87),
+               (w * .24, d * .75, h * .24), "stone", rough=.13)
+
+
+def platform(b):
+    w, d, h = b.w, b.d, b.h
+    for z, scale in ((.18, .98), (.53, .90), (.83, .82)):
+        b.tube("Stone_Circular_Tier", (0, 0, h * z),
+               min(w, d) * .48 * scale, h * .22,
+               "stone", vertices=32)
+    for i in range(12):
+        angle = i * math.tau / 12
+        x = math.cos(angle) * w * .31
+        y = math.sin(angle) * d * .31
+        obj = b.box("Jade_Carved_Radial_Mark",
+                    (x, y, h * .95), (w * .080, d * .017, h * .018),
+                    "jade", "X", bevel=.0005)
+        obj.rotation_euler.z = angle
+    b.tube("Jade_Center_Disc", (0, 0, h * .96),
+           w * .09, h * .025, "jade", vertices=24)
+
+
+def herb(b, kind):
+    w, d, h = b.w, b.d, b.h
+    b.tube("Herb_Root_Soil", (0, 0, h * .058),
+           w * .32, h * .115, "earth", vertices=16)
+    stalks = 5 if kind == "moonleaf" else 8
+    for i in range(stalks):
+        angle = i * math.tau / stalks
+        radius = w * (.10 + (i % 2) * .052)
+        x = math.cos(angle) * radius
+        y = math.sin(angle) * radius
+        stemh = h * (.62 + .12 * (i % 3))
+        b.tube("Herb_Stem", (x, y, stemh * .52),
+               w * .012, stemh, "herb", top_radius=w * .007,
+               vertices=8)
+        for j in range(2):
+            leafz = stemh * (.58 + .22 * j)
+            a = angle + (j - .5) * 1.0
+            b.oval("Spirit_Herb_Leaf",
+                   (x + math.cos(a) * w * .16,
+                    y + math.sin(a) * d * .15, leafz),
+                   (w * .38, d * .18, h * .08),
+                   "herb" if kind == "moonleaf" else "jade",
+                   rot=(0, .12, a))
+
+
+BUILDERS = {
+    "small_rock": lambda b, v: rocks(b, v),
+    "pine": lambda b, v: tree(b, v),
+    "bamboo": lambda b, v: bamboo(b),
+    "shrub": lambda b, v: shrub(b, v),
+    "grass": lambda b, v: grass(b, v),
+    "wall": lambda b, v: wall(b, v),
+    "roof": lambda b, v: roof(b, v),
+    "opening": lambda b, v: opening(b, v),
+    "structure": lambda b, v: structure(b, v),
+    "road": lambda b, v: road(b, v),
+    "bridge": lambda b, v: bridge(b),
+    "stall": lambda b, v: cloth_stall(b),
+    "sign": lambda b, v: sign(b),
+    "cave": lambda b, v: cave(b),
+    "platform": lambda b, v: platform(b),
+    "herb": lambda b, v: herb(b, v),
+}
+
+
+def main():
+    args = arguments()
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]{4,79}", args.asset_id):
+        raise ValueError("Invalid asset ID")
+    spec = lookup(args.asset_id)
+    source = args.output.expanduser().resolve()
+    report_path = source.with_suffix(".generation.json")
+    if source.suffix.lower() != ".obj":
+        raise ValueError("Output must be an OBJ")
+    if source.exists() or report_path.exists():
+        raise FileExistsError("Do not overwrite an already generated asset")
+    source.parent.mkdir(parents=True, exist_ok=True)
+
+    def mark(stage):
+        if not args.checkpoint_file:
+            return
+        f = args.checkpoint_file.expanduser().resolve()
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with f.open("a", encoding="utf-8") as handle:
+            handle.write(datetime.now(timezone.utc).isoformat() + " " + stage + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+
+    mark("GENERATOR_STARTED")
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    bpy.context.scene.unit_settings.system = "METRIC"
+    bpy.context.scene.unit_settings.scale_length = 1.0
+    b = Builder(spec, args.seed)
+    BUILDERS[spec["family"]](b, spec["variant"])
+    mark("GEOMETRY_COMPONENTS_DONE")
+    obj, metrics = b.finalise()
+    mark("GEOMETRY_QA_PASSED")
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.wm.obj_export(
+        filepath=str(source), export_selected_objects=True,
+        export_materials=True, export_uv=True, export_normals=True,
+    )
+    mark("OBJ_EXPORT_DONE")
+    if not source.is_file() or source.stat().st_size == 0:
+        raise RuntimeError("OBJ not saved")
+    mtl = source.with_suffix(".mtl")
+    if not mtl.is_file() or mtl.stat().st_size == 0:
+        raise RuntimeError("MTL with surface tags not saved")
+    result = {
+        "schema_version": 1,
+        "generator": "blender_p0_remaining_v1",
+        "asset_id": spec["asset_id"],
+        "family": spec["family"],
+        "variant": spec["variant"],
+        "seed": args.seed,
+        "blender_version": bpy.app.version_string,
+        "source_obj": str(source),
+        "source_mtl": str(mtl),
+        "metrics": metrics,
+        "status": "PROTOTYPE_PENDING_BATCH_REVIEW",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    report_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    mark("GENERATION_REPORT_WRITTEN")
+    print(json.dumps(result, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print("P0_GENERATION_FAILED:", e, file=sys.stderr)
+        raise
