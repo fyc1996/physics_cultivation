@@ -1,6 +1,6 @@
 # AI Art Pipeline — Foundation
 
-> **Current art pipeline progress and new-chat context (2026-11-10):** [ART_HANDOFF.md](../../docs/art/ART_HANDOFF.md). Older P0 visual prototypes are frozen; the active workflow is the one-shot 31-asset batch below. This README contains the operational details and chronological older guidance, which may describe previous checkpoints; **do not treat historical 'next steps' as today's plan.**
+> **Current art direction (2026-11-11):** The user-supplied valley market A001 render is the binding target. The prior P0 40/40 batch is a technical/blockout baseline **not approved for target visual quality**. The active path is a same-camera valley Hero Shot, selective upgraded geometry for 15 existing P0 IDs, then user visual comparison. The older 31-item batch below is retained as historical evidence; no new P0 IDs, official approvals, UE integration, or NPC training are implied.
 
 
 Dependency-free asset registry and Blender background processor for static game assets. AI services are optional authoring-time providers; the game remains fully offline.
