@@ -428,3 +428,40 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 
 Recheck the new `review.html` visually; do not equate the code change or
 previous technical QA pass with v2 successful execution or final art/UE approval.
+
+
+### P0 second wood crate A002: reinforced market storage box (2026-11-10)
+
+The second **distinct** P0 wood model `ENV_CRATE_WOOD_A002` is enabled for
+its first visual/technical pilot after the user's A001 wood-v2 screenshot
+passed *visual prototype* review. A001 remains an ordinary 92×68×72 cm
+crate, whose material and geometry are now frozen for this prototype phase.
+
+A002 is 110×76×83 cm with **39 separate closed wooden shells**: four thick
+corner posts, 20 wall planks (five rows), four lid planks, three bottom
+planks, four crossed front/back X braces, two side diagonal braces, and
+two top cross cleats. Bracing is recessed into the same original post
+bounds by setting the walls back 2 cm and the lid down 2.4 cm. All wood
+continues to use the v2 grain/PBR atlas; there are **no metal shaders**
+or extra paid resources in this prototype. The basic box collider and
+UE material/lightmap cautions remain.
+
+Run only A002 for the first Windows Blender 5.2.3 check:
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_crate_pilot.ps1 -CrateType reinforced -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+The default `-CrateType ordinary` preserves the A001 invocation.
+The runner validates the selected asset ID and variant, the generator's
+independent reinforcement part count (A002=8, A001=0), total timber
+parts (A002=39, A001=25), topology, collision, dimensions, the wood v2
+PBR and all required previews/exports/textures. Output is again in a
+new, gitignored `art/workspace/crate_pilot_*/review.html` directory,
+with its own per-phase logs and QA reports. If using `-ReuseRawRunDir`,
+the source variant and seed must match, preventing A001/A002 mixing.
+
+**Verification boundary:** A002 code and source-level dimensions were
+reviewed, but A002 has **not run** on the user's Blender, has no screenshot,
+and is neither visually nor UE5 approved. Submit the A002 review image
+after the first successful local run; do not resume NPC experiments.
