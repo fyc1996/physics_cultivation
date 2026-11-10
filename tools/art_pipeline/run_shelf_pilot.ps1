@@ -286,7 +286,7 @@ $review = Join-Path $runDir "review.html"
 $dimensionText = "{0} x {1} x {2} cm" -f $targetDims[0], $targetDims[1], $targetDims[2]
 if ($status -eq "READY_FOR_REVIEW") {
     $card = @"
-<article><h2>$assetId &middot; 三层木制陈列货架</h2>
+<article><h2>$assetId &middot; &#19977;&#23618;&#26408;&#21046;&#38472;&#21015;&#36135;&#26550;</h2>
 <div class="views">
 <img src="$assetId/processed/previews/$assetId.png" alt="Front three-quarter view of wooden market shelf">
 <img src="$assetId/processed/previews/$($assetId)_Back.png" alt="Rear three-quarter view showing X bracing">
@@ -300,7 +300,7 @@ if ($status -eq "READY_FOR_REVIEW") {
 </article>
 "@
 } else {
-    $card = "<article><h2>$assetId &middot; 三层木制陈列货架</h2><p>FAILED. Inspect generation.log, processing.log and run_summary.json.</p></article>"
+    $card = "<article><h2>$assetId &middot; &#19977;&#23618;&#26408;&#21046;&#38472;&#21015;&#36135;&#26550;</h2><p>FAILED. Inspect generation.log, processing.log and run_summary.json.</p></article>"
 }
 $html = @"
 <!doctype html>
@@ -309,9 +309,9 @@ $html = @"
 h1{font-size:24px}article{background:#303735;padding:18px;border-radius:12px}
 img{width:100%;max-width:650px;display:block;border-radius:8px}.views{display:grid;grid-template-columns:1fr;gap:16px}
 a{color:#afd7c0}small{color:#c4cbc6}</style></head>
-<body><h1>坊市货架 A001 &middot; 离线原型审核</h1>
-<p>三层开放式木制陈列架（$dimensionText）。检查三层承板、前方取放空间、
-后部 X 形稳定撑、侧面斜撑、木纹方向和整体重心。页面提供正面与背面两张预览。</p>
+<body><h1>&#22346;&#24066;&#36135;&#26550; A001 &middot; &#31163;&#32447;&#21407;&#22411;&#23457;&#26680;</h1>
+<p>&#19977;&#23618;&#24320;&#25918;&#24335;&#26408;&#21046;&#38472;&#21015;&#26550;&#65288;$($dimensionText)&#65289;&#12290;&#26816;&#26597;&#19977;&#23618;&#25215;&#26495;&#12289;&#21069;&#26041;&#21462;&#25918;&#31354;&#38388;&#12289;
+&#21518;&#37096; X &#24418;&#31283;&#23450;&#25745;&#12289;&#20391;&#38754;&#26012;&#25745;&#12289;&#26408;&#32441;&#26041;&#21521;&#21644;&#25972;&#20307;&#37325;&#24515;&#12290;&#39029;&#38754;&#25552;&#20379;&#27491;&#38754;&#19982;&#32972;&#38754;&#20004;&#24352;&#39044;&#35272;&#12290;</p>
 $card
 <p><small>Local Blender preview only. Not HUMAN_APPROVED, not UE_IMPORTED, and not
 IN_GAME_VERIFIED. Registry state was not changed by this pilot.</small></p>
