@@ -25,6 +25,8 @@ def args_from_cli():
                    help='Generate six standalone rock PBR PNGs (prototype only)')
     p.add_argument('--stone-step-pbr', action='store_true',
                    help='Reuse rock PBR textures with reduced moss for stone steps')
+    p.add_argument('--wood-crate-pbr', action='store_true',
+                   help='Generate a separate wood-grain PBR material and three portable texture PNGs')
     p.add_argument('--texture-size', type=int, choices=(256, 512, 1024), default=512)
     p.add_argument('--texture-seed', type=int, default=42)
     return p.parse_args(raw)
@@ -195,8 +197,8 @@ def main():
     checkpoint('PROCESSOR_SCRIPT_READY')
     if not src.is_file() or src.suffix.lower() not in SUPPORTED: raise RuntimeError(f'missing or unsupported input: {src}')
     if a.fbx_scale<=0 or not 128<=a.preview_resolution<=4096: raise RuntimeError('invalid FBX scale or preview resolution')
-    if sum((a.rock_pbr, a.stone_step_pbr, a.prototype_rock_material)) > 1:
-        raise RuntimeError('Select only one of --rock-pbr, --stone-step-pbr or --prototype-rock-material')
+    if sum((a.rock_pbr, a.stone_step_pbr, a.wood_crate_pbr, a.prototype_rock_material)) > 1:
+        raise RuntimeError('Select only one PBR or prototype material preset')
     (out/'previews').mkdir(parents=True,exist_ok=True); (out/'reports').mkdir(exist_ok=True)
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
     bpy.context.scene.unit_settings.system = 'METRIC'
@@ -227,6 +229,16 @@ def main():
             surface_preset='stone_step' if a.stone_step_pbr else 'rock'
         )
         warnings.append('Procedural PBR textures require art review and UE material-channel verification')
+    if a.wood_crate_pbr:
+        script_dir = str(Path(__file__).resolve().parent)
+        if script_dir not in sys.path:
+            sys.path.insert(0, script_dir)
+        from wood_pbr import apply_wood_pbr
+        pbr_info = apply_wood_pbr(
+            obj, a.asset_id, out, seed=a.texture_seed, size=a.texture_size
+        )
+        warnings.append('Wood atlas UVs overlap by design; UE lightmap UVs must be authored separately')
+        warnings.append('Wood PBR is a prototype; review grain direction and UE material channels')
     checkpoint('PBR_DONE')
     if uv_generated: warnings.append('UV Smart Project generated; inspect seams and texel density')
     if non_manifold: warnings.append(f'{non_manifold} non-manifold edges detected')
@@ -234,7 +246,7 @@ def main():
     preview=out/'previews'/f'{a.asset_id}.png'; fbx=out/f'{obj.name}.fbx'; blend=out/f'{obj.name}.blend'; report_path=out/'reports'/f'{a.asset_id}.json'
     checkpoint('PREVIEW_RENDER_BEGIN')
     render_preview(obj,preview,a.preview_resolution,
-                   pbr_preview=(a.rock_pbr or a.stone_step_pbr))
+                   pbr_preview=(a.rock_pbr or a.stone_step_pbr or a.wood_crate_pbr))
     checkpoint('PREVIEW_RENDER_DONE')
     bpy.ops.object.select_all(action='DESELECT'); obj.select_set(True)
     if collision: collision.select_set(True)
