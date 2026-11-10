@@ -134,9 +134,9 @@ $processingStage = Join-Path $assetDir "processing.stage.log"
 $generationLog = Join-Path $assetDir "generation.log"
 $processingLog = Join-Path $assetDir "processing.log"
 $textureNames = @(
-    "T_\${assetId}_BaseColor.png",
-    "T_\${assetId}_Roughness.png",
-    "T_\${assetId}_Normal_OpenGL.png"
+    "T_${assetId}_BaseColor.png",
+    "T_${assetId}_Roughness.png",
+    "T_${assetId}_Normal_OpenGL.png"
 )
 $texturePaths = @($textureNames | ForEach-Object { Join-Path (Join-Path $processedDir "textures") $_ })
 $start = Get-Date
@@ -180,7 +180,7 @@ try {
         throw "Generated wood shelf has open topology or no longitudinal UV"
     }
     $levelCount = @($p.shelf_levels_cm).Count
-    $expectedParts = 4 + 4 * $levelCount + $levelCount * [int]$p.boards_per_shelf + 4 + 4
+    $expectedParts = 4 + (4 * $levelCount) + ($levelCount * [int]$p.boards_per_shelf) + 4 + 4
     if ($generation.metrics.parts -ne $expectedParts -or
         $generation.metrics.uprights -ne 4 -or
         $generation.metrics.shelf_support_rails -ne 12 -or
@@ -285,9 +285,9 @@ if ($status -eq "READY_FOR_REVIEW") {
 <p>Automatic QA: $automaticQa. This is a local prototype review, not HUMAN_APPROVED or UE5 approval.</p>
 <p><a href="$assetId/processed/reports/$assetId.json">QA report</a> &middot;
 <a href="$assetId/raw/$assetId.generation.json">Generation report</a></p>
-<p><a href="T_\${assetId}_BaseColor.png">Wood BaseColor</a> &middot;
-<a href="T_\${assetId}_Roughness.png">Roughness</a> &middot;
-<a href="T_\${assetId}_Normal_OpenGL.png">Normal OpenGL</a></p>
+<p><a href="$assetId/processed/textures/T_${assetId}_BaseColor.png">Wood BaseColor</a> &middot;
+<a href="$assetId/processed/textures/T_${assetId}_Roughness.png">Roughness</a> &middot;
+<a href="$assetId/processed/textures/T_${assetId}_Normal_OpenGL.png">Normal OpenGL</a></p>
 </article>
 "@
 } else {
