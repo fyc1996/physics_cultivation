@@ -465,3 +465,36 @@ the source variant and seed must match, preventing A001/A002 mixing.
 reviewed, but A002 has **not run** on the user's Blender, has no screenshot,
 and is neither visually nor UE5 approved. Submit the A002 review image
 after the first successful local run; do not resume NPC experiments.
+
+
+
+### P0 market display shelf A001 (2026-11-10)
+
+The P0 list already includes one wooden goods shelf. The first prototype is
+ENV_SHELF_MARKET_A001, a 120×45×165 cm three-tier open-front display rack.
+Its 33 closed timber shells comprise four uprights, twelve shelf support
+rails, nine deck boards, four top-frame rails, two rear X braces and two
+side diagonal braces. The front remains open for merchandise and access.
+The generator reuses the crate timber bevel/longitudinal-UV helpers rather
+than introducing a second wood construction system.
+
+The shared processor accepts --wood-pbr as a generic alias while retaining
+--wood-crate-pbr for existing crate scripts. --wood-surface-preset
+wood_prop tags the same portable v2 matte wood atlas for non-crate props;
+the default remains wood_crate, so A001/A002 crate processing is unchanged.
+Each shelf run creates an isolated shelf_pilot_* directory with raw OBJ,
+generation and processing logs/checkpoints, a strict JSON QA report, preview,
+FBX, BLEND, three standalone wood maps and an offline review.html.
+
+Run one local Blender 5.2.3 pilot:
+
+\`\`\`powershell
+Set-Location 'D:\\AI\\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\\tools\\art_pipeline\\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\\Blender Foundation\\Blender 5.2\\blender.exe'
+\`\`\`
+
+A successful runner result means automated gates passed and the model is
+ready for human screenshot review; it is not HUMAN_APPROVED, UE-imported,
+or gameplay-verified. The runner only reads a matching local registry row
+when present and does not mutate the registry. The shelf has not yet been
+executed on the user's machine; submit its new review screenshot before
+starting the next market prop.
