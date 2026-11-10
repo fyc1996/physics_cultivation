@@ -1039,7 +1039,13 @@ def main():
     if settings.resolution < 512 or settings.resolution > 2048:
         raise ValueError("Output resolution must be 512..2048 pixels")
     output = settings.output.expanduser().resolve()
-    if output.exists() and any(output.iterdir()):
+    # The PowerShell launcher creates the folder and opens blender.log
+    # before Blender starts. Those log files are not existing art outputs.
+    # Refuse only when a previous scene/render/asset is actually present.
+    if output.exists() and any(
+        p.name not in ("contracts.log", "blender.log")
+        for p in output.iterdir()
+    ):
         raise FileExistsError("Never overwrite a previous Hero Shot review: " +
                               str(output))
     output.mkdir(parents=True, exist_ok=True)
