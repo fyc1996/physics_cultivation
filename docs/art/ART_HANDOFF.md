@@ -4,7 +4,7 @@
 **仓库：** `fyc1996/physics_cultivation`（私有），工作分支 `main`  
 **本文件用途：** 作为美术资产自动化开发的**当前交接入口**，帮助新对话接手下一类资产。不替代正式产品范围、原始实测日志或最终艺术验收。
 
-> **一句话状态（2026-11-10 更新）：** 山石三型、石阶 A001/A003、木箱 A001/A002 的用户预览截图均已通过各自的**视觉原型**检查；木箱自动 QA 与 UE5 仍需以本机日志/引擎实测为准。货架 ENV_SHELF_MARKET_A001 已通过 Blender 自动 QA 和正背双角度视觉原型；摊位 A001 v2 已完成视觉原型审核；用户现要求将其余31款P0资产先全部编码、批量生成后再一次性审核。Blender 生成、木材 PBR v2、QA 和离线 review.html 均为本地流程；不自动签发 HUMAN_APPROVED / UE5 验收。**
+> **一句话状态（2026-11-10 更新）：** 山石三型、石阶 A001/A003、木箱 A001/A002 的用户预览截图均已通过各自的**视觉原型**检查；木箱自动 QA 与 UE5 仍需以本机日志/引擎实测为准。货架 ENV_SHELF_MARKET_A001 已通过 Blender 自动 QA 和正背双角度视觉原型；摊位 A001 v2 已完成视觉原型审核；其余31款已首次集中出图并完成审图：12款可保留，19款已在代码中定点修复，待同批次V2本机验证。Blender 生成、木材 PBR v2、QA 和离线 review.html 均为本地流程；不自动签发 HUMAN_APPROVED / UE5 验收。**
 
 ## 1. 项目定位与已经确认的约束
 
@@ -419,3 +419,36 @@ QA 校验后复用；失败资产写入新的 attempt_NNN，不覆盖已有模�
 `HUMAN_APPROVED`、`UE_IMPORTED`、`IN_GAME_VERIFIED`。
 保持木箱、货架、石材等9款原有结果冻结，NPC 训练暂停，
 P0严格保持40款。
+
+
+## 2026-11-10 最新交接 — 31款首轮实际出图与集中视觉审核
+
+用户已上传 V1 `p0_remaining_review_bundle.zip` 进行统一审核。
+`run_summary.json` 为31/31 `READY_FOR_REVIEW`、0失败；
+逐份QA中的非流形均为0、UV1层、材质标签匹配。
+本轮审核**12款可保留原型、19款需要修改造型**：
+具体31项名单见
+[P0_BATCH_VISUAL_REVIEW_2026-11-10.md](P0_BATCH_VISUAL_REVIEW_2026-11-10.md)。
+这是首次批量真实本机输出的证据，原 P0 40款预算仍严格不变。
+
+**代码层面的 V2 定点修复现已直接提交 main：**
+自然石3/松2/竹1/灌木3/草3，双坡屋顶1，
+过渡路1，布棚摊位A002、招牌、洞府、灵草2。
+植物网格有闭合薄叶/弯曲草片并配套无Blender拓扑测试；
+双坡屋顶验证侧面坡向，洞府和招牌检查原封堵/十字构件消失。
+12个已审视觉原型以原 ZIP 的指纹+5份支持代码 blob SHA
+安全复用（并重新读QA），19个修改项独立重新生成，
+旧结果与失败日志不被覆盖。
+
+**下一步用户只需再次运行同一条 P0 批量命令并上传一个新 ZIP**：
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_p0_remaining_batch.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+输出目录 `art/workspace/p0_remaining_batch_v1`，
+`p0_remaining_review_bundle.zip` 会重新汇总V1保留项和V2新预览。
+当前**尚未执行 V2 用户本机 Blender**，
+不可将源码修改宣称为19款技术/视觉验收通过；
+木箱、货架、旧摊位和石材仍冻结，NPC暂停，
+UE5导入、专用桥梁碰撞/洞府通行及UV2另行验收。
