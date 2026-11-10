@@ -56,17 +56,32 @@ class MarketStallContracts(unittest.TestCase):
         post = self.profile["corner_post_cm"] / 100.0
         drop = self.profile["roof_drop_cm"] / 100.0
         thickness = self.profile["roof_thickness_cm"] / 100.0
+        eave_y = self.profile["eave_overhang_y_cm"] / 100.0
         angle, span, z_center, y_extent, max_z = scope["canopy_geometry"](
-            w, d, h, post, drop, thickness
+            w, d, h, post, drop, thickness, eave_y
         )
         self.assertLess(angle, 0)
-        self.assertLess(y_extent, d / 2)
+        self.assertAlmostEqual(y_extent, d / 2, places=6)
         self.assertAlmostEqual(max_z, h, places=6)
         self.assertGreater(z_center, h - drop)
-        self.assertAlmostEqual(span * math.cos(angle), d - 2 * post, places=6)
-        self.assertAlmostEqual(-span * math.sin(angle), drop, places=6)
-        self.assertLess(self.profile["counter_top_cm"], self.profile["target_dimensions_cm"][2]
-                        - self.profile["roof_drop_cm"] - 90)
+        self.assertAlmostEqual(span * math.cos(angle) +
+                               thickness * abs(math.sin(angle)), d, places=6)
+        self.assertAlmostEqual(
+            (d - 2 * eave_y - post) * abs(math.tan(angle)), drop, places=6
+        )
+        # The support posts follow the canopy underside without extending
+        # through it or compromising the merchant's usable standing space.
+        helper = next(n for n in source.body if isinstance(n, ast.FunctionDef)
+                      and n.name == "canopy_underside_height")
+        helper_module = ast.Module(body=[helper], type_ignores=[])
+        ast.fix_missing_locations(helper_module)
+        exec(compile(helper_module, str(GENERATOR), "exec"), scope)
+        post_y = (d - 2 * eave_y - post) / 2
+        front_h = scope["canopy_underside_height"](-post_y, angle, z_center, thickness)
+        rear_h = scope["canopy_underside_height"](post_y, angle, z_center, thickness)
+        self.assertLess(front_h, h)
+        self.assertGreater(rear_h, self.profile["counter_top_cm"] / 100.0 + 0.90)
+        self.assertAlmostEqual(front_h - rear_h, drop, places=6)
 
     def test_stall_has_single_counter_not_another_tall_shelf(self):
         p = self.profile
@@ -74,15 +89,21 @@ class MarketStallContracts(unittest.TestCase):
         self.assertEqual(p["lower_board_count"], 4)
         self.assertEqual(p["roof_board_count"], 10)
         self.assertEqual(p["roof_drop_cm"], 18)
-        expected_parts = 4 + 8 + p["counter_board_count"] + p["lower_board_count"] + 1 + 2 + 2 + p["roof_board_count"]
-        self.assertEqual(expected_parts, 37)
+        expected_parts = (4 + 8 + p["counter_board_count"] +
+                          p["lower_board_count"] + 1 + 2 + 2 +
+                          p["roof_board_count"] + 2)
+        self.assertEqual(expected_parts, 39)
+        self.assertEqual(p["fascia_height_cm"], 24)
+        self.assertEqual(p["eave_overhang_x_cm"], 9)
+        self.assertEqual(p["eave_overhang_y_cm"], 9)
+        self.assertEqual(p["canopy_front_fascia_height_cm"], 14)
+        self.assertEqual(p["canopy_rear_edge_height_cm"], 6)
         width, depth, _ = p["target_dimensions_cm"]
-        interior_depth = depth - 2 * p["corner_post_cm"]
+        interior_depth = depth - 2 * p["eave_overhang_y_cm"] - 2 * p["corner_post_cm"]
         for count in (p["counter_board_count"], p["lower_board_count"]):
             board_depth = (interior_depth - (count - 1) * p["deck_gap_cm"]) / count
             self.assertGreater(board_depth, p["deck_thickness_cm"])
-        interior_width = width - 2 * p["corner_post_cm"]
-        roof_board_width = (interior_width - (p["roof_board_count"] - 1) * p["deck_gap_cm"]) / p["roof_board_count"]
+        roof_board_width = (width - (p["roof_board_count"] - 1) * p["deck_gap_cm"]) / p["roof_board_count"]
         self.assertGreater(roof_board_width, p["deck_thickness_cm"])
 
     def test_generator_and_processor_sources_compile(self):
@@ -97,6 +118,8 @@ class MarketStallContracts(unittest.TestCase):
             '"Front_Upright"', '"Rear_Upright"', '"Counter"',
             '"Lower_Storage"', 'level_name + "_Board"', '"Front_Counter_Fascia"',
             '"Canopy_Side_Rafter"', '"Sloped_Canopy_Plank"',
+            '"Canopy_Front_Valance"', '"Canopy_Rear_Drip_Edge"',
+            '"canopy_edge_boards"', "canopy_underside_height",
             "rotation_euler.x = angle",
             "roof_drop_cm", "roof_y_extent_cm", "roof_upper_z_cm",
             "blender_procedural_wood_stall_v1", "WOOD_STALL_GENERATION_FAILED",
@@ -133,8 +156,10 @@ class MarketStallContracts(unittest.TestCase):
         self.assertIn('$expectedParts = 4 + 8 + $expectedCounterBoards', self.runner)
         self.assertIn('$generation.metrics.roof_side_rafters -ne 2', self.runner)
         self.assertIn('$generation.metrics.roof_boards -ne $expectedRoofBoards', self.runner)
+        self.assertIn('$generation.metrics.canopy_edge_boards -ne 2', self.runner)
         self.assertIn('Stall canopy roof peak lies outside the configured height', self.runner)
-        self.assertIn('Stall canopy footprint crosses the posts', self.runner)
+        self.assertIn('Stall canopy does not match the configured outer roof depth', self.runner)
+        self.assertIn('Stall A001 front apron/eave provenance mismatch', self.runner)
         self.assertIn("Processed stall dimension drift exceeds 7 percent", self.runner)
         self.assertNotIn("cli.py", self.runner)
 
