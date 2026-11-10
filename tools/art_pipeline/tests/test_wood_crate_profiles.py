@@ -185,7 +185,7 @@ class WoodCrateContracts(unittest.TestCase):
         self.assertIn("'--wood-crate-pbr'", self.processor)
         self.assertIn("a.wood_crate_pbr, a.prototype_rock_material", self.processor)
         self.assertIn("from wood_pbr import apply_wood_pbr", self.processor)
-        self.assertIn("pbr_preview=(a.rock_pbr or a.stone_step_pbr or a.wood_crate_pbr)", self.processor)
+        self.assertIn("pbr_preview=(a.rock_pbr or a.stone_step_pbr or a.wood_crate_pbr or a.p0_multi_pbr)", self.processor)
         self.assertIn("pbr_info['files']", self.processor)
 
     def test_runner_is_single_asset_and_checks_real_outputs(self):
@@ -294,7 +294,7 @@ class WoodCrateContracts(unittest.TestCase):
         self.assertIn("if ($sourceGeneration.asset_id -ne $assetId", self.runner)
         self.assertIn("if ($qa.metrics.mesh_cleanup.non_manifold_after_cleanup -ne 0)", self.runner)
         self.assertIn("mesh_cleanup = clean_mesh(", self.processor)
-        self.assertIn("weld_shared_vertices=not a.wood_crate_pbr", self.processor)
+        self.assertIn("weld_shared_vertices=not (a.wood_crate_pbr or a.p0_multi_pbr)", self.processor)
         self.assertIn("'merge_by_distance_applied': bool(weld_shared_vertices)", self.processor)
 
     def test_no_blender_5_deprecated_use_nodes_writes(self):
