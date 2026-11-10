@@ -83,8 +83,33 @@ def reset():
     materials.clear()
 
 
+def ensure_uv(obj):
+    """Conservative per-face planar UV0 for prototype FBX candidates.
+
+    This is not a production lightmap unwrap or texture bake. It prevents
+    completely missing UV0 on procedurally assembled tile/cloth meshes.
+    """
+    if obj.type != "MESH" or obj.data.uv_layers:
+        return
+    mesh = obj.data
+    layer = mesh.uv_layers.new(name="UVMap")
+    for polygon in mesh.polygons:
+        normal = polygon.normal
+        principal = max(range(3), key=lambda axis: abs(normal[axis]))
+        for li in polygon.loop_indices:
+            vertex = mesh.vertices[mesh.loops[li].vertex_index].co
+            if principal == 0:
+                uv = (vertex.y * .30, vertex.z * .30)
+            elif principal == 1:
+                uv = (vertex.x * .30, vertex.z * .30)
+            else:
+                uv = (vertex.x * .30, vertex.y * .30)
+            layer.data[li].uv = uv
+
+
 def tag(obj, asset_id=None, instance=0, anchor=None):
     if asset_id:
+        ensure_uv(obj)
         if asset_id not in HERO_IDS:
             raise ValueError("New P0 ID not in the existing asset budget: " + asset_id)
         obj["source_asset_id"] = asset_id
@@ -940,6 +965,9 @@ def export_replacement_candidates(folder):
                      if obj.type == "MESH"]
         if not originals:
             continue
+        if any(not obj.data.uv_layers or not obj.data.materials
+               for obj in originals):
+            raise RuntimeError("HERO candidate missing UV0/material: " + aid)
         pivot = Vector(anchors.get(aid, (0, 0, 0)))
         duplicates = []
         for source in originals:
