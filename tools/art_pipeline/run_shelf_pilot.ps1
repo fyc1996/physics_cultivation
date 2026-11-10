@@ -126,6 +126,7 @@ New-Item -Path $rawDir -ItemType Directory -Force | Out-Null
 $rawObj = Join-Path $rawDir ($assetId + ".obj")
 $generationReport = Join-Path $rawDir ($assetId + ".generation.json")
 $preview = Join-Path $processedDir ("previews\" + $assetId + ".png")
+$previewBack = Join-Path $processedDir ("previews\" + $assetId + "_Back.png")
 $qaFile = Join-Path $processedDir ("reports\" + $assetId + ".json")
 $fbx = Join-Path $processedDir ("SM_" + $assetId + ".fbx")
 $blend = Join-Path $processedDir ("SM_" + $assetId + ".blend")
@@ -163,13 +164,13 @@ try {
         "--python", $processor,
         "--", "--input", $rawObj,
         "--asset-id", $assetId, "--output-dir", $processedDir,
-        "--preview-resolution", "512",
+        "--preview-resolution", "512", "--preview-back-view",
         "--checkpoint-file", $processingStage,
         "--wood-pbr", "--wood-surface-preset", "wood_prop",
         "--texture-size", "512", "--texture-seed", "$Seed"
     ) -Log $processingLog
 
-    foreach ($required in @($preview, $qaFile, $fbx, $blend) + $texturePaths) { Assert-NonEmptyFile $required }
+    foreach ($required in @($preview, $previewBack, $qaFile, $fbx, $blend) + $texturePaths) { Assert-NonEmptyFile $required }
     $generation = Get-Content -LiteralPath $generationReport -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($generation.generator -ne "blender_procedural_wood_shelf_v1" -or
         $generation.shelf_type -ne "market_display" -or
@@ -265,6 +266,7 @@ $result = [pscustomobject]@{
     last_stage = $lastStage
     crash_report = $savedCrash
     preview_path = $preview
+    preview_back_path = $previewBack
     fbx_path = $fbx
     blend_path = $blend
     qa_report_path = $qaFile
@@ -281,7 +283,10 @@ $dimensionText = "{0} x {1} x {2} cm" -f $targetDims[0], $targetDims[1], $target
 if ($status -eq "READY_FOR_REVIEW") {
     $card = @"
 <article><h2>$assetId &middot; 三层木制陈列货架</h2>
-<img src="$assetId/processed/previews/$assetId.png" alt="Wooden market display shelf preview">
+<div class="views">
+<img src="$assetId/processed/previews/$assetId.png" alt="Front three-quarter view of wooden market shelf">
+<img src="$assetId/processed/previews/$($assetId)_Back.png" alt="Rear three-quarter view showing X bracing">
+</div>
 <p>Automatic QA: $automaticQa. This is a local prototype review, not HUMAN_APPROVED or UE5 approval.</p>
 <p><a href="$assetId/processed/reports/$assetId.json">QA report</a> &middot;
 <a href="$assetId/raw/$assetId.generation.json">Generation report</a></p>
@@ -298,11 +303,11 @@ $html = @"
 <html lang="zh-CN"><head><meta charset="utf-8"><title>Market wooden shelf prototype review</title>
 <style>body{font-family:system-ui,sans-serif;background:#202524;color:#e9ede9;margin:24px;max-width:900px}
 h1{font-size:24px}article{background:#303735;padding:18px;border-radius:12px}
-img{width:100%;max-width:650px;display:block;border-radius:8px}
+img{width:100%;max-width:650px;display:block;border-radius:8px}.views{display:grid;grid-template-columns:1fr;gap:16px}
 a{color:#afd7c0}small{color:#c4cbc6}</style></head>
 <body><h1>坊市货架 A001 &middot; 离线原型审核</h1>
 <p>三层开放式木制陈列架（$dimensionText）。检查三层承板、前方取放空间、
-后部 X 形稳定撑、侧面斜撑、木纹方向和整体重心。</p>
+后部 X 形稳定撑、侧面斜撑、木纹方向和整体重心。页面提供正面与背面两张预览。</p>
 $card
 <p><small>Local Blender preview only. Not HUMAN_APPROVED, not UE_IMPORTED, and not
 IN_GAME_VERIFIED. Registry state was not changed by this pilot.</small></p>
