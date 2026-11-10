@@ -338,3 +338,16 @@ QA 严格性。首次摊位输出目录
 下一步仅再次运行 `run_stall_pilot.ps1 -Seed 42 -RunTests`，
 提交新 `review.html` 双角度截图，不启动 A002、不改货架、木箱、
 石材、不恢复 NPC 训练。不把图片/代码自动当作 UE5 正式通过。
+
+**A001 v2 21:23 单测阻断修复（2026-11-10）：** 用户运行
+`run_stall_pilot.ps1 -Seed 42 -RunTests` 时，Blender 5.2.3 LTS
+启动版本检测正常，但失败于
+`test_unchanged_two_stall_p0_budget`；
+测试错误绑定 `p0_scope_note` 文案 `"two market stalls"`，
+v2 配置写为 `"exactly two stalls"`。已将断言改成真实结构校验
+**恰有两个摊位配置、只启用 A001、A002 保留禁用**；
+不改生成器、PBR 或 QA 阈值。失败批次：
+`stall_pilot_20261110_212305_0b0b00`（仅测试日志），尚无
+A001 v2 实际模型。下一步先 `git pull --ff-only`，再原命令
+`run_stall_pilot.ps1 -Seed 42 -RunTests`；真实 Blender / QA
+仍待用户回报，视觉原型也尚未通过。
