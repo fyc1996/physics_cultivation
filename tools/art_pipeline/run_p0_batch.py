@@ -30,6 +30,49 @@ STONE_PBR = PIPELINE_ROOT / "blender" / "rock_pbr.py"
 CRATE_HELPER = PIPELINE_ROOT / "blender" / "generate_wood_crate.py"
 REPORT_DIR = ROOT / "art" / "workspace" / "p0_remaining_batch_v1"
 
+# The first uploaded ZIP was inspected (31/31 auto-QA, 12 visuals retained,
+# 19 requiring change). Reuse only these 12 exact *old* successful artifacts
+# if the material/processor dependencies are byte-identical to that run.
+# The 19 visual-revision targets must regenerate with the new source.
+RETAINED_V1 = frozenset({
+    "ENV_WALL_A001", "ENV_WALL_A002", "ENV_WALL_A003",
+    "ENV_ROOF_A002", "ENV_OPENING_A001", "ENV_OPENING_A002",
+    "ENV_STRUCTURE_A001", "ENV_STRUCTURE_A002",
+    "ENV_ROAD_STONE_A001", "ENV_ROAD_STONE_A002",
+    "ENV_BRIDGE_WOOD_A001", "ENV_TRAINING_PLATFORM_A001",
+})
+BASELINE_V1_FINGERPRINT = (
+    "8a07938ef5c18c69e376290aa7523c454c357f02c7b09139ac4757fced9b1730"
+)
+BASELINE_SUPPORT_BLOBS = {
+    "process_static_asset.py": "27de7bc5377c5144935c214130ae0cf60091dfed",
+    "p0_multi_pbr.py": "51b8495f362d5988e46520c597a44792305e1db5",
+    "wood_pbr.py": "36beaccf524fba1dfd9d6029da938193f47349cc",
+    "rock_pbr.py": "a19c0f2a963d3a54a0602509bc5c9a3a4a58853b",
+    "generate_wood_crate.py": "5e7026faa9239cbb4d2d9c766adb7d9fc4cd2ee8",
+}
+
+
+def git_blob_sha(path):
+    data = Path(path).read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") +
+                        bytes([0]) + data).hexdigest()
+
+
+def supports_legacy_reuse():
+    files = (PROCESSOR, MULTI_PBR, WOOD_PBR, STONE_PBR, CRATE_HELPER)
+    return all(git_blob_sha(path) == BASELINE_SUPPORT_BLOBS[path.name]
+               for path in files)
+
+
+def may_reuse_retained_v1(asset_id, saved_hash, dependency_lock):
+    return (
+        dependency_lock
+        and asset_id in RETAINED_V1
+        and saved_hash == BASELINE_V1_FINGERPRINT
+    )
+
+
 LABELS = {
     "small_rock": "中小型岩石", "pine": "松树",
     "bamboo": "竹类", "shrub": "灌木", "grass": "草丛",
@@ -206,18 +249,23 @@ def next_attempt(asset_dir):
     raise RuntimeError(f"Too many attempts recorded for {asset_dir.name}")
 
 
-def run_one(spec, blender, output_root, pipe_hash):
+def run_one(spec, blender, output_root, pipe_hash, dependency_lock=False):
     asset_id = spec["asset_id"]
     asset_dir = output_root / "assets" / asset_id
     asset_dir.mkdir(parents=True, exist_ok=True)
     existing = asset_dir / "latest.json"
     if existing.exists():
         saved = read_json(existing)
-        if saved.get("pipeline_fingerprint") == pipe_hash and saved.get("status") == "READY_FOR_REVIEW":
+        current = saved.get("pipeline_fingerprint") == pipe_hash
+        locked_v1 = may_reuse_retained_v1(
+            asset_id, saved.get("pipeline_fingerprint"), dependency_lock
+        )
+        if (current or locked_v1) and saved.get("status") == "READY_FOR_REVIEW":
             attempt = asset_dir / saved["attempt"]
             try:
                 validate_attempt(spec, attempt)
-                print(f"[REUSE] {asset_id} passed QA; no Blender rerun", flush=True)
+                tag = "RETAINED-V1" if locked_v1 and not current else "REUSE"
+                print(f"[{tag}] {asset_id} passed QA; no Blender rerun", flush=True)
                 return saved
             except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
                 print(f"[RECHECK] {asset_id}: previous outputs invalid: {exc}", flush=True)
@@ -440,13 +488,19 @@ def main(argv=None):
          WOOD_PBR, STONE_PBR, CRATE_HELPER]
     )
     selected = specs[:a.max_assets] if a.max_assets > 0 else specs
+    support_lock = supports_legacy_reuse()
+    print(
+        f"Reviewed V1 artifact retention: {'enabled' if support_lock else 'disabled (dependency drift)'}; "
+        "12 retained / 19 require new Blender generation.",
+        flush=True,
+    )
     # Existing valid successes skip all Blender subprocess calls; any stale
     # or failed item receives a new attempt directory. Never rewrite the
     # user-approved nine asset family outputs or prior successful attempts.
     results = []
     for i, spec in enumerate(selected, start=1):
         print(f"[{i}/{len(selected)}]", end=" ", flush=True)
-        state = run_one(spec, a.blender, REPORT_DIR, source_hash)
+        state = run_one(spec, a.blender, REPORT_DIR, source_hash, support_lock)
         results.append(state)
         summary = {
             "updated_at": timestamp(),
