@@ -141,3 +141,13 @@ QA、FBX/材质、UE5 通过。** 旧山石/石阶外形原型无需重复建模
 训练仍暂停。技术细节详见
 [流水线运行说明](../../tools/art_pipeline/README.md)
 与 [验证记录](PIPELINE_VALIDATION.md)。
+
+
+**A001 2026-11-10 首次本机运行补充：** 用户在 Blender 5.2.3 LTS 下
+已通过单元测试且生成/加工抵达 `QA_REPORT_WRITTEN`，但木箱的
+“网格拓扑/碰撞/UV/材质”聚合质量门禁报 `FAILED`，目前尚无
+本地 QA JSON 的实际数值。不要根据预览文件存在就标记通过，也不应
+再盲跑生成器。已新增
+[木箱失败诊断工具](../../tools/art_pipeline/diagnose_crate_failure.ps1)
+供读取原批次并逐项查看指标。原批次：
+`crate_pilot_20261110_132306_c3fbb3`；先提交诊断输出，再定点修复。
