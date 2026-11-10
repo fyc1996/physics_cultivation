@@ -877,3 +877,26 @@ NPC训练继续暂停，P0不增量。
 详细更正规格见 [TARGET_QUALITY_GAP.md](TARGET_QUALITY_GAP.md)。
 保持现有 QA/FBX 数据可复用，不重新随机生成40个形体；
 NPC继续暂停，UE5正式视觉验收仍未进行。
+
+## 2026-11-11 — A001目标参考驱动的Hero Shot生成代码首版
+
+按用户指定顺序实施第一阶段：先同镜头白盒、后高细节候选、
+再对照审核。提交
+`blender/valley_hero_shot.py`：
+相机焦距32mm两阶段严格一致；组合独立瓦片和檐梁的木构商铺、
+门窗格子、旧石板路、结构木桥、溪岸岩石、真实洞口、
+松树/竹子、布棚及远峰/薄雾；用既有15款P0 ID分组并可导出
+`*_HERO_CANDIDATE.fbx`、编辑场景 `scene_hero.blend`、
+白盒/高细节两张 PNG 与单文件 `valley_hero_a001_review_bundle.zip`。
+`run_valley_hero_shot.ps1` 为Windows 5.1/7 ASCII-only单条命令、
+独立批次目录、错误日志与结果校验；附无Blender的
+`test_valley_hero_shot.py` 用于语法/预算/相机/流程契约。
+本轮不修改原P0 40项资产登记、不覆写旧Blender批次、不改NPC状态。
+
+**验证边界：只完成GitHub源码和静态结构检查，未在用户本地
+Blender 5.2.3真正执行。** 此次程序材质属于Blender程序节点，
+并未烘焙成可在UE5直接重建的每材质PBR PNG；原有资产测试证据
+不等于新Hero组件测试成功。自动化图像产物、实际15个FBX、
+与目标512px渲染图的同机位画面观感仍待用户本机实跑提交ZIP，
+不自动签发`HUMAN_APPROVED`或引擎状态。
+
