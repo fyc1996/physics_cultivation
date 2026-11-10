@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "design_status": "PROTOTYPE_ONLY",
+  "design_status": "PROTOTYPE_VISUAL_REVIEW_V2",
   "coordinate_system": "X width, Y depth (front=-Y), Z up; units centimetres in config, Blender metres in geometry",
-  "p0_scope_note": "The P0 budget already contains exactly two market stalls; this pilot generates only first variant A001, not A002.",
+  "p0_scope_note": "P0 continues to contain exactly two stalls. A001 v1 screenshot requires more prominent merchant counter apron and modest roof eaves; A002 is disabled.",
   "profiles": {
     "wooden_counter": {
       "asset_id": "ENV_STALL_MARKET_A001",
       "label": "坊市木制交易摊位 A001",
-      "purpose": "Open serving counter and lower storage shelf, four posts and a restrained single-slope wooden canopy",
+      "purpose": "Open wooden market serving counter, prominent front apron, an overhanging sloped timber roof with plain eave trim, and lower storage deck",
       "enabled_for_pilot": true,
       "target_dimensions_cm": [
         230,
@@ -27,9 +27,14 @@
       "rail_width_cm": 4.2,
       "rail_height_cm": 8,
       "header_height_cm": 9,
-      "fascia_height_cm": 12,
+      "fascia_height_cm": 24,
       "fascia_thickness_cm": 3,
-      "edge_bevel_cm": 0.28
+      "edge_bevel_cm": 0.28,
+      "eave_overhang_x_cm": 9,
+      "eave_overhang_y_cm": 9,
+      "canopy_front_fascia_height_cm": 14,
+      "canopy_rear_edge_height_cm": 6,
+      "canopy_edge_thickness_cm": 2.5
     },
     "cloth_awning_reserved": {
       "asset_id": "ENV_STALL_MARKET_A002",
