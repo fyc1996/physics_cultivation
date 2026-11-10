@@ -404,3 +404,27 @@ The old run folder is never overwritten. Successful `READY_FOR_REVIEW`
 is still just a technical preflight, not art or UE5 approval. If the new
 processed edge count remains nonzero, inspect `metrics.mesh_cleanup` for
 the pre-cleanup count before modifying OBJ import handling.
+
+
+### A001 wood texture v2 review loop (2026-11-10)
+
+The first approved-for-technical-review A001 preview shows a readable
+box silhouette, but the first wood texture reads as dense regular ripples:
+grain competes with actual plank seams and the brown is too new/pale for
+the project's rustic semi-realistic style. The geometry is retained:
+**no regeneration** of the 25 original timber pieces.
+
+The `wood_pbr.py` atlas now uses subtler longitudinal grain warp,
+reduced fine waves and normal relief, a muted darker wood brown, minor
+four-tile variation, and a crate-only normal-map strength of 0.55.
+Report provenance is `procedural_wood_uv_atlas_v2` with
+`visual_preset: matte_aged_wood_review_v2` and the batch QA verifies it.
+
+The user can run one follow-up process-only batch:
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_crate_pilot.ps1 -Seed 42 -RunTests -ReuseRawRunDir 'D:\AI\physics_cultivation\art\workspace\crate_pilot_20261110_133959_a08f43' -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+Recheck the new `review.html` visually; do not equate the code change or
+previous technical QA pass with v2 successful execution or final art/UE approval.
