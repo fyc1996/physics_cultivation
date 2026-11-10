@@ -414,6 +414,8 @@ def run_one(spec, blender, output_root, pipe_hash, dependency_lock=False):
 
 
 def review_html(manifest, results, path):
+    revisions = {spec["asset_id"]: spec.get("visual_revision", 1)
+                 for spec in manifest["specs"]}
     counts = {"READY_FOR_REVIEW": 0, "FAILED": 0}
     for result in results:
         counts[result["status"]] += 1
@@ -432,9 +434,10 @@ def review_html(manifest, results, path):
         ".meta{color:#c8d0c7;font-size:12px}.fail{color:#ffc6b6}"
         "a{color:#b6ddc1}code{font-size:12px}.tags{color:#a8c0b4}"
         "summary{cursor:pointer} .status{font-weight:700}</style></head><body>",
-        "<h1>P0 山谷坊市 · 剩余 31 款资产集中审核</h1>",
+        "<h1>P0 山谷坊市 · 剩余 31 款资产 V2 集中审核</h1>",
         "<p>已完成视觉原型的 9 款资源不会重复生成。"
-        "下面展示新增 31 款的正反双角度及每款独立 QA 结果。</p>",
+        "首轮集中审图的 12 款 V1 模型保留，19 款 V2 已修改代码，"
+        "下列页面展示复用和新生成的正反视图及独立 QA。</p>",
         f"<p class='status'>READY_FOR_REVIEW: {counts['READY_FOR_REVIEW']} / 31　"
         f"FAILED: {counts['FAILED']} / 31</p>",
         "<p class='meta'>状态只表示自动生成/QA；还没有任何一款因此获得正式"
@@ -449,7 +452,9 @@ def review_html(manifest, results, path):
             state = item["status"]
             attempt = html.escape(item["attempt"])
             root = f"assets/{aid}/{attempt}"
-            desc = f"{item['variant']}　{state}"
+            revision = revisions.get(item["asset_id"], 1)
+            rev_label = "V1 retained" if revision == 1 else "V2 revised"
+            desc = f"{item['variant']} | {rev_label} | {state}"
             chunks.append("<article class='card'>")
             chunks.append(f"<h3>{aid}</h3><div class='meta'>{html.escape(desc)}</div>")
             if state == "READY_FOR_REVIEW":
