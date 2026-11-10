@@ -171,7 +171,15 @@ def make_box_collision(obj):
     return collision
 
 def render_preview(obj, path, resolution, pbr_preview=False, back_view=False):
-    scene=bpy.context.scene; dims=[max(float(v),0.01) for v in obj.dimensions]; longest=max(dims)
+    scene=bpy.context.scene
+    # Remove the previous preview rig before a second angle so duplicate
+    # coplanar floors and lights cannot contaminate the rear render.
+    for name in ("PIPELINE_Camera", "PIPELINE_Area",
+                 "PIPELINE_PBR_Fill", "PIPELINE_Ground_NotForExport"):
+        existing = bpy.data.objects.get(name)
+        if existing:
+            bpy.data.objects.remove(existing, do_unlink=True)
+    dims=[max(float(v),0.01) for v in obj.dimensions]; longest=max(dims)
     target=Vector((0,0,dims[2]*(0.42 if pbr_preview else 0.50)))
     cd=bpy.data.cameras.new('PIPELINE_Camera'); cam=bpy.data.objects.new('PIPELINE_Camera',cd); scene.collection.objects.link(cam)
     view_y = longest * (2.4 if back_view else -2.4)
@@ -179,7 +187,8 @@ def render_preview(obj, path, resolution, pbr_preview=False, back_view=False):
     cam.data.ortho_scale=longest*(1.66 if pbr_preview else 1.85)
     cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler(); scene.camera=cam
     ld=bpy.data.lights.new('PIPELINE_Area','AREA'); light=bpy.data.objects.new('PIPELINE_Area',ld); scene.collection.objects.link(light)
-    light.location=(longest*1.5,-longest*1.8,longest*2.4)
+    light_y = longest * (1.8 if back_view else -1.8)
+    light.location=(longest*1.5,light_y,longest*2.4)
     # Earlier pilot clipped muted rock colors to chalky white due to excessive key energy.
     light.data.energy=max(200, longest*longest*105)
     light.data.size=longest*1.8
@@ -189,7 +198,8 @@ def render_preview(obj, path, resolution, pbr_preview=False, back_view=False):
         fill_data=bpy.data.lights.new('PIPELINE_PBR_Fill','AREA')
         fill=bpy.data.objects.new('PIPELINE_PBR_Fill',fill_data)
         scene.collection.objects.link(fill)
-        fill.location=(-longest*1.5,longest*1.7,longest*1.6)
+        fill_y = longest * (-1.7 if back_view else 1.7)
+        fill.location=(-longest*1.5,fill_y,longest*1.6)
         fill.data.energy=max(90,longest*longest*48)
         fill.data.size=longest*2.3
         fill.rotation_euler=(target-fill.location).to_track_quat('-Z','Y').to_euler()
