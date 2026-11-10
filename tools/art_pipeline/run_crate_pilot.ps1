@@ -1,7 +1,9 @@
-# Windows PowerShell 5.1 / PowerShell 7. One ordinary crate only until review.
+# Windows PowerShell 5.1 / PowerShell 7. One selected crate type per run.
 # Reuses the established generator -> OBJ -> shared processor -> QA + HTML workflow.
 [CmdletBinding()]
 param(
+    [ValidateSet("ordinary", "reinforced")]
+    [string]$CrateType = "ordinary",
     [int]$Seed = 42,
     [string]$BlenderPath = "",
     [string]$ReuseRawRunDir = "",
@@ -102,12 +104,19 @@ $generator = Join-Path $PSScriptRoot "blender\generate_wood_crate.py"
 $processor = Join-Path $PSScriptRoot "blender\process_static_asset.py"
 foreach ($required in @($configFile, $generator, $processor)) { Assert-NonEmptyFile $required }
 $config = Get-Content -LiteralPath $configFile -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($config.schema_version -ne 1 -or -not $config.crate_types.ordinary.enabled_for_pilot) {
-    throw "Ordinary wood-crate pilot profile missing or disabled"
+if ($config.schema_version -ne 1 -or
+    -not $config.crate_types.PSObject.Properties[$CrateType]) {
+    throw "Wood-crate pilot profile missing: $CrateType"
 }
-$p = $config.crate_types.ordinary
+$p = $config.crate_types.PSObject.Properties[$CrateType].Value
+if (-not $p.enabled_for_pilot) { throw "Wood-crate type disabled: $CrateType" }
 $assetId = [string]$p.asset_id
-if ($assetId -ne "ENV_CRATE_WOOD_A001") { throw "Unexpected crate profile asset ID" }
+$expectedId = if ($CrateType -eq "ordinary") {
+    "ENV_CRATE_WOOD_A001"
+} else {
+    "ENV_CRATE_WOOD_A002"
+}
+if ($assetId -ne $expectedId) { throw "Unexpected crate profile asset ID" }
 $targetDims = @($p.target_dimensions_cm)
 if ($targetDims.Count -ne 3) { throw "Wood crate target dimensions missing" }
 
@@ -154,7 +163,7 @@ try {
         $sourceGeneration = Get-Content -LiteralPath $oldReport -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($sourceGeneration.asset_id -ne $assetId -or
             $sourceGeneration.generator -ne "blender_procedural_wood_crate_v1" -or
-            $sourceGeneration.crate_type -ne "ordinary" -or
+            $sourceGeneration.crate_type -ne $CrateType -or
             [int]$sourceGeneration.seed -ne $Seed -or
             $sourceGeneration.metrics.non_manifold_edges -ne 0 -or
             $sourceGeneration.metrics.uv_layers -lt 1) {
@@ -177,12 +186,12 @@ try {
             Set-Content -LiteralPath $generationLog -Encoding UTF8
         Write-Host "Reusing validated source OBJ; only Blender processing runs: $oldObj"
     } else {
-        Write-Host "Generating $assetId ordinary crate (seed $Seed)..."
+        Write-Host "Generating $assetId $CrateType crate (seed $Seed)..."
         Invoke-LoggedCommand -Executable $blenderExe -Arguments @(
             "--background", "--factory-startup", "--python-exit-code", "3",
             "--python", $generator,
             "--", "--output", $rawObj,
-            "--asset-id", $assetId, "--crate-type", "ordinary",
+            "--asset-id", $assetId, "--crate-type", $CrateType,
             "--seed", "$Seed", "--checkpoint-file", $generationStage
         ) -Log $generationLog
     }
@@ -205,15 +214,18 @@ try {
     }
     $generation = Get-Content -LiteralPath $generationReport -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($generation.generator -ne "blender_procedural_wood_crate_v1" -or
-        $generation.crate_type -ne "ordinary" -or $generation.asset_id -ne $assetId) {
+        $generation.crate_type -ne $CrateType -or $generation.asset_id -ne $assetId) {
         throw "Generator report metadata invalid"
     }
     if ($generation.metrics.non_manifold_edges -ne 0 -or $generation.metrics.uv_layers -lt 1) {
         throw "Generated crate has open topology or no wood UV"
     }
     $expectedParts = 4 + 4 * [int]$p.wall_rows + [int]$p.lid_planks + [int]$p.bottom_planks
-    if ($generation.metrics.parts -ne $expectedParts) {
-        throw "Wooden plank assembly part count mismatch"
+    $expectedReinforcements = if ($CrateType -eq "reinforced") { 8 } else { 0 }
+    $expectedParts += $expectedReinforcements
+    if ($generation.metrics.parts -ne $expectedParts -or
+        $generation.metrics.reinforcement_parts -ne $expectedReinforcements) {
+        throw "Wooden assembly part count mismatch: expected $expectedParts with $expectedReinforcements braces, got $($generation.metrics.parts) parts"
     }
     $qa = Get-Content -LiteralPath $qaFile -Raw -Encoding UTF8 | ConvertFrom-Json
     # Keep strict gates, but report exact failing fields. A combined message
@@ -291,7 +303,7 @@ try {
 
 $result = [pscustomobject]@{
     asset_id = $assetId
-    crate_type = "ordinary"
+    crate_type = $CrateType
     seed = $Seed
     reuse_raw_run_dir = $ReuseRawRunDir
     target_dimensions_cm = $targetDims
@@ -313,9 +325,16 @@ ConvertTo-Json -InputObject @($result) -Depth 7 | Set-Content -LiteralPath $summ
 
 # Offline HTML works from file:// without scripts or remote CDNs.
 $review = Join-Path $runDir "review.html"
+$variantLabel = if ($CrateType -eq "reinforced") { "加固储物木箱 A002" } else { "普通木箱 A001" }
+$dimensionText = "{0} x {1} x {2} cm" -f $targetDims[0], $targetDims[1], $targetDims[2]
+$reviewFocus = if ($CrateType -eq "reinforced") {
+    "Review the front X braces, side diagonal braces, lid cross cleats, wood grain and whether the reinforced construction looks structural and restrained."
+} else {
+    "Review ordinary-crate silhouette, plank seams, longitudinal grain and bevel wear."
+}
 if ($status -eq "READY_FOR_REVIEW") {
     $card = @"
-<article><h2>$assetId &middot; ordinary</h2>
+<article><h2>$assetId &middot; $CrateType</h2>
 <img src="$assetId/processed/previews/$assetId.png" alt="Wooden crate preview">
 <p>Automatic QA: $automaticQa. This is not a human or UE5 approval.</p>
 <p><a href="$assetId/processed/reports/$assetId.json">QA report</a> &middot;
@@ -326,7 +345,7 @@ if ($status -eq "READY_FOR_REVIEW") {
 </article>
 "@
 } else {
-    $card = "<article><h2>$assetId &middot; ordinary</h2><p>FAILED. Inspect generation.log, processing.log and run_summary.json.</p></article>"
+    $card = "<article><h2>$assetId &middot; $CrateType</h2><p>FAILED. Inspect generation.log, processing.log and run_summary.json.</p></article>"
 }
 $html = @"
 <!doctype html>
@@ -335,12 +354,11 @@ $html = @"
 h1{font-size:24px}article{background:#303735;padding:18px;border-radius:12px}
 img{width:100%;max-width:650px;display:block;border-radius:8px}
 a{color:#afd7c0}small{color:#c4cbc6}</style></head>
-<body><h1>&#22346;&#24066;&#26408;&#31665; A001 &#183; &#31163;&#32447;&#21407;&#22411;&#23457;&#26680;</h1>
-<p>Ordinary crate only (92 &times; 68 &times; 72 cm). Review silhouette,
-board seams, longitudinal wood grain, bevel wear and contact shadows.</p>
+<body><h1>$variantLabel &#183; 离线原型审核</h1>
+<p>$CrateType ($dimensionText). $reviewFocus</p>
 $card
 <p><small>Local Blender preview only. Not HUMAN_APPROVED, not UE_IMPORTED, and not
-IN_GAME_VERIFIED. A002 reinforced crate awaits the A001 visual checkpoint.</small></p>
+IN_GAME_VERIFIED. A001's visual prototype pass does not imply UE5 approval.</small></p>
 </body></html>
 "@
 [System.IO.File]::WriteAllText($review, $html, [System.Text.Encoding]::UTF8)
