@@ -473,3 +473,41 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 并提供 A002 预览截图，审核交叉撑结构、侧面变化、顶盖压条及古朴风格；
 失败则保留当批日志和 QA，不盲目重复生成。P0 总数仍为 40，
 普通木箱 A001 原 OBJ、山石、石阶与 NPC 训练均不改。
+
+
+
+## 2026-11-10 — A002 加固木箱视觉原型通过；货架 A001 自动化代码已提交（待实跑）
+
+用户提供了 ENV_CRATE_WOOD_A002 的 Blender 等距预览。正面 X 撑、
+可见侧面斜撑和顶盖压条均可辨认，木色与 A001 v2 统一；确认
+**A002 视觉原型通过**，停止加固箱迭代。该轮没有随图提供最终终端
+或 QA JSON，故没有新增 A002 自动 QA 通过证据；不自动写入
+HUMAN_APPROVED、UE_IMPORTED 或 IN_GAME_VERIFIED。
+
+接续 P0 已预算的 1 款货架，实现 ENV_SHELF_MARKET_A001
+（120×45×165 cm）程序化三层开放式陈列架。33 件闭合木构件包括：
+4 立柱、12 层板承重梁、9 层板、4 顶框梁、2 背部 X 撑及 2 侧斜撑。
+采用木箱已审核的木材 PBR v2，但把 PBR 用途标记为 wood_prop；
+通用 processor 新增 --wood-pbr 别名与材质用途参数，旧
+--wood-crate-pbr 仍保留，默认 wood_crate 不变。
+
+新文件：
+- tools/art_pipeline/config/wood_shelf_profiles.json
+- tools/art_pipeline/blender/generate_wood_shelf.py
+- tools/art_pipeline/run_shelf_pilot.ps1
+- tools/art_pipeline/tests/test_wood_shelf_profiles.py
+
+runner 单款运行、保留生成/加工日志与阶段检查点，验证资产 ID、
+生成器版本、33 件部件计数、三轴尺寸、零非流形、UV、材质、盒形
+碰撞、PBR v2 的 wood_prop 元数据、三张贴图及 FBX/BLEND/预览文件
+非空，并产出独立离线 review.html。若本机 JSONL 注册表存在同 ID，
+只读取并核对尺寸，不改变任何注册表状态。测试是 Blender-free 契约
+检查；代码已提交，但**尚未在用户 Blender 5.2.3 上运行**。
+
+下一步仅运行货架 A001 一款并提供预览截图：
+
+\`\`\`powershell
+Set-Location 'D:\\AI\\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\\tools\\art_pipeline\\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\\Blender Foundation\\Blender 5.2\\blender.exe'
+\`\`\`
+
+不改 A001/A002 木箱、山石、石阶，不增加 P0 总数，不恢复 NPC 训练。
