@@ -1111,10 +1111,27 @@ def main():
     reset()
     render_setup(settings.resolution, settings.cycles)
     blockout_scene()
+    block_camera = bpy.context.scene.camera
+    block_pose = (
+        tuple(block_camera.location),
+        tuple(block_camera.rotation_euler),
+        block_camera.data.lens,
+    )
     render_image(output / "01_blockout.png")
     # Clear only the in-memory scene; blockout PNG remains as evidence.
     reset()
+    rng.seed(20261110)  # Keep Hero assets stable if blockout geometry changes.
     render_setup(settings.resolution, settings.cycles)
+    hero_camera = bpy.context.scene.camera
+    hero_pose = (
+        tuple(hero_camera.location),
+        tuple(hero_camera.rotation_euler),
+        hero_camera.data.lens,
+    )
+    if any(abs(x - y) > 1e-6 for a, b in zip(block_pose[:2], hero_pose[:2])
+           for x, y in zip(a, b)) or abs(block_pose[2] - hero_pose[2]) > 1e-6:
+        raise RuntimeError("Reference camera drift between blockout and Hero")
+    report["same_camera_verified"] = True
     build_hero_scene()
     report["hero_meshes"] = sum(o.type == "MESH" for o in bpy.data.objects)
     report["scene_camera"] = list(bpy.context.scene.camera.location)
