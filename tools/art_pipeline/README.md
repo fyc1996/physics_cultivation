@@ -563,3 +563,34 @@ Code/math checked, but **no real stall Blender QA or screenshot yet**.
 Submit the new review.html screenshot before starting A002 or signage.
 Shelf A001 already passed both automated QA and front/rear visual
 prototype inspection; neither it nor prior crates are formally UE5-approved.
+
+### A001 stall v2 visual correction (2026-11-10)
+
+The user's first two-view A001 screenshot was useful, but the prototype
+read too much like an ordinary two-tier shelf with a roof: the front
+counter fascia was almost entirely concealed behind the front support
+rail, and the roof did not visibly overhang the frame. These are
+**visual prototype corrections**, not a wholesale new stall design.
+
+Only A001's profile, generator, runner and tests changed. The wood PBR v2,
+FBX/BLEND processor, previously reviewed shelf/crates/stone assets and
+NPC training remain unchanged. The 230 x 140 x 230 cm outer bounds and
+96 cm transaction counter are retained. The v2 timber frame is inset
+9 cm in X and Y, producing a real 9 cm eave on each side; the 24 cm
+counter front apron is moved ahead of its support rail. Two unobtrusive
+roof-edge timbers are added (front 14 cm valance, rear 6 cm drip board),
+raising the part count from 37 to **39 independent closed timbers**.
+The sloped roof geometry compensates for roof thickness/rotation and
+keeps exact target outer bounds; front/rear post heights track its
+underside. The strict QA now checks the new parts and provenance.
+
+Re-run A001 only (the geometry itself changed, so old v1 OBJ cannot be
+reused):
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_stall_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+This v2 is **not yet verified by the user's Blender** and is neither
+visually approved nor UE5 approved. Submit the new review.html front
+and rear screenshots. Do not start reserved A002 before that review.
