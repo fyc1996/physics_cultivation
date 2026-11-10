@@ -387,101 +387,144 @@ def rocks(b, kind):
 
 
 def tree(b, kind):
-    height = b.h
-    lean = .06 if kind == "lean_pine" else -.025
+    """Offset, broad pine crowns: asymmetrical old pine vs compact younger pine.
+
+    Needle pads follow irregular primary/secondary branches rather than a
+    repeated radial tier. The old pine has long, open lateral cloud crowns;
+    the compact one has more clustered foliage lower on the stem.
+    """
+    h = b.h
+    old = kind == "lean_pine"
+    lean = .075 if old else -.035
     trunk = b.tube(
-        "Irregular_Pine_Trunk", (0, 0, height * .465),
-        b.w * .036, height * .93, "bark",
-        top_radius=b.w * .017, vertices=12,
+        "Irregular_Pine_Trunk", (0, 0, h * .475),
+        b.w * (.050 if old else .044), h * .94, "bark",
+        top_radius=b.w * .021, vertices=12,
     )
     trunk.rotation_euler.y = lean
-    tiers = 5 if kind == "lean_pine" else 4
-    for level in range(tiers):
-        z = height * (.43 + level * (.43 / max(tiers - 1, 1)))
-        spread = (.36 if kind == "lean_pine" else .29) * (
-            1.0 - .13 * level
+    # Level offsets are deliberately nonlinear; do not return to evenly
+    # spaced crown tiers. Main spread is larger than the screenshot V2.
+    boughs = 9 if old else 11
+    for index in range(boughs):
+        fraction = (index + .45) / boughs
+        phi = index * 2.399963 + b.rng.uniform(-.18, .18)
+        anchor_z = h * (
+            (.39 if old else .32) +
+            (.43 if old else .50) * fraction +
+            b.rng.uniform(-.048, .048)
         )
-        arms = 5 if level < tiers - 1 else 3
-        for arm in range(arms):
-            phi = (arm + .23 * (level % 2)) * (2 * math.pi / arms)
-            phi += b.rng.uniform(-.16, .16)
-            radial = b.w * spread * b.rng.uniform(.74, 1.08)
-            base = (math.sin(lean) * z * .52,
-                    0, z - height * .025)
-            tip = (base[0] + math.cos(phi) * radial,
-                   math.sin(phi) * b.d * spread,
-                   z + height * (.03 + .012 * (arm % 2)))
-            b.branch("Pine_Lateral_Bough", base, tip,
-                     b.w * (.008 + .002 * (level == 0)), "bark")
-            # Flattened, overlapping needle sprays on short lateral
-            # branches replace the three identical green ball tiers.
-            for index, fraction in enumerate((.52, .80, 1.0)):
-                cx = base[0] + (tip[0] - base[0]) * fraction
-                cy = base[1] + (tip[1] - base[1]) * fraction
-                cz = base[2] + (tip[2] - base[2]) * fraction
-                extent = 1.0 - .06 * level + .08 * (index % 2)
-                b.oval(
-                    "Flat_Pine_Needle_Spray",
-                    (cx, cy, cz),
-                    (b.w * .22 * extent, b.d * .11 * extent,
-                     height * .038),
-                    "foliage", rough=.08,
-                    rot=(.05, .03, phi),
-                    subdivisions=2,
+        anchor = (
+            math.sin(lean) * anchor_z * .55,
+            0,
+            anchor_z,
+        )
+        spread = (.46 if old else .39) * (
+            1.0 - .26 * fraction
+        ) * b.rng.uniform(.84, 1.14)
+        end = (
+            anchor[0] + math.cos(phi) * b.w * spread,
+            math.sin(phi) * b.d * spread,
+            anchor_z + h * b.rng.uniform(-.025, .065),
+        )
+        b.branch("Pine_Lateral_Bough", anchor, end,
+                 b.w * (.010 if old else .009), "bark")
+        # Two short offsets give side branches and broad cloud-like
+        # needle pads. Vary height/width/heading per pad to break symmetry.
+        for pad_index, portion in enumerate((.57, .77, 1.0)):
+            centre = (
+                anchor[0] + (end[0] - anchor[0]) * portion,
+                anchor[1] + (end[1] - anchor[1]) * portion,
+                anchor[2] + (end[2] - anchor[2]) * portion,
+            )
+            for side in (-1, 1):
+                pad_phi = phi + side * (.48 + .21 * (pad_index % 2))
+                offset = b.w * (.075 + .024 * (index % 3))
+                pad_centre = (
+                    centre[0] + math.cos(pad_phi) * offset,
+                    centre[1] + math.sin(pad_phi) * offset * b.d / b.w,
+                    centre[2] + h * (
+                        .015 * side + .009 * (pad_index % 2)
+                    ),
                 )
-    # A few upper twigs break the silhouette without building another
-    # perfectly spherical crown blob.
-    for i in range(5):
-        phi = i * math.tau / 5
-        b.leaf(
-            "Pine_Apex_Spray",
-            (0, 0, height * .87),
-            (math.cos(phi) * b.w * .105,
-             math.sin(phi) * b.d * .10,
-             height * (.95 + .016 * (i % 2))),
-            b.w * .027, "foliage", bend=.07,
-        )
+                b.branch("Pine_Secondary_Bough", centre, pad_centre,
+                         b.w * .0045, "bark")
+                size = (1.0 - .13 * fraction) * b.rng.uniform(.86, 1.18)
+                b.oval(
+                    "Flat_Pine_Needle_Spray", pad_centre,
+                    (b.w * .27 * size,
+                     b.d * .20 * size,
+                     h * (.042 if old else .050)),
+                    "foliage", rough=.09, rot=(
+                        b.rng.uniform(-.11, .11),
+                        b.rng.uniform(-.11, .11),
+                        pad_phi,
+                    ), subdivisions=2,
+                )
+                # A few little sprays at the rim soften geometric pad edges.
+                if pad_index == 2:
+                    for ray in (-1, 1):
+                        theta = pad_phi + ray * .50
+                        root = pad_centre
+                        tip = (
+                            root[0] + math.cos(theta) * b.w * .14,
+                            root[1] + math.sin(theta) * b.d * .11,
+                            root[2] + h * .020,
+                        )
+                        b.leaf("Pine_Crown_Fan", root, tip,
+                               b.w * .035, "foliage", bend=.065)
+    for i in range(3 if old else 5):
+        phi = i * math.tau / (3 if old else 5) + .22
+        base = (math.sin(lean) * h * .43, 0, h * .87)
+        tip = (base[0] + math.cos(phi) * b.w * .17,
+               math.sin(phi) * b.d * .16, h * (.94 + .02 * (i % 2)))
+        b.leaf("Pine_Apex_Spray", base, tip,
+               b.w * .05, "foliage", bend=.12)
 
 
 def bamboo(b):
-    for i in range(6):
-        a = i * 2.4
-        x = math.sin(a) * b.w * .29
-        y = math.cos(a) * b.d * .27
-        tall = b.h * (.76 + .045 * (i % 4))
-        rad = b.w * .010
-        b.tube("Jointed_Bamboo_Culm", (x, y, tall / 2), rad,
-               tall, "herb", top_radius=rad * .73, vertices=10)
-        for j in range(1, 6):
-            z = tall * j / 6
+    """Dense clumps of thick jointed culms and staggered leafy shoots."""
+    count = 8
+    for i in range(count):
+        phi = i * 2.399963
+        radial = .30 + .06 * (i % 3)
+        x = math.cos(phi) * b.w * radial
+        y = math.sin(phi) * b.d * radial
+        height = b.h * (.74 + .045 * (i % 5))
+        radius = b.w * (.012 + .002 * (i % 3))
+        b.tube("Jointed_Bamboo_Culm", (x, y, height / 2),
+               radius, height, "herb", top_radius=radius * .73,
+               vertices=12)
+        for node in range(1, 7):
+            z = height * node / 7
             b.tube("Bamboo_Node_Collar", (x, y, z),
-                   rad * 1.16, b.h * .006,
-                   "herb", top_radius=rad * 1.16, vertices=10)
-        for j in range(4):
-            z = tall * (.48 + .125 * j)
-            azimuth = a + j * .91
-            base = (x, y, z)
-            twig_tip = (
-                x + math.cos(azimuth) * b.w * .075,
-                y + math.sin(azimuth) * b.d * .075,
-                z + tall * .026,
+                   radius * 1.18, b.h * .006,
+                   "herb", top_radius=radius * 1.18, vertices=12)
+        for branch_index in range(5):
+            z = height * (.43 + .115 * branch_index)
+            azimuth = phi + branch_index * .84 + .38
+            root = (x, y, z)
+            end = (
+                x + math.cos(azimuth) * b.w * .12,
+                y + math.sin(azimuth) * b.d * .13,
+                z + height * .047,
             )
-            b.branch("Bamboo_Side_Twig", base, twig_tip,
-                     rad * .34, "herb")
-            for k in range(4):
-                phi = azimuth + (k - 1.5) * .49
-                root = (
-                    twig_tip[0] + math.cos(phi) * b.w * .025,
-                    twig_tip[1] + math.sin(phi) * b.d * .025,
-                    twig_tip[2] + tall * .008 * k,
+            b.branch("Bamboo_Side_Twig", root, end,
+                     radius * .38, "herb")
+            for leaf_index in range(6):
+                theta = azimuth + (leaf_index - 2.5) * .26
+                length = b.w * (.16 + .05 * (leaf_index % 3))
+                stem = (
+                    end[0] + math.cos(theta) * b.w * .012,
+                    end[1] + math.sin(theta) * b.d * .010,
+                    end[2] + height * .009 * (leaf_index % 3),
                 )
                 tip = (
-                    root[0] + math.cos(phi) * b.w * (.16 + .025 * (k % 2)),
-                    root[1] + math.sin(phi) * b.d * .17,
-                    root[2] + tall * (.045 + .01 * (k % 2)),
+                    stem[0] + math.cos(theta) * length,
+                    stem[1] + math.sin(theta) * length * b.d / b.w,
+                    stem[2] + height * (.032 + .009 * (leaf_index % 4)),
                 )
-                b.leaf("Lanceolate_Bamboo_Leaf", root, tip,
-                       b.w * .037, "foliage", bend=.10)
+                b.leaf("Lanceolate_Bamboo_Leaf", stem, tip,
+                       b.w * .044, "foliage", bend=.15)
 
 
 def shrub(b, kind):
@@ -831,55 +874,109 @@ def platform(b):
 
 
 def herb(b, kind):
+    """Two readable ground-growing herbs, never upright stems in a soil tray."""
     w, d, h = b.w, b.d, b.h
-    # A ground-hugging irregular root patch, not a cut wooden flowerpot.
-    b.oval("Herb_Loose_Soil", (0, 0, h * .018),
-           (w * .48, d * .40, h * .042), "earth",
-           rough=.24, subdivisions=3)
+    # Small fibrous root knots below the foliage. No dish, display platform
+    # or large flat brown disc - plants are embedded directly in the scene.
+    for i in range(3):
+        phi = i * math.tau / 3
+        b.oval(
+            "Herb_Root_Knot",
+            (math.cos(phi) * w * .032, math.sin(phi) * d * .032,
+             h * .013),
+            (w * .075, d * .070, h * .025),
+            "bark", rough=.24, subdivisions=2,
+        )
+
     if kind == "moonleaf":
-        for i in range(6):
-            phi = i * math.tau / 6 + .11 * (i % 2)
-            x = math.cos(phi) * w * .11
-            y = math.sin(phi) * d * .11
-            end = (x * 1.12, y * 1.12, h * (.57 + .075 * (i % 3)))
-            b.branch("Moonleaf_Upright_Stem", (x, y, h * .022),
-                     end, w * .010, "herb")
-            for j in range(3):
-                t = .40 + j * .20
-                cx, cy, cz = x * 1.12 * t, y * 1.12 * t, end[2] * t
-                direction = phi + (-1 if j % 2 else 1) * .89
-                tip = (cx + math.cos(direction) * w * .24,
-                       cy + math.sin(direction) * d * .23,
-                       cz + h * .11)
-                b.leaf("Rounded_Moonleaf", (cx, cy, cz), tip,
-                       w * .135, "herb", thickness=.003, bend=.07)
-    else:
-        # Jade fern has long arching fronds with repeated paired pinnae.
-        # The overall silhouette is deliberately distinct from moonleaf.
-        for i in range(8):
-            phi = i * math.tau / 8
-            radial = .18 + .035 * (i % 3)
-            base = (math.cos(phi) * w * .045,
-                    math.sin(phi) * d * .045, h * .025)
-            tip = (math.cos(phi) * w * radial,
-                   math.sin(phi) * d * radial,
-                   h * (.73 + .13 * (i % 3) / 2))
-            b.branch("Jade_Fern_Frond_Rachis", base, tip,
+        # A basal rosette of wide ovate leaves spreads out and bends up,
+        # enclosing three shorter jade buds. No parallel green rods.
+        for i in range(12):
+            phi = i * 2.399963
+            length_scale = .69 + .065 * (i % 4)
+            base = (
+                math.cos(phi) * w * .04,
+                math.sin(phi) * d * .04,
+                h * .023,
+            )
+            tip = (
+                math.cos(phi) * w * (.31 + .045 * (i % 3)),
+                math.sin(phi) * d * (.30 + .035 * (i % 2)),
+                h * (.34 + .13 * (i % 4)),
+            )
+            b.branch("Moonleaf_Curved_Petiole", base, tip,
+                     w * .008, "herb")
+            b.leaf("Rounded_Moonleaf", base, tip,
+                   w * .19 * length_scale, "herb",
+                   thickness=.003, bend=.27)
+            # Softer outer leaves near the ground widen the silhouette.
+            if i % 2 == 0:
+                root = (
+                    math.cos(phi) * w * .06,
+                    math.sin(phi) * d * .06,
+                    h * .04,
+                )
+                outer = (
+                    math.cos(phi) * w * .40,
+                    math.sin(phi) * d * .40,
+                    h * (.16 + .04 * (i % 3)),
+                )
+                b.leaf("Moonleaf_Low_Rosette_Blade", root, outer,
+                       w * .16, "herb", bend=.20)
+        for i in range(3):
+            phi = i * math.tau / 3 + .28
+            base = (math.cos(phi) * w * .04,
+                    math.sin(phi) * d * .04, h * .04)
+            top = (math.cos(phi) * w * .12,
+                   math.sin(phi) * d * .11,
+                   h * (.70 + .13 * (i % 2)))
+            b.branch("Moonleaf_Flower_Stem", base, top,
                      w * .006, "herb")
-            for j in range(5):
-                t = .30 + j * .14
-                z = base[2] + (tip[2] - base[2]) * t
-                cx = base[0] + (tip[0] - base[0]) * t
-                cy = base[1] + (tip[1] - base[1]) * t
-                leafscale = 1.0 - .105 * j
+            b.oval("Moonleaf_Jade_Bud", top,
+                   (w * .072, d * .062, h * .095),
+                   "jade", rough=.10, subdivisions=2)
+    else:
+        # Fern fronds open like an umbrella from the central root crown.
+        # Two connected rachis segments give a visible mid-leaf arch.
+        for i in range(9):
+            phi = i * math.tau / 9 + .12 * (i % 2)
+            base = (
+                math.cos(phi) * w * .030,
+                math.sin(phi) * d * .030,
+                h * .023,
+            )
+            middle = (
+                math.cos(phi) * w * .14,
+                math.sin(phi) * d * .14,
+                h * (.50 + .025 * (i % 3)),
+            )
+            end = (
+                math.cos(phi) * w * (.38 + .03 * (i % 3)),
+                math.sin(phi) * d * (.35 + .03 * (i % 2)),
+                h * (.61 + .14 * (i % 3) / 2),
+            )
+            b.branch("Jade_Fern_Arching_Rachis", base, middle,
+                     w * .006, "herb")
+            b.branch("Jade_Fern_Arching_Rachis", middle, end,
+                     w * .0045, "herb")
+            # Distinctly paired, tapered pinnae with shorter outer tips.
+            for j in range(6):
+                t = .15 + j * .13
+                root = tuple(
+                    middle[k] + (end[k] - middle[k]) * t
+                    for k in range(3)
+                )
+                scale = 1.0 - .105 * j
                 for side in (-1, 1):
-                    spread = phi + side * (math.pi / 2)
-                    end = (cx + math.cos(spread) * w * .20 * leafscale,
-                           cy + math.sin(spread) * d * .19 * leafscale,
-                           z + h * .038)
-                    b.leaf("Jade_Fern_Pinna", (cx, cy, z), end,
-                           w * .032 * leafscale, "jade",
-                           thickness=.002, bend=.10)
+                    heading = phi + side * math.pi / 2
+                    leaf_end = (
+                        root[0] + math.cos(heading) * w * .20 * scale,
+                        root[1] + math.sin(heading) * d * .19 * scale,
+                        root[2] + h * .026,
+                    )
+                    b.leaf("Jade_Fern_Pinna", root, leaf_end,
+                           w * .053 * scale, "jade",
+                           thickness=.0022, bend=.12)
 
 
 BUILDERS = {
