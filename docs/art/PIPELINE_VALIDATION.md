@@ -710,3 +710,44 @@ A001 不再反复调整模型/木纹。用户此回合只给出截图，
 只有真正启动 A002 开发时才新增其生成与 QA；不更改已通过视觉
 原型的木箱、货架、山石和石阶，不启动 NPC 训练，
 不扩大 P0 40 款预算。
+
+
+## 2026-11-10 — 剩余 P0 31 款批量生成代码实现，等待一次性 Windows 验证
+
+用户将审核方式调整为**先编码所有剩余场景资产，再统一审核**。
+基于 P0 40 款预算统计：已有9款视觉原型，未制作31款。
+[集中审核/交付约定](P0_BATCH_REVIEW.md)已记录逐项清单与边界。
+
+本次代码实现：
+- 数据源 `p0_remaining_assets.json`：31个互不重复资产ID，
+  分布于16类（自然、建筑、道路、坊市和修炼设施），
+  9个历史视觉原型不会生成。
+- `generate_p0_remaining.py`：按 variant 调用封闭木材、
+  石块、圆柱、椭球、石板、薄布及植被等组合；每款独立模型，
+  OBJ+MTL 传递 `P0_SURFACE_*` 材质标签；生成器检测
+  0非流形边、UV、尺寸、面数预算，并写 JSON 证据。
+- `p0_multi_pbr.py`：每种真实使用材质都生成可携带的
+  BaseColor/Roughness/OpenGL Normal PNG；木材复用此前
+  `make_wood_maps` 的已审核 v2 算法，其他自然材质使用低饱和
+  自主程序纹理。处理器通过新显式 `--p0-multi-pbr` 开关启用；
+  木材/山石/石阶原有参数不改变，跨闭合构件不误焊顶点。
+- `run_p0_batch.py` + `run_p0_remaining_batch.ps1`：
+  一条命令先运行全部旧测试与新测试，再为31个资产顺序执行
+  Blender生成→通用处理→单款QA；有失败继续其他资产。
+  每款两张512px正反视图、FBX、BLEND、QA JSON、材质图；
+  集中输出 `review.html` 和
+  `p0_remaining_review_bundle.zip`，支持失败日志追踪。
+  以输入源SHA256和实物输出QA校验复用成功尝试，失败项
+  不覆盖旧日志/模型，进入单独 attempt_NNN。
+
+**已做的检查：** 清点31+9=40、ID无重复、16类别分配、
+旧单款生成代码不修改、材质开关互斥并保留旧PBR路径、
+PS1为ASCII-only及新静态测试契约。**本机Blender批次尚未运行，
+实际几何/MTL导入/纹理/尺寸/完整测试执行均待用户验证**；
+不能声称31款已通过QA或外观、不能确认UE5导入或游戏内物理。
+
+下一步仅需用户同步GitHub并运行
+`run_p0_remaining_batch.ps1 -RunTests`；运行后**一次性上传**
+`art/workspace/p0_remaining_batch_v1/p0_remaining_review_bundle.zip`
+而非31次截图。若生成失败，ZIP同样会包含失败日志，优先
+只修受影响的资产。旧9款保持冻结、NPC暂停、UE5验收另行进行。
