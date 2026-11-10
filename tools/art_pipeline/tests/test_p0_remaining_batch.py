@@ -123,7 +123,9 @@ class P0RemainingBatchTests(unittest.TestCase):
                 snippet = "--preview-back-view"
             with self.subTest(snippet=snippet):
                 self.assertIn(snippet, code)
-        self.assertIn("if failed:", code)
+        self.assertIn("if failed or len(results) != len(specs):", code)
+        self.assertIn("build_review_bundle(", code)
+        self.assertIn("p0_remaining_review_bundle.zip", code)
         self.assertNotIn("HUMAN_APPROVED = True", code)
         self.assertNotIn("cli.py transition", code)
 
