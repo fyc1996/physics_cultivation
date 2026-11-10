@@ -506,8 +506,8 @@ runner 单款运行、保留生成/加工日志与阶段检查点，验证资产
 
 下一步仅运行货架 A001 一款并提供预览截图：
 
-\`\`\`powershell
-Set-Location 'D:\\AI\\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\\tools\\art_pipeline\\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\\Blender Foundation\\Blender 5.2\\blender.exe'
-\`\`\`
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
 
 不改 A001/A002 木箱、山石、石阶，不增加 P0 总数，不恢复 NPC 训练。
