@@ -1,0 +1,144 @@
+"""Blender-free contract checks for P0 ordinary wooden-crate pilot.
+
+These tests do NOT claim a successful Blender/FBX/UE5 execution; actual PNG
+and QA reports must come from the user's local Windows installation.
+"""
+import ast
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config" / "wood_crate_profiles.json"
+GENERATOR = ROOT / "blender" / "generate_wood_crate.py"
+WOOD = ROOT / "blender" / "wood_pbr.py"
+PROCESSOR = ROOT / "blender" / "process_static_asset.py"
+RUNNER = ROOT / "run_crate_pilot.ps1"
+
+
+class WoodCrateContracts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.payload = json.loads(CONFIG.read_text(encoding="utf-8"))
+        cls.generator = GENERATOR.read_text(encoding="utf-8")
+        cls.wood = WOOD.read_text(encoding="utf-8")
+        cls.processor = PROCESSOR.read_text(encoding="utf-8")
+        cls.runner = RUNNER.read_text(encoding="utf-8")
+
+    def test_two_p0_slots_only_first_is_enabled(self):
+        self.assertEqual(self.payload["schema_version"], 1)
+        types = self.payload["crate_types"]
+        self.assertEqual(set(types), {"ordinary", "reinforced"})
+        self.assertEqual(types["ordinary"]["asset_id"], "ENV_CRATE_WOOD_A001")
+        self.assertEqual(types["reinforced"]["asset_id"], "ENV_CRATE_WOOD_A002")
+        self.assertTrue(types["ordinary"]["enabled_for_pilot"])
+        self.assertFalse(types["reinforced"]["enabled_for_pilot"])
+        self.assertEqual(types["ordinary"]["target_dimensions_cm"], [92, 68, 72])
+
+    def test_plank_dimensions_are_constructible(self):
+        for name, p in self.payload["crate_types"].items():
+            with self.subTest(crate=name):
+                w, d, h = p["target_dimensions_cm"]
+                post, wall = p["corner_post_cm"], p["wall_thickness_cm"]
+                bottom, lid = p["bottom_thickness_cm"], p["lid_thickness_cm"]
+                gap, rows = p["seam_gap_cm"], p["wall_rows"]
+                self.assertLess(2 * post, min(w, d))
+                self.assertLess(wall, post)
+                self.assertGreater((h - lid - bottom - (rows - 1) * gap) / rows, wall)
+                for n in (p["lid_planks"], p["bottom_planks"]):
+                    self.assertGreater((d - (n - 1) * gap) / n, wall)
+                self.assertGreater(p["edge_bevel_cm"], 0)
+
+    def test_blender_python_sources_are_syntax_valid(self):
+        for path in (GENERATOR, WOOD, PROCESSOR):
+            with self.subTest(script=path.name):
+                ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+
+    def test_grain_uv_aligned_with_longitudinal_timbers(self):
+        # Extract only the pure UV function; importing bpy isn't required.
+        tree = ast.parse(self.generator)
+        func = next(node for node in tree.body
+                    if isinstance(node, ast.FunctionDef) and node.name == "uv_for_face")
+        isolated = ast.Module(body=[func], type_ignores=[])
+        ast.fix_missing_locations(isolated)
+        context = {}
+        exec(compile(isolated, str(GENERATOR), "exec"), context)
+        uv = context["uv_for_face"]
+        for grain, normal_axis, left, right in (
+            ("X", 1, (-0.5, 0, 0), (0.5, 0, 0)),
+            ("Y", 0, (0, -0.5, 0), (0, 0.5, 0)),
+            ("Z", 0, (0, 0, -0.5), (0, 0, 0.5)),
+        ):
+            with self.subTest(grain=grain):
+                a = uv(left, (1, 1, 1), grain, normal_axis, 1)
+                b = uv(right, (1, 1, 1), grain, normal_axis, 1)
+                self.assertLess(a[0], b[0])
+                self.assertAlmostEqual(a[1], b[1])
+                for component in a + b:
+                    self.assertGreaterEqual(component, 0.0)
+                    self.assertLessEqual(component, 1.0)
+        self.assertNotEqual(uv((0, 0, 0), (1, 1, 1), "X", 1, 0),
+                            uv((0, 0, 0), (1, 1, 1), "X", 1, 3))
+
+    def test_generator_uses_real_planks_and_manifold_gate(self):
+        for signature in (
+            "Corner_Post", "Front_Back_Board", "Side_Board", "Lid",
+            "Bottom", "bpy.ops.object.join()", "modifier_apply",
+            "non_manifold_edges", "OBJ_EXPORT_DONE", "GENERATION_REPORT_WRITTEN",
+            "blender_procedural_wood_crate_v1", "uv_for_face",
+            "export_uv=True", "enabled_for_pilot",
+        ):
+            with self.subTest(signature=signature):
+                self.assertIn(signature, self.generator)
+        self.assertIn('choices=("ordinary",)', self.generator)
+        self.assertNotIn('bpy.ops.uv.smart_project', self.generator)
+
+    def test_wood_material_is_separate_from_stone(self):
+        for signature in (
+            "def make_wood_maps(", "rng = np.random.default_rng(seed)",
+            "grain =", "roughness", "normal_opengl", "base_color",
+            "procedural_wood_uv_atlas_v1", "variation_tiles",
+            "normal_convention", "T_{asset_id}_BaseColor.png",
+        ):
+            with self.subTest(signature=signature):
+                self.assertIn(signature, self.wood)
+        self.assertNotIn("apply_rock_pbr(", self.wood)
+        self.assertIn("from rock_pbr import _save_image, _pbr_material", self.wood)
+
+    def test_processor_selects_exclusive_wood_pbr(self):
+        self.assertIn("'--wood-crate-pbr'", self.processor)
+        self.assertIn("a.wood_crate_pbr, a.prototype_rock_material", self.processor)
+        self.assertIn("from wood_pbr import apply_wood_pbr", self.processor)
+        self.assertIn("pbr_preview=(a.rock_pbr or a.stone_step_pbr or a.wood_crate_pbr)", self.processor)
+        self.assertIn("pbr_info['files']", self.processor)
+
+    def test_runner_is_single_asset_and_checks_real_outputs(self):
+        for signature in (
+            "ENV_CRATE_WOOD_A001", "D:\\Blender Foundation\\Blender 5.2\\blender.exe",
+            "Using Blender: $blenderExe", "$env:BLENDER_EXE",
+            '"--crate-type", "ordinary"', '"--wood-crate-pbr"',
+            "Assert-NonEmptyFile", "run_summary.json", "review.html",
+            "blender.crash.txt", "generation.stage.log",
+            "processing.stage.log", "generation.log", "processing.log",
+            "non_manifold_edges", "collision_generated", "uv_layers",
+            "dimension drift exceeds 7 percent", "procedural_wood_uv_atlas_v1",
+            "T_${assetId}_Normal_OpenGL.png", "READY_FOR_REVIEW",
+        ):
+            with self.subTest(signature=signature):
+                self.assertIn(signature, self.runner)
+        self.assertEqual(self.runner.count('"--checkpoint-file"'), 2)
+        self.assertNotIn("ENV_CRATE_WOOD_A002", self.runner)
+
+    def test_no_blender_5_deprecated_use_nodes_writes(self):
+        for path in (GENERATOR, WOOD):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+                    targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                    self.assertFalse(any(isinstance(t, ast.Attribute) and
+                                         t.attr == "use_nodes" for t in targets))
+
+
+if __name__ == "__main__":
+    unittest.main()
