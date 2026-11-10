@@ -194,16 +194,9 @@ try {
             throw "Processed crate dimension drift exceeds 7 percent on axis $axis : $processed vs $expected cm"
         }
     }
-    if ($qa.pbr.generator -ne "procedural_wood_uv_atlas_v1" -or
-        $qa.pbr.surface_preset -ne "wood_crate" -or
-        $qa.pbr.variation_tiles -ne 4 -or
-        $qa.pbr.files.Count -ne $null) {
-        # The explicit path and generator checks below are authoritative;
-        # PowerShell's PSCustomObject has no dictionary Count for .files.
-        if ($qa.pbr.generator -ne "procedural_wood_uv_atlas_v1" -or
-            $qa.pbr.surface_preset -ne "wood_crate" -or $qa.pbr.variation_tiles -ne 4) {
-            throw "Unexpected PBR generator or material preset"
-        }
+    if (-not $qa.pbr -or $qa.pbr.generator -ne "procedural_wood_uv_atlas_v1" -or
+        $qa.pbr.surface_preset -ne "wood_crate" -or $qa.pbr.variation_tiles -ne 4) {
+        throw "Unexpected wood PBR generator or material preset"
     }
     foreach ($mapKey in @("base_color", "roughness", "normal_opengl")) {
         if (-not $qa.pbr.files.PSObject.Properties[$mapKey]) {
