@@ -528,3 +528,38 @@ QA evidence and exported artifacts, then writes **only the missing**
 it never launches Blender or modifies the registry, 3D assets, textures
 or original QA JSON. Submit a screenshot of the recovered front/back
 review for visual prototype evaluation (not formal or UE approval).
+
+### P0 wooden market stall A001 (after accepted shelf preview, 2026-11-10)
+
+The first of two already-budgeted stalls is ENV_STALL_MARKET_A001,
+a rustic 230 x 140 x 230 cm serving counter with a 96 cm countertop,
+lower storage deck, front fascia, four posts and a slightly pitched
+all-wood canopy (18 cm front-to-rear drop). A002's cloth-awning profile
+is intentionally reserved and disabled; there is no new P0 budget.
+
+Generator: blender/generate_wood_stall.py; config:
+config/wood_stall_profiles.json. 37 independent bevelled timber solids
+(4 posts + 8 deck support rails + 6 counter boards + 4 lower boards +
+1 fascia + 2 canopy cross headers + 2 pitched side rafters + 10 canopy
+planks). Grain U follows each piece's longitudinal axis using the
+existing add_timber UV helper. Sloped canopy upper bounds and original
+footprint are checked without resizing to an incorrect aspect ratio.
+
+The runner run_stall_pilot.ps1 repeats the proven generator -> OBJ ->
+generic processor (--wood-pbr --wood-surface-preset wood_prop) ->
+strict QA -> FBX/BLEND/textures/preview workflow. It requires zero
+non-manifold edges after cleanup, UV, box collider, dimensions,
+37-piece provenance, the v2 wood material and all files. It produces
+front and rear 512 px previews and an offline review.html. The script
+is fully ASCII to avoid the previous PowerShell 5.1 here-string
+encoding failure; Unicode Chinese labels use HTML numeric entities.
+The local JSONL asset registry is read-only for this pilot.
+
+One-command first run on the user's Blender 5.2.3:
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_stall_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+Code/math checked, but **no real stall Blender QA or screenshot yet**.
+Submit the new review.html screenshot before starting A002 or signage.
+Shelf A001 already passed both automated QA and front/rear visual
+prototype inspection; neither it nor prior crates are formally UE5-approved.
