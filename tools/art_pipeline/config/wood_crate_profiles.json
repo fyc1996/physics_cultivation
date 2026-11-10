@@ -2,17 +2,21 @@
   "schema_version": 1,
   "design_status": "PROTOTYPE_ONLY",
   "coordinate_system": "X width, Y depth (front = -Y), Z up; Blender metres, dimensions in cm",
-  "p0_scope_note": "P0 includes exactly two wooden crate models within the existing 40 assets. Only ordinary A001 is enabled for the first screenshot review.",
+  "p0_scope_note": "P0 contains exactly two wooden-crate models within the existing 40 assets. A001 visual prototype passed; A002 reinforced crate is now enabled for first Blender/QA/screenshot review.",
   "crate_types": {
     "ordinary": {
       "asset_id": "ENV_CRATE_WOOD_A001",
       "label": "坊市普通木制货箱",
       "purpose": "坊市摊位旁的可重复摆放货箱",
       "enabled_for_pilot": true,
-      "target_dimensions_cm": [92, 68, 72],
-      "corner_post_cm": 6.0,
+      "target_dimensions_cm": [
+        92,
+        68,
+        72
+      ],
+      "corner_post_cm": 6,
       "wall_thickness_cm": 3.2,
-      "bottom_thickness_cm": 3.0,
+      "bottom_thickness_cm": 3,
       "lid_thickness_cm": 3.4,
       "wall_rows": 4,
       "lid_planks": 3,
@@ -22,11 +26,15 @@
     },
     "reinforced": {
       "asset_id": "ENV_CRATE_WOOD_A002",
-      "label": "坊市加固储物箱（后续原型）",
-      "purpose": "较大型加固储存，尚未开始生成器与视觉审核",
-      "enabled_for_pilot": false,
-      "target_dimensions_cm": [110, 76, 83],
-      "corner_post_cm": 7.0,
+      "label": "坊市加固储物木箱",
+      "purpose": "坊市粮货与器材储存；角柱加厚，前后 X 斜撑、侧面斜撑、上盖横向压条",
+      "enabled_for_pilot": true,
+      "target_dimensions_cm": [
+        110,
+        76,
+        83
+      ],
+      "corner_post_cm": 7,
       "wall_thickness_cm": 3.5,
       "bottom_thickness_cm": 3.2,
       "lid_thickness_cm": 3.6,
@@ -34,7 +42,17 @@
       "lid_planks": 4,
       "bottom_planks": 3,
       "seam_gap_cm": 0.5,
-      "edge_bevel_cm": 0.3
+      "edge_bevel_cm": 0.3,
+      "reinforcement": {
+        "front_back_x_braces": true,
+        "side_diagonal_braces": true,
+        "lid_cross_cleats": 2,
+        "brace_width_cm": 4.5,
+        "brace_depth_cm": 2,
+        "lid_cleat_width_cm": 5.2,
+        "lid_cleat_height_cm": 2.4,
+        "brace_inset_cm": 5
+      }
     }
   }
 }
