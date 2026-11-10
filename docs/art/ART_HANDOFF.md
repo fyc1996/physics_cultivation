@@ -175,3 +175,18 @@ QA 数值：生成阶段非流形边 0、加工后 12；尺寸、材质、UV、
 没有视觉原型批准、正式 HUMAN_APPROVED 或 UE5 验收。**
 下一步先请用户提供该批次的 `review.html` 截图评审普通木箱 A001；
 A002 仍为未生成的保留配置，P0 40 款总数不变。
+
+
+**A001 首图视觉审核及木材 v2（2026-11-10）：** 用户提交上轮
+成功批次 `crate_pilot_20261110_133959_a08f43` 的
+`ENV_CRATE_WOOD_A001.png` 预览。结论：**箱体结构及基础轮廓可用，
+v1 木纹过密且规则波浪明显、木板接缝识别偏弱、颜色稍浅，
+应进行一次轻量材质复审。** 为避免无意义返工，不重造 25 木构件，
+不改箱体尺寸；已在 `wood_pbr.py` 引入
+`procedural_wood_uv_atlas_v2`（更低木纹波动/法线起伏、稍深低饱和
+褐色、轻微板材色差），更新脚本门禁与测试。下一步用
+`run_crate_pilot.ps1 -ReuseRawRunDir
+'D:\AI\physics_cultivation\art\workspace\crate_pilot_20261110_133959_a08f43'`
+只复加工旧 OBJ，并让用户发**新批次截图**。
+**v1 技术 QA 通过；v2 尚未本机运行，也没有 HUMAN_APPROVED / UE5 验收。**
+A002 暂缓；石材与 NPC 保持原状态。
