@@ -488,9 +488,9 @@ FBX, BLEND, three standalone wood maps and an offline review.html.
 
 Run one local Blender 5.2.3 pilot:
 
-\`\`\`powershell
-Set-Location 'D:\\AI\\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\\tools\\art_pipeline\\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\\Blender Foundation\\Blender 5.2\\blender.exe'
-\`\`\`
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_shelf_pilot.ps1 -Seed 42 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
 
 A successful runner result means automated gates passed and the model is
 ready for human screenshot review; it is not HUMAN_APPROVED, UE-imported,
