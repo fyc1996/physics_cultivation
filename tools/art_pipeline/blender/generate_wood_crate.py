@@ -1,4 +1,4 @@
-"""Closed-plank ordinary wooden crate prototype generator for Blender 5.2.
+"""Closed-plank ordinary/reinforced wooden crate prototype generator for Blender 5.2.
 
 Independent beveled timber solids: corner posts, four plank walls, a boarded
 lid and bottom. All pieces carry hand-aligned UVs: U follows each timber's
@@ -29,7 +29,7 @@ def parse_args():
     p = argparse.ArgumentParser(description="Blender wooden-crate prototype")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--asset-id", required=True)
-    p.add_argument("--crate-type", choices=("ordinary",), default="ordinary")
+    p.add_argument("--crate-type", choices=("ordinary", "reinforced"), default="ordinary")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--checkpoint-file", type=Path)
     return p.parse_args(raw)
@@ -58,6 +58,21 @@ def load_profile(crate_type):
     for key, span in (("lid_planks", d), ("bottom_planks", d)):
         if p[key] < 2 or (span - (p[key] - 1) * gap) / p[key] < wall:
             raise ValueError("Invalid plank subdivisions")
+    reinforcement = p.get("reinforcement")
+    if reinforcement:
+        if not (reinforcement["front_back_x_braces"] and
+                reinforcement["side_diagonal_braces"] and
+                reinforcement["lid_cross_cleats"] == 2):
+            raise ValueError("Reinforced prototype requires two face X pairs, side braces and two lid cleats")
+        brace_width = reinforcement["brace_width_cm"]
+        brace_depth = reinforcement["brace_depth_cm"]
+        cleat_width = reinforcement["lid_cleat_width_cm"]
+        cleat_height = reinforcement["lid_cleat_height_cm"]
+        brace_inset = reinforcement["brace_inset_cm"]
+        if not (2 <= brace_width <= post and 0.8 <= brace_depth < wall and
+                3 <= cleat_width <= post and 1 <= cleat_height < lid and
+                2 <= brace_inset < min(w, d) / 6):
+            raise ValueError("Reinforced timbers cannot fit the chosen profile")
     return p
 
 
@@ -106,6 +121,26 @@ def add_timber(name, center, dimensions, grain_axis, tile, bevel):
     return obj
 
 
+def add_diagonal_brace(name, center, horizontal_span, vertical_span,
+                       width, depth, bevel, tile, plane):
+    """A closed timber brace with grain UV along its length, held in the
+    front/back XZ or left/right YZ plane. Its depth stays face-normal.
+    It is deliberately *not* welded into other closed timber shells.
+    """
+    length = math.hypot(horizontal_span, vertical_span)
+    obj = add_timber(
+        name, center, (length, depth, width), "X", tile, bevel
+    )
+    angle = math.atan2(vertical_span, horizontal_span)
+    if plane == "XZ":
+        obj.rotation_euler = (0.0, -angle, 0.0)
+    elif plane == "YZ":
+        obj.rotation_euler = (0.0, -angle, math.pi / 2)
+    else:
+        raise ValueError("Brace plane must be XZ or YZ")
+    return obj
+
+
 def generate_crate(p, seed, checkpoint):
     checkpoint("GEOMETRY_BEGIN")
     bpy.ops.object.select_all(action="SELECT")
@@ -122,7 +157,11 @@ def generate_crate(p, seed, checkpoint):
     bevel = p["edge_bevel_cm"] / 100.0
     rows = p["wall_rows"]
     wall_height = (h - lid - bottom - (rows - 1) * gap) / rows
+    rein = p.get("reinforcement")
+    face_recess = rein["brace_depth_cm"] / 100.0 if rein else 0.0
+    lid_recess = rein["lid_cleat_height_cm"] / 100.0 if rein else 0.0
     solids = []
+    reinforcement_parts = 0
 
     def timber(name, center, dims, grain):
         solids.append(add_timber(name, center, dims, grain, rng.randrange(4), bevel))
@@ -140,18 +179,18 @@ def generate_crate(p, seed, checkpoint):
         z = bottom + wall_height * (row + 0.5) + gap * row
         for side in (-1, 1):
             timber(
-                "Front_Back_Board", (0, side * (d - wall) / 2, z),
+                "Front_Back_Board", (0, side * ((d - wall) / 2 - face_recess), z),
                 (w - 2 * post + 0.012, wall, wall_height), "X"
             )
             timber(
-                "Side_Board", (side * (w - wall) / 2, 0, z),
+                "Side_Board", (side * ((w - wall) / 2 - face_recess), 0, z),
                 (wall, d - 2 * post + 0.012, wall_height), "Y"
             )
     checkpoint("WALL_BOARDS_DONE")
 
     # A plank-separated but closed-surface lid sits directly on the posts.
     for key, count, height, thickness in (
-        ("Lid", p["lid_planks"], h - lid / 2, lid),
+        ("Lid", p["lid_planks"], h - lid / 2 - lid_recess, lid),
         ("Bottom", p["bottom_planks"], bottom / 2, bottom),
     ):
         breadth = (d - (count - 1) * gap) / count
@@ -159,6 +198,61 @@ def generate_crate(p, seed, checkpoint):
             y = -d / 2 + breadth / 2 + index * (breadth + gap)
             timber(key + "_Board", (0, y, height), (w, breadth, thickness), "X")
     checkpoint("LID_BOTTOM_DONE")
+
+    if rein:
+        # All bracing stays inside the corner-post and lid extremities:
+        # exact target dimensions remain 110 x 76 x 83 cm. Recess the wall
+        # planks by 2 cm so the 2 cm-deep braces genuinely stand forward
+        # of the wall surface, while the posts define the overall bounds.
+        brace_width = rein["brace_width_cm"] / 100.0
+        brace_depth = face_recess
+        edge_inset = rein["brace_inset_cm"] / 100.0
+        z_lo = bottom + 0.09
+        z_hi = h - lid - 0.07
+        rise = z_hi - z_lo
+        z_middle = 0.5 * (z_hi + z_lo)
+        if rise <= brace_width * 4:
+            raise ValueError("Reinforced crate too short for diagonal brace")
+
+        x_halfspan = w / 2 - post - edge_inset
+        y_halfspan = d / 2 - post - edge_inset
+        if min(x_halfspan, y_halfspan) <= brace_width * 2:
+            raise ValueError("Reinforced crate too narrow for side braces")
+
+        # A pair of crossed X braces is visible on the front in the
+        # default preview (camera looks at the -Y and +X faces).
+        for side in (-1, 1):
+            for diagonal in (-1, 1):
+                obj = add_diagonal_brace(
+                    "Front_Back_X_Brace", (0, side * (d - brace_depth) / 2, z_middle),
+                    2 * x_halfspan, diagonal * rise,
+                    brace_width, brace_depth, bevel, rng.randrange(4), "XZ",
+                )
+                solids.append(obj)
+                reinforcement_parts += 1
+        # One slanted support on either side keeps the model distinct from
+        # A001 without turning an ordinary market crate into metal armor.
+        for side in (-1, 1):
+            obj = add_diagonal_brace(
+                "Side_Diagonal_Brace", (side * (w - brace_depth) / 2, 0, z_middle),
+                2 * y_halfspan, side * rise,
+                brace_width, brace_depth, bevel, rng.randrange(4), "YZ",
+            )
+            solids.append(obj)
+            reinforcement_parts += 1
+
+        # Cross-grain lid clamps sit atop the recessed lid planks and meet
+        # the original configured height without stretching the box.
+        cleat_width = rein["lid_cleat_width_cm"] / 100.0
+        cleat_height = lid_recess
+        for side in (-1, 1):
+            timber(
+                "Lid_Cross_Cleat",
+                (side * (w / 2 - post - edge_inset), 0, h - cleat_height / 2),
+                (cleat_width, d - 2 * post + 0.015, cleat_height), "Y",
+            )
+            reinforcement_parts += 1
+        checkpoint("REINFORCEMENT_DONE")
 
     bpy.ops.object.select_all(action="DESELECT")
     for obj in solids:
@@ -187,6 +281,11 @@ def generate_crate(p, seed, checkpoint):
     return obj, {
         "dimensions_cm": [round(value, 3) for value in actual],
         "parts": len(solids),
+        "reinforcement_parts": reinforcement_parts,
+        "reinforcement_layout": (
+            "four face X braces; two side diagonal braces; two lid cross cleats"
+            if rein else "none"
+        ),
         "wall_rows": rows,
         "non_manifold_edges": non_manifold,
         "uv_layers": len(obj.data.uv_layers),
