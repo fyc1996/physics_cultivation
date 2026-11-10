@@ -17,6 +17,7 @@ CRATE_GENERATOR = ROOT / "blender" / "generate_wood_crate.py"
 PROCESSOR = ROOT / "blender" / "process_static_asset.py"
 WOOD = ROOT / "blender" / "wood_pbr.py"
 RUNNER = ROOT / "run_shelf_pilot.ps1"
+REPAIR = ROOT / "repair_shelf_review.ps1"
 CRATE_RUNNER = ROOT / "run_crate_pilot.ps1"
 
 
@@ -135,6 +136,40 @@ class WoodShelfContracts(unittest.TestCase):
         self.assertIn('"surface_preset": surface_preset', self.wood)
         self.assertIn('"--wood-crate-pbr"', self.crate_runner)
         self.assertIn('"wood_crate"', self.crate_runner)
+
+    def test_windows_ps51_review_html_is_ascii_safe(self):
+        # Windows PowerShell 5.1 treats UTF-8 scripts without a BOM as ANSI.
+        # The old Chinese punctuation immediately after $dimensionText caused
+        # a VariableIsUndefined failure after all asset QA had passed.
+        runner = RUNNER.read_text(encoding="utf-8")
+        repair = REPAIR.read_text(encoding="utf-8")
+        for label, script in (("pilot", runner), ("review-only", repair)):
+            with self.subTest(script=label):
+                self.assertTrue(script.isascii())
+                self.assertIn("$($dimensionText)", script)
+                self.assertIn("&#", script)
+                self.assertIn('encoding="utf-8"', script)
+        self.assertIn("WriteAllText($review", runner)
+        self.assertIn("WriteAllText($reviewPath", repair)
+
+    def test_review_only_repair_requires_existing_verified_batch(self):
+        repair = REPAIR.read_text(encoding="utf-8")
+        for signature in (
+            "RunDir", "run_summary.json", "READY_FOR_REVIEW",
+            "blender_procedural_wood_shelf_v1", "parts -ne 33",
+            "non_manifold_edges", "collision_generated",
+            "mesh_cleanup.non_manifold_after_cleanup",
+            "surface_preset -ne \"wood_prop\"",
+            "previewBack", "Normal_OpenGL.png",
+            "refusing to overwrite", "WriteAllText",
+            "Front three-quarter view", "Rear three-quarter view",
+        ):
+            with self.subTest(signature=signature):
+                self.assertIn(signature, repair)
+        self.assertNotIn("Invoke-LoggedCommand", repair)
+        self.assertNotIn("blender.exe", repair)
+        self.assertNotIn("Start-Process", repair)
+        self.assertNotIn("cli.py", repair)
 
     def test_no_blender_5_deprecated_use_nodes_writes(self):
         for path in (GENERATOR, CRATE_GENERATOR, PROCESSOR, WOOD):
