@@ -83,22 +83,9 @@ if ($RunTests) {
 
     Write-Host "Hero scene source and asset-budget contracts passed."
 }
-$cmd = @(
-    "--background",
-    "--factory-startup",
-    "--python-exit-code", "3",
-    "--python", $scriptPath,
-    "--",
-    "--output", $out,
-    "--resolution", $Resolution
-)
-if ($Cycles) { $cmd += "--cycles" }
-if ($SkipExport) { $cmd += "--skip-export" }
-if ($ReferenceImage -ne "") {
-    if (-not (Test-Path -LiteralPath $ReferenceImage -PathType Leaf)) {
-        throw "Reference image missing: $ReferenceImage"
-    }
-    $cmd += @("--reference-image", $ReferenceImage)
+if ($ReferenceImage -ne "" -and
+    -not (Test-Path -LiteralPath $ReferenceImage -PathType Leaf)) {
+    throw "Reference image missing: $ReferenceImage"
 }
 $blenderLog = Join-Path $out "blender.log"
 $blenderStdoutLog = Join-Path $out "blender.stdout.log"
