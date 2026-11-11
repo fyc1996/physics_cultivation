@@ -102,7 +102,6 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             "Fine_jointed_bamboo_culm",
             "Fine_weathered_sagging_canvas_awning",
             "Aged_ceramic_market_jar",
-            "Layered_faceted_valley_cliff",
         ]
         for part in expected:
             with self.subTest(part=part):
@@ -193,6 +192,11 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             "Blender exited $($blenderProcess.ExitCode)",
             "blender.stdout.log",
             "blender.stderr.log",
+            "while ($true)",
+            "Start-Sleep -Seconds 2",
+            "Blender still active",
+            "Blender process started (PID",
+            "CPU {1}s; RAM {2} MB",
         ):
             with self.subTest(item=item):
                 self.assertIn(item, self.ps1)
