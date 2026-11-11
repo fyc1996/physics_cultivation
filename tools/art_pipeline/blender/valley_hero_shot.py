@@ -41,21 +41,29 @@ HERO_IDS = (
     "ENV_PINE_A001", "ENV_PINE_A002", "ENV_BAMBOO_A001",
     "ENV_CAVE_ENTRANCE_A001", "ENV_STALL_MARKET_A002",
 )
+STYLE_PROFILE = {
+    "name": "SEMI_REALISTIC_CHINESE_FANTASY",
+    "geometry": "credible_structure_art_directed_natural_silhouettes",
+    "materials": "muted_palette_multiscale_pbr_surface_variation",
+    "detail_hierarchy": "hero_mid_background",
+    "approval": "ART_TARGET_NOT_APPROVED",
+}
 MATERIAL_COLORS = {
-    "weathered_wood": ((.18, .125, .085, 1), (.37, .275, .19, 1)),
-    "dark_wood": ((.093, .073, .057, 1), (.24, .175, .12, 1)),
-    "plaster": ((.42, .40, .34, 1), (.68, .66, .59, 1)),
-    "roof_tile": ((.075, .085, .080, 1), (.22, .24, .23, 1)),
-    "dry_stone": ((.24, .285, .285, 1), (.44, .475, .44, 1)),
-    "wet_stone": ((.105, .15, .15, 1), (.29, .33, .30, 1)),
-    "moss": ((.10, .16, .08, 1), (.25, .34, .16, 1)),
-    "foliage": ((.073, .15, .085, 1), (.20, .29, .15, 1)),
-    "pine_needles": ((.085, .145, .077, 1), (.24, .28, .15, 1)),
-    "old_cloth": ((.27, .24, .18, 1), (.52, .46, .36, 1)),
-    "earth": ((.20, .18, .145, 1), (.34, .315, .25, 1)),
-    "bark": ((.12, .095, .075, 1), (.245, .185, .125, 1)),
-    "sky_mountain": ((.30, .37, .36, 1), (.48, .52, .51, 1)),
-    "water": ((.055, .12, .11, 1), (.14, .21, .18, 1)),
+    "weathered_wood": ((.20, .135, .088, 1), (.43, .315, .205, 1)),
+    "dark_wood": ((.075, .061, .047, 1), (.235, .165, .105, 1)),
+    "plaster": ((.48, .455, .395, 1), (.73, .695, .615, 1)),
+    "roof_tile": ((.085, .105, .105, 1), (.265, .285, .265, 1)),
+    "dry_stone": ((.22, .275, .275, 1), (.46, .49, .445, 1)),
+    "wet_stone": ((.105, .155, .16, 1), (.315, .365, .335, 1)),
+    "moss": ((.105, .17, .085, 1), (.29, .385, .19, 1)),
+    "foliage": ((.075, .145, .085, 1), (.235, .34, .175, 1)),
+    "pine_needles": ((.065, .125, .068, 1), (.225, .315, .155, 1)),
+    "pine_tip": ((.105, .18, .095, 1), (.30, .39, .205, 1)),
+    "old_cloth": ((.30, .265, .195, 1), (.57, .49, .355, 1)),
+    "earth": ((.205, .18, .135, 1), (.39, .345, .255, 1)),
+    "bark": ((.115, .085, .06, 1), (.29, .205, .13, 1)),
+    "sky_mountain": ((.275, .355, .36, 1), (.51, .565, .535, 1)),
+    "water": ((.045, .12, .135, 1), (.17, .265, .255, 1)),
     "foam": ((.62, .70, .67, 1), (.89, .93, .88, 1)),
     "lantern": ((.42, .18, .06, 1), (.79, .49, .19, 1)),
 }
@@ -123,7 +131,8 @@ def tag(obj, asset_id=None, instance=0, anchor=None):
     return obj
 
 
-def mat(name, roughness=.78, bump=.18, scale=7, metallic=0):
+def mat(name, roughness=.78, bump=.11, scale=4.5, metallic=0):
+    """Art-directed semi-realistic PBR: broad hue, medium wear, fine relief."""
     if name in materials:
         return materials[name]
     if name not in MATERIAL_COLORS:
@@ -136,22 +145,69 @@ def mat(name, roughness=.78, bump=.18, scale=7, metallic=0):
     principled = nodes.get("Principled BSDF")
     principled.inputs["Roughness"].default_value = roughness
     principled.inputs["Metallic"].default_value = metallic
-    tex = nodes.new("ShaderNodeTexNoise")
-    tex.inputs["Scale"].default_value = scale
-    tex.inputs["Detail"].default_value = 4
-    tex.inputs["Roughness"].default_value = .72
-    ramp = nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = .23
-    ramp.color_ramp.elements[0].color = first
-    ramp.color_ramp.elements[1].position = .77
-    ramp.color_ramp.elements[1].color = second
-    links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
-    links.new(ramp.outputs["Color"], principled.inputs["Base Color"])
+
+    coordinates = nodes.new("ShaderNodeTexCoord")
+    broad = nodes.new("ShaderNodeTexNoise")
+    broad.name = "Broad_color_variation"
+    broad.inputs["Scale"].default_value = scale
+    broad.inputs["Detail"].default_value = 3.0
+    broad.inputs["Roughness"].default_value = .68
+    links.new(coordinates.outputs["Generated"], broad.inputs["Vector"])
+
+    base_ramp = nodes.new("ShaderNodeValToRGB")
+    base_ramp.name = "Art_directed_base_palette"
+    base_ramp.color_ramp.elements[0].position = .16
+    base_ramp.color_ramp.elements[0].color = first
+    middle = base_ramp.color_ramp.elements.new(.51)
+    middle.color = tuple((a + b) * .5 for a, b in zip(first, second))
+    base_ramp.color_ramp.elements[1].position = .86
+    base_ramp.color_ramp.elements[1].color = second
+    links.new(broad.outputs["Fac"], base_ramp.inputs["Fac"])
+
+    medium = nodes.new("ShaderNodeTexNoise")
+    medium.name = "Medium_scale_wear"
+    medium.inputs["Scale"].default_value = scale * 5.0
+    medium.inputs["Detail"].default_value = 2.2
+    medium.inputs["Roughness"].default_value = .74
+    links.new(coordinates.outputs["Generated"], medium.inputs["Vector"])
+
+    wear_ramp = nodes.new("ShaderNodeValToRGB")
+    wear_ramp.name = "Subtle_tonal_wear"
+    wear_ramp.color_ramp.elements[0].position = .22
+    wear_ramp.color_ramp.elements[0].color = (.82, .82, .78, 1)
+    wear_ramp.color_ramp.elements[1].position = .78
+    wear_ramp.color_ramp.elements[1].color = (1.04, 1.02, .96, 1)
+    links.new(medium.outputs["Fac"], wear_ramp.inputs["Fac"])
+
+    color_mix = nodes.new("ShaderNodeMixRGB")
+    color_mix.name = "Layered_color_and_wear"
+    color_mix.blend_type = "MULTIPLY"
+    color_mix.inputs["Fac"].default_value = .24
+    links.new(base_ramp.outputs["Color"], color_mix.inputs["Color1"])
+    links.new(wear_ramp.outputs["Color"], color_mix.inputs["Color2"])
+    links.new(color_mix.outputs["Color"], principled.inputs["Base Color"])
+
+    rough_ramp = nodes.new("ShaderNodeValToRGB")
+    rough_ramp.name = "Natural_roughness_range"
+    rough_ramp.color_ramp.elements[0].position = .18
+    rough_ramp.color_ramp.elements[0].color = (.58, .58, .58, 1)
+    rough_ramp.color_ramp.elements[1].position = .84
+    rough_ramp.color_ramp.elements[1].color = (.94, .94, .94, 1)
+    links.new(medium.outputs["Fac"], rough_ramp.inputs["Fac"])
+    links.new(rough_ramp.outputs["Color"], principled.inputs["Roughness"])
+
     if bump:
+        fine = nodes.new("ShaderNodeTexNoise")
+        fine.name = "Fine_surface_grain"
+        fine.inputs["Scale"].default_value = scale * 15.0
+        fine.inputs["Detail"].default_value = 1.8
+        fine.inputs["Roughness"].default_value = .70
+        links.new(coordinates.outputs["Generated"], fine.inputs["Vector"])
         bs = nodes.new("ShaderNodeBump")
-        bs.inputs["Strength"].default_value = bump
-        bs.inputs["Distance"].default_value = .042
-        links.new(tex.outputs["Fac"], bs.inputs["Height"])
+        bs.name = "Restrained_micro_normal"
+        bs.inputs["Strength"].default_value = min(.22, bump)
+        bs.inputs["Distance"].default_value = .018
+        links.new(fine.outputs["Fac"], bs.inputs["Height"])
         links.new(bs.outputs["Normal"], principled.inputs["Normal"])
     materials[name] = m
     return m
@@ -203,6 +259,14 @@ def ico(name, position, scale, surface="dry_stone", detail=2,
     off = Vector((rng.random() * 3, rng.random() * 3, rng.random() * 3))
     for vertex in obj.data.vertices:
         n = noise.noise(vertex.co * 2.6 + off)
+        if surface in ("dry_stone", "wet_stone", "sky_mountain"):
+            # Sedimentary breakup: broad planes, staggered strata and chipped edges.
+            fine = noise.noise(vertex.co * 8.1 + off * 1.7)
+            strata = math.sin(vertex.co.z * 18.0 +
+                              vertex.co.x * 2.7 + off.z) * .032
+            vertex.co.x *= 1.0 + fine * .075
+            vertex.co.y *= 1.0 + n * .09
+            vertex.co.z += strata + fine * .035
         vertex.co *= 1 + n * rough
     obj.scale = tuple(v / 2 for v in scale)
     obj.data.materials.append(mat(surface))
@@ -328,17 +392,18 @@ def build_ground():
 
 def rounded_paver(name, cx, cy, z, rx, ry, thickness, surface,
                   asset_id, instance=0, anchor=None):
-    # Eight vertices with nonuniform cracks; top/bottom + sealed sides.
-    count = rng.choice((7, 8, 9))
-    angles = [i * math.tau / count for i in range(count)]
-    outline = [(math.cos(a) * rx * rng.uniform(.77, 1.09),
-                math.sin(a) * ry * rng.uniform(.76, 1.09))
+    # Individually chipped polygon slabs, not a regular tiled grid.
+    count = rng.choice((7, 8, 9, 10))
+    phase = rng.uniform(-.18, .18)
+    angles = [i * math.tau / count + phase for i in range(count)]
+    outline = [(math.cos(a) * rx * rng.uniform(.68, 1.12),
+                math.sin(a) * ry * rng.uniform(.70, 1.10))
                for a in angles]
     vertices = [
-        (cx + dx, cy + dy, z + rng.uniform(-.020, .023))
+        (cx + dx, cy + dy, z + rng.uniform(-.024, .018))
         for dx, dy in outline
     ]
-    vertices += [(cx + dx * 1.02, cy + dy * 1.02, z - thickness)
+    vertices += [(cx + dx * 1.035, cy + dy * 1.035, z - thickness)
                  for dx, dy in outline]
     faces = [tuple(range(count)),
              tuple(reversed(tuple(range(count, count * 2))))]
@@ -350,30 +415,44 @@ def rounded_paver(name, cx, cy, z, rx, ry, thickness, surface,
 
 
 def build_road():
+    """Irregular hand-laid path: variable courses, slab sizes, offsets and joints."""
     anchor = (-2.0, -6.0, 0)
-    for row in range(36):
-        y = -10 + row * 1.06
-        mid = -2.4 + .12 * y - .16 * math.sin(y * .19)
-        width = 5.25 if y < 8 else max(3.3, 5.25 - .07 * (y - 8))
-        columns = 6
-        for col in range(columns):
-            # Alternating stagger, irregular block sizes, visible gaps.
-            x = mid + (col + .5 - columns / 2) * width / columns
-            x += (.19 if row % 2 else -.16) + rng.uniform(-.10, .10)
-            dx = width / columns * rng.uniform(.36, .48)
-            dy = .52 * rng.uniform(.72, .98)
-            zz = terrain_height(x, y) + .25 + rng.uniform(-.021, .025)
+    y = -10.0
+    row = 0
+    while y < 27.0:
+        spacing = rng.uniform(.82, 1.24)
+        mid = (-2.45 + .115 * y - .20 * math.sin(y * .18)
+               + rng.uniform(-.20, .20))
+        width = 5.35 if y < 8 else max(3.15, 5.35 - .073 * (y - 8))
+        columns = rng.choice((4, 5, 5, 6, 7))
+        course_width = width * rng.uniform(.94, 1.035)
+        cell_widths = [course_width / columns *
+                       rng.uniform(.78, 1.24) for _ in range(columns)]
+        total = sum(cell_widths)
+        cursor = -total * .5
+        for col, cell in enumerate(cell_widths):
+            x = mid + cursor + cell * .5
+            x += rng.uniform(-.16, .16) + (.14 if row % 2 else -.12)
+            dx = cell * rng.uniform(.39, .54)
+            dy = spacing * rng.uniform(.33, .49)
+            # Stones settle into the earth rather than hovering above it.
+            zz = terrain_height(x, y) + .075 + rng.uniform(-.014, .014)
             rounded_paver(
-                "Old_staggered_roadstone", x, y, zz, dx, dy,
-                thickness=.15, surface="dry_stone" if rng.random() > .20
-                else "wet_stone", asset_id="ENV_ROAD_STONE_A001",
-                instance=0, anchor=anchor,
+                "Old_staggered_roadstone", x, y + rng.uniform(-.08, .08),
+                zz, dx, dy, thickness=.17,
+                surface="dry_stone" if rng.random() > .23 else "wet_stone",
+                asset_id="ENV_ROAD_STONE_A001", instance=0, anchor=anchor,
             )
-            if rng.random() < .20:
+            if rng.random() < .34:
                 ico("Moss_in_stone_joint",
-                    (x + dx * .86, y + dy * .76, zz - .02),
-                    (.08, .16, .06), "moss", detail=1,
-                    rough=.12)
+                    (x + dx * rng.uniform(.64, .96),
+                     y + dy * rng.uniform(.55, .95), zz - .018),
+                    (rng.uniform(.055, .12), rng.uniform(.09, .21),
+                     rng.uniform(.035, .065)),
+                    "moss", detail=1, rough=.12)
+            cursor += cell
+        y += spacing
+        row += 1
 
 
 def build_far_mountains():
@@ -635,8 +714,14 @@ def window_lattice(x, y, z, w, h, aid="ENV_OPENING_A002",
                    instance=0, anchor=None):
     box("Lattice_outer_frame", (x, y, z), (w, .13, h),
         "dark_wood", .017, aid, instance, anchor)
-    box("Window_sunken_plaster", (x, y - .077, z),
-        (w * .87, .06, h * .85), "plaster", .006, aid, instance, anchor)
+    # Deep shadow behind the lattice gives the opening real visual depth;
+    # the former pale panel read as a painted rectangle on top of the wall.
+    box("Window_dark_recess", (x, y - .092, z),
+        (w * .86, .055, h * .84), "dark_wood", .008,
+        aid, instance, anchor)
+    box("Window_inner_shadow_panel", (x, y - .126, z),
+        (w * .70, .025, h * .68), "bark", .004,
+        aid, instance, anchor)
     for i in range(6):
         ix = x - w * .41 + i * w * .82 / 5
         box("Lattice_fine_vertical", (ix, y - .137, z),
@@ -831,11 +916,60 @@ def cloth_stall_front():
             (4.1, .15, .10), "dark_wood", .01, aid, 0, center)
 
 
-def old_pine(location, height, asset_id, instance):
-    """Curved woody trunk, horizontal lateral boughs and staggered flat needle pads.
+def pine_foliage_cluster(name, center, direction, length, width, thickness,
+                         surface, asset_id, instance, anchor):
+    """Closed, tapered, lobed foliage mass with a natural branch direction.
 
-    Branch rotation and pad spread vary by position and seed, not by evenly
-    spaced levels. One long old pine and one compact tree share ID provenance.
+    This replaces the old flattened ico-sphere pads. Cross-sections vary in
+    width and thickness along the spray so each bough has a readable tapered
+    silhouette rather than a stack of identical discs.
+    """
+    axis = Vector((direction[0], direction[1], 0))
+    if axis.length < 1e-5:
+        axis = Vector((1, 0, 0))
+    axis.normalize()
+    side = Vector((-axis.y, axis.x, 0))
+    origin = Vector(center) - axis * length * .22
+    profiles = (
+        (0.00, .06, .05), (0.16, .40, .42), (0.38, .73, .78),
+        (0.61, .78, .88), (0.82, .48, .56), (1.00, .035, .035),
+    )
+    segments = 12
+    vertices = []
+    for t, width_factor, thickness_factor in profiles:
+        for j in range(segments):
+            angle = j * math.tau / segments
+            lobes = (1.0 + .075 * math.sin(angle * 3.0 + t * 8.0)
+                     + .045 * math.cos(angle * 5.0 - t * 11.0))
+            point = (
+                origin + axis * (length * t)
+                + side * (math.cos(angle) * width * width_factor * lobes)
+                + Vector((0, 0, math.sin(angle) *
+                          thickness * thickness_factor * lobes))
+            )
+            vertices.append(tuple(point))
+    faces = [tuple(reversed(tuple(range(segments))))]
+    for ring in range(len(profiles) - 1):
+        for j in range(segments):
+            a = ring * segments + j
+            b = ring * segments + (j + 1) % segments
+            c = (ring + 1) * segments + (j + 1) % segments
+            d = (ring + 1) * segments + j
+            faces.append((a, b, c, d))
+    last = (len(profiles) - 1) * segments
+    faces.append(tuple(last + j for j in range(segments)))
+    obj = surface_mesh(name, vertices, faces, surface,
+                       asset_id, instance, anchor)
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = True
+    return obj
+
+
+def old_pine(location, height, asset_id, instance):
+    """Curved trunk and lateral boughs with tapered, layered needle sprays.
+
+    Branch rotation and spray spread vary by position and seed. One old pine
+    and one compact tree share the same existing P0 provenance.
     """
     x, y, base = location
     anchor = location
@@ -884,15 +1018,18 @@ def old_pine(location, height, asset_id, instance):
                 rod("Thin_pine_needle_spray_branch", center, side_tip,
                     .031, "bark", verts=7,
                     asset_id=asset_id, instance=instance, anchor=anchor)
-                size = rng.uniform(.95, 1.42)
-                # Wide, thin overlapping canopy clouds (not vertical balls).
-                cluster = ico(
-                    "Broad_staggered_pine_needle_pad", side_tip,
-                    (2.0 * size, 1.21 * size, .32 + .06 * rng.random()),
-                    "pine_needles", detail=2, rough=.085,
-                    asset_id=asset_id, instance=instance, anchor=anchor)
-                cluster.rotation_euler[2] = offset_angle
-                # Leaf tips break smooth ico edges at near-camera scales.
+                size = rng.uniform(.88, 1.30)
+                direction = (math.cos(offset_angle), math.sin(offset_angle))
+                # A tapered, lobed bough follows its branch instead of using
+                # an identical flattened sphere for every foliage pad.
+                pine_foliage_cluster(
+                    "Long_tapered_pine_needle_spray", side_tip, direction,
+                    length=1.72 * size, width=.54 * size,
+                    thickness=.24 * size,
+                    surface="pine_needles" if rng.random() < .76 else "pine_tip",
+                    asset_id=asset_id, instance=instance, anchor=anchor,
+                )
+                # Leaf tips break the spray silhouette at near-camera scales.
                 if j == 2:
                     for k in range(3):
                         phi = offset_angle + (k - 1) * .40
@@ -996,25 +1133,38 @@ def add_distance_mist():
 
 
 def build_hero_scene():
-    build_ground()
-    build_river()
-    build_road()
-    build_bridge()
+    """Build the first semi-realistic style sample in visible-detail order."""
+    stages = (
+        ("01/08", "terrain and creek banks", build_ground),
+        ("02/08", "water, eroded rocks and wet surfaces", build_river),
+        ("03/08", "irregular hand-laid stone path", build_road),
+        ("04/08", "timber bridge and structural joinery", build_bridge),
+    )
+    for label, description, builder in stages:
+        print("[A001 STYLE " + label + "] " + description, flush=True)
+        builder()
+    print("[A001 STYLE 05/08] main market shop and roof details", flush=True)
     shop_building((-9.6, 2.1, 0), 9.7, 7.2, floors=2, instance=0)
     shop_building((-5.8, 14.7, .22), 8.2, 6.5, floors=1, instance=1)
+    print("[A001 STYLE 06/08] market stall and lived-in dressing", flush=True)
     cloth_stall_front()
     village_props()
+    print("[A001 STYLE 07/08] mountain steps, cave and layered cliffs", flush=True)
     build_steps_and_cliff()
     build_far_mountains()
+    print("[A001 STYLE 08/08] pine, bamboo and valley atmosphere", flush=True)
     scene_trees_and_dressing()
     add_distance_mist()
 
 
 def render_image(path):
     bpy.context.scene.render.filepath = str(path)
+    print("[A001 RENDER] Starting " + path.name, flush=True)
     bpy.ops.render.render(write_still=True)
     if not path.is_file() or path.stat().st_size < 10000:
         raise RuntimeError("Blender did not create a useful scene preview: " + str(path))
+    print("[A001 RENDER] Finished " + path.name +
+          " (" + str(path.stat().st_size) + " bytes)", flush=True)
 
 
 def export_replacement_candidates(folder):
@@ -1189,6 +1339,7 @@ def main():
                               str(output))
     output.mkdir(parents=True, exist_ok=True)
     report = {
+        "style_profile": STYLE_PROFILE,
         "reference": "User-supplied valley market A001 target; "
                      "local reference file optional",
         "stage": "REFERENCE_LED_HERO_CANDIDATE_NOT_APPROVED",
@@ -1201,6 +1352,7 @@ def main():
         "output": str(output),
     }
     # First build camera-correct layout blockout and render it separately.
+    print("[A001] Preparing locked-camera blockout", flush=True)
     reset()
     render_setup(settings.resolution, settings.cycles)
     blockout_scene()
@@ -1212,6 +1364,7 @@ def main():
     )
     render_image(output / "01_blockout.png")
     # Clear only the in-memory scene; blockout PNG remains as evidence.
+    print("[A001] Blockout complete; preparing semi-realistic style pass", flush=True)
     reset()
     rng.seed(20261110)  # Keep Hero assets stable if blockout geometry changes.
     render_setup(settings.resolution, settings.cycles)
