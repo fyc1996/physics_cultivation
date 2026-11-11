@@ -587,3 +587,14 @@ NPC仍暂停，40款预算不变。
 
 **本轮更新仅为既有文档内容，尚未创建 Hero Shot 场景、
 没有新 3D 模型或同镜头渲染产物。**
+
+## 2026-11-11 — Hero Shot PowerShell 测试流修复
+
+用户第一次实际执行 Hero Shot 时，unittest 已输出首项 `... ok`，
+但 PowerShell 5.1 将 Python verbose stderr 误处理成终止性
+`NativeCommandError`，因此 Blender 未启动。已在现有
+`run_valley_hero_shot.ps1` 中改为 `Start-Process` 独立捕获
+stdout/stderr，并按进程 ExitCode 判断；静态测试新增回归保护。
+修复已提交至 `main`，不要求用户手动编辑本地脚本。
+**下一步：** `git pull --ff-only` 后重跑原 Hero Shot 命令；
+只有用户主机实际测试和 Blender 渲染成功后，才能更新真实验证状态。
