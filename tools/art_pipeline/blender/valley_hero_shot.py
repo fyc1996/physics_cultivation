@@ -1317,7 +1317,9 @@ def export_replacement_candidates(folder):
     """
     folder.mkdir(parents=True, exist_ok=True)
     export_qa = {}
-    for aid in HERO_IDS:
+    for export_index, aid in enumerate(HERO_IDS, start=1):
+        print("[A001 EXPORT {0:02d}/{1:02d}] {2}".format(
+            export_index, len(HERO_IDS), aid), flush=True)
         originals = [obj for obj in groups.get((aid, 0), ())
                      if obj.type == "MESH"]
         if not originals:
@@ -1529,6 +1531,7 @@ def main():
     }
     if any(count < 1 for count in report["geometry_groups"].values()):
         raise RuntimeError("A required existing P0 ID lacks hero geometry")
+    print("[A001] Saving editable Blender scene", flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(output / "scene_hero.blend"))
     render_image(output / "02_hero.png")
     if not settings.skip_export:
@@ -1541,6 +1544,7 @@ def main():
         json.dumps(report, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    print("[A001] Writing offline review page and evidence bundle", flush=True)
     write_review(output, settings, report)
     archive_path = package_review_evidence(output)
     print("One-file art review:", archive_path, flush=True)
