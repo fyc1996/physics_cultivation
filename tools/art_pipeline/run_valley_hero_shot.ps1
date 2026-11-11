@@ -101,17 +101,60 @@ if ($ReferenceImage -ne "") {
     $cmd += @("--reference-image", $ReferenceImage)
 }
 $blenderLog = Join-Path $out "blender.log"
-Push-Location $root
-try {
-    Write-Host "Building same-camera whitebox and reference-led Hero Shot..."
-    & $BlenderPath @cmd *> $blenderLog
-    $exitCode = $LASTEXITCODE
-} finally {
-    Pop-Location
+$blenderStdoutLog = Join-Path $out "blender.stdout.log"
+$blenderStderrLog = Join-Path $out "blender.stderr.log"
+
+# Do not invoke Blender as a native PowerShell pipeline command. Blender
+# writes its Python traceback to stderr; Windows PowerShell 5.1 combined with
+# ErrorActionPreference=Stop can throw NativeCommandError before the real
+# process exit code and complete traceback are handled.
+$blenderArguments = @(
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "3",
+    "--python",
+    ('"{0}"' -f $scriptPath),
+    "--",
+    "--output",
+    ('"{0}"' -f $out),
+    "--resolution",
+    [string]$Resolution
+)
+if ($Cycles) { $blenderArguments += "--cycles" }
+if ($SkipExport) { $blenderArguments += "--skip-export" }
+if ($ReferenceImage -ne "") {
+    $blenderArguments += @("--reference-image", ('"{0}"' -f $ReferenceImage))
 }
-if ($exitCode -ne 0) {
-    Get-Content -LiteralPath $blenderLog -Tail 35 | ForEach-Object { Write-Warning $_ }
-    throw "Blender exited $exitCode; full log: $blenderLog"
+
+$startBlender = @{
+    FilePath = $BlenderPath
+    ArgumentList = $blenderArguments
+    WorkingDirectory = $root
+    NoNewWindow = $true
+    Wait = $true
+    PassThru = $true
+    RedirectStandardOutput = $blenderStdoutLog
+    RedirectStandardError = $blenderStderrLog
+}
+Write-Host "Building same-camera whitebox and reference-led Hero Shot..."
+$blenderProcess = Start-Process @startBlender
+
+$blenderLines = @()
+$blenderLines += "=== BLENDER STDOUT ==="
+if (Test-Path -LiteralPath $blenderStdoutLog) {
+    $blenderLines += Get-Content -LiteralPath $blenderStdoutLog
+}
+$blenderLines += "=== BLENDER STDERR ==="
+if (Test-Path -LiteralPath $blenderStderrLog) {
+    $blenderLines += Get-Content -LiteralPath $blenderStderrLog
+}
+$blenderLines | Set-Content -LiteralPath $blenderLog -Encoding UTF8
+
+if ($blenderProcess.ExitCode -ne 0) {
+    Get-Content -LiteralPath $blenderLog -Tail 80 |
+        ForEach-Object { Write-Warning $_ }
+    throw "Blender exited $($blenderProcess.ExitCode); full log: $blenderLog"
 }
 $required = @(
     (Join-Path $out "01_blockout.png"),
