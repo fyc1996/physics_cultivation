@@ -115,7 +115,7 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             "scene_hero.blend", "run_summary.json", "review.html",
             "hero_replacements", "write_review(", "render_image(",
             "bpy.ops.export_scene.fbx(", "bpy.ops.wm.save_as_mainfile",
-            "p.name not in (\"contracts.log\", \"blender.log\")",
+            '"blender.stdout.log", "blender.stderr.log",',
             "bpy.ops.render.render(write_still=True)",
             "No P0 ID not in the existing asset budget",
         ):
@@ -157,6 +157,8 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             "blender.stdout.log",
             "blender.stderr.log",
             "Blender exited $($blenderProcess.ExitCode)",
+            "blender.stdout.log",
+            "blender.stderr.log",
         ):
             with self.subTest(item=item):
                 self.assertIn(item, self.ps1)
