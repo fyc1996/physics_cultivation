@@ -1179,7 +1179,10 @@ def main():
     # before Blender starts. Those log files are not existing art outputs.
     # Refuse only when a previous scene/render/asset is actually present.
     if output.exists() and any(
-        p.name not in ("contracts.log", "blender.log")
+        p.name not in (
+            "contracts.log", "contracts.stdout.log", "contracts.stderr.log",
+            "blender.log", "blender.stdout.log", "blender.stderr.log",
+        )
         for p in output.iterdir()
     ):
         raise FileExistsError("Never overwrite a previous Hero Shot review: " +
