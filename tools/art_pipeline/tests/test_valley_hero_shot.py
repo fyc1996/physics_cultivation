@@ -133,10 +133,10 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             if isinstance(node, ast.FunctionDef) and node.name == "mat"
         )
         material_calls = [
-            node.func.id for node in ast.walk(material_fn)
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+            node.func.attr for node in ast.walk(material_fn)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
         ]
-        self.assertGreaterEqual(material_calls.count("nodes.new"), 7)
+        self.assertGreaterEqual(material_calls.count("new"), 7)
         self.assertIn("Broad_color_variation", self.source)
         self.assertIn("Medium_scale_wear", self.source)
         self.assertIn("Fine_surface_grain", self.source)
