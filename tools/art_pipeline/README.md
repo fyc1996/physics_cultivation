@@ -799,3 +799,14 @@ The runner now uses `Start-Process` with separate
 process `ExitCode`. A static regression contract protects this behavior.
 No user-side source editing is required; pull the latest `main` and rerun
 the same one-command Hero Shot invocation.
+
+### Blender stderr capture and clean-run log allowlist (2026-11-11)
+
+The Hero Shot runner now starts Blender with `Start-Process`, redirects
+stdout and stderr to `blender.stdout.log` and `blender.stderr.log`,
+merges them into `blender.log`, and checks the real child-process
+`ExitCode`. This prevents Windows PowerShell 5.1 from interrupting on a
+normal native stderr traceback before the full Python exception is shown.
+The scene builder explicitly permits all six launcher-owned log files in a
+fresh run folder; they are not treated as previous art outputs.
+A regression contract protects the capture paths and output-folder guard.
