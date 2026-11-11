@@ -797,10 +797,10 @@ def window_lattice(x, y, z, w, h, aid="ENV_OPENING_A002",
         "dark_wood", .017, aid, instance, anchor)
     # Deep shadow behind the lattice gives the opening real visual depth;
     # the former pale panel read as a painted rectangle on top of the wall.
-    box("Window_dark_recess", (x, y - .092, z),
+    box("Window_dark_recess", (x, y + .32, z),
         (w * .86, .055, h * .84), "dark_wood", .008,
         aid, instance, anchor)
-    box("Window_inner_shadow_panel", (x, y - .126, z),
+    box("Window_inner_shadow_panel", (x, y + .285, z),
         (w * .70, .025, h * .68), "bark", .004,
         aid, instance, anchor)
     for i in range(6):
@@ -837,6 +837,47 @@ def door_frame(x, y, h, anchor, instance=0):
         asset_id=aid, instance=instance, anchor=anchor)
 
 
+def plaster_facade_with_openings(x_min, x_max, y, z_min, z_max,
+                                   holes, wall_id, instance, anchor):
+    """Build separate plaster infill panels around real door/window voids."""
+    z_cuts = {z_min, z_max}
+    for hx0, hx1, hz0, hz1 in holes:
+        z_cuts.add(max(z_min, min(z_max, hz0)))
+        z_cuts.add(max(z_min, min(z_max, hz1)))
+    z_cuts = sorted(z_cuts)
+    for band_index in range(len(z_cuts) - 1):
+        low, high = z_cuts[band_index], z_cuts[band_index + 1]
+        if high - low < .08:
+            continue
+        middle = (low + high) * .5
+        blocked = sorted(
+            (max(x_min, hx0), min(x_max, hx1))
+            for hx0, hx1, hz0, hz1 in holes
+            if hz0 < middle < hz1 and min(x_max, hx1) > max(x_min, hx0)
+        )
+        merged = []
+        for left, right in blocked:
+            if merged and left <= merged[-1][1] + .015:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], right))
+            else:
+                merged.append((left, right))
+        cursor = x_min
+        intervals = []
+        for left, right in merged:
+            if left - cursor > .12:
+                intervals.append((cursor, left))
+            cursor = max(cursor, right)
+        if x_max - cursor > .12:
+            intervals.append((cursor, x_max))
+        for panel_index, (left, right) in enumerate(intervals):
+            if right - left < .12:
+                continue
+            box("Plaster_facade_panel_with_real_opening",
+                ((left + right) * .5, y, middle),
+                (right - left, .22, high - low),
+                "plaster", .009, wall_id, instance, anchor)
+
+
 def shop_building(origin, width, depth, floors, instance):
     x, y, z0 = origin
     anchor = origin
@@ -857,10 +898,30 @@ def shop_building(origin, width, depth, floors, instance):
             wall_id, instance, anchor)
     box("Plaster_rear_courtyard_wall", (x, y + d * .48, z0 + height / 2),
         (w, .28, height - .15), "plaster", .015, wall_id, instance, anchor)
-    box("Weathered_main_facade_plaster",
-        (x, y_front + .06, z0 + height * .59),
-        (w * .98, .22, height * .80), "plaster", .009,
-        wall_id, instance, anchor)
+    facade_x_min = x - w * .49
+    facade_x_max = x + w * .49
+    facade_z_min = z0 + height * .19
+    facade_z_max = z0 + height * .99
+    door_center = x - w * .25
+    door_height = min(3.0, height * .53)
+    facade_holes = [
+        (door_center - 1.00, door_center + 1.00,
+         facade_z_min, z0 + door_height),
+        (x + w * .22 - w * .36 * .5,
+         x + w * .22 + w * .36 * .5,
+         z0 + 1.90 - .82, z0 + 1.90 + .82),
+    ]
+    if floors == 2:
+        for dx in (-w * .23, w * .24):
+            facade_holes.append((
+                x + dx - w * .31 * .5, x + dx + w * .31 * .5,
+                z0 + 4.61 - .70, z0 + 4.61 + .70,
+            ))
+    plaster_facade_with_openings(
+        facade_x_min, facade_x_max, y_front + .06,
+        facade_z_min, facade_z_max, facade_holes,
+        wall_id, instance, anchor,
+    )
     # Separate wood and whitewashed panels create a credible frontage.
     for xi in range(5):
         xx = x - w * .45 + xi * w * .225
