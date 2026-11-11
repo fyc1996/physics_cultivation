@@ -146,6 +146,22 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             self.ps1,
         )
 
+    def test_blender_stderr_is_captured_without_native_powershell_adapter(self):
+        # Blender prints Python tracebacks to stderr. The runner must capture
+        # both streams and inspect the real child-process exit code.
+        for item in (
+            "Start-Process @startBlender",
+            "RedirectStandardOutput = $blenderStdoutLog",
+            "RedirectStandardError = $blenderStderrLog",
+            "$blenderProcess.ExitCode -ne 0",
+            "blender.stdout.log",
+            "blender.stderr.log",
+            "Blender exited $($blenderProcess.ExitCode)",
+        ):
+            with self.subTest(item=item):
+                self.assertIn(item, self.ps1)
+        self.assertNotIn("& $BlenderPath @cmd", self.ps1)
+
     def test_windows_entrypoint_is_ascii_and_keeps_art_runs_isolated(self):
         self.assertTrue(self.ps1.isascii())
         for item in (
