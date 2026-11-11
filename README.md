@@ -9,7 +9,7 @@
 | 查文档、区分设计与具体内容 | [文档总导航](docs/README.md) |
 | 了解游戏整体进度与范围 | [阶段复盘](docs/product/STAGE_REVIEW.md) |
 | 继续完善世界与人物机制 | [系统设计](docs/product/systems/README.md)、[具体内容与实例](docs/game_content/README.md) |
-| 继续场景/美术自动化制作 | **[最新进度与新对话交接](docs/art/ART_HANDOFF.md)** → [美术规范与生产管线](docs/art/README.md) |
+| 查阅美术风格基准 | [半写实国风美术风格规范](docs/art/STYLE_GUIDE.md) |
 | 了解当前决策模型与以后恢复训练 | [模型阶段总结](docs/technical/models/NPC_POLICY_MODEL_SUMMARY.md) |
 | 查看不同版本的行为、性能和失败记录 | [分类实测索引](docs/technical/validation/README.md) |
 | 查现有原型的使用方法 | [共享世界](prototype/shared_world/README.md)、[策略网络与历史SP1入口](prototype/npc_policy/README.md) |
