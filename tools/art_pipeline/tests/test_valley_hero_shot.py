@@ -127,6 +127,25 @@ class ValleyHeroSceneContracts(unittest.TestCase):
         self.assertNotIn('status = "HUMAN_APPROVED"', self.source)
         self.assertNotIn("asset_registry.jsonl", self.source)
 
+    def test_unittest_stderr_is_safe_under_powershell_stop_preference(self):
+        # unittest -v writes successful test progress to stderr. The runner
+        # must not invoke python as a native PowerShell pipeline command.
+        for item in (
+            "Start-Process @startTest",
+            "RedirectStandardOutput = $stdoutLog",
+            "RedirectStandardError = $stderrLog",
+            "$testProcess.ExitCode",
+            "contracts.stdout.log",
+            "contracts.stderr.log",
+            "NativeCommandError",
+        ):
+            with self.subTest(item=item):
+                self.assertIn(item, self.ps1)
+        self.assertNotIn(
+            '& $python.Source -m unittest discover',
+            self.ps1,
+        )
+
     def test_windows_entrypoint_is_ascii_and_keeps_art_runs_isolated(self):
         self.assertTrue(self.ps1.isascii())
         for item in (
