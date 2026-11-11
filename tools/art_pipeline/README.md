@@ -823,3 +823,8 @@ daylight. The PowerShell runner streams new Blender log lines and prints a
 This is a source-level iteration only. Run the existing one-command Hero Shot
 pilot and review the actual 01/02 renders before approving or extending the
 method to the rest of the P0 assets.
+
+The shop facade now builds separate plaster infill panels around actual
+door/window openings, with the dark recess placed behind the timber lattice.
+Candidate export prints per-ID progress. These changes remain unrendered on
+the user's Blender host until the next pilot run.
