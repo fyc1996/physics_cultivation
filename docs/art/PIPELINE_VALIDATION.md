@@ -919,3 +919,22 @@ PowerShell 5.1 把它提升为 `NativeCommandError`，导致 Blender 尚未启�
 代码已提交，尚未在用户 Windows 主机实跑。下一次执行同一条 Hero
 Shot 命令即可验证静态测试是否通过并继续启动 Blender；不得将本次
 修复误报为已经成功渲染或通过美术验收。
+
+## 2026-11-11 — Blender 原生 stderr 捕获及日志目录门禁修复
+
+第二次用户实跑已通过全部静态契约测试，进入 Blender 启动后，
+PowerShell 5.1 再次将 Blender 的 Python traceback stderr 提升为
+`NativeCommandError`，在控制台仅留下 traceback 开头，遮蔽了真实
+Python 异常。现已修正与 Python unittest 相同的进程流问题：
+- PowerShell 用 `Start-Process` 启动 Blender，不再直接调用
+  `& $BlenderPath @cmd`；
+- `blender.stdout.log` 和 `blender.stderr.log` 分开捕获，
+  合并为 `blender.log`，根据 `$blenderProcess.ExitCode` 判定；
+- 错误时打印日志最后80行，保留完整 traceback 路径；
+- Blender 场景脚本的“新输出目录必须为空”检查允许启动器创建的
+  六种日志文件，避免修复 stderr 后把这些日志误判成已有美术产物；
+- 静态契约增加 Blender 两路日志、真实退出码及日志白名单回归测试。
+
+**仍未声称本机 Blender 成功。** 本次修复的目的就是让下一次用户实跑
+可以看到真实异常；若 Blender 仍有 Python/API/FBX 问题，将依据完整
+`blender.log` 的最后80行继续修复，而不是猜测或要求用户手改代码。
