@@ -96,11 +96,13 @@ class ValleyHeroSceneContracts(unittest.TestCase):
             "Wet_boulders_on_creek_bank", "Flowing_creek_water",
             "Bridge_mortised_vertical_post",
             "Cave_rugged_rock_jamb", "Long_spreading_pine_branch",
-            "Broad_staggered_pine_needle_pad",
+            "Long_tapered_pine_needle_spray",
+            "Layered_faceted_valley_cliff",
+            "Window_dark_recess",
             "Fine_jointed_bamboo_culm",
             "Fine_weathered_sagging_canvas_awning",
             "Aged_ceramic_market_jar",
-            "Huge_stratified_valley_cliff",
+            "Layered_faceted_valley_cliff",
         ]
         for part in expected:
             with self.subTest(part=part):
@@ -109,6 +111,38 @@ class ValleyHeroSceneContracts(unittest.TestCase):
         self.assertIn("ShaderNodeBump", self.source)
         self.assertIn("ShaderNodeValToRGB", self.source)
         self.assertIn("ENV_BRIDGE_WOOD_A001", self.source)
+
+    def test_semi_realistic_style_profile_and_surface_contracts(self):
+        assignments = {
+            target.id: node.value
+            for node in self.tree.body
+            if isinstance(node, ast.Assign)
+            for target in node.targets
+            if isinstance(target, ast.Name)
+        }
+        style = ast.literal_eval(assignments["STYLE_PROFILE"])
+        colors = ast.literal_eval(assignments["MATERIAL_COLORS"])
+        profiles = ast.literal_eval(assignments["SURFACE_PROFILES"])
+        self.assertEqual(style["name"], "SEMI_REALISTIC_CHINESE_FANTASY")
+        self.assertEqual(style["approval"], "ART_TARGET_NOT_APPROVED")
+        self.assertEqual(set(colors), set(profiles))
+        self.assertIn("pine_tip", colors)
+        self.assertIn("water", profiles)
+        material_fn = next(
+            node for node in self.tree.body
+            if isinstance(node, ast.FunctionDef) and node.name == "mat"
+        )
+        material_calls = [
+            node.func.id for node in ast.walk(material_fn)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+        ]
+        self.assertGreaterEqual(material_calls.count("nodes.new"), 7)
+        self.assertIn("Broad_color_variation", self.source)
+        self.assertIn("Medium_scale_wear", self.source)
+        self.assertIn("Fine_surface_grain", self.source)
+        self.assertIn("Warm_morning_directional_sun", self.source)
+        self.assertIn("[A001 STYLE 08/08]", self.source)
+        self.assertNotIn("Broad_staggered_pine_needle_pad", self.source)
 
     def test_review_and_output_evidence_gates(self):
         for key in (
