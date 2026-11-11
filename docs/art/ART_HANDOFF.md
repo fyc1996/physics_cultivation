@@ -643,3 +643,7 @@ Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE 
 输出会在 `art/workspace/valley_hero_shot_a001/<时间戳>_<短ID>/`，
 集中包为 `valley_hero_a001_review_bundle.zip`。请一次性上传该 ZIP；
 先检查两张同镜头图和场景审核页，再决定是否把该风格方法推广至其余P0资产。
+
+**追加修订（同一轮样板）：** 商铺立面已由整块灰泥板改为门窗开口周围
+独立墙板，窗洞阴影层后移至墙体凹入位置；近景岩体改为分层多边面岩脊；
+FBX 导出按15个既有 ID 逐项打印进度。所有变更仍是未渲染候选。
