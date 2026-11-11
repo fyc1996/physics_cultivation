@@ -611,3 +611,35 @@ stdout/stderr，并按进程 ExitCode 判断；静态测试新增回归保护。
 重跑同一命令：若还有 Blender 内部问题，脚本会给出完整 traceback
 最后80行和日志路径，随后直接在仓库修复。尚未生成可审核渲染，
 不能更新美术验收状态。
+
+## 2026-11-11 — 半写实国风第一轮样板代码已提交，等待本机出图
+
+用户确认采用“真实结构 + 艺术化自然剪影 + 半写实多尺度材质 +
+国风低中饱和配色 + 柔和自然光”的执行方向。已在现有生产线内直接
+修改，不新建美术方案文档、不改变P0资产清单/40款预算：
+
+- `valley_hero_shot.py` 增加 `SEMI_REALISTIC_CHINESE_FANTASY`
+  profile；木、石、瓦、灰泥、湿石、苔藓、布、植物和水使用独立
+  roughness/bump/scale 配置；材质采用大/中/小三层变化；
+- 松树叶簇从扁平 ico 球垫改为沿枝条方向的收尖立体叶簇；
+- 山体近景轮廓改为不对称分层岩脊，石板路改为变宽、变长、
+  变行距并嵌入地面的铺装，窗格加入深色凹入层；
+- 日光加入克制暖色方向光，场景构建按阶段输出日志；
+- `run_valley_hero_shot.ps1` 实时转发 Blender 新日志行，
+  每15秒报告进程 CPU/RAM/运行时长，避免只显示启动提示而无反馈；
+- 静态契约测试增至10项，覆盖风格 profile、材质键/参数对应、
+  松针/山体形体和 Blender 实时进度日志。
+
+本次是源码和静态契约升级，**尚未在用户 Windows/Blender 5.2.3
+主机实跑**，不宣称目标图相似度通过、P0正式批准或UE5验收。
+旧输出和旧模型不覆盖；P0 ID/40款预算不变；NPC训练仍暂停。
+
+**下一步唯一命令：**
+
+```powershell
+Set-Location 'D:\AI\physics_cultivation'; git pull --ff-only; if ($LASTEXITCODE -ne 0) { throw 'git pull failed' }; .\tools\art_pipeline\run_valley_hero_shot.ps1 -RunTests -BlenderPath 'D:\Blender Foundation\Blender 5.2\blender.exe'
+```
+
+输出会在 `art/workspace/valley_hero_shot_a001/<时间戳>_<短ID>/`，
+集中包为 `valley_hero_a001_review_bundle.zip`。请一次性上传该 ZIP；
+先检查两张同镜头图和场景审核页，再决定是否把该风格方法推广至其余P0资产。
