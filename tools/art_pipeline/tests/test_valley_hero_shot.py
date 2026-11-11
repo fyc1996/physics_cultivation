@@ -140,6 +140,8 @@ class ValleyHeroSceneContracts(unittest.TestCase):
         self.assertIn("Medium_scale_wear", self.source)
         self.assertIn("Fine_surface_grain", self.source)
         self.assertIn("Warm_morning_directional_sun", self.source)
+        self.assertIn("半写实国风样板 v1", self.source)
+        self.assertIn("SEMI_REALISTIC_CHINESE_FANTASY", self.source)
         self.assertIn("[A001 STYLE 08/08]", self.source)
         self.assertIn("def plaster_facade_with_openings(", self.source)
         self.assertIn("Plaster_facade_panel_with_real_opening", self.source)
