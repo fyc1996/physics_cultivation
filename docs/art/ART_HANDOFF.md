@@ -598,3 +598,16 @@ stdout/stderr，并按进程 ExitCode 判断；静态测试新增回归保护。
 修复已提交至 `main`，不要求用户手动编辑本地脚本。
 **下一步：** `git pull --ff-only` 后重跑原 Hero Shot 命令；
 只有用户主机实际测试和 Blender 渲染成功后，才能更新真实验证状态。
+
+## 2026-11-11 — Blender traceback 完整捕获及输出目录日志白名单
+
+用户第二次运行时，8项静态契约全部通过；随后 Blender 启动，
+但其 stderr traceback 被 Windows PowerShell 5.1 误识别为
+`NativeCommandError`，实际 Python 异常没有完整显示。
+现已在现有启动器内改为 `Start-Process`，分别保存
+`blender.stdout.log` / `blender.stderr.log`，合并
+`blender.log` 并检查真实进程退出码。场景输出目录守卫同时允许
+启动器创建的六类日志文件；回归契约增加到9项。下一次 pull 后
+重跑同一命令：若还有 Blender 内部问题，脚本会给出完整 traceback
+最后80行和日志路径，随后直接在仓库修复。尚未生成可审核渲染，
+不能更新美术验收状态。
