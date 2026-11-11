@@ -810,3 +810,16 @@ normal native stderr traceback before the full Python exception is shown.
 The scene builder explicitly permits all six launcher-owned log files in a
 fresh run folder; they are not treated as previous art outputs.
 A regression contract protects the capture paths and output-folder guard.
+
+### Semi-realistic Chinese-fantasy Hero Shot style pass (2026-11-11)
+
+The existing Hero Shot A001 builder now has a first art-directed style pass:
+per-surface roughness/bump profiles, broad/medium/fine PBR variation,
+tapered 3D pine-needle sprays, faceted layered cliff silhouettes,
+irregular settled paving stones, recessed window shadows and warm directional
+daylight. The PowerShell runner streams new Blender log lines and prints a
+15-second CPU/RAM heartbeat while Blender runs.
+
+This is a source-level iteration only. Run the existing one-command Hero Shot
+pilot and review the actual 01/02 renders before approving or extending the
+method to the rest of the P0 assets.
