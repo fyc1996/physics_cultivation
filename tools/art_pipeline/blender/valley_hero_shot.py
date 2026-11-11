@@ -210,12 +210,14 @@ def mat(name, roughness=None, bump=None, scale=None, metallic=0):
     links.new(wear_ramp.outputs["Color"], color_mix.inputs["Color2"])
     links.new(color_mix.outputs["Color"], principled.inputs["Base Color"])
 
+    rough_low = max(.08, roughness - .16)
+    rough_high = min(.98, roughness + .12)
     rough_ramp = nodes.new("ShaderNodeValToRGB")
     rough_ramp.name = "Natural_roughness_range"
     rough_ramp.color_ramp.elements[0].position = .18
-    rough_ramp.color_ramp.elements[0].color = (.58, .58, .58, 1)
+    rough_ramp.color_ramp.elements[0].color = (rough_low, rough_low, rough_low, 1)
     rough_ramp.color_ramp.elements[1].position = .84
-    rough_ramp.color_ramp.elements[1].color = (.94, .94, .94, 1)
+    rough_ramp.color_ramp.elements[1].color = (rough_high, rough_high, rough_high, 1)
     links.new(medium.outputs["Fac"], rough_ramp.inputs["Fac"])
     links.new(rough_ramp.outputs["Color"], principled.inputs["Roughness"])
 
