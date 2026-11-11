@@ -67,6 +67,25 @@ MATERIAL_COLORS = {
     "foam": ((.62, .70, .67, 1), (.89, .93, .88, 1)),
     "lantern": ((.42, .18, .06, 1), (.79, .49, .19, 1)),
 }
+SURFACE_PROFILES = {
+    "weathered_wood": (.78, .10, 4.5),
+    "dark_wood": (.84, .075, 5.0),
+    "plaster": (.88, .055, 3.5),
+    "roof_tile": (.74, .085, 4.6),
+    "dry_stone": (.84, .10, 3.6),
+    "wet_stone": (.43, .075, 4.4),
+    "moss": (.94, .065, 5.4),
+    "foliage": (.86, .045, 4.8),
+    "pine_needles": (.89, .045, 4.2),
+    "pine_tip": (.87, .045, 4.2),
+    "old_cloth": (.94, .07, 6.0),
+    "earth": (.96, .08, 3.2),
+    "bark": (.91, .095, 4.1),
+    "sky_mountain": (.89, .065, 2.9),
+    "water": (.23, .012, 4.0),
+    "foam": (.48, .0, 5.0),
+    "lantern": (.52, .015, 5.5),
+}
 
 
 def args_parse():
@@ -131,12 +150,16 @@ def tag(obj, asset_id=None, instance=0, anchor=None):
     return obj
 
 
-def mat(name, roughness=.78, bump=.11, scale=4.5, metallic=0):
+def mat(name, roughness=None, bump=None, scale=None, metallic=0):
     """Art-directed semi-realistic PBR: broad hue, medium wear, fine relief."""
     if name in materials:
         return materials[name]
     if name not in MATERIAL_COLORS:
         raise KeyError("Unknown visual surface " + name)
+    profile = SURFACE_PROFILES[name]
+    roughness = profile[0] if roughness is None else roughness
+    bump = profile[1] if bump is None else bump
+    scale = profile[2] if scale is None else scale
     first, second = MATERIAL_COLORS[name]
     m = bpy.data.materials.new("HERO_" + name)
     m.use_nodes = True
@@ -329,9 +352,23 @@ def render_setup(resolution, cycles):
     sun.data.energy = 2800
     sun.data.shape = "DISK"
     sun.data.size = 16
+    # A broad soft source supplies fill; a low-angle warm sun creates
+    # readable form and a restrained cool/warm split across the valley.
+    bpy.ops.object.light_add(type="SUN", location=(-12, -8, 18))
+    key = bpy.context.object
+    key.name = "Warm_morning_directional_sun"
+    key.data.energy = 1.65
+    key.data.angle = math.radians(13)
+    key.data.color = (1.0, .88, .74)
+    key.rotation_euler = (math.radians(24), math.radians(-31),
+                          math.radians(-28))
     # Camera motion is locked between blockout and Hero renders.
     set_camera()
     scene.view_settings.view_transform = "AgX"
+    try:
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    except (TypeError, ValueError):
+        pass
 
 
 def blockout_scene():
@@ -577,6 +614,48 @@ def build_bridge():
                     "weathered_wood", asset_id=aid, anchor=center)
 
 
+def layered_cliff_spire(name, center, dimensions, surface="sky_mountain"):
+    """Faceted stratified cliff silhouette for the valley mid/background."""
+    cx, cy, base = center
+    rx, ry, height = dimensions
+    levels = (
+        (0.00, .72), (0.12, .94), (0.27, .78), (0.43, 1.00),
+        (0.59, .73), (0.75, .66), (0.89, .39), (1.00, .035),
+    )
+    segments = 14
+    phase = rng.uniform(-.25, .25)
+    vertices = []
+    for level, profile in levels:
+        shift_x = .11 * rx * math.sin(level * 5.2 + phase)
+        shift_y = .09 * ry * math.sin(level * 4.1 - phase)
+        for j in range(segments):
+            angle = j * math.tau / segments + phase
+            angular = (1.0 + .105 * math.sin(angle * 3.0 + level * 7.0)
+                       + .065 * math.cos(angle * 5.0 - level * 9.0))
+            angular += noise.noise(Vector((math.cos(angle) * 2.7,
+                                           math.sin(angle) * 2.7,
+                                           level * 4.0))) * .055
+            ledge = .075 * math.sin(level * 24.0 + angle * 2.0)
+            x = cx + shift_x + math.cos(angle) * rx * profile * angular
+            y = cy + shift_y + math.sin(angle) * ry * profile * angular
+            z = base + height * level + ledge * height * (1.0 - level * .35)
+            vertices.append((x, y, z))
+    faces = [tuple(reversed(tuple(range(segments))))]
+    for ring in range(len(levels) - 1):
+        for j in range(segments):
+            a = ring * segments + j
+            b = ring * segments + (j + 1) % segments
+            c = (ring + 1) * segments + (j + 1) % segments
+            d = (ring + 1) * segments + j
+            faces.append((a, b, c, d))
+    last = (len(levels) - 1) * segments
+    faces.append(tuple(last + j for j in range(segments)))
+    obj = surface_mesh(name, vertices, faces, surface)
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = False
+    return obj
+
+
 def build_steps_and_cliff():
     # Ascending curved stair route and an unblocked cave arch carved
     # into surrounding cliff mass. No black solid plane in the passage.
@@ -604,15 +683,15 @@ def build_steps_and_cliff():
             (1.5, 1.95, 1.37), "dry_stone",
             detail=3, rough=.25, asset_id=aid, anchor=center)
     for x, y, z, size in (
-        (23, 23, 9, (12, 17, 18)),
-        (24, 39, 13, (16, 17, 26)),
-        (21, 48, 17, (19, 19, 34)),
-        (-10, 48, 13, (15, 15, 27)),
-        (0, 58, 20, (16, 20, 42)),
-        (22, 64, 23, (22, 22, 46)),
+        (23, 23, 0, (7.8, 9.5, 18)),
+        (24, 39, 0, (9.4, 10.5, 26)),
+        (21, 48, 0, (10.0, 11.5, 34)),
+        (-10, 48, 0, (8.5, 9.0, 27)),
+        (0, 58, 0, (9.0, 11.0, 42)),
+        (22, 64, 0, (12.0, 12.0, 46)),
     ):
-        ico("Huge_stratified_valley_cliff", (x, y, z), size,
-            "sky_mountain", detail=4, rough=.29)
+        layered_cliff_spire("Layered_faceted_valley_cliff",
+                            (x, y, z), size, "sky_mountain")
 
 
 
