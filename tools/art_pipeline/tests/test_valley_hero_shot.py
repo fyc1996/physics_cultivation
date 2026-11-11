@@ -141,6 +141,10 @@ class ValleyHeroSceneContracts(unittest.TestCase):
         self.assertIn("Fine_surface_grain", self.source)
         self.assertIn("Warm_morning_directional_sun", self.source)
         self.assertIn("[A001 STYLE 08/08]", self.source)
+        self.assertIn("def plaster_facade_with_openings(", self.source)
+        self.assertIn("Plaster_facade_panel_with_real_opening", self.source)
+        self.assertIn("facade_holes", self.source)
+        self.assertNotIn('box("Weathered_main_facade_plaster"', self.source)
         self.assertNotIn("Broad_staggered_pine_needle_pad", self.source)
 
     def test_review_and_output_evidence_gates(self):
