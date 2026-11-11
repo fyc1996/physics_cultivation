@@ -65,3 +65,6 @@ prototype/**/datasets/**/source_snapshot/
 
 # Reference novel text is local research input; publish research notes only
 /docs/*.txt
+
+# Local generated art workspaces remain outside version control
+art/workspace/
