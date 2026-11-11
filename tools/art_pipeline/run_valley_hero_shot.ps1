@@ -32,12 +32,55 @@ $out = Join-Path $root "art\workspace\valley_hero_shot_a001\$($runStamp)_$unique
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 if ($RunTests) {
     $python = Get-Command "python.exe" -ErrorAction Stop
+    $testDir = Join-Path $PSScriptRoot "tests"
     $testLog = Join-Path $out "contracts.log"
-    & $python.Source -m unittest discover -s (Join-Path $PSScriptRoot "tests") -p "test_valley_hero_shot.py" -v *> $testLog
-    if ($LASTEXITCODE -ne 0) {
-        Get-Content -LiteralPath $testLog -Tail 30 | ForEach-Object { Write-Warning $_ }
-        throw "Hero scene static tests failed; see $testLog"
+    $stdoutLog = Join-Path $out "contracts.stdout.log"
+    $stderrLog = Join-Path $out "contracts.stderr.log"
+
+    # Windows PowerShell 5.1 can promote native stderr to a terminating
+    # NativeCommandError when ErrorActionPreference is Stop. unittest writes
+    # its verbose progress to stderr, even when every test succeeds.
+    # Start-Process captures the two native streams as files and gives us an
+    # ordinary process ExitCode, avoiding PowerShell's native-stream adapter.
+    $testArguments = @(
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ('"{0}"' -f $testDir),
+        "-p",
+        "test_valley_hero_shot.py",
+        "-v"
+    )
+    $startTest = @{
+        FilePath = $python.Source
+        ArgumentList = $testArguments
+        WorkingDirectory = $root
+        NoNewWindow = $true
+        Wait = $true
+        PassThru = $true
+        RedirectStandardOutput = $stdoutLog
+        RedirectStandardError = $stderrLog
     }
+    $testProcess = Start-Process @startTest
+
+    $testLines = @()
+    $testLines += "=== STDOUT ==="
+    if (Test-Path -LiteralPath $stdoutLog) {
+        $testLines += Get-Content -LiteralPath $stdoutLog
+    }
+    $testLines += "=== STDERR ==="
+    if (Test-Path -LiteralPath $stderrLog) {
+        $testLines += Get-Content -LiteralPath $stderrLog
+    }
+    $testLines | Set-Content -LiteralPath $testLog -Encoding UTF8
+
+    if ($testProcess.ExitCode -ne 0) {
+        Get-Content -LiteralPath $testLog -Tail 40 |
+            ForEach-Object { Write-Warning $_ }
+        throw "Hero scene static tests failed (exit code $($testProcess.ExitCode)); see $testLog"
+    }
+
     Write-Host "Hero scene source and asset-budget contracts passed."
 }
 $cmd = @(
