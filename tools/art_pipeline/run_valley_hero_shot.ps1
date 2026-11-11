@@ -119,14 +119,60 @@ $startBlender = @{
     ArgumentList = $blenderArguments
     WorkingDirectory = $root
     NoNewWindow = $true
-    Wait = $true
     PassThru = $true
     RedirectStandardOutput = $blenderStdoutLog
     RedirectStandardError = $blenderStderrLog
 }
 Write-Host "Building same-camera whitebox and reference-led Hero Shot..."
 $blenderProcess = Start-Process @startBlender
+Write-Host "Blender process started (PID $($blenderProcess.Id)); live stage output follows."
 
+# Stream newly appended log lines while Blender is working. PowerShell 5.1
+# must not consume Blender as a native pipeline because stderr is redirected.
+$stdoutSeen = 0
+$stderrSeen = 0
+$startedAt = Get-Date
+$lastHeartbeat = $startedAt
+while ($true) {
+    Start-Sleep -Seconds 2
+    $blenderProcess.Refresh()
+
+    if (Test-Path -LiteralPath $blenderStdoutLog) {
+        $stdoutLines = @(Get-Content -LiteralPath $blenderStdoutLog)
+        if ($stdoutLines.Count -gt $stdoutSeen) {
+            for ($i = $stdoutSeen; $i -lt $stdoutLines.Count; $i++) {
+                Write-Host $stdoutLines[$i]
+            }
+            $stdoutSeen = $stdoutLines.Count
+        }
+    }
+    if (Test-Path -LiteralPath $blenderStderrLog) {
+        $stderrLines = @(Get-Content -LiteralPath $blenderStderrLog)
+        if ($stderrLines.Count -gt $stderrSeen) {
+            for ($i = $stderrSeen; $i -lt $stderrLines.Count; $i++) {
+                Write-Host "[BLENDER STDERR] $($stderrLines[$i])"
+            }
+            $stderrSeen = $stderrLines.Count
+        }
+    }
+
+    if ($blenderProcess.HasExited) { break }
+
+    if (((Get-Date) - $lastHeartbeat).TotalSeconds -ge 15) {
+        $elapsed = [math]::Round(((Get-Date) - $startedAt).TotalMinutes, 1)
+        $active = Get-Process -Id $blenderProcess.Id -ErrorAction SilentlyContinue
+        if ($active) {
+            Write-Host ("[RUNNER] Blender still active; elapsed {0} min; CPU {1}s; RAM {2} MB" -f
+                $elapsed, [math]::Round($active.CPU, 1),
+                [math]::Round($active.WorkingSet64 / 1MB))
+        } else {
+            Write-Host ("[RUNNER] Waiting for Blender process exit; elapsed {0} min" -f $elapsed)
+        }
+        $lastHeartbeat = Get-Date
+    }
+}
+
+$blenderProcess.Refresh()
 $blenderLines = @()
 $blenderLines += "=== BLENDER STDOUT ==="
 if (Test-Path -LiteralPath $blenderStdoutLog) {
