@@ -1410,9 +1410,11 @@ def write_review(output, args, evidence):
         "figure{margin:0}img{width:100%;border:1px solid #565e54}"
         "figcaption{color:#c2c9c1;margin:9px 0}a{color:#b3d9c4}"
         "code{font-size:13px}</style></head><body>",
-        "<h1>山谷坊市 · A001 目标图驱动 Hero Shot 首版</h1>",
-        "<p>同一相机、同一画幅：先空间白盒，再将既有 P0 ID 替换成"
-        "高细节候选几何。若目标图尚未在本机指定，直接拿你最初"
+        "<h1>山谷坊市 · A001 半写实国风样板 v1</h1>",
+        "<p>风格定位：SEMI_REALISTIC_CHINESE_FANTASY。以可信结构、"
+        "艺术化自然剪影、多尺度 PBR 和柔和自然光实现半写实表现。"
+        "同一相机、同一画幅：先空间白盒，再将既有 P0 ID 替换成"
+        "候选几何。若目标图尚未在本机指定，直接拿你最初"
         "上传的参考图与右侧新版渲染并排查看。</p>",
         "<div class='images'>",
         reference_html,
@@ -1452,6 +1454,7 @@ def package_review_evidence(output):
         bundle.writestr(
             "REVIEW_SCOPE.txt",
             "Target: user supplied valley-market scene reference A001.\n"
+            "Style: SEMI_REALISTIC_CHINESE_FANTASY, art-directed game assets.\n"
             "01_blockout.png and 02_hero.png use the same camera.\n"
             "Optional reference_A001 image is the actual user-supplied target.\n"
             "This is a FIRST reference-led scene candidate, not a matching-quality claim.\n"
