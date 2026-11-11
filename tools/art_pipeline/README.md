@@ -787,3 +787,15 @@ or bridge/cave traversable collisions. The QA JSONs remain
 `REVIEW_REQUIRED`, and there are **no registry transitions**
 to HUMAN_APPROVED, UE_IMPORTED or IN_GAME_VERIFIED.
 Focus subsequent work on engine-side import and level assembly.
+
+### PowerShell 5.1 unittest stderr fix (2026-11-11)
+
+The Hero Shot runner no longer invokes `python -m unittest` as a native
+PowerShell pipeline command. Windows PowerShell 5.1 can treat unittest's
+normal verbose stderr output as a terminating `NativeCommandError` when
+`$ErrorActionPreference = "Stop"`, even if the tests pass.
+The runner now uses `Start-Process` with separate
+`contracts.stdout.log` / `contracts.stderr.log` files and checks the
+process `ExitCode`. A static regression contract protects this behavior.
+No user-side source editing is required; pull the latest `main` and rerun
+the same one-command Hero Shot invocation.
