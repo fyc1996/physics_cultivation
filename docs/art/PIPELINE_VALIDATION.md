@@ -900,3 +900,22 @@ Blender 5.2.3真正执行。** 此次程序材质属于Blender程序节点，
 与目标512px渲染图的同机位画面观感仍待用户本机实跑提交ZIP，
 不自动签发`HUMAN_APPROVED`或引擎状态。
 
+## 2026-11-11 — 修复 Hero Shot 测试在 Windows PowerShell 5.1 的 stderr 中断
+
+用户实际运行时，Python unittest 第一项已显示 `... ok`，但 verbose
+进度写入原生 stderr；在 `$ErrorActionPreference = "Stop"` 下，
+PowerShell 5.1 把它提升为 `NativeCommandError`，导致 Blender 尚未启动。
+这是 PowerShell 进程流处理问题，不是测试失败或 Blender 模型 QA 失败。
+
+修复已直接提交到 `main`：
+- `run_valley_hero_shot.ps1` 使用 `Start-Process` 启动 Python；
+- stdout/stderr 分别保存为 `contracts.stdout.log` 与
+  `contracts.stderr.log`，合并副本为 `contracts.log`；
+- 根据 `$testProcess.ExitCode` 判断成功/失败，不再让 PowerShell
+  原生 stderr 适配器误判；
+- `test_valley_hero_shot.py` 增加回归契约，确保不恢复直接 native
+  pipeline 调用，并检查两路日志及退出码门禁。
+
+代码已提交，尚未在用户 Windows 主机实跑。下一次执行同一条 Hero
+Shot 命令即可验证静态测试是否通过并继续启动 Blender；不得将本次
+修复误报为已经成功渲染或通过美术验收。
