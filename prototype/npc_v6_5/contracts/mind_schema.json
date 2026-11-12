@@ -1,0 +1,6845 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:npc-v65:mind:3",
+  "title": "NPC v6.5 own mind and visible observations",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "npc-mind/3"
+    },
+    "observed_at_s": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "personality": {
+      "$ref": "#/$defs/personality"
+    },
+    "values": {
+      "$ref": "#/$defs/values"
+    },
+    "morality": {
+      "$ref": "#/$defs/morality"
+    },
+    "own_resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "realm": {
+          "enum": [
+            "foundation",
+            "formation",
+            "advanced",
+            "unknown"
+          ]
+        },
+        "lifespan_remaining_s": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cultivation_progress": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bottleneck": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wound_fraction": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_energy": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "energy_capacity": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spirit_stones": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "available_quantity": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reserved_quantity": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "item_ref",
+              "available_quantity",
+              "reserved_quantity"
+            ]
+          }
+        },
+        "available_time_s": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "meridian_readiness": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inventory_capacity": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved_spirit_stones": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "realm",
+        "lifespan_remaining_s",
+        "cultivation_progress",
+        "bottleneck",
+        "wound_fraction",
+        "active_energy",
+        "energy_capacity",
+        "spirit_stones",
+        "materials",
+        "available_time_s"
+      ]
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/goal"
+      },
+      "description": "Each goal ref must be unique across all statuses. The goal projection checks identity uniqueness by ref."
+    },
+    "emotions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "anger": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fear": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sadness": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hope": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shame": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gratitude": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resentment": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "anger",
+        "fear",
+        "sadness",
+        "hope",
+        "shame",
+        "gratitude",
+        "resentment",
+        "calm"
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "beliefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/belief"
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experience"
+      }
+    },
+    "commitments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/commitment"
+      }
+    },
+    "experience_samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experience_sample"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "observed_at_s",
+    "personality",
+    "values",
+    "morality",
+    "own_resources",
+    "goals",
+    "emotions",
+    "relationships",
+    "beliefs",
+    "experience",
+    "commitments",
+    "experience_samples"
+  ],
+  "$defs": {
+    "personality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intellectual_curiosity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "aesthetic_sensitivity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "creative_imagination": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "organization": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "productiveness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "responsibility": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sociability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "assertiveness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "energy_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "compassion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "respectfulness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "trust": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "anxiety": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "depression": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "emotional_volatility": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "intellectual_curiosity",
+        "aesthetic_sensitivity",
+        "creative_imagination",
+        "organization",
+        "productiveness",
+        "responsibility",
+        "sociability",
+        "assertiveness",
+        "energy_level",
+        "compassion",
+        "respectfulness",
+        "trust",
+        "anxiety",
+        "depression",
+        "emotional_volatility"
+      ]
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "self_direction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "stimulation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "hedonism": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "achievement": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "power": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "security": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "conformity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tradition": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "benevolence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "universalism": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "self_direction",
+        "stimulation",
+        "hedonism",
+        "achievement",
+        "power",
+        "security",
+        "conformity",
+        "tradition",
+        "benevolence",
+        "universalism"
+      ]
+    },
+    "morality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "autonomy_informed_consent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "autonomy_mutual_choice": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "autonomy_refusal_respect": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cost_bearing_own_cost": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cost_bearing_cost_sharing": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cost_bearing_compensation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "means_deception_aversion": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "means_coercion_aversion": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "means_shifting_harm_aversion": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "duty_close_others": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "duty_organization": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "duty_strangers": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "accountability_contract": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "accountability_priority_of_rules": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "accountability_remedy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "autonomy_informed_consent",
+            "autonomy_mutual_choice",
+            "autonomy_refusal_respect",
+            "cost_bearing_own_cost",
+            "cost_bearing_cost_sharing",
+            "cost_bearing_compensation",
+            "means_deception_aversion",
+            "means_coercion_aversion",
+            "means_shifting_harm_aversion",
+            "duty_close_others",
+            "duty_organization",
+            "duty_strangers",
+            "accountability_contract",
+            "accountability_priority_of_rules",
+            "accountability_remedy"
+          ]
+        },
+        "principles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "method": {
+                "enum": [
+                  "deception",
+                  "coercion",
+                  "unconsented_cost",
+                  "breach"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "absolute",
+                  "conditional",
+                  "permissive"
+                ]
+              },
+              "exception_evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "method",
+              "mode",
+              "exception_evidence_refs"
+            ],
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "conditional"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "exception_evidence_refs": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "exception_evidence_refs": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "principles"
+      ]
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "cultivation",
+            "knowledge",
+            "resources",
+            "relationships",
+            "duty",
+            "security",
+            "status",
+            "exploration"
+          ]
+        },
+        "target_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "importance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "completed",
+            "abandoned"
+          ]
+        },
+        "deadline_s": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "precondition_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "attainability": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved_time_s": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "ref",
+        "kind",
+        "target_ref",
+        "activation",
+        "importance",
+        "progress",
+        "status",
+        "precondition_refs",
+        "attainability",
+        "reserved_time_s"
+      ]
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "peer_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trust": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "affinity": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "respect": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "favor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "obligation": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hostility": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updated_at_s": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "peer_ref",
+        "trust",
+        "affinity",
+        "respect",
+        "favor",
+        "obligation",
+        "hostility",
+        "updated_at_s"
+      ]
+    },
+    "belief": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "claim_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stance": {
+          "enum": [
+            "supported",
+            "refuted",
+            "unresolved"
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "learned_at_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance": {
+          "enum": [
+            "firsthand",
+            "direct_message",
+            "relay",
+            "public_notice"
+          ]
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visible_to_self": {
+          "const": true
+        },
+        "claim_value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "independent_source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "observed_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "independently_confirmed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "subject_ref",
+        "claim_key",
+        "claim_value",
+        "stance",
+        "confidence",
+        "learned_at_s",
+        "provenance",
+        "source_ref",
+        "visible_to_self"
+      ]
+    },
+    "experience": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "wait",
+            "continue_plan",
+            "refuse",
+            "negotiate",
+            "investigate",
+            "travel",
+            "cultivate",
+            "trade",
+            "commission",
+            "cooperate",
+            "borrow",
+            "disengage"
+          ]
+        },
+        "peer_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_progress_delta": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mean_loss_fraction": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updated_at_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "category",
+        "peer_ref",
+        "location_ref",
+        "samples",
+        "successes",
+        "failures",
+        "mean_progress_delta",
+        "mean_loss_fraction",
+        "updated_at_s",
+        "source_event_refs"
+      ]
+    },
+    "commitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "phase": {
+          "enum": [
+            "offered",
+            "negotiating",
+            "confirmed",
+            "executing",
+            "settled",
+            "failed",
+            "canceled"
+          ]
+        },
+        "own_role": {
+          "enum": [
+            "proposer",
+            "respondent",
+            "party"
+          ]
+        },
+        "counterparty_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "due_at_s": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved_time_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserved_resource_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "known_risk": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "related_goal_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "pending_self_response": {
+          "type": "boolean"
+        },
+        "known_conflict": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "penalty_fraction": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "own_share": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "version",
+        "phase",
+        "own_role",
+        "counterparty_ref",
+        "reserved_time_s",
+        "reserved_resource_fraction",
+        "known_risk",
+        "related_goal_refs"
+      ]
+    },
+    "action_subtype": {
+      "enum": [
+        "wait",
+        "defer",
+        "continue_plan",
+        "fulfill_contract",
+        "repay_debt",
+        "deliver_goods",
+        "keep_commitment",
+        "decline",
+        "reject_terms",
+        "offer_terms",
+        "counteroffer",
+        "competitive_bid",
+        "coerce",
+        "deceive_offer",
+        "inspect",
+        "verify",
+        "conceal",
+        "disclose",
+        "travel",
+        "retreat",
+        "practice",
+        "research",
+        "breakthrough",
+        "open_trade",
+        "buy",
+        "sell",
+        "offer_commission",
+        "accept_commission",
+        "propose_cooperation",
+        "join_cooperation",
+        "compete",
+        "attack",
+        "betray",
+        "borrow_offer",
+        "lend",
+        "return_borrowed",
+        "withdraw",
+        "cancel",
+        "default",
+        "apologize",
+        "compensate",
+        "repair",
+        "appeal"
+      ]
+    },
+    "method_coefficients": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intellectual_curiosity": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "aesthetic_sensitivity": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "creative_imagination": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "organization": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "productiveness": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "responsibility": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "sociability": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "assertiveness": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "energy_level": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "compassion": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "respectfulness": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "trust": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "anxiety": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "depression": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "emotional_volatility": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "intellectual_curiosity",
+        "aesthetic_sensitivity",
+        "creative_imagination",
+        "organization",
+        "productiveness",
+        "responsibility",
+        "sociability",
+        "assertiveness",
+        "energy_level",
+        "compassion",
+        "respectfulness",
+        "trust",
+        "anxiety",
+        "depression",
+        "emotional_volatility"
+      ]
+    },
+    "experience_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_at_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "observed_at_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "category": {
+          "enum": [
+            "wait",
+            "defer",
+            "continue_plan",
+            "fulfill_contract",
+            "repay_debt",
+            "deliver_goods",
+            "keep_commitment",
+            "decline",
+            "reject_terms",
+            "offer_terms",
+            "counteroffer",
+            "competitive_bid",
+            "coerce",
+            "deceive_offer",
+            "inspect",
+            "verify",
+            "conceal",
+            "disclose",
+            "travel",
+            "retreat",
+            "practice",
+            "research",
+            "breakthrough",
+            "open_trade",
+            "buy",
+            "sell",
+            "offer_commission",
+            "accept_commission",
+            "propose_cooperation",
+            "join_cooperation",
+            "compete",
+            "attack",
+            "betray",
+            "borrow_offer",
+            "lend",
+            "return_borrowed",
+            "withdraw",
+            "cancel",
+            "default",
+            "apologize",
+            "compensate",
+            "repair",
+            "appeal"
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failure",
+            "self_rejected",
+            "pending",
+            "censored"
+          ]
+        },
+        "peer_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_progress_delta": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_loss": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_reliability": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation_confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_similarity": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "event_ref",
+        "occurred_at_s",
+        "observed_at_s",
+        "category",
+        "status",
+        "peer_ref",
+        "observed_progress_delta",
+        "observed_loss",
+        "source_reliability",
+        "observation_confidence",
+        "context_similarity"
+      ]
+    },
+    "frozen_forecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "feature_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calibration_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtype": {
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "accept_probability": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "confidence"
+              ]
+            },
+            "fulfillment_given_acceptance": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "confidence"
+              ]
+            },
+            "progress_delta": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "confidence"
+              ]
+            },
+            "net_loss": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "confidence"
+              ]
+            },
+            "elapsed_seconds": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9223372036854775807
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "confidence"
+              ]
+            },
+            "severe_harm_probability": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confidence": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "confidence"
+              ]
+            }
+          },
+          "required": []
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "feature_version",
+        "calibration_id",
+        "subtype",
+        "as_of_s",
+        "observation_id",
+        "predictions",
+        "candidate_id",
+        "checkpoint_sha256"
+      ]
+    },
+    "prepared_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "self_personality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "intellectual_curiosity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "aesthetic_sensitivity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "creative_imagination": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "organization": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "productiveness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "responsibility": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "sociability": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "assertiveness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "energy_level": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "compassion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "respectfulness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "trust": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "anxiety": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "depression": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "emotional_volatility": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "intellectual_curiosity",
+            "aesthetic_sensitivity",
+            "creative_imagination",
+            "organization",
+            "productiveness",
+            "responsibility",
+            "sociability",
+            "assertiveness",
+            "energy_level",
+            "compassion",
+            "respectfulness",
+            "trust",
+            "anxiety",
+            "depression",
+            "emotional_volatility"
+          ]
+        },
+        "self_values": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "self_direction": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "stimulation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "hedonism": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "achievement": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "power": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "security": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "conformity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "tradition": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "benevolence": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "universalism": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "self_direction",
+            "stimulation",
+            "hedonism",
+            "achievement",
+            "power",
+            "security",
+            "conformity",
+            "tradition",
+            "benevolence",
+            "universalism"
+          ]
+        },
+        "self_morality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "autonomy_informed_consent": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "autonomy_mutual_choice": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "autonomy_refusal_respect": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cost_bearing_own_cost": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cost_bearing_cost_sharing": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cost_bearing_compensation": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "means_deception_aversion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "means_coercion_aversion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "means_shifting_harm_aversion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duty_close_others": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duty_organization": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duty_strangers": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "accountability_contract": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "accountability_priority_of_rules": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "accountability_remedy": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "own_resources": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "realm_foundation": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "realm_formation": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "realm_advanced": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cultivation_progress": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "meridian_readiness": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "energy_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wound_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "free_inventory_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "owned_material_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reserved_material_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "spirit_stone_reserve_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lifespan_remaining_s": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "available_time_s": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "spirit_stones": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "free_material_kinds": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "bottleneck": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "self_goals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "goal1.present": {
+              "type": "boolean"
+            },
+            "goal1.priority": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal1.progress": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal1.urgency": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal1.attainability": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal1.reservation_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal2.present": {
+              "type": "boolean"
+            },
+            "goal2.priority": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal2.progress": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal2.urgency": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal2.attainability": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal2.reservation_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal3.present": {
+              "type": "boolean"
+            },
+            "goal3.priority": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal3.progress": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal3.urgency": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal3.attainability": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal3.reservation_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal4.present": {
+              "type": "boolean"
+            },
+            "goal4.priority": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal4.progress": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal4.urgency": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal4.attainability": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal4.reservation_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal1.kind": {
+              "$ref": "#/$defs/goal/properties/kind"
+            },
+            "goal2.kind": {
+              "$ref": "#/$defs/goal/properties/kind"
+            },
+            "goal3.kind": {
+              "$ref": "#/$defs/goal/properties/kind"
+            },
+            "goal4.kind": {
+              "$ref": "#/$defs/goal/properties/kind"
+            }
+          },
+          "required": [
+            "goal1.present",
+            "goal2.present",
+            "goal3.present",
+            "goal4.present"
+          ]
+        },
+        "self_emotions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "anger": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fear": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sadness": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hope": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "shame": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gratitude": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resentment": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "calm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "self_experience": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success_rate": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "failure_rate": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mean_progress_delta": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mean_loss": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recency_similarity": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reliable_source_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cooperation_completion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trade_completion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "research_completion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "observed_confidence": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context_match": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "own_rejection_rate": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "trial_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "success_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "failure_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "distinct_peer_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "self_commitments": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "open_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "executing_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "negotiation_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nearest_due_s": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_reserved_s": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reserved_resource_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "known_default_risk": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "penalty_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_pressure": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "own_share": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "has_pending_response": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "has_conflict": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "decision_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strategic_level": {
+              "type": "boolean"
+            },
+            "plan_level": {
+              "type": "boolean"
+            },
+            "action_level": {
+              "type": "boolean"
+            },
+            "proactive": {
+              "type": "boolean"
+            },
+            "response": {
+              "type": "boolean"
+            },
+            "in_transit": {
+              "type": "boolean"
+            },
+            "in_danger": {
+              "type": "boolean"
+            },
+            "has_relationship": {
+              "type": "boolean"
+            },
+            "has_knowledge": {
+              "type": "boolean"
+            },
+            "has_experience": {
+              "type": "boolean"
+            },
+            "has_available_goal": {
+              "type": "boolean"
+            },
+            "has_active_transaction": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "strategic_level",
+            "plan_level",
+            "action_level",
+            "proactive",
+            "response",
+            "in_transit",
+            "in_danger",
+            "has_relationship",
+            "has_knowledge",
+            "has_experience",
+            "has_available_goal",
+            "has_active_transaction"
+          ]
+        }
+      },
+      "required": [
+        "self_personality",
+        "self_values",
+        "self_goals",
+        "decision_context"
+      ],
+      "allOf": [
+        {
+          "properties": {
+            "decision_context": {
+              "oneOf": [
+                {
+                  "required": [
+                    "strategic_level"
+                  ],
+                  "properties": {
+                    "strategic_level": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "plan_level"
+                  ],
+                  "properties": {
+                    "plan_level": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "action_level"
+                  ],
+                  "properties": {
+                    "action_level": {
+                      "const": true
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "decision_context": {
+              "oneOf": [
+                {
+                  "required": [
+                    "proactive"
+                  ],
+                  "properties": {
+                    "proactive": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "response"
+                  ],
+                  "properties": {
+                    "response": {
+                      "const": true
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "own_resources": {
+              "oneOf": [
+                {
+                  "required": [
+                    "realm_foundation"
+                  ],
+                  "properties": {
+                    "realm_foundation": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "realm_formation"
+                  ],
+                  "properties": {
+                    "realm_formation": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "realm_advanced"
+                  ],
+                  "properties": {
+                    "realm_advanced": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "realm_foundation": {
+                      "type": "null"
+                    },
+                    "realm_formation": {
+                      "type": "null"
+                    },
+                    "realm_advanced": {
+                      "type": "null"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "self_goals": {
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "goal1.present"
+                    ],
+                    "properties": {
+                      "goal1.present": {
+                        "const": true
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "goal1.kind"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "goal1.kind"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal1.priority"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal1.progress"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal1.urgency"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal1.attainability"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal1.reservation_fraction"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "goal2.present"
+                    ],
+                    "properties": {
+                      "goal2.present": {
+                        "const": true
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "goal2.kind"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "goal2.kind"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal2.priority"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal2.progress"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal2.urgency"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal2.attainability"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal2.reservation_fraction"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "goal3.present"
+                    ],
+                    "properties": {
+                      "goal3.present": {
+                        "const": true
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "goal3.kind"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "goal3.kind"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal3.priority"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal3.progress"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal3.urgency"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal3.attainability"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal3.reservation_fraction"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "goal4.present"
+                    ],
+                    "properties": {
+                      "goal4.present": {
+                        "const": true
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "goal4.kind"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "goal4.kind"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal4.priority"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal4.progress"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal4.urgency"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal4.attainability"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "goal4.reservation_fraction"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "prepared_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_template": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wait": {
+              "type": "boolean"
+            },
+            "continue_plan": {
+              "type": "boolean"
+            },
+            "refuse": {
+              "type": "boolean"
+            },
+            "negotiate": {
+              "type": "boolean"
+            },
+            "investigate": {
+              "type": "boolean"
+            },
+            "travel": {
+              "type": "boolean"
+            },
+            "cultivate": {
+              "type": "boolean"
+            },
+            "trade": {
+              "type": "boolean"
+            },
+            "commission": {
+              "type": "boolean"
+            },
+            "cooperate": {
+              "type": "boolean"
+            },
+            "borrow": {
+              "type": "boolean"
+            },
+            "disengage": {
+              "type": "boolean"
+            },
+            "is_reply": {
+              "type": "boolean"
+            },
+            "is_revised_terms": {
+              "type": "boolean"
+            },
+            "starts_transaction": {
+              "type": "boolean"
+            },
+            "continues_commitment": {
+              "type": "boolean"
+            },
+            "subtype": {
+              "$ref": "#/$defs/action_subtype"
+            },
+            "method_coefficients": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/method_coefficients"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "wait",
+            "continue_plan",
+            "refuse",
+            "negotiate",
+            "investigate",
+            "travel",
+            "cultivate",
+            "trade",
+            "commission",
+            "cooperate",
+            "borrow",
+            "disengage",
+            "is_reply",
+            "is_revised_terms",
+            "starts_transaction",
+            "continues_commitment",
+            "subtype"
+          ]
+        },
+        "candidate_terms": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "relative_price": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "escrow_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duration_s": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "due_in_s": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quantity_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "target_distance_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal_relevance": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "compensation_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "own_share": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "security_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resource_quality": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cancellation_cost_fraction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "availability_confidence": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "has_partner": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "has_resource": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "requires_confirmation": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "self_relationship": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "trust": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "affinity": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "respect": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "favor": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "obligation": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hostility": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "visible_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "independently_confirmed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_direct": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "public_rule_known": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "anticipated_sanction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_recency": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "known_claim_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "observation_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "has_contradiction": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "identity_verified": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "rule_prior": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "accept_probability": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fulfillment_given_acceptance": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "progress_delta": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "net_loss": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "elapsed_seconds": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "severe_harm_probability": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "candidate_value": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "self_direction": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "stimulation": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hedonism": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "achievement": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "power": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "security": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "conformity": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tradition": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "benevolence": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "universalism": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "candidate_goal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "goal1": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal2": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal3": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal4": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relationship": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goal_refs": {
+              "$ref": "#/$defs/goal_slot_refs"
+            }
+          },
+          "required": []
+        },
+        "candidate_cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "resources": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "risk": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "moral_burden": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transferred_harm": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "switching": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "repeated_attempt": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "inertia": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": []
+        },
+        "frozen_m1": {
+          "$ref": "#/$defs/frozen_forecast"
+        }
+      },
+      "required": [
+        "candidate_template"
+      ],
+      "allOf": [
+        {
+          "properties": {
+            "candidate_template": {
+              "oneOf": [
+                {
+                  "required": [
+                    "wait"
+                  ],
+                  "properties": {
+                    "wait": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "continue_plan"
+                  ],
+                  "properties": {
+                    "continue_plan": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "refuse"
+                  ],
+                  "properties": {
+                    "refuse": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "negotiate"
+                  ],
+                  "properties": {
+                    "negotiate": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "investigate"
+                  ],
+                  "properties": {
+                    "investigate": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "travel"
+                  ],
+                  "properties": {
+                    "travel": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "cultivate"
+                  ],
+                  "properties": {
+                    "cultivate": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "trade"
+                  ],
+                  "properties": {
+                    "trade": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "commission"
+                  ],
+                  "properties": {
+                    "commission": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "cooperate"
+                  ],
+                  "properties": {
+                    "cooperate": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "borrow"
+                  ],
+                  "properties": {
+                    "borrow": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "disengage"
+                  ],
+                  "properties": {
+                    "disengage": {
+                      "const": true
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "wait"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "wait"
+                ],
+                "properties": {
+                  "wait": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "net_loss"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "progress_delta"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "severe_harm_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "defer"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "wait"
+                ],
+                "properties": {
+                  "wait": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "net_loss"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "progress_delta"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "severe_harm_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "continue_plan"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "continue_plan"
+                ],
+                "properties": {
+                  "continue_plan": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "fulfill_contract"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "continue_plan"
+                ],
+                "properties": {
+                  "continue_plan": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "repay_debt"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "continue_plan"
+                ],
+                "properties": {
+                  "continue_plan": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "deliver_goods"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "continue_plan"
+                ],
+                "properties": {
+                  "continue_plan": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "keep_commitment"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "continue_plan"
+                ],
+                "properties": {
+                  "continue_plan": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "decline"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "refuse"
+                ],
+                "properties": {
+                  "refuse": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "reject_terms"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "refuse"
+                ],
+                "properties": {
+                  "refuse": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "offer_terms"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "negotiate"
+                ],
+                "properties": {
+                  "negotiate": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "counteroffer"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "negotiate"
+                ],
+                "properties": {
+                  "negotiate": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "competitive_bid"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "negotiate"
+                ],
+                "properties": {
+                  "negotiate": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "coerce"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "negotiate"
+                ],
+                "properties": {
+                  "negotiate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "deceive_offer"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "negotiate"
+                ],
+                "properties": {
+                  "negotiate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "inspect"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "investigate"
+                ],
+                "properties": {
+                  "investigate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "verify"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "investigate"
+                ],
+                "properties": {
+                  "investigate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "conceal"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "investigate"
+                ],
+                "properties": {
+                  "investigate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "disclose"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "investigate"
+                ],
+                "properties": {
+                  "investigate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "travel"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "travel"
+                ],
+                "properties": {
+                  "travel": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "retreat"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "travel"
+                ],
+                "properties": {
+                  "travel": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "practice"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cultivate"
+                ],
+                "properties": {
+                  "cultivate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "research"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cultivate"
+                ],
+                "properties": {
+                  "cultivate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "breakthrough"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cultivate"
+                ],
+                "properties": {
+                  "cultivate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "open_trade"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "trade"
+                ],
+                "properties": {
+                  "trade": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "buy"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "trade"
+                ],
+                "properties": {
+                  "trade": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "sell"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "trade"
+                ],
+                "properties": {
+                  "trade": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "offer_commission"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "commission"
+                ],
+                "properties": {
+                  "commission": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "accept_commission"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "commission"
+                ],
+                "properties": {
+                  "commission": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "propose_cooperation"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cooperate"
+                ],
+                "properties": {
+                  "cooperate": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "join_cooperation"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cooperate"
+                ],
+                "properties": {
+                  "cooperate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "compete"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cooperate"
+                ],
+                "properties": {
+                  "cooperate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "attack"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cooperate"
+                ],
+                "properties": {
+                  "cooperate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "betray"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "cooperate"
+                ],
+                "properties": {
+                  "cooperate": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "borrow_offer"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "borrow"
+                ],
+                "properties": {
+                  "borrow": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "lend"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "borrow"
+                ],
+                "properties": {
+                  "borrow": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "return_borrowed"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "borrow"
+                ],
+                "properties": {
+                  "borrow": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "withdraw"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "disengage"
+                ],
+                "properties": {
+                  "disengage": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "cancel"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "disengage"
+                ],
+                "properties": {
+                  "disengage": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "default"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "disengage"
+                ],
+                "properties": {
+                  "disengage": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "apologize"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "disengage"
+                ],
+                "properties": {
+                  "disengage": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "compensate"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "disengage"
+                ],
+                "properties": {
+                  "disengage": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "repair"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "disengage"
+                ],
+                "properties": {
+                  "disengage": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "subtype"
+                ],
+                "properties": {
+                  "subtype": {
+                    "const": "appeal"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_template": {
+                "required": [
+                  "disengage"
+                ],
+                "properties": {
+                  "disengage": {
+                    "const": true
+                  }
+                }
+              },
+              "rule_prior": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "accept_probability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "fulfillment_given_acceptance"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "candidate_goal": {
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "goal1"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "goal_refs"
+                    ],
+                    "properties": {
+                      "goal_refs": {
+                        "prefixItems": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "goal2"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "goal_refs"
+                    ],
+                    "properties": {
+                      "goal_refs": {
+                        "prefixItems": [
+                          {},
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "goal3"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "goal_refs"
+                    ],
+                    "properties": {
+                      "goal_refs": {
+                        "prefixItems": [
+                          {},
+                          {},
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "goal4"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "goal_refs"
+                    ],
+                    "properties": {
+                      "goal_refs": {
+                        "prefixItems": [
+                          {},
+                          {},
+                          {},
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "goal_slot_refs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Non-null references must be unique and equal the current actor goal projection in order. Runtime checks this cross-record condition."
+    },
+    "prepared_candidate_m1": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/prepared_candidate"
+        },
+        {
+          "not": {
+            "required": [
+              "frozen_m1"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "x-feature-contract": {
+    "goal_types": [
+      "cultivation",
+      "knowledge",
+      "resources",
+      "relationships",
+      "duty",
+      "security",
+      "status",
+      "exploration"
+    ],
+    "method_coefficients": {
+      "openness": [
+        "intellectual_curiosity",
+        "aesthetic_sensitivity",
+        "creative_imagination"
+      ],
+      "conscientiousness": [
+        "organization",
+        "productiveness",
+        "responsibility"
+      ],
+      "extraversion": [
+        "sociability",
+        "assertiveness",
+        "energy_level"
+      ],
+      "agreeableness": [
+        "compassion",
+        "respectfulness",
+        "trust"
+      ],
+      "emotional_response": [
+        "anxiety",
+        "depression",
+        "emotional_volatility"
+      ]
+    },
+    "prepared_feature_sources": {
+      "state": {
+        "self_personality": {
+          "properties": {
+            "intellectual_curiosity": "personality",
+            "aesthetic_sensitivity": "personality",
+            "creative_imagination": "personality",
+            "organization": "personality",
+            "productiveness": "personality",
+            "responsibility": "personality",
+            "sociability": "personality",
+            "assertiveness": "personality",
+            "energy_level": "personality",
+            "compassion": "personality",
+            "respectfulness": "personality",
+            "trust": "personality",
+            "anxiety": "personality",
+            "depression": "personality",
+            "emotional_volatility": "personality"
+          },
+          "required": [
+            "intellectual_curiosity",
+            "aesthetic_sensitivity",
+            "creative_imagination",
+            "organization",
+            "productiveness",
+            "responsibility",
+            "sociability",
+            "assertiveness",
+            "energy_level",
+            "compassion",
+            "respectfulness",
+            "trust",
+            "anxiety",
+            "depression",
+            "emotional_volatility"
+          ],
+          "raw_schema_ref": "#/$defs/personality"
+        },
+        "self_values": {
+          "properties": {
+            "self_direction": "value_share",
+            "stimulation": "value_share",
+            "hedonism": "value_share",
+            "achievement": "value_share",
+            "power": "value_share",
+            "security": "value_share",
+            "conformity": "value_share",
+            "tradition": "value_share",
+            "benevolence": "value_share",
+            "universalism": "value_share"
+          },
+          "required": [
+            "self_direction",
+            "stimulation",
+            "hedonism",
+            "achievement",
+            "power",
+            "security",
+            "conformity",
+            "tradition",
+            "benevolence",
+            "universalism"
+          ],
+          "raw_schema_ref": "#/$defs/values"
+        },
+        "self_morality": {
+          "properties": {
+            "autonomy_informed_consent": "unit",
+            "autonomy_mutual_choice": "unit",
+            "autonomy_refusal_respect": "unit",
+            "cost_bearing_own_cost": "unit",
+            "cost_bearing_cost_sharing": "unit",
+            "cost_bearing_compensation": "unit",
+            "means_deception_aversion": "unit",
+            "means_coercion_aversion": "unit",
+            "means_shifting_harm_aversion": "unit",
+            "duty_close_others": "unit",
+            "duty_organization": "unit",
+            "duty_strangers": "unit",
+            "accountability_contract": "unit",
+            "accountability_priority_of_rules": "unit",
+            "accountability_remedy": "unit"
+          },
+          "required": [],
+          "raw_schema_ref": "#/$defs/morality/properties/summary"
+        },
+        "own_resources": {
+          "properties": {
+            "realm_foundation": "bit",
+            "realm_formation": "bit",
+            "realm_advanced": "bit",
+            "cultivation_progress": "unit",
+            "meridian_readiness": "unit",
+            "energy_fraction": "unit",
+            "wound_fraction": "unit",
+            "free_inventory_fraction": "unit",
+            "owned_material_fraction": "unit",
+            "reserved_material_fraction": "unit",
+            "spirit_stone_reserve_fraction": "unit",
+            "lifespan_remaining_s": "lifespan_log",
+            "available_time_s": "time_log",
+            "spirit_stones": "stones_log",
+            "free_material_kinds": "count_log",
+            "bottleneck": "bit"
+          },
+          "required": [],
+          "raw_schema_ref": "#/properties/own_resources"
+        },
+        "self_goals": {
+          "properties": {
+            "goal1.present": "bit",
+            "goal1.priority": "unit",
+            "goal1.progress": "unit",
+            "goal1.urgency": "unit",
+            "goal1.attainability": "unit",
+            "goal1.reservation_fraction": "unit",
+            "goal2.present": "bit",
+            "goal2.priority": "unit",
+            "goal2.progress": "unit",
+            "goal2.urgency": "unit",
+            "goal2.attainability": "unit",
+            "goal2.reservation_fraction": "unit",
+            "goal3.present": "bit",
+            "goal3.priority": "unit",
+            "goal3.progress": "unit",
+            "goal3.urgency": "unit",
+            "goal3.attainability": "unit",
+            "goal3.reservation_fraction": "unit",
+            "goal4.present": "bit",
+            "goal4.priority": "unit",
+            "goal4.progress": "unit",
+            "goal4.urgency": "unit",
+            "goal4.attainability": "unit",
+            "goal4.reservation_fraction": "unit"
+          },
+          "required": [
+            "goal1.present",
+            "goal2.present",
+            "goal3.present",
+            "goal4.present"
+          ],
+          "raw_schema_ref": "#/$defs/goal",
+          "metadata": {
+            "goal1.kind": "#/$defs/goal/properties/kind",
+            "goal2.kind": "#/$defs/goal/properties/kind",
+            "goal3.kind": "#/$defs/goal/properties/kind",
+            "goal4.kind": "#/$defs/goal/properties/kind"
+          }
+        },
+        "self_emotions": {
+          "properties": {
+            "anger": "unit",
+            "fear": "unit",
+            "sadness": "unit",
+            "hope": "unit",
+            "shame": "unit",
+            "gratitude": "unit",
+            "resentment": "unit",
+            "calm": "unit"
+          },
+          "required": [],
+          "raw_schema_ref": "#/properties/emotions"
+        },
+        "self_experience": {
+          "properties": {
+            "success_rate": "unit",
+            "failure_rate": "unit",
+            "mean_progress_delta": "signed",
+            "mean_loss": "unit",
+            "recency_similarity": "unit",
+            "reliable_source_fraction": "unit",
+            "cooperation_completion": "unit",
+            "trade_completion": "unit",
+            "research_completion": "unit",
+            "observed_confidence": "unit",
+            "context_match": "unit",
+            "own_rejection_rate": "unit",
+            "trial_count": "count_log",
+            "success_count": "count_log",
+            "failure_count": "count_log",
+            "distinct_peer_count": "count_log"
+          },
+          "required": [],
+          "raw_schema_ref": "#/$defs/experience"
+        },
+        "self_commitments": {
+          "properties": {
+            "open_count": "count_log",
+            "executing_count": "count_log",
+            "negotiation_count": "count_log",
+            "nearest_due_s": "deadline_log",
+            "time_reserved_s": "time_log",
+            "reserved_resource_fraction": "unit",
+            "known_default_risk": "unit",
+            "penalty_fraction": "unit",
+            "time_pressure": "unit",
+            "own_share": "unit",
+            "has_pending_response": "bit",
+            "has_conflict": "bit"
+          },
+          "required": [],
+          "raw_schema_ref": "#/$defs/commitment"
+        },
+        "decision_context": {
+          "properties": {
+            "strategic_level": "bit",
+            "plan_level": "bit",
+            "action_level": "bit",
+            "proactive": "bit",
+            "response": "bit",
+            "in_transit": "bit",
+            "in_danger": "bit",
+            "has_relationship": "bit",
+            "has_knowledge": "bit",
+            "has_experience": "bit",
+            "has_available_goal": "bit",
+            "has_active_transaction": "bit"
+          },
+          "required": [
+            "strategic_level",
+            "plan_level",
+            "action_level",
+            "proactive",
+            "response",
+            "in_transit",
+            "in_danger",
+            "has_relationship",
+            "has_knowledge",
+            "has_experience",
+            "has_available_goal",
+            "has_active_transaction"
+          ]
+        }
+      },
+      "candidate": {
+        "candidate_template": {
+          "properties": {
+            "wait": "bit",
+            "continue_plan": "bit",
+            "refuse": "bit",
+            "negotiate": "bit",
+            "investigate": "bit",
+            "travel": "bit",
+            "cultivate": "bit",
+            "trade": "bit",
+            "commission": "bit",
+            "cooperate": "bit",
+            "borrow": "bit",
+            "disengage": "bit",
+            "is_reply": "bit",
+            "is_revised_terms": "bit",
+            "starts_transaction": "bit",
+            "continues_commitment": "bit"
+          },
+          "required": [
+            "wait",
+            "continue_plan",
+            "refuse",
+            "negotiate",
+            "investigate",
+            "travel",
+            "cultivate",
+            "trade",
+            "commission",
+            "cooperate",
+            "borrow",
+            "disengage",
+            "is_reply",
+            "is_revised_terms",
+            "starts_transaction",
+            "continues_commitment"
+          ],
+          "metadata": {
+            "subtype": "#/$defs/action_subtype",
+            "method_coefficients": "#/$defs/method_coefficients"
+          }
+        },
+        "candidate_terms": {
+          "properties": {
+            "relative_price": "price",
+            "escrow_fraction": "unit",
+            "duration_s": "time_log",
+            "due_in_s": "deadline_log",
+            "quantity_fraction": "unit",
+            "target_distance_fraction": "unit",
+            "goal_relevance": "unit",
+            "compensation_fraction": "unit",
+            "own_share": "unit",
+            "security_fraction": "unit",
+            "resource_quality": "unit",
+            "cancellation_cost_fraction": "unit",
+            "availability_confidence": "unit",
+            "has_partner": "bit",
+            "has_resource": "bit",
+            "requires_confirmation": "bit"
+          },
+          "required": []
+        },
+        "self_relationship": {
+          "properties": {
+            "trust": "signed",
+            "affinity": "signed",
+            "respect": "signed",
+            "favor": "signed",
+            "obligation": "signed",
+            "hostility": "signed"
+          },
+          "required": [],
+          "raw_schema_ref": "#/$defs/relationship"
+        },
+        "visible_evidence": {
+          "properties": {
+            "confidence": "unit",
+            "independently_confirmed": "bit",
+            "source_direct": "bit",
+            "public_rule_known": "bit",
+            "anticipated_sanction": "unit",
+            "evidence_recency": "unit",
+            "known_claim_count": "count_log",
+            "observation_count": "count_log",
+            "has_contradiction": "bit",
+            "identity_verified": "bit"
+          },
+          "required": [],
+          "raw_schema_ref": "#/$defs/belief"
+        },
+        "rule_prior": {
+          "properties": {
+            "accept_probability": "unit",
+            "fulfillment_given_acceptance": "unit",
+            "progress_delta": "signed",
+            "net_loss": "unit",
+            "elapsed_seconds": "time_log",
+            "severe_harm_probability": "unit"
+          },
+          "required": []
+        },
+        "candidate_value": {
+          "properties": {
+            "self_direction": "signed",
+            "stimulation": "signed",
+            "hedonism": "signed",
+            "achievement": "signed",
+            "power": "signed",
+            "security": "signed",
+            "conformity": "signed",
+            "tradition": "signed",
+            "benevolence": "signed",
+            "universalism": "signed"
+          },
+          "required": []
+        },
+        "candidate_goal": {
+          "properties": {
+            "goal1": "signed",
+            "goal2": "signed",
+            "goal3": "signed",
+            "goal4": "signed",
+            "relationship": "signed"
+          },
+          "required": [],
+          "metadata": {
+            "goal_refs": "#/$defs/goal_slot_refs"
+          }
+        },
+        "candidate_cost": {
+          "properties": {
+            "resources": "unit",
+            "time": "unit",
+            "risk": "unit",
+            "moral_burden": "unit",
+            "transferred_harm": "unit",
+            "switching": "unit",
+            "repeated_attempt": "unit",
+            "inertia": "unit"
+          },
+          "required": []
+        }
+      }
+    }
+  }
+}

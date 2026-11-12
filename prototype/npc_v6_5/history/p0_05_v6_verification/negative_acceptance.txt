@@ -1,0 +1,8 @@
+test_f46_registry_requires_negative_and_rejects_cross_split_repeat (test_acceptance.AcceptanceContractTest.test_f46_registry_requires_negative_and_rejects_cross_split_repeat) ... ok
+test_negative_external_approval_and_review_identity (test_acceptance.AcceptanceContractTest.test_negative_external_approval_and_review_identity) ... ok
+test_negative_manifest_requires_all_commands_codes_and_hashed_logs (test_acceptance.AcceptanceContractTest.test_negative_manifest_requires_all_commands_codes_and_hashed_logs) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.665s
+
+OK

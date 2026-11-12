@@ -1,0 +1,6 @@
+test_r09_formal_withdraw_schema_and_empty_or_invalid_versions (test_transaction_hardening.WithdrawSchemaTest.test_r09_formal_withdraw_schema_and_empty_or_invalid_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.192s
+
+OK

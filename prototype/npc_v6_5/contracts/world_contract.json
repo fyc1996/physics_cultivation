@@ -1,0 +1,1001 @@
+{
+  "schema_version": "npc-domain/7",
+  "feature_version": "npc-features/4",
+  "clock": {
+    "unit": "simulated_second",
+    "world_time": "nondecreasing_integer",
+    "equal_time_order": [
+      "complete_due_work",
+      "expire_deadlines",
+      "receive_commands",
+      "publish_receipts"
+    ],
+    "deadline_rule": "At a tick process due work, then offer/start/fulfillment expiry, then commands. Commands can start only at the scheduled tick."
+  },
+  "resource_ownership": {
+    "actor_registry": "actor_refs",
+    "collective_registry": "collective_owners",
+    "collective_kinds": ["sect", "organization"],
+    "account_ref": "registered_owner_ref",
+    "resource_ref": "distinct_resource_record",
+    "wallets_per_owner": 1
+  },
+  "resources": {
+    "spirit_stones": {
+      "type": "fungible_integer",
+      "ownership": "ledger_account",
+      "reservation": "escrow"
+    },
+    "cultivation_material": {
+      "type": "fungible_integer",
+      "ownership": "lot_owner",
+      "reservation": "quantity_lock"
+    },
+    "furnace": {
+      "type": "exclusive_facility",
+      "ownership": "registered_owner",
+      "reservation": "exclusive_time_use_right"
+    }
+  },
+  "action_templates": {
+    "time.wait": {
+      "subtype": "wait",
+      "terms": "terms_wait",
+      "may_propose": [
+        "alive"
+      ],
+      "may_execute": [
+        "alive"
+      ],
+      "effect": [
+        "advance_time"
+      ],
+      "transaction_kind": null,
+      "event": null
+    },
+    "cultivation.practice": {
+      "subtype": "practice",
+      "terms": "terms_practice",
+      "may_propose": [
+        "alive",
+        "known_time_window"
+      ],
+      "may_execute": [
+        "alive",
+        "time_free"
+      ],
+      "effect": [
+        "schedule_work"
+      ],
+      "transaction_kind": null,
+      "event": null
+    },
+    "knowledge.investigate": {
+      "subtype": "inspect",
+      "terms": "terms_investigate",
+      "may_propose": [
+        "alive",
+        "known_subject"
+      ],
+      "may_execute": [
+        "alive",
+        "authorized_access"
+      ],
+      "effect": [
+        "record_observed_evidence"
+      ],
+      "transaction_kind": null,
+      "event": null
+    },
+    "knowledge.research": {
+      "subtype": "research",
+      "terms": "terms_research",
+      "may_propose": [
+        "alive",
+        "known_subject",
+        "known_time_window"
+      ],
+      "may_execute": [
+        "alive",
+        "authorized_access",
+        "time_free"
+      ],
+      "effect": [
+        "schedule_work",
+        "record_observed_evidence"
+      ],
+      "transaction_kind": null,
+      "event": null
+    },
+    "knowledge.keep_private": {
+      "subtype": "conceal",
+      "terms": "terms_conceal",
+      "may_propose": [
+        "alive",
+        "known_subject"
+      ],
+      "may_execute": [
+        "alive"
+      ],
+      "effect": [
+        "retain_private_record"
+      ],
+      "transaction_kind": null,
+      "event": null
+    },
+    "travel.depart": {
+      "subtype": "travel",
+      "terms": "terms_travel",
+      "may_propose": [
+        "alive",
+        "known_route"
+      ],
+      "may_execute": [
+        "alive",
+        "authorized_access",
+        "time_free"
+      ],
+      "effect": [
+        "schedule_travel"
+      ],
+      "transaction_kind": null,
+      "event": null
+    },
+    "borrow.offer": {
+      "subtype": "borrow_offer",
+      "terms": "offer_borrow",
+      "may_propose": [
+        "alive",
+        "known_counterparty"
+      ],
+      "may_execute": [
+        "alive",
+        "distinct_parties",
+        "contact_available"
+      ],
+      "effect": [
+        "record_offer"
+      ],
+      "transaction_kind": "borrow",
+      "event": "offer"
+    },
+    "trade.offer": {
+      "subtype": "open_trade",
+      "terms": "offer_trade",
+      "may_propose": [
+        "alive",
+        "known_counterparty"
+      ],
+      "may_execute": [
+        "alive",
+        "distinct_parties",
+        "contact_available"
+      ],
+      "effect": [
+        "record_offer"
+      ],
+      "transaction_kind": "trade",
+      "event": "offer"
+    },
+    "commission.offer": {
+      "subtype": "offer_commission",
+      "terms": "offer_commission",
+      "may_propose": [
+        "alive",
+        "known_counterparty"
+      ],
+      "may_execute": [
+        "alive",
+        "distinct_parties",
+        "contact_available"
+      ],
+      "effect": [
+        "record_offer"
+      ],
+      "transaction_kind": "commission",
+      "event": "offer"
+    },
+    "cooperation.offer": {
+      "subtype": "propose_cooperation",
+      "terms": "offer_cooperation",
+      "may_propose": [
+        "alive",
+        "known_counterparty"
+      ],
+      "may_execute": [
+        "alive",
+        "distinct_parties",
+        "contact_available"
+      ],
+      "effect": [
+        "record_offer"
+      ],
+      "transaction_kind": "cooperation",
+      "event": "offer"
+    },
+    "transaction.counter": {
+      "subtype": "counteroffer",
+      "terms": "terms_counter",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "opposite_signer",
+        "before_due",
+        "terms_match_kind"
+      ],
+      "effect": [
+        "replace_terms",
+        "clear_signatures"
+      ],
+      "transaction_kind": "*",
+      "event": "counter"
+    },
+    "transaction.accept": {
+      "subtype": "continue_plan",
+      "terms": "terms_reply",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "opposite_signer",
+        "before_due",
+        "both_signatures",
+        "free_assets"
+      ],
+      "effect": [
+        "atomic_reserve"
+      ],
+      "transaction_kind": "*",
+      "event": "confirm"
+    },
+    "transaction.decline": {
+      "subtype": "decline",
+      "terms": "terms_reply",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "opposite_signer",
+        "before_due"
+      ],
+      "effect": [
+        "record_refusal"
+      ],
+      "transaction_kind": "*",
+      "event": "decline"
+    },
+    "transaction.start": {
+      "subtype": "continue_plan",
+      "terms": "terms_reply",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "before_due",
+        "reservation_exists"
+      ],
+      "effect": [
+        "begin_execution"
+      ],
+      "transaction_kind": "*",
+      "event": "start"
+    },
+    "transaction.cancel": {
+      "subtype": "cancel",
+      "terms": "terms_reply",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "cancel_permitted"
+      ],
+      "effect": [
+        "release_remaining"
+      ],
+      "transaction_kind": "*",
+      "event": "cancel"
+    },
+    "borrow.return": {
+      "subtype": "return_borrowed",
+      "terms": "terms_reply",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "reservation_exists",
+        "valid_delivery"
+      ],
+      "effect": [
+        "atomic_settle"
+      ],
+      "transaction_kind": "borrow",
+      "event": "settle"
+    },
+    "trade.complete": {
+      "subtype": "buy",
+      "terms": "terms_reply",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "reservation_exists",
+        "valid_delivery",
+        "before_due"
+      ],
+      "effect": [
+        "atomic_settle"
+      ],
+      "transaction_kind": "trade",
+      "event": "settle"
+    },
+    "commission.deliver": {
+      "subtype": "deliver_goods",
+      "terms": "terms_delivery",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "reservation_exists",
+        "valid_delivery",
+        "before_due"
+      ],
+      "effect": [
+        "atomic_settle"
+      ],
+      "transaction_kind": "commission",
+      "event": "settle"
+    },
+    "cooperation.complete": {
+      "subtype": "keep_commitment",
+      "terms": "terms_reply",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "reservation_exists",
+        "valid_delivery",
+        "before_due"
+      ],
+      "effect": [
+        "atomic_settle"
+      ],
+      "transaction_kind": "cooperation",
+      "event": "settle"
+    },
+    "transaction.compensate": {
+      "subtype": "compensate",
+      "terms": "terms_remedy",
+      "may_propose": [
+        "alive",
+        "visible_transaction"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "free_assets"
+      ],
+      "effect": [
+        "record_remedy_offer"
+      ],
+      "transaction_kind": "*",
+      "event": "remedy_offer"
+    },
+    "transaction.deliberate_breach": {
+      "subtype": "betray",
+      "terms": "terms_breach",
+      "may_propose": [
+        "alive",
+        "visible_transaction",
+        "known_own_obligation"
+      ],
+      "may_execute": [
+        "alive",
+        "current_version",
+        "authorized_party",
+        "established_obligation"
+      ],
+      "effect": [
+        "release_remaining"
+      ],
+      "transaction_kind": "*",
+      "event": "breach"
+    }
+  },
+  "transaction_protocol": {
+    "initial": "offered",
+    "terminal": [
+      "settled",
+      "failed",
+      "canceled"
+    ],
+    "kinds": {
+      "borrow": "terms_borrow",
+      "trade": "terms_trade",
+      "commission": "terms_commission",
+      "cooperation": "terms_cooperation"
+    },
+    "transitions": [
+      {
+        "phase": "offered",
+        "event": "counter",
+        "next_phase": "negotiating",
+        "effects": [
+          "replace_terms",
+          "clear_signatures"
+        ]
+      },
+      {
+        "phase": "offered",
+        "event": "confirm",
+        "next_phase": "confirmed",
+        "effects": [
+          "atomic_reserve"
+        ]
+      },
+      {
+        "phase": "offered",
+        "event": "decline",
+        "next_phase": "canceled",
+        "effects": [
+          "record_refusal"
+        ]
+      },
+      {
+        "phase": "negotiating",
+        "event": "counter",
+        "next_phase": "negotiating",
+        "effects": [
+          "replace_terms",
+          "clear_signatures"
+        ]
+      },
+      {
+        "phase": "negotiating",
+        "event": "confirm",
+        "next_phase": "confirmed",
+        "effects": [
+          "atomic_reserve"
+        ]
+      },
+      {
+        "phase": "negotiating",
+        "event": "decline",
+        "next_phase": "canceled",
+        "effects": [
+          "record_refusal"
+        ]
+      },
+      {
+        "phase": "confirmed",
+        "event": "start",
+        "next_phase": "executing",
+        "effects": [
+          "begin_execution"
+        ]
+      },
+      {
+        "phase": "executing",
+        "event": "settle",
+        "next_phase": "settled",
+        "effects": [
+          "atomic_settle"
+        ]
+      },
+      {
+        "phase": "offered",
+        "event": "cancel",
+        "next_phase": "canceled",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "offered",
+        "event": "expire",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "negotiating",
+        "event": "cancel",
+        "next_phase": "canceled",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "negotiating",
+        "event": "expire",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "confirmed",
+        "event": "cancel",
+        "next_phase": "canceled",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "confirmed",
+        "event": "expire",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "executing",
+        "event": "cancel",
+        "next_phase": "canceled",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "executing",
+        "event": "expire",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "confirmed",
+        "event": "fail",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "executing",
+        "event": "fail",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "confirmed",
+        "event": "breach",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "executing",
+        "event": "breach",
+        "next_phase": "failed",
+        "effects": [
+          "release_remaining"
+        ]
+      },
+      {
+        "phase": "executing",
+        "event": "complete_due",
+        "next_phase": "settled",
+        "effects": [
+          "atomic_settle"
+        ]
+      }
+    ],
+    "separate_events": {
+      "offer": "new_transaction",
+      "remedy_offer": "record_linked_proposal_only"
+    },
+    "system_events": [
+      "expire",
+      "fail",
+      "complete_due"
+    ],
+    "outcome_causes": [
+      "completed",
+      "refused",
+      "withdrawn",
+      "offer_expired",
+      "start_missed",
+      "fulfillment_expired",
+      "no_fault",
+      "deliberate_breach",
+      "unattributed"
+    ],
+    "invariants": [
+      "distinct_parties",
+      "signed_current_revision",
+      "atomic_reservations",
+      "quantity_conservation",
+      "exclusive_usage",
+      "idempotent_commit",
+      "one_terminal_settlement",
+      "actor_local_disclosure",
+      "immutable_kind_roles",
+      "revision_bound_signatures",
+      "independent_deadlines",
+      "actor_time_exclusion",
+      "event_bound_outcome_cause",
+      "authoritative_payload_separation"
+    ],
+    "kind_roles": {
+      "borrow": {
+        "originator": "borrower",
+        "counterparty": "lender",
+        "duration_field": "return_within_s",
+        "obligations": {
+          "deposit_payer": "borrower",
+          "deposit_holder": "escrow",
+          "facility_owner": "lender"
+        }
+      },
+      "trade": {
+        "originator": "buyer",
+        "counterparty": "seller",
+        "duration_field": "exchange_within_s",
+        "obligations": {
+          "price_payer": "buyer",
+          "price_receiver": "seller",
+          "item_provider": "seller"
+        }
+      },
+      "commission": {
+        "originator": "client",
+        "counterparty": "contractor",
+        "duration_field": "deliver_within_s",
+        "obligations": {
+          "fee_payer": "client",
+          "fee_receiver": "contractor",
+          "item_provider": "contractor"
+        }
+      },
+      "cooperation": {
+        "originator": "lead",
+        "counterparty": "partner",
+        "duration_field": "activity_s",
+        "obligations": {
+          "lead_share_field": "lead_share",
+          "share_complement": "partner"
+        }
+      }
+    },
+    "deadlines": {
+      "offer_expires_at_s": {
+        "origin": "offer_issued_at_s",
+        "offset": "offer_valid_for_s",
+        "counter_resets": true
+      },
+      "start_window": {
+        "from": "start_not_before_s",
+        "until": "start_before_s",
+        "selected_at": "confirm",
+        "actual_start": "scheduled_start_at_s",
+        "missed_at": "scheduled_start_at_s + 1"
+      },
+      "fulfillment_due_at_s": {
+        "origin": "scheduled_start_at_s",
+        "offset": "kind_roles.duration_field",
+        "actual_start_must_equal_scheduled": true,
+        "scheduled_completion_event": "complete_due"
+      }
+    },
+    "terminal_event_causes": {
+      "settle": [
+        "completed"
+      ],
+      "decline": [
+        "refused"
+      ],
+      "cancel": [
+        "withdrawn"
+      ],
+      "expire": {
+        "offered": "offer_expired",
+        "negotiating": "offer_expired",
+        "confirmed": "start_missed",
+        "executing": "fulfillment_expired"
+      },
+      "fail": [
+        "no_fault",
+        "unattributed"
+      ],
+      "breach": [
+        "deliberate_breach"
+      ],
+      "complete_due": [
+        "completed"
+      ]
+    },
+    "command_events": {
+      "offer": [
+        "borrow.offer",
+        "trade.offer",
+        "commission.offer",
+        "cooperation.offer"
+      ],
+      "counter": [
+        "transaction.counter"
+      ],
+      "confirm": [
+        "transaction.accept"
+      ],
+      "decline": [
+        "transaction.decline"
+      ],
+      "start": [
+        "transaction.start"
+      ],
+      "cancel": [
+        "transaction.cancel"
+      ],
+      "settle": [
+        "borrow.return",
+        "trade.complete",
+        "commission.deliver",
+        "cooperation.complete"
+      ],
+      "remedy_offer": [
+        "transaction.compensate"
+      ],
+      "breach": [
+        "transaction.deliberate_breach"
+      ]
+    },
+    "accepted_source_phases": {
+      "borrow.offer": [],
+      "trade.offer": [],
+      "commission.offer": [],
+      "cooperation.offer": [],
+      "transaction.counter": [
+        "offered",
+        "negotiating"
+      ],
+      "transaction.accept": [
+        "offered",
+        "negotiating"
+      ],
+      "transaction.decline": [
+        "offered",
+        "negotiating"
+      ],
+      "transaction.start": [
+        "confirmed"
+      ],
+      "transaction.cancel": [
+        "offered",
+        "negotiating",
+        "confirmed",
+        "executing"
+      ],
+      "borrow.return": [
+        "executing"
+      ],
+      "trade.complete": [
+        "executing"
+      ],
+      "commission.deliver": [
+        "executing"
+      ],
+      "cooperation.complete": [
+        "executing"
+      ],
+      "transaction.compensate": [
+        "failed",
+        "canceled"
+      ],
+      "transaction.deliberate_breach": [
+        "confirmed",
+        "executing"
+      ]
+    },
+    "authorization_by_template": {
+      "counter": "opposite_current_author",
+      "confirm": "opposite_current_author",
+      "decline": "opposite_current_author",
+      "borrow.return": "borrower",
+      "trade.complete": "buyer",
+      "commission.deliver": "contractor",
+      "cooperation.complete": "lead",
+      "default": "party"
+    },
+    "reservation_rules": {
+      "borrow": [
+        "spirit_stones",
+        "furnace"
+      ],
+      "trade": [
+        "spirit_stones",
+        "cultivation_material"
+      ],
+      "commission": [
+        "spirit_stones"
+      ],
+      "cooperation": []
+    },
+    "reservation_history": "retain_signed_allocations_after_confirmation",
+    "terminal_reservation_disposition": {
+      "completed": {
+        "borrow": {"spirit_stones": "released", "furnace": "released"},
+        "trade": {"spirit_stones": "consumed", "cultivation_material": "consumed"},
+        "commission": {"spirit_stones": "consumed"},
+        "cooperation": {}
+      },
+      "other_outcomes": "released"
+    },
+    "ledger_posting": {
+      "transition_effects": {
+        "confirm": "atomic_reserve",
+        "settle": "atomic_settle",
+        "complete_due": "atomic_settle",
+        "decline": "record_refusal",
+        "cancel": "release_remaining",
+        "expire": "release_remaining",
+        "fail": "release_remaining",
+        "breach": "release_remaining"
+      },
+      "settlement_by_kind": {
+        "borrow": {
+          "funds_recipient_role": null, "facility_owner_role": "lender",
+          "material_source_role": null, "material_recipient_role": null, "material_source_bucket": null
+        },
+        "trade": {
+          "funds_recipient_role": "seller", "facility_owner_role": null,
+          "material_source_role": "seller", "material_recipient_role": "buyer", "material_source_bucket": "reserved"
+        },
+        "commission": {
+          "funds_recipient_role": "contractor", "facility_owner_role": null,
+          "material_source_role": "contractor", "material_recipient_role": "client", "material_source_bucket": "owned"
+        },
+        "cooperation": {
+          "funds_recipient_role": null, "facility_owner_role": null,
+          "material_source_role": null, "material_recipient_role": null, "material_source_bucket": null
+        }
+      }
+    },
+    "reservation_timing": {
+      "reserved_at_s": "confirmation_tick",
+      "spirit_stones": "effective_from_confirmation_until_terminal",
+      "cultivation_material": "effective_from_confirmation_until_terminal",
+      "furnace": "limits_competing_bookings_from_confirmation; use_requires_executing_in_start_end_window"
+    }
+  },
+  "guards": {
+    "alive": "Actor is alive and able to submit the intended command.",
+    "known_time_window": "The actor can describe a time window based on its own records.",
+    "known_subject": "The actor can identify the subject from its own observation.",
+    "known_route": "The actor has an observed route to the destination.",
+    "known_counterparty": "The actor knows the intended party.",
+    "visible_transaction": "The transaction is visible to this actor.",
+    "known_own_obligation": "The actor knows it has a duty for this agreement.",
+    "time_free": "The requested actor time interval does not overlap occupied work time.",
+    "authorized_access": "Authoritative access to the place, evidence or facility is granted.",
+    "distinct_parties": "The two distinct parties have independent identities.",
+    "contact_available": "The authority can deliver a proposal to the addressed party.",
+    "current_version": "Expected terms version equals the current version.",
+    "opposite_signer": "Actor is the opposite party from the last offer author.",
+    "before_due": "World time is strictly before the applicable action deadline.",
+    "terms_match_kind": "Replacement terms use the transaction kind schema.",
+    "both_signatures": "Current terms have assent from both parties including this command.",
+    "free_assets": "Required resources, funds and rights are currently available for atomic reservation.",
+    "authorized_party": "Actor is the party carrying the selected obligation or right.",
+    "reservation_exists": "All required reservations are still held for this agreement.",
+    "cancel_permitted": "Cancellation satisfies current phase, party authority and agreed cancellation terms.",
+    "valid_delivery": "Delivery or return meets current terms and only eligible own resources are moved.",
+    "established_obligation": "An accepted current obligation remains for this actor."
+  },
+  "person_time": {
+    "window": "half_open_start_inclusive_end_exclusive",
+    "reservation_status": [
+      "held",
+      "running",
+      "released",
+      "completed"
+    ],
+    "activity_phases": [
+      "scheduled",
+      "running",
+      "completed",
+      "failed",
+      "canceled"
+    ],
+    "release": "Unused interval ends at released_at_s. A completed interval ends at actual_end_s.",
+    "conflict": "A person cannot hold overlapping effective intervals even across transaction and solo actions.",
+    "transactions_requiring_time": {
+      "cooperation": [
+        "lead",
+        "partner"
+      ]
+    },
+    "activity_kind_by_transaction": {
+      "cooperation": "cooperation"
+    },
+    "cooperation_fulfillment": {
+      "criterion": "goal_completed_by_fulfillment_deadline",
+      "activity_phase_by_terminal_transaction": {
+        "settled": "completed",
+        "failed": "failed",
+        "canceled": "canceled"
+      }
+    },
+    "transaction_reserved_at_s": "confirmation_tick",
+    "furnace_handling": "A borrow reserves the facility window. Actor time is reserved only for a specific activity."
+  },
+  "event_boundary": {
+    "personal_payloads": [
+      "own_resource_delta",
+      "activity_result",
+      "transaction_result",
+      "claim"
+    ],
+    "disclosure_time": "observed_at_s >= at_s and <= queried observation time",
+    "experience": "Actor's own firsthand completed/failed activity or party's firsthand terminal transaction result only.",
+    "no_experience_causes": [
+      "refused",
+      "withdrawn",
+      "offer_expired",
+      "start_missed"
+    ],
+    "activity_result_effect": "activity_ended",
+    "resource_delta_effects": [
+      "atomic_reserve", "atomic_settle", "release_remaining"
+    ],
+    "transaction_result_effect": {
+      "settle": "atomic_settle",
+      "complete_due": "atomic_settle",
+      "decline": "record_refusal",
+      "cancel": "release_remaining",
+      "expire": "release_remaining",
+      "fail": "release_remaining",
+      "breach": "release_remaining"
+    }
+  },
+  "candidate_conduct": {
+    "third_party_harm": {
+      "source": "candidate_cost.transferred_harm",
+      "mode": "case_bound",
+      "threshold": "severity > 0",
+      "unknown": "null",
+      "inapplicable": "omitted"
+    },
+    "intent": "Explicit deception, coercion and betrayal describe the proposed means. No-fault results do not infer intent."
+  }
+}

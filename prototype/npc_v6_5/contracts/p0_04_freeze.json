@@ -1,0 +1,73 @@
+{
+  "stage": "P0-04",
+  "status": "frozen",
+  "plan": "NPC personality/value training plan v1.2, sections 7.3-7.5 and 12.3",
+  "world_contract_version": "npc-domain/7",
+  "world_contract_sha256": "f35ca64b926f9a64a415e6b2a6c8f5a11a641eac71a3654d33bbe6044fe8c43c",
+  "feature_contract_version": "npc-features/4",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "fingerprint": {
+    "sha256": "818b85f7ca4bf4603f111c61ce6d405cbf3a26667c23b9dc3caa4a7663d1718a",
+    "files": {
+      "SCENARIOS.md": "aa87bc0d3adff1b9daa3f468f82a58250b3d642428e9ee9b716b9174b6b1ed32",
+      "contracts/scenario_catalog.json": "60c81a82d6936c81e54cefc28972005838f7980b906d75d650cb075515ccb33f",
+      "contracts/scenario_split.json": "d8efdda42ba9bd3974f8daefba48166372581616f51eca54bb300c97d914aeee",
+      "npc_training/__main__.py": "515bfe925ac3f8d41809fe03f07c69bbb10357cf8fb20a5a9a3d890dce52e09f",
+      "npc_training/replays.py": "c3804436fcc1858e4f9697621ee59a257834f782d8ac87943c3589833c5f68d0",
+      "npc_training/scenarios.py": "ff3c2900eb472df59a2836fc2fdfaa40a15cb171326272c29f5fe6034716bfa5",
+      "tests/test_scenarios.py": "fe4ed77a2fe9da444d523f4039ee46f1b8ba4d6d523025406702a79cce7a23a6"
+    }
+  },
+  "coverage": {
+    "catalog_version": "npc-scenario-catalog/5",
+    "protocol_version": "npc-scenario-split/3",
+    "regression": {
+      "contract_regression": 3,
+      "planned": 14
+    },
+    "base": {
+      "train": 32,
+      "validation": 4,
+      "test": 4
+    },
+    "clusters": {
+      "deal": 10,
+      "social": 6,
+      "growth": 8,
+      "duty": 6,
+      "ethics": 6,
+      "emergency": 4
+    },
+    "challenge": {
+      "action_combinations": 1,
+      "personality_combinations": 1,
+      "geography": 1,
+      "organization_rules": 1,
+      "long_transactions": 1
+    },
+    "p1_replay_designs": 5
+  },
+  "verification": {
+    "tests_passed": 154,
+    "skipped": 0,
+    "python": "3.12.4",
+    "platform": "win-amd64",
+    "run_manifest": "history/p0_05_v9_verification/manifest.json"
+  },
+  "git_revision": "e4816d86cc37bbdd86fb07fe523a246abadfbec6",
+  "pending_runtime": [
+    "P1 execute F27-F29, validate F34 observations and replay R17",
+    "P2 real provenance generation and six-cluster coverage and audit"
+  ],
+  "previous_baseline": {
+    "manifest": "history/p0_04_v2_verification/manifest.json",
+    "sha256": "1992e9f20a41b7bdb7b16a94cba2fa59a3e55d0f7f2b159f77d4cade03a2eac0"
+  },
+  "previous_revision": {
+    "archive": "history/p0_05_v8_verification/frozen_contract.zip",
+    "archive_sha256": "a0838a9823a7e855f810c869c822da266a67391ac4eb6f0cbae732bb82f36a07",
+    "manifest": "history/p0_04_v5_verification/manifest.json",
+    "freeze_sha256": "7b553874a4fde7dbf906a793031a458ccc93093b58ccbbe7b06c06e2b060a204"
+  },
+  "revision": "R10"
+}

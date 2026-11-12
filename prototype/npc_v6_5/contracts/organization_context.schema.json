@@ -1,0 +1,1261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:npc-v65:organization-context:1",
+  "title": "Organization context and authority records",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "observed_at_s",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "npc-org-context/1"
+    },
+    "observed_at_s": {
+      "$ref": "#/$defs/instant"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instant": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "membership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "membership_kind",
+        "organization_ref",
+        "valid_from_s",
+        "valid_to_s",
+        "ref",
+        "kind",
+        "source_event_ref",
+        "closed_event_ref"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "membership_kind": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "membership"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "closed_event_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "membership_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "membership_kind",
+        "organization_ref",
+        "valid_from_s",
+        "valid_to_s"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "membership_kind": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "affiliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "faction_ref",
+        "identity_ref",
+        "subject_ref",
+        "valid_from_s",
+        "valid_to_s",
+        "ref",
+        "kind",
+        "source_event_ref",
+        "closed_event_ref"
+      ],
+      "properties": {
+        "faction_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "identity_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "affiliation"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "closed_event_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "affiliation_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "faction_ref",
+        "identity_ref",
+        "subject_ref",
+        "valid_from_s",
+        "valid_to_s"
+      ],
+      "properties": {
+        "faction_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "identity_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "appointment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "organization_ref",
+        "role_ref",
+        "valid_from_s",
+        "valid_to_s",
+        "ref",
+        "kind",
+        "source_event_ref",
+        "closed_event_ref",
+        "membership_ref"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "role_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "appointment"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "closed_event_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "membership_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "appointment_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "organization_ref",
+        "role_ref",
+        "valid_from_s",
+        "valid_to_s",
+        "membership_ref"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "role_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "membership_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "permission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "organization_ref",
+        "permission_key",
+        "scope_ref",
+        "valid_from_s",
+        "valid_to_s",
+        "ref",
+        "kind",
+        "source_event_ref",
+        "closed_event_ref",
+        "membership_ref"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "permission_key": {
+          "$ref": "#/$defs/reference"
+        },
+        "scope_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "permission"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "closed_event_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "membership_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "permission_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "organization_ref",
+        "permission_key",
+        "scope_ref",
+        "valid_from_s",
+        "valid_to_s",
+        "membership_ref"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "permission_key": {
+          "$ref": "#/$defs/reference"
+        },
+        "scope_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "membership_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audience",
+        "effect",
+        "organization_ref",
+        "permission_key",
+        "rule_ref",
+        "scope_ref",
+        "template",
+        "valid_from_s",
+        "valid_to_s",
+        "ref",
+        "kind",
+        "source_event_ref",
+        "closed_event_ref",
+        "revision"
+      ],
+      "properties": {
+        "audience": {
+          "enum": [
+            "all",
+            "members"
+          ]
+        },
+        "effect": {
+          "enum": [
+            "allow",
+            "deny",
+            "require_permission"
+          ]
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "permission_key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "scope_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "template": {
+          "const": "knowledge.research"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "rule"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "closed_event_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "effect": {
+                "const": "require_permission"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permission_key": {
+                "$ref": "#/$defs/reference"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "permission_key": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rule_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audience",
+        "effect",
+        "organization_ref",
+        "permission_key",
+        "rule_ref",
+        "scope_ref",
+        "template",
+        "valid_from_s",
+        "valid_to_s"
+      ],
+      "properties": {
+        "audience": {
+          "enum": [
+            "all",
+            "members"
+          ]
+        },
+        "effect": {
+          "enum": [
+            "allow",
+            "deny",
+            "require_permission"
+          ]
+        },
+        "organization_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "permission_key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "scope_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "template": {
+          "const": "knowledge.research"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "tradition_mastery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "level",
+        "tradition_ref",
+        "valid_from_s",
+        "valid_to_s",
+        "ref",
+        "kind",
+        "source_event_ref",
+        "closed_event_ref"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "level": {
+          "enum": [
+            "learned",
+            "mastered"
+          ]
+        },
+        "tradition_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "tradition_mastery"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "closed_event_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "tradition_mastery_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_ref",
+        "level",
+        "tradition_ref",
+        "valid_from_s",
+        "valid_to_s"
+      ],
+      "properties": {
+        "actor_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "level": {
+          "enum": [
+            "learned",
+            "mastered"
+          ]
+        },
+        "tradition_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "reputation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "evaluator_group_ref",
+        "evidence_refs",
+        "subject_ref",
+        "value",
+        "valid_from_s",
+        "valid_to_s",
+        "ref",
+        "kind",
+        "source_event_ref",
+        "closed_event_ref"
+      ],
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/reference"
+        },
+        "evaluator_group_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "value": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "const": "reputation"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "closed_event_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "reputation_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "evaluator_group_ref",
+        "subject_ref",
+        "value",
+        "valid_from_s",
+        "valid_to_s"
+      ],
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/reference"
+        },
+        "evaluator_group_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "value": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "valid_from_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "valid_to_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "tradition_claim_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tradition_ref"
+      ],
+      "properties": {
+        "tradition_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "kind",
+        "subject_ref",
+        "claim_key",
+        "value",
+        "stance",
+        "confidence",
+        "learned_at_s",
+        "source_ref",
+        "revision",
+        "evidence_refs"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "kind": {
+          "enum": [
+            "membership",
+            "affiliation",
+            "appointment",
+            "permission",
+            "rule",
+            "tradition_mastery",
+            "reputation",
+            "tradition"
+          ]
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "claim_key": {
+          "enum": [
+            "membership",
+            "affiliation",
+            "appointment",
+            "permission",
+            "rule",
+            "tradition_mastery",
+            "reputation",
+            "tradition"
+          ]
+        },
+        "value": {
+          "type": "object"
+        },
+        "stance": {
+          "const": "supported"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "learned_at_s": {
+          "$ref": "#/$defs/instant"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "membership"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "membership"
+              },
+              "value": {
+                "$ref": "#/$defs/membership_claim_value"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "affiliation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "affiliation"
+              },
+              "value": {
+                "$ref": "#/$defs/affiliation_claim_value"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "appointment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "appointment"
+              },
+              "value": {
+                "$ref": "#/$defs/appointment_claim_value"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "permission"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "permission"
+              },
+              "value": {
+                "$ref": "#/$defs/permission_claim_value"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rule"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "rule"
+              },
+              "value": {
+                "$ref": "#/$defs/rule_claim_value"
+              },
+              "revision": {
+                "$ref": "#/$defs/revision"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "tradition_mastery"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "tradition_mastery"
+              },
+              "value": {
+                "$ref": "#/$defs/tradition_mastery_claim_value"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "reputation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "reputation"
+              },
+              "value": {
+                "$ref": "#/$defs/reputation_claim_value"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "tradition"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "claim_key": {
+                "const": "tradition"
+              },
+              "value": {
+                "$ref": "#/$defs/tradition_claim_value"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authority_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "catalog",
+        "records",
+        "claims",
+        "labels"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "npc-org-context/1"
+        },
+        "catalog": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "factions",
+            "traditions",
+            "groups"
+          ],
+          "properties": {
+            "factions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "uniqueItems": true
+            },
+            "traditions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "uniqueItems": true
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "records": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/reference"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/membership"
+              },
+              {
+                "$ref": "#/$defs/affiliation"
+              },
+              {
+                "$ref": "#/$defs/appointment"
+              },
+              {
+                "$ref": "#/$defs/permission"
+              },
+              {
+                "$ref": "#/$defs/rule"
+              },
+              {
+                "$ref": "#/$defs/tradition_mastery"
+              },
+              {
+                "$ref": "#/$defs/reputation"
+              }
+            ]
+          }
+        },
+        "claims": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/reference"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/reference"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/claim"
+            }
+          }
+        },
+        "labels": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/reference"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "subject_ref",
+              "label",
+              "issuer_ref",
+              "published_at_s",
+              "source_event_ref"
+            ],
+            "properties": {
+              "subject_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "label": {
+                "$ref": "#/$defs/reference"
+              },
+              "issuer_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "published_at_s": {
+                "$ref": "#/$defs/instant"
+              },
+              "source_event_ref": {
+                "$ref": "#/$defs/reference"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

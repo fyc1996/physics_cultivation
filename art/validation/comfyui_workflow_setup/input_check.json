@@ -1,0 +1,12 @@
+{
+  "source": "art/references/02_lanchuan_v2_expanded_south_aerial_4k_upscaled.png",
+  "input": "physics_cultivation/lanchuan_8f8c4d3debd8d153.png",
+  "source_sha256": "8f8c4d3debd8d153f138e6d4043a527bf82e8e421f208915886f9d782a391cf5",
+  "uploaded_sha256": "8f8c4d3debd8d153f138e6d4043a527bf82e8e421f208915886f9d782a391cf5",
+  "identical": true,
+  "queue_after_setup": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "submitted_inference": false
+}

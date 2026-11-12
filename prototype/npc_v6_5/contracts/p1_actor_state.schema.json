@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1-01 NPC authority actor state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "actor_ref",
+    "site_ref",
+    "initial_age_s",
+    "age_s",
+    "remaining_lifespan_s",
+    "lifespan_end_s",
+    "alive",
+    "practice_s",
+    "research_s",
+    "extensions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "npc-actor-state/1"
+    },
+    "actor_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "site_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "initial_age_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "age_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "remaining_lifespan_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "lifespan_end_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "alive": {
+      "type": "boolean"
+    },
+    "practice_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "research_s": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9223372036854775807
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "realm": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "cultivation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "injuries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "death_cause": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "alive": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "remaining_lifespan_s": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "extensions": {
+            "not": {
+              "required": [
+                "death_cause"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "remaining_lifespan_s": {
+            "const": 0
+          }
+        }
+      }
+    }
+  ]
+}

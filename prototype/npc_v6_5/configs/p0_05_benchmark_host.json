@@ -1,0 +1,80 @@
+{
+  "schema_version": "npc-benchmark-host/1",
+  "status": "development_reference_only",
+  "inventory_date": "2026-12-05",
+  "os": "Windows 11",
+  "cpu": "AMD Ryzen 5 7500F",
+  "logical_cores": 12,
+  "available_to_os_ram_bytes": 16878043136,
+  "gpu": "AMD Radeon RX 6750 GRE 12GB",
+  "gpu_driver": "32.0.21045.29003",
+  "gpu_registry_memory_bytes": 12868124672,
+  "python": "CPython 3.12.4 x64",
+  "training_backends": [
+    "DirectML GPU",
+    "PyTorch CPU reference"
+  ],
+  "lock_files": [
+    "requirements-directml.lock",
+    "requirements-cpu.lock"
+  ],
+  "benchmarks": {
+    "initial_batch_sizes": [
+      1,
+      8,
+      32,
+      64
+    ],
+    "initial_candidate_counts": [
+      1,
+      8,
+      16,
+      32
+    ],
+    "runtime_requires_recorded_backend_and_actual_batch_size": true
+  },
+  "initial_resource_budget": {
+    "local_gpu_hours_p2_planning_estimate": 8,
+    "cpu_only_fallback": "retain all three seeds and report slower trial; keep incomplete runs separate",
+    "paid_compute": "unbudgeted",
+    "human_p2_reviewed_decisions": 100,
+    "human_g2_pairs": 200,
+    "human_g2_reviews_per_pair": 2,
+    "planned_human_hours": "record actual duration and remaining capacity at stage start",
+    "budget_kind": "initial_planning_estimate"
+  },
+  "resource_planning": {
+    "review_reserve_percent": 20,
+    "stages": {
+      "P2": {
+        "decisions": 5000,
+        "minimum_review_units": 100,
+        "reviewers_per_unit": 1,
+        "minutes_per_ballot": 3,
+        "gpu_hour_limit": 8,
+        "cpu_hour_limit": 24,
+        "wall_hour_limit": 24,
+        "seeds": [
+          17,
+          42,
+          113
+        ]
+      },
+      "P3": {
+        "decisions": 200000,
+        "minimum_review_units": 200,
+        "reviewers_per_unit": 2,
+        "minutes_per_ballot": 4,
+        "gpu_hour_limit": 48,
+        "cpu_hour_limit": 72,
+        "wall_hour_limit": 72,
+        "seeds": [
+          17,
+          42,
+          113
+        ]
+      }
+    },
+    "paid_compute": "only_when_local_compute_insufficient_and_quote_within_externally_approved_limit"
+  }
+}

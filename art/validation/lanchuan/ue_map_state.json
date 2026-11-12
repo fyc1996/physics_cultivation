@@ -1,0 +1,1243 @@
+{
+  "world": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect",
+  "template_exists": true,
+  "landscapes": [
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.Landscape_UAID_A85E45CFE404FBD100_1221515703",
+      "location": [
+        -100800.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "components": 0
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_2_0",
+      "location": [
+        -25200.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        997.265625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_3_0",
+      "location": [
+        -25200.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        100.0
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_3_0",
+      "location": [
+        0.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        100.0
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_5_0",
+      "location": [
+        -25200.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        642.578125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_4_0",
+      "location": [
+        -25200.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        100.0
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_5_0",
+      "location": [
+        0.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        601.5625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_4_0",
+      "location": [
+        0.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        100.0
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_0_0",
+      "location": [
+        -100800.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2443.75
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_1_0",
+      "location": [
+        -100800.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1656.25
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_0_0",
+      "location": [
+        -75600.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3025.0
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_1_0",
+      "location": [
+        -75600.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1375.0
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_2_0",
+      "location": [
+        -100800.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1846.875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_3_0",
+      "location": [
+        -100800.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        4117.96875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_2_0",
+      "location": [
+        -75600.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3943.75
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_3_0",
+      "location": [
+        -75600.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3230.078125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_0_0",
+      "location": [
+        -50400.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2684.375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_1_0",
+      "location": [
+        -50400.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3286.328125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_0_0",
+      "location": [
+        -25200.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2494.53125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_1_0",
+      "location": [
+        -25200.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        4331.640625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_2_0",
+      "location": [
+        -50400.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2630.078125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_3_0",
+      "location": [
+        -50400.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        519.140625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_0_0",
+      "location": [
+        25200.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2008.59375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_0_0",
+      "location": [
+        0.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3346.875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_1_0",
+      "location": [
+        0.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3314.453125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_1_0",
+      "location": [
+        25200.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2723.828125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_0_0",
+      "location": [
+        50400.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2523.4375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_1_0",
+      "location": [
+        50400.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2595.3125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_2_0",
+      "location": [
+        25200.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3459.765625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_2_0",
+      "location": [
+        0.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        532.03125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_3_0",
+      "location": [
+        25200.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1655.078125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_2_0",
+      "location": [
+        50400.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        4190.625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_3_0",
+      "location": [
+        50400.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        4127.734375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_0_0",
+      "location": [
+        75600.0,
+        -100800.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3015.625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_1_0",
+      "location": [
+        75600.0,
+        -75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1581.25
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_2_0",
+      "location": [
+        75600.0,
+        -50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1923.4375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_3_0",
+      "location": [
+        75600.0,
+        -25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3153.125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_5_0",
+      "location": [
+        -100800.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3213.28125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_4_0",
+      "location": [
+        -100800.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        4211.71875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_6_0",
+      "location": [
+        -100800.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2839.84375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_5_0",
+      "location": [
+        -75600.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3944.140625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_4_0",
+      "location": [
+        -75600.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2191.40625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_6_0",
+      "location": [
+        -75600.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2976.5625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_7_0",
+      "location": [
+        -100800.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2671.09375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_7_0",
+      "location": [
+        -75600.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3289.0625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_4_0",
+      "location": [
+        -50400.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        82.421875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_5_0",
+      "location": [
+        -50400.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1804.6875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_6_0",
+      "location": [
+        -50400.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3083.203125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_6_0",
+      "location": [
+        -25200.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2531.640625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_7_0",
+      "location": [
+        -50400.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        4042.96875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_7_0",
+      "location": [
+        -25200.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3760.15625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_5_0",
+      "location": [
+        25200.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2944.140625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_4_0",
+      "location": [
+        25200.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1151.5625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_6_0",
+      "location": [
+        0.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1597.265625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_6_0",
+      "location": [
+        25200.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3737.5
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_4_0",
+      "location": [
+        50400.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3237.890625
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_5_0",
+      "location": [
+        50400.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3483.984375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_6_0",
+      "location": [
+        50400.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2756.25
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_7_0",
+      "location": [
+        0.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        1987.5
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_7_0",
+      "location": [
+        25200.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3571.09375
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_7_0",
+      "location": [
+        50400.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2003.125
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_4_0",
+      "location": [
+        75600.0,
+        0.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2068.75
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_5_0",
+      "location": [
+        75600.0,
+        25200.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        3861.71875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_6_0",
+      "location": [
+        75600.0,
+        50400.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2892.1875
+      ],
+      "components": 4
+    },
+    {
+      "path": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_7_0",
+      "location": [
+        75600.0,
+        75600.0,
+        100.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "extent": [
+        12600.0,
+        12600.0,
+        2071.875
+      ],
+      "components": 4
+    }
+  ],
+  "height_import_doc": "x.landscape_import_heightmap_from_render_target(render_target, import_height_from_rg_channel=False, edit_layer_index=0) -> bool\r\nOverwrites a landscape heightmap with render target data\r\n\r\nArgs:\r\n    render_target (TextureRenderTarget2D): Valid render target with a format of RTF_RGBA16f, RTF_RGBA32f or RTF_RGBA8\r\n    import_height_from_rg_channel (bool): Only relevant when using format RTF_RGBA16f or RTF_RGBA32f, and will tell us if we should import the height data from the R channel only of the Render target or from R & G. Note that using RTF_RGBA16f with InImportHeightFromRGChannel == false, could have precision loss Only works in the editor\r\n    edit_layer_index (int32): \r\n\r\nReturns:\r\n    bool:",
+  "rt_create_doc": "X.create_render_target2d(world_context_object, width=256, height=256, format=TextureRenderTargetFormat.RTF_RGBA16F, clear_color=[0.000000, 0.000000, 0.000000, 1.000000], auto_generate_mip_maps=False, support_ua_vs=False) -> TextureRenderTarget2D\r\nCreates a new render target and initializes it to the specified dimensions\r\n\r\nArgs:\r\n    world_context_object (Object): \r\n    width (int32): \r\n    height (int32): \r\n    format (TextureRenderTargetFormat): \r\n    clear_color (LinearColor): \r\n    auto_generate_mip_maps (bool): \r\n    support_ua_vs (bool): \r\n\r\nReturns:\r\n    TextureRenderTarget2D:"
+}

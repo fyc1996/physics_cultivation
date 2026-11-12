@@ -1,0 +1,203 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "_meta": {
+      "title": "01 模型 / 本机 SDXL Base"
+    }
+  },
+  "2": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "sdxl_vae_fp16fix.safetensors"
+    },
+    "_meta": {
+      "title": "02 VAE / SDXL fp16 fix"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "physics_cultivation/lanchuan_8f8c4d3debd8d153.png"
+    },
+    "_meta": {
+      "title": "05 选择单幅参考图 / 细化时换成已选成图"
+    }
+  },
+  "4": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 2.0,
+      "resolution_steps": 8,
+      "image": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "06 保持比例 / 重绘 1MP；细化 2MP"
+    }
+  },
+  "5": {
+    "class_type": "GetImageSize",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "自动读取尺寸 / 同步 SDXL 编码"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncodeSDXL",
+    "inputs": {
+      "width": [
+        "5",
+        0
+      ],
+      "height": [
+        "5",
+        1
+      ],
+      "crop_w": 0,
+      "crop_h": 0,
+      "target_width": [
+        "5",
+        0
+      ],
+      "target_height": [
+        "5",
+        1
+      ],
+      "text_g": "Wide aerial view looking north from above the southern entrance of Lanchuan mountain sect, a spacious mountain valley settlement with generous woodland gaps. A modest timber and stone entrance gate in foreground leads along a continuous central road to a south-facing main hall in the middle distance. Grouped residential courtyards and terraced medicinal fields lie west of the axis, a three-storey scripture library and a bent old pine on the northwest teaching terrace, a few meditation cave entrances on the northern cliffs. A main stream follows the eastern valley from northeast to southeast, one principal multi-span timber beam bridge on stone piers crosses east of the main hall. Workshops stand on the northeastern east-bank terrace, an open training court lies further south on the east bank. Buildings sit on accessible terraces and gentle slopes, natural forest covers most hills, mountains frame the distant horizon. One continuous environment view. Semi-realistic Chinese cultivation game environment, credible three-dimensional architecture and terrain, restrained fantasy, quiet lived-in mountain sanctuary, weathered dark timber, charcoal grey clay roof tiles, rough blue-grey stone, faded lime plaster, muted forest green vegetation, soft natural morning daylight, subtle cool warm contrast, readable foreground middle ground and distant mountains, physically plausible materials, restrained ornament, natural human scale.",
+      "text_l": "Wide aerial view looking north from above the southern entrance of Lanchuan mountain sect, a spacious mountain valley settlement with generous woodland gaps. A modest timber and stone entrance gate in foreground leads along a continuous central road to a south-facing main hall in the middle distance. Grouped residential courtyards and terraced medicinal fields lie west of the axis, a three-storey scripture library and a bent old pine on the northwest teaching terrace, a few meditation cave entrances on the northern cliffs. A main stream follows the eastern valley from northeast to southeast, one principal multi-span timber beam bridge on stone piers crosses east of the main hall. Workshops stand on the northeastern east-bank terrace, an open training court lies further south on the east bank. Buildings sit on accessible terraces and gentle slopes, natural forest covers most hills, mountains frame the distant horizon. One continuous environment view. Readable timber columns and beam joints, layered roof tiles with substantial eaves, naturally worn paving embedded in soil, irregular rock strata, sparse moss in damp joints, asymmetrical old pine branches, realistic bamboo clusters, fine material detail subordinate to large forms, clear near-field silhouettes.",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "03 场景、风格与构造 / 正向"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncodeSDXL",
+    "inputs": {
+      "width": [
+        "5",
+        0
+      ],
+      "height": [
+        "5",
+        1
+      ],
+      "crop_w": 0,
+      "crop_h": 0,
+      "target_width": [
+        "5",
+        0
+      ],
+      "target_height": [
+        "5",
+        1
+      ],
+      "text_g": "anime, cartoon, chibi, flat illustration, ink painting, watercolor, cyberpunk, science fiction, western castle, Japanese torii, oversaturated colors, neon, glowing buildings, floating islands, floating architecture, excessive gold, giant exaggerated eaves, plastic materials, polished wet surfaces everywhere, excessive bloom, overexposure, heavy fog hiding architecture, oversharpening, repetitive buildings, impossible stairs, disconnected roads, warped beams, crooked pillars, melted roof tiles, duplicate bridges, text, labels, captions, lettering, watermark, logo, frame, collage, contact sheet, multi-panel image",
+      "text_l": "anime, cartoon, chibi, flat illustration, ink painting, watercolor, cyberpunk, science fiction, western castle, Japanese torii, oversaturated colors, neon, glowing buildings, floating islands, floating architecture, excessive gold, giant exaggerated eaves, plastic materials, polished wet surfaces everywhere, excessive bloom, overexposure, heavy fog hiding architecture, oversharpening, repetitive buildings, impossible stairs, disconnected roads, warped beams, crooked pillars, melted roof tiles, duplicate bridges, text, labels, captions, lettering, watermark, logo, frame, collage, contact sheet, multi-panel image",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "04 排除风格 / 负向"
+    }
+  },
+  "8": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8,
+      "pixels": [
+        "4",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "07 分块编码 / 保留参考构图"
+    }
+  },
+  "9": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 2026111602,
+      "steps": 20,
+      "cfg": 5.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.22,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "08 采样 / 记录种子与降噪"
+    }
+  },
+  "10": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8,
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "09 分块解码 / 不代表采样分块"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "PhysicsCultivation/lanchuan/02_refine/lanchuan_02_refine",
+      "images": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "10 保存 PNG / 自带提示词和工作流"
+    }
+  }
+}

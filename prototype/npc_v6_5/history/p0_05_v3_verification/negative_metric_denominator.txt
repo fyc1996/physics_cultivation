@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\WpSystem\S-1-5-21-1518949394-1527115750-1657182643-1001\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f6afee37-2cb9-4d2b-a388-4dd6ea8a3a31}\Temp\npc-p0-05-f43-irz47gdq\npc_training\acceptance.py", line 188, in <module>
+    print(json.dumps(verification(), indent=2))
+                     ^^^^^^^^^^^^^^
+  File "D:\WpSystem\S-1-5-21-1518949394-1527115750-1657182643-1001\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f6afee37-2cb9-4d2b-a388-4dd6ea8a3a31}\Temp\npc-p0-05-f43-irz47gdq\npc_training\acceptance.py", line 174, in verification
+    outcome = validate_acceptance(dictionary, protocol, host, features)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WpSystem\S-1-5-21-1518949394-1527115750-1657182643-1001\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f6afee37-2cb9-4d2b-a388-4dd6ea8a3a31}\Temp\npc-p0-05-f43-irz47gdq\npc_training\acceptance.py", line 131, in validate_acceptance
+    metrics = validate_metrics(dictionary, protocol)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WpSystem\S-1-5-21-1518949394-1527115750-1657182643-1001\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f6afee37-2cb9-4d2b-a388-4dd6ea8a3a31}\Temp\npc-p0-05-f43-irz47gdq\npc_training\acceptance.py", line 88, in validate_metrics
+    require_frozen_rule("metric", dictionary)
+  File "D:\WpSystem\S-1-5-21-1518949394-1527115750-1657182643-1001\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f6afee37-2cb9-4d2b-a388-4dd6ea8a3a31}\Temp\npc-p0-05-f43-irz47gdq\npc_training\acceptance.py", line 62, in require_frozen_rule
+    raise ValueError(f"{section}: rules differ from the P0-05 acceptance contract")
+ValueError: metric: rules differ from the P0-05 acceptance contract

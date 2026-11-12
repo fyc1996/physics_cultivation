@@ -1,0 +1,24 @@
+{
+  "run_id": "669c68628bf34fe7a511889908c5e901",
+  "command": "smoke",
+  "configuration": {
+    "project_version": "6.5",
+    "stage": "P0-01",
+    "seed": 17,
+    "reference_seeds": [
+      17,
+      42,
+      113
+    ]
+  },
+  "python": "3.12.4",
+  "platform": "win-amd64",
+  "source_sha256": "0cd0ba2d03985e5b44fe5dc4c1e4c05a340d6cc0fe0d9bc5eac6afae2a535bf2",
+  "dependency_lock_sha256": "6ffea855a587c35772905f64f03dc73be86deb421a10cfbdf4dbfe6516f1af41",
+  "probe": [
+    2241903809,
+    1778837931,
+    3464710496,
+    1303193990
+  ]
+}

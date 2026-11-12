@@ -1,0 +1,11 @@
+{
+  "verdict": "needs_fix",
+  "reviewer": "independent_component_visual_review",
+  "issues": [
+    {
+      "location": "whole image",
+      "cause": "Two tall stone columns and a cornice instead of one low square stone base",
+      "repair": "Generate one squat square stone solid with broad top and no attached column"
+    }
+  ]
+}

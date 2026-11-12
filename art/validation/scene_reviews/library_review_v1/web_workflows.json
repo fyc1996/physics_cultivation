@@ -1,0 +1,14 @@
+[
+  {
+    "workflow": "workflows/PhysicsCultivation/Library_v1_reference.json",
+    "readback_matches": true
+  },
+  {
+    "workflow": "workflows/PhysicsCultivation/Library_v1_explore.json",
+    "readback_matches": true
+  },
+  {
+    "workflow": "workflows/PhysicsCultivation/Library_v1_refine.json",
+    "readback_matches": true
+  }
+]

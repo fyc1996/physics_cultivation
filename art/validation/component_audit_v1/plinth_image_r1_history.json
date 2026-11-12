@@ -1,0 +1,202 @@
+{
+  "prompt": [
+    6,
+    "305d50b9-e226-406f-a2fb-6dc224b280b3",
+    {
+      "1": {
+        "class_type": "CheckpointLoaderSimple",
+        "inputs": {
+          "ckpt_name": "sd_xl_base_1.0.safetensors"
+        },
+        "_meta": {
+          "title": "01 模型 / 本机 SDXL Base"
+        }
+      },
+      "2": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "sdxl_vae_fp16fix.safetensors"
+        },
+        "_meta": {
+          "title": "02 VAE / SDXL fp16 fix"
+        }
+      },
+      "3": {
+        "class_type": "CLIPTextEncodeSDXL",
+        "inputs": {
+          "width": 768,
+          "height": 768,
+          "crop_w": 0,
+          "crop_h": 0,
+          "target_width": 768,
+          "target_height": 768,
+          "text_g": "One single low square grey stone block, squat rectangular solid, much wider than tall, a standalone square foundation stone, flat broad top with a shallow round indentation, one stepped bottom edge, weathered blue grey stone, minimal Chinese traditional carving, isolated entire object centered on a clean white background, three quarter product view, soft neutral light, clearly visible top and two sides, game asset reference.",
+          "text_l": "One single low square grey stone block, squat rectangular solid, much wider than tall, a standalone square foundation stone, flat broad top with a shallow round indentation, one stepped bottom edge, weathered blue grey stone, minimal Chinese traditional carving, isolated entire object centered on a clean white background, three quarter product view, soft neutral light, clearly visible top and two sides, game asset reference.",
+          "clip": [
+            "1",
+            1
+          ]
+        },
+        "_meta": {
+          "title": "03 场景、风格与构造 / 正向"
+        }
+      },
+      "4": {
+        "class_type": "CLIPTextEncodeSDXL",
+        "inputs": {
+          "width": 768,
+          "height": 768,
+          "crop_w": 0,
+          "crop_h": 0,
+          "target_width": 768,
+          "target_height": 768,
+          "text_g": "building, pillar, multiple objects, scenery, vegetation, hands, people, fog, text, collage, blur, neon, golden ornament , tall, vertical, columns, pillars, archway, roof, cornice, wall, several objects, pair, tower",
+          "text_l": "building, pillar, multiple objects, scenery, vegetation, hands, people, fog, text, collage, blur, neon, golden ornament , tall, vertical, columns, pillars, archway, roof, cornice, wall, several objects, pair, tower",
+          "clip": [
+            "1",
+            1
+          ]
+        },
+        "_meta": {
+          "title": "04 排除风格 / 负向"
+        }
+      },
+      "5": {
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+          "width": 768,
+          "height": 768,
+          "batch_size": 1
+        },
+        "_meta": {
+          "title": "05 构图尺寸 / 单张"
+        }
+      },
+      "6": {
+        "class_type": "KSampler",
+        "inputs": {
+          "seed": 2026111621,
+          "steps": 24,
+          "cfg": 5.5,
+          "sampler_name": "dpmpp_2m",
+          "scheduler": "karras",
+          "denoise": 1.0,
+          "model": [
+            "1",
+            0
+          ],
+          "positive": [
+            "3",
+            0
+          ],
+          "negative": [
+            "4",
+            0
+          ],
+          "latent_image": [
+            "5",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "08 采样 / 记录种子与降噪"
+        }
+      },
+      "7": {
+        "class_type": "VAEDecodeTiled",
+        "inputs": {
+          "tile_size": 512,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8,
+          "samples": [
+            "6",
+            0
+          ],
+          "vae": [
+            "2",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "09 分块解码 / 不代表采样分块"
+        }
+      },
+      "8": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "filename_prefix": "PhysicsCultivation/component_audit_v1/plinth_reference",
+          "images": [
+            "7",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "10 保存 PNG / 自带提示词和工作流"
+        }
+      }
+    },
+    {
+      "create_time": 1794840292746
+    },
+    [
+      "8"
+    ]
+  ],
+  "outputs": {
+    "8": {
+      "images": [
+        {
+          "filename": "plinth_reference_00002_.png",
+          "subfolder": "PhysicsCultivation\\component_audit_v1",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 768,
+            "height": 768
+          }
+        }
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "305d50b9-e226-406f-a2fb-6dc224b280b3",
+          "timestamp": 1794840292747
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "5"
+          ],
+          "prompt_id": "305d50b9-e226-406f-a2fb-6dc224b280b3",
+          "timestamp": 1794840292748
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "305d50b9-e226-406f-a2fb-6dc224b280b3",
+          "timestamp": 1794840308294
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "8": {
+      "node_id": "8",
+      "display_node": "8",
+      "parent_node": null,
+      "real_node_id": "8"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "actor": "user",
+  "decision": "resume",
+  "object_id": "plinth",
+  "stage": "part_detail",
+  "message": "允许从最后一张图裁取主石块，作为柱础继续验证（推荐）"
+}

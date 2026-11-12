@@ -1,0 +1,71 @@
+{
+  "stage": "P0-04",
+  "status": "frozen",
+  "plan": "NPC personality/value training plan v1.2, sections 7.3-7.5 and 12.3",
+  "world_contract_version": "npc-domain/7",
+  "world_contract_sha256": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+  "feature_contract_version": "npc-features/4",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "fingerprint": {
+    "sha256": "8e86b28a2cb1d365651b1fe073f3cbd0474463cb978d1e335a4fb21906b89b96",
+    "files": {
+      "SCENARIOS.md": "1bde94af6b5a7b01f06df01e37728b9e4f43db0a9c75c7b346866121efba781b",
+      "contracts/scenario_catalog.json": "39c771c360847e55a354cbe06c617062e8fffe5a966d9f7021d03fe7bd30a731",
+      "contracts/scenario_split.json": "681046e6f2749c067a360b3f30b0244587a45340ef5de396a6eb5cfbac470ead",
+      "npc_training/__main__.py": "515bfe925ac3f8d41809fe03f07c69bbb10357cf8fb20a5a9a3d890dce52e09f",
+      "npc_training/replays.py": "37b5a6ddb61b2b39ba7302b82ee602d9d1b64c1a30f63381c7355fb49280b45e",
+      "npc_training/scenarios.py": "0b40ddd1c2b93c241f1a2f3528f8ec16c4c715d6e5b238e02d01677705d81c49",
+      "tests/test_scenarios.py": "e2e99e74cffad7355e4f4dc2bbeea129d1e4ad414ec72a66afbd1193aa5b9c26"
+    }
+  },
+  "coverage": {
+    "catalog_version": "npc-scenario-catalog/4",
+    "protocol_version": "npc-scenario-split/3",
+    "regression": {
+      "contract_regression": 3,
+      "planned": 13
+    },
+    "base": {
+      "train": 32,
+      "validation": 4,
+      "test": 4
+    },
+    "clusters": {
+      "deal": 10,
+      "social": 6,
+      "growth": 8,
+      "duty": 6,
+      "ethics": 6,
+      "emergency": 4
+    },
+    "challenge": {
+      "action_combinations": 1,
+      "personality_combinations": 1,
+      "geography": 1,
+      "organization_rules": 1,
+      "long_transactions": 1
+    },
+    "p1_replay_designs": 5
+  },
+  "verification": {
+    "tests_passed": 97,
+    "skipped": 0,
+    "python": "3.12.4",
+    "platform": "win-amd64",
+    "test_command": "python -B -m unittest discover -s tests -v",
+    "run_manifest": "history/p0_04_v4_verification/manifest.json"
+  },
+  "git_revision": "e4816d86cc37bbdd86fb07fe523a246abadfbec6",
+  "pending_runtime": [
+    "P1 F27-F29 and G0 authority-world replay",
+    "P2 F30 real provenance generation and cross-partition audit"
+  ],
+  "previous_baseline": {
+    "manifest": "history/p0_04_v2_verification/manifest.json",
+    "sha256": "1992e9f20a41b7bdb7b16a94cba2fa59a3e55d0f7f2b159f77d4cade03a2eac0"
+  },
+  "previous_revision": {
+    "freeze_sha256": "399193288beb054e300583c6a6ecaba365da85fa9211fb12a094cb925c7215cc",
+    "manifest": "history/p0_04_v3_verification/manifest.json"
+  }
+}

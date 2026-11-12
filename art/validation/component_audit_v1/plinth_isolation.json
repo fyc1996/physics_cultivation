@@ -1,0 +1,31 @@
+{
+  "source": "art/references/component_audit_v1/plinth_r2.png",
+  "mask_polygon": [
+    [
+      98,
+      371
+    ],
+    [
+      484,
+      259
+    ],
+    [
+      638,
+      326
+    ],
+    [
+      638,
+      343
+    ],
+    [
+      253,
+      494
+    ],
+    [
+      99,
+      391
+    ]
+  ],
+  "operation": "Isolate central slab on white background, crop and resize for encoder; no new geometry detail generated",
+  "user_evidence": "art\\validation\\component_audit_v1\\user_plinth_resume.json"
+}

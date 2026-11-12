@@ -1,0 +1,6 @@
+{
+  "project_version": "6.5",
+  "stage": "P0-01",
+  "seed": 17,
+  "reference_seeds": [17, 42, 113]
+}

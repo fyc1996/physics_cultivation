@@ -1,0 +1,233 @@
+{
+  "schema": "mind55-browser-acceptance/1",
+  "url": "http://127.0.0.1:6766",
+  "started_at": "2026-11-22T15:17:40.757Z",
+  "passed": true,
+  "actual_edge": true,
+  "harness": "D:\\AI\\physics_cultivation\\prototype\\shared_world\\observer\\validate_v55_browser.cjs",
+  "harness_sha256": "83e6d59baa8e09fc86f9ddc79a22270625acff1dc18c67ff42ea3c4c368daf2c",
+  "checks": [
+    {
+      "name": "actual_trained_model_and_bound_sources",
+      "passed": true,
+      "identity": "30ea4573a092c210085a3b58a7fbaa90dbf5e2ff513230250b8dfcdabfa392c7",
+      "updates": 300
+    },
+    {
+      "name": "select_npc_and_personal_goals",
+      "passed": true,
+      "actor": "actor.6"
+    },
+    {
+      "name": "step_real_goal_route_scores_receipt",
+      "passed": true,
+      "actor": "actor.3",
+      "goal_id": "actor.3.purpose.exploration.discover",
+      "selected": {
+        "action": {
+          "verb": "inform",
+          "terms": {
+            "to": "actor.7",
+            "topic": "inventory",
+            "inquiry": "social-event.3"
+          }
+        },
+        "goal_id": "actor.3.purpose.exploration.discover",
+        "objective": "information.respond",
+        "target": "actor.7",
+        "route": "inform",
+        "score": 5.939383506774902,
+        "chosen": true
+      },
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "social-event.5",
+        "command_id": "open-decision.5"
+      },
+      "work_after": null
+    },
+    {
+      "name": "auto_start_pause_and_settle",
+      "passed": true,
+      "revision": 8,
+      "now": 31104000000
+    },
+    {
+      "name": "dynamic_player_candidate_submission",
+      "passed": true,
+      "attempts": [
+        {
+          "key": "c7a407e46848e18805b0172244913ef90ccd451b87c988793071c6c75ba62ff6",
+          "action": {
+            "verb": "inquire",
+            "terms": {
+              "to": "actor.3",
+              "topic": "inventory"
+            }
+          },
+          "receipt": {
+            "accepted": true,
+            "reason": "",
+            "reference": "social-event.7",
+            "command_id": "open-decision.7"
+          }
+        }
+      ],
+      "accepted_receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "social-event.7",
+        "command_id": "open-decision.7"
+      }
+    },
+    {
+      "name": "real_stale_menu_rejected_and_ui_recovers",
+      "passed": true,
+      "status": 400,
+      "error": "操作菜单已过期，请刷新后重新选择",
+      "before_sha256": "0ab341ec050d07deaefdffc939694bce0c09411a161827718cdfe967e7c120cf",
+      "after_sha256": "0ab341ec050d07deaefdffc939694bce0c09411a161827718cdfe967e7c120cf"
+    },
+    {
+      "name": "actual_download_change_upload_exact_same_model_restore",
+      "passed": true,
+      "saved_sha256": "0ab341ec050d07deaefdffc939694bce0c09411a161827718cdfe967e7c120cf",
+      "changed_sha256": "91acc4a414a7d38cfe346dc6ed0dcd5888e2b05fa5059cd1812b3d3b70ee0f39",
+      "restored_sha256": "0ab341ec050d07deaefdffc939694bce0c09411a161827718cdfe967e7c120cf"
+    },
+    {
+      "name": "inspect_executed_npc_goal_on_screen",
+      "passed": true,
+      "actor": "actor.3",
+      "goal": "actor.3.purpose.exploration.discover"
+    },
+    {
+      "name": "desktop_layout_and_controls",
+      "passed": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "geometry": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "mapCount": 1,
+        "goalText": true
+      }
+    },
+    {
+      "name": "mobile_layout_and_controls",
+      "passed": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "geometry": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "mapCount": 1,
+        "goalText": true
+      }
+    },
+    {
+      "name": "no_uncaught_js_or_unexpected_network_errors",
+      "passed": true,
+      "expected_stale_status": 400
+    }
+  ],
+  "javascript_errors": [],
+  "unhandled_rejections": [],
+  "console_errors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:6766/favicon.ico",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "location": {
+        "url": "http://127.0.0.1:6766/api/action",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "http_errors": [
+    {
+      "url": "http://127.0.0.1:6766/api/action",
+      "status": 400
+    }
+  ],
+  "request_failures": [],
+  "artifacts": [
+    {
+      "kind": "actual_ui_checkpoint_download",
+      "path": "D:\\AI\\physics_cultivation\\docs\\technical\\validation\\data\\mind-v55-20261122-observer-r2.checkpoint.json",
+      "sha256": "5968b006d681616286788e18f03a9fab2da463cdf79407e2fd25d2c6dde46f52",
+      "suggested_filename": "mind55-55008-31104000000.json"
+    },
+    {
+      "kind": "desktop_screenshot",
+      "path": "D:\\AI\\physics_cultivation\\docs\\technical\\validation\\data\\mind-v55-20261122-observer-r2.png",
+      "sha256": "8e36d3a8208994e42952c81ed1dd6f54750e453cfdb275fb4fd87cac5ec8bed3"
+    },
+    {
+      "kind": "mobile_screenshot",
+      "path": "D:\\AI\\physics_cultivation\\docs\\technical\\validation\\data\\mind-v55-20261122-observer-r2.mobile.png",
+      "sha256": "7b5f39827ac07e7d319095271e80523b2e5398f921432e96596bae92417cec4e"
+    }
+  ],
+  "playwright": "1.62.1",
+  "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "browser_version": "157.0.4341.60",
+  "model": {
+    "source": "NEURAL_INDIVIDUAL_MIND_V55",
+    "identity": "30ea4573a092c210085a3b58a7fbaa90dbf5e2ff513230250b8dfcdabfa392c7",
+    "execution_driver": {
+      "schema": "npc-event-driver/0.5.5",
+      "sha256": "2be255041420e9d2bddb61dd5b77ecc0e6a160250f80b540cd848d0f8690b332",
+      "sources": {
+        "prototype/shared_world/mind_runtime_v55.py": "ba464e164541f385a2aaf90c9a7332e40e35a79fa1d3eecafc947c2ed3e16637",
+        "prototype/shared_world/social_v55.py": "692bb478af0f6d98f0964a19370d200705905cb71a5cb1a94c9c5b9280d1f072",
+        "prototype/shared_world/social_v54.py": "b7e7f9ed9460a11a35f4c44f59482e3c94edaa8f25dce0eecf0abf8f219bddc9",
+        "prototype/shared_world/open_autonomy.py": "09ebf2db4c3b7d25a3462ae8b5ef8d93898b0c6f01063226bcf5bf373d98a8b1",
+        "prototype/shared_world/open_checkpoint.py": "07e00c8f9029896429aeb6ba848b42f0133f88f85baca1ebc369dca371a0ee20",
+        "prototype/shared_world/open_work.py": "5d73dcc46c4cfb100a6b783aedca4106a79885cc19fb3c07033a9c6e52940798",
+        "prototype/shared_world/open_decision_memory.py": "1c8b5a44d34b9f068febb0c36095858638dd84205bb0eae5ade34362ad570177",
+        "prototype/shared_world/open_routes.py": "eb87811e68cfba4aca6218abab2869bd498d19d77cb7800d39a13e057d2cc9f8",
+        "prototype/shared_world/personal_projection.py": "589df82f79539e6a602a4b5344357ba6a385a104248c97d253086a3401839c5b",
+        "prototype/npc_policy/mind_v55.py": "11b8452ea34bfb114f5a63751b871da026d39a1044590de88c316068f85ad69a",
+        "prototype/npc_policy/goals_v55.py": "879c1a370467797f584a3f5ed72ad2cc30fc69338e6eafe6d922e5dda5ac6e69",
+        "prototype/npc_policy/policy_v55.py": "4184d9c380a92789bf5173002b31fa0742cc7a4f688dc094dcb95ab724f89881",
+        "prototype/npc_policy/choices_v55.py": "b219cb6299ae9089f00ecf76e13c652e5b1a3526fd8e52e76f93885257371a6b"
+      }
+    },
+    "observer_source": {
+      "schema": "mind55-observer-source/1",
+      "sha256": "c520dc634b86561e42a4401a22b0f4b663b968fe9ab01330f3115500e2098207"
+    },
+    "manifest": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\checkpoints\\mind-v55-20261122-r1\\width64-seed619\\model.manifest.json",
+    "manifest_sha256": "30ea4573a092c210085a3b58a7fbaa90dbf5e2ff513230250b8dfcdabfa392c7",
+    "checkpoint": "D:\\AI\\physics_cultivation\\prototype\\npc_policy\\checkpoints\\mind-v55-20261122-r1\\width64-seed619\\model.pt",
+    "checkpoint_sha256": "9d1eebd55adb536cfc77b0e71105dd46c73c5d1963bc12cebf9905c96b34580f",
+    "updates": 300,
+    "device": "privateuseone:0",
+    "sources_sha256": "e218eb486edf37be648d0d6be99e26c476935f7d2e5bf3d8e642e8bdc36a37c4",
+    "accepted": false
+  },
+  "final": {
+    "model": "30ea4573a092c210085a3b58a7fbaa90dbf5e2ff513230250b8dfcdabfa392c7",
+    "revision": 12,
+    "now": 31104000000,
+    "paused": true
+  },
+  "finished_at": "2026-11-22T15:17:48.603Z"
+}

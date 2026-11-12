@@ -1,0 +1,166 @@
+{
+  "stage": "P1-01",
+  "status": "passed",
+  "started_at": "2026-12-05T13:31:33.788052+00:00",
+  "finished_at": "2026-12-05T13:31:58.640095+00:00",
+  "environment": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "win-amd64"
+  },
+  "source": {
+    "sha256": "f6efa11eae33ba6678e16c2e96a8728a1670d568dcfe17cd50c3bb8c753c62eb",
+    "files": {
+      "P1_01_WORLD_RUNTIME.md": "524cacc2ec9205e14d7ef5b965c03908e57808830ad7839aaeb47079b63becfa",
+      "npc_training/world_ledger.py": "2da1f62075b11d550823bb67efe4f7f8ef6750bebd43e9d01f74c28265ff86c2",
+      "npc_training/world_runtime.py": "5121a8eecd2b072d7cd794ede8c50798461ff6d4219ca796f36517958445403a",
+      "p1_tests/test_world_runtime.py": "973ed10a3c48673db5467d7d9a192228dd4ee7d101afb306855a2e6fde699ccd"
+    }
+  },
+  "world_contract_sha256": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+  "results": {
+    "p1_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "p1_tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "p1_unittest.txt",
+      "sha256": "ac27bd8f5519f8c997e3577cf4c9e96b5babf8b7bfdf9b66dbe509f70482ebb4",
+      "tests_run": 9
+    },
+    "p0_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "p0_unittest.txt",
+      "sha256": "80afe1ac286c37db138b5397e05407a0e56528e9df0252d0254d69f53c97b968",
+      "tests_run": 154
+    },
+    "validate_schema": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_schema"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_schema.txt",
+      "sha256": "e8caf6113898a4fd148614d9d9728efa3e7a091cbb9ac7fa9c747032356de7ef"
+    },
+    "validate_world": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_world"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_world.txt",
+      "sha256": "667b20ed0946165b1bdc767835b7385f1c63da02e56466b8bb890c79347eb2e6"
+    },
+    "validate_scenarios": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_scenarios"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_scenarios.txt",
+      "sha256": "319ab7eca8f450d4e2024885d2d06da8b310ccd55c956bfe112645596131b169"
+    },
+    "validate_acceptance": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_acceptance.txt",
+      "sha256": "b81b8d5cdfe1127a214690118a312cce099eb997c69548b6e59fe43d57d5cd72"
+    },
+    "smoke_2": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.world_runtime",
+        "--seed",
+        "17",
+        "--actors",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "smoke_2.json",
+      "sha256": "3648446a6659d972ed08fc7d8ad30e8c4d327a16c94829afe9675f1032caaf4a"
+    },
+    "smoke_20": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.world_runtime",
+        "--seed",
+        "17",
+        "--actors",
+        "20"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "smoke_20.json",
+      "sha256": "45c67dac697c31a2eaa39dd049979787abed7c1f7cdead6e0f7f996e3e651b38"
+    }
+  },
+  "smoke": {
+    "smoke_2": {
+      "actors": 2,
+      "sites": 3,
+      "at_s": 60,
+      "events": 6,
+      "resource_conserved": true,
+      "repeated_output_matches": true
+    },
+    "smoke_20": {
+      "actors": 20,
+      "sites": 3,
+      "at_s": 60,
+      "events": 6,
+      "resource_conserved": true,
+      "repeated_output_matches": true
+    }
+  }
+}

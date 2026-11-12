@@ -1,0 +1,39 @@
+{
+  "checked_at_local": "2026-11-16T01:36:32+0800",
+  "method": "execution.validate_prompt, CPU import, no model loading or inference",
+  "comfy_root": "D:\\AI\\ComfyUI-aki-v1.4",
+  "python": "D:\\anaconda3\\envs\\therock312\\python.exe",
+  "passed": true,
+  "results": [
+    {
+      "file": "lanchuan_explore.api.json",
+      "valid": true,
+      "error": null,
+      "outputs": [
+        "8"
+      ],
+      "node_errors": {},
+      "sha256": "e602cd4c25853f1e8158c22b5017d3dc803f496a540749bff11d35a93be06045"
+    },
+    {
+      "file": "lanchuan_reference.api.json",
+      "valid": true,
+      "error": null,
+      "outputs": [
+        "11"
+      ],
+      "node_errors": {},
+      "sha256": "b415b5ee1640778405fd76188f24810290fd7c7ce2fbcee9471a5000021acf00"
+    },
+    {
+      "file": "lanchuan_refine.api.json",
+      "valid": true,
+      "error": null,
+      "outputs": [
+        "11"
+      ],
+      "node_errors": {},
+      "sha256": "b5f574de28f071f65d3cb78189da708b0cb3c9322a78c23d0ba6ffb2fc99aa93"
+    }
+  ]
+}

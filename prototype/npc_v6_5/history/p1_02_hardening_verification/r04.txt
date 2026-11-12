@@ -1,0 +1,16 @@
+test_r04_borrow_refund_posting_fault (test_transaction_hardening.SettlementFaultTest.test_r04_borrow_refund_posting_fault) ... ok
+test_r04_borrow_return_journal_fault (test_transaction_hardening.SettlementFaultTest.test_r04_borrow_return_journal_fault) ... ok
+test_r04_commission_delivery_fault (test_transaction_hardening.SettlementFaultTest.test_r04_commission_delivery_fault) ... ok
+test_r04_commission_fee_fault (test_transaction_hardening.SettlementFaultTest.test_r04_commission_fee_fault) ... ok
+test_r04_compensation_dispute_event_fault_after_payment (test_transaction_hardening.SettlementFaultTest.test_r04_compensation_dispute_event_fault_after_payment) ... ok
+test_r04_compensation_payment_event_fault (test_transaction_hardening.SettlementFaultTest.test_r04_compensation_payment_event_fault) ... ok
+test_r04_compensation_payment_fault (test_transaction_hardening.SettlementFaultTest.test_r04_compensation_payment_fault) ... ok
+test_r04_cooperation_booking_release_fault (test_transaction_hardening.SettlementFaultTest.test_r04_cooperation_booking_release_fault) ... ok
+test_r04_cooperation_terminal_event_fault (test_transaction_hardening.SettlementFaultTest.test_r04_cooperation_terminal_event_fault) ... ok
+test_r04_trade_material_fault (test_transaction_hardening.SettlementFaultTest.test_r04_trade_material_fault) ... ok
+test_r04_trade_price_fault (test_transaction_hardening.SettlementFaultTest.test_r04_trade_price_fault) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.679s
+
+OK

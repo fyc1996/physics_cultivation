@@ -1,6 +1,6 @@
 # 地图、族群与地方供给：岚川诸谷首批配置
 
-进度定位（2026-10-31整理）：原计划第3项，参考布局已有；生态/工艺后续已有参数，生成和持续运行仍待实现。当前任务和完成条件统一见[阶段复盘](../../../product/STAGE_REVIEW.md)，本文历史“下一步”不自动生效。
+进度定位（2026-10-31整理）：原计划第3项，参考布局已有；生态/工艺后续已有参数，生成和持续运行仍待实现。当前任务和完成条件统一见[阶段复盘](../../../development/STAGE_REVIEW.md)，本文历史“下一步”不自动生效。
 
 版本：0.7.0 · 2026-10-30。性质：【原创地域与游戏参数草案】。返回[内容索引](README.md)。配套[布局与生成参数](../data/regions_peoples_v0.7.json)，承接[成长基准](REALM_LIFESPAN_BASELINE.md)和[能力库](ABILITY_LIBRARY.md)。规则归[地点组织](../../../product/systems/PLACES_ORGANIZATIONS.md)、[人物](../../../product/systems/CHARACTERS.md)、[生态](../../../product/systems/ITEMS_ECOLOGY.md)与[世界演变](../../../product/systems/TIME_WORLD_EVOLUTION.md)。
 

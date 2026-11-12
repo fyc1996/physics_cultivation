@@ -1,0 +1,6 @@
+test_r01_formal_schema_and_runtime_reject_bad_fields (test_transaction_hardening.DisputeAndCompensationTest.test_r01_formal_schema_and_runtime_reject_bad_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.253s
+
+OK

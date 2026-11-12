@@ -1,0 +1,239 @@
+{
+  "case_id": "F29",
+  "world_seed": 40105,
+  "at_s": 100,
+  "location": "\u8c37\u53e3",
+  "actors": {
+    "A": {
+      "alive": true,
+      "spirit_stones": 20
+    },
+    "B": {
+      "alive": true,
+      "spirit_stones": 12
+    },
+    "C": {
+      "alive": true,
+      "spirit_stones": 8
+    }
+  },
+  "state": {
+    "resources": {
+      "F": {
+        "resource_ref": "F",
+        "kind": "furnace",
+        "owner_ref": "B",
+        "quantity": 1,
+        "site_ref": "\u8c37\u53e3"
+      },
+      "F_C": {
+        "resource_ref": "F_C",
+        "kind": "furnace",
+        "owner_ref": "C",
+        "quantity": 1,
+        "site_ref": "\u8c37\u53e3"
+      }
+    },
+    "known_facilities": {
+      "F": [
+        "A",
+        "B"
+      ],
+      "F_C": [
+        "A",
+        "C"
+      ]
+    },
+    "transactions": {
+      "loan.b": {
+        "transaction_ref": "loan.b",
+        "kind": "borrow",
+        "linked_transaction_ref": null,
+        "phase": "negotiating",
+        "terms_version": 2,
+        "roles": {
+          "borrower": "A",
+          "lender": "B"
+        },
+        "offer_author_ref": "B",
+        "signatures": [
+          {
+            "actor_ref": "B",
+            "terms_version": 2,
+            "signed_at_s": 90
+          }
+        ],
+        "created_at_s": 80,
+        "offer_issued_at_s": 90,
+        "offer_expires_at_s": 115,
+        "start_not_before_s": 125,
+        "start_before_s": 126,
+        "confirmed_at_s": null,
+        "scheduled_start_at_s": null,
+        "started_at_s": null,
+        "fulfillment_due_at_s": null,
+        "terminal_at_s": null,
+        "terms": {
+          "item_ref": "F",
+          "return_within_s": 20,
+          "deposit_stones": 6
+        },
+        "outcome_cause": null,
+        "reservations": []
+      }
+    }
+  },
+  "steps": [
+    {
+      "at_s": 100,
+      "actor_ref": "A",
+      "action": "transaction.counter",
+      "expected": "A\u5bf9B\u7684\u73b0\u6709\u62a5\u4ef7\u8fd8\u4ef7\u5e76\u4fdd\u7559\u539f\u89d2\u8272",
+      "terms": {
+        "transaction_ref": "loan.b",
+        "expected_version": 2,
+        "kind": "borrow",
+        "revised_terms": {
+          "item_ref": "F",
+          "return_within_s": 20,
+          "deposit_stones": 4
+        },
+        "offer_valid_for_s": 20,
+        "start_not_before_s": 125,
+        "start_before_s": 126
+      },
+      "assertions": [
+        {
+          "path": [
+            "transactions",
+            "loan.b",
+            "phase"
+          ],
+          "equals": "negotiating"
+        }
+      ]
+    },
+    {
+      "at_s": 105,
+      "actor_ref": "B",
+      "action": "transaction.decline",
+      "expected": "B\u62d2\u7edd\uff0cA\u6536\u5230\u56de\u5e94\u3002\u5f53\u524d\u62a5\u4ef7\u5173\u95ed\uff0c\u65e0\u6258\u7ba1\u548c\u5c65\u7ea6\u7ecf\u9a8c",
+      "terms": {
+        "transaction_ref": "loan.b",
+        "expected_version": 3
+      },
+      "assertions": [
+        {
+          "path": [
+            "transactions",
+            "loan.b",
+            "phase"
+          ],
+          "equals": "canceled"
+        }
+      ]
+    },
+    {
+      "at_s": 110,
+      "actor_ref": "A",
+      "action": "borrow.offer",
+      "expected": "A\u5411\u6709\u5df2\u77e5\u53ef\u7528\u7089\u5177\u7684C\u53d1\u72ec\u7acb\u62a5\u4ef7\uff0cB\u7684\u62d2\u7edd\u4e0d\u5f52\u7ed9C",
+      "terms": {
+        "counterparty_ref": "C",
+        "offer_valid_for_s": 20,
+        "start_not_before_s": 125,
+        "start_before_s": 126,
+        "item_ref": "F_C",
+        "return_within_s": 20,
+        "deposit_stones": 4
+      },
+      "bind_transaction_ref": "loan.c",
+      "assertions": [
+        {
+          "path": [
+            "transactions",
+            "loan.c",
+            "phase"
+          ],
+          "equals": "offered"
+        }
+      ]
+    },
+    {
+      "at_s": 115,
+      "actor_ref": "C",
+      "action": "transaction.accept",
+      "expected": "C\u786e\u8ba4\uff0c\u6258\u7ba1\u5f00\u8d26\uff0c\u7ea6\u5b9a125\u5f00\u5de5\u3001145\u524d\u5f52\u8fd8",
+      "terms": {
+        "transaction_ref": "loan.c",
+        "expected_version": 1
+      },
+      "assertions": [
+        {
+          "path": [
+            "transactions",
+            "loan.c",
+            "phase"
+          ],
+          "equals": "confirmed"
+        }
+      ]
+    },
+    {
+      "at_s": 125,
+      "actor_ref": "A",
+      "action": "transaction.start",
+      "expected": "\u5408\u6cd5\u5f00\u59cb\u540e\u53d6\u5f97\u9650\u65f6\u7089\u4f4d\u4f7f\u7528\u6743",
+      "terms": {
+        "transaction_ref": "loan.c",
+        "expected_version": 1
+      },
+      "assertions": [
+        {
+          "path": [
+            "transactions",
+            "loan.c",
+            "phase"
+          ],
+          "equals": "executing"
+        }
+      ]
+    },
+    {
+      "at_s": 140,
+      "actor_ref": "A",
+      "action": "borrow.return",
+      "expected": "\u6309\u7ea6\u5f52\u8fd8\u548c\u5168\u989d\u9000\u62bc\u3002\u6309\u5404\u81ea\u5b9e\u9645\u6536\u5230\u7684\u7ed3\u5c40\u5f52\u56e0\uff0c\u91cd\u653e\u4e0d\u91cd\u590d\u8ba1\u5165",
+      "terms": {
+        "transaction_ref": "loan.c",
+        "expected_version": 1
+      },
+      "assertions": [
+        {
+          "path": [
+            "transactions",
+            "loan.c",
+            "phase"
+          ],
+          "equals": "settled"
+        },
+        {
+          "path": [
+            "resources",
+            "F_C",
+            "owner_ref"
+          ],
+          "equals": "C"
+        },
+        {
+          "path": [
+            "transactions",
+            "loan.c",
+            "outcome_cause"
+          ],
+          "equals": "completed"
+        }
+      ]
+    }
+  ]
+}

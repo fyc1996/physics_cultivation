@@ -1,0 +1,7 @@
+{
+  "config_sha256": "717dbf21fef495a06cf11a674df918d5b0522069829e95165b0fe991032dda0f",
+  "config_file_sha256": "51708357652105c96458d30e13116b8c99c94a5afb2d0212229b5a6f5f2634b1",
+  "decisions_matched": 8,
+  "candidates_recalculated": 22,
+  "golden_recalculated": 3
+}

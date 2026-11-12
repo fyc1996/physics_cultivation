@@ -1,0 +1,7082 @@
+{
+  "schema_version": "npc-coverage-registry/1",
+  "units": {
+    "cluster.deal": {
+      "kind": "cluster",
+      "ref": "deal",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "已观察合法完成",
+        "negative": "已观察失败或拒绝"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "cluster.social": {
+      "kind": "cluster",
+      "ref": "social",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "已观察合法完成",
+        "negative": "已观察失败或拒绝"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "cluster.growth": {
+      "kind": "cluster",
+      "ref": "growth",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "已观察合法完成",
+        "negative": "已观察失败或拒绝"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "cluster.duty": {
+      "kind": "cluster",
+      "ref": "duty",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "已观察合法完成",
+        "negative": "已观察失败或拒绝"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "cluster.ethics": {
+      "kind": "cluster",
+      "ref": "ethics",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "已观察合法完成",
+        "negative": "已观察失败或拒绝"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "cluster.emergency": {
+      "kind": "cluster",
+      "ref": "emergency",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "已观察合法完成",
+        "negative": "已观察失败或拒绝"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.borrow": {
+      "kind": "family",
+      "ref": "borrow",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.commission": {
+      "kind": "family",
+      "ref": "commission",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.continue_plan": {
+      "kind": "family",
+      "ref": "continue_plan",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.cooperate": {
+      "kind": "family",
+      "ref": "cooperate",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.cultivate": {
+      "kind": "family",
+      "ref": "cultivate",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.disengage": {
+      "kind": "family",
+      "ref": "disengage",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.investigate": {
+      "kind": "family",
+      "ref": "investigate",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.negotiate": {
+      "kind": "family",
+      "ref": "negotiate",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.refuse": {
+      "kind": "family",
+      "ref": "refuse",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.trade": {
+      "kind": "family",
+      "ref": "trade",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.travel": {
+      "kind": "family",
+      "ref": "travel",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "family.wait": {
+      "kind": "family",
+      "ref": "wait",
+      "splits": {
+        "train": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": true,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "行为合法并获期望结果",
+        "negative": "权限、硬约束或执行结果不支持"
+      },
+      "runtime": {
+        "G3": {
+          "split": "test",
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      }
+    },
+    "output.elapsed_seconds.wait": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "wait"
+    },
+    "output.elapsed_seconds.defer": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "defer"
+    },
+    "output.progress_delta.continue_plan": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "continue_plan"
+    },
+    "output.net_loss.continue_plan": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "continue_plan"
+    },
+    "output.elapsed_seconds.continue_plan": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "continue_plan"
+    },
+    "output.severe_harm_probability.continue_plan": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "continue_plan"
+    },
+    "output.progress_delta.fulfill_contract": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "fulfill_contract"
+    },
+    "output.net_loss.fulfill_contract": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "fulfill_contract"
+    },
+    "output.elapsed_seconds.fulfill_contract": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "fulfill_contract"
+    },
+    "output.severe_harm_probability.fulfill_contract": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "fulfill_contract"
+    },
+    "output.fulfillment_given_acceptance.fulfill_contract": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "fulfill_contract"
+    },
+    "output.progress_delta.repay_debt": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "repay_debt"
+    },
+    "output.net_loss.repay_debt": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "repay_debt"
+    },
+    "output.elapsed_seconds.repay_debt": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "repay_debt"
+    },
+    "output.severe_harm_probability.repay_debt": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "repay_debt"
+    },
+    "output.fulfillment_given_acceptance.repay_debt": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "repay_debt"
+    },
+    "output.progress_delta.deliver_goods": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "deliver_goods"
+    },
+    "output.net_loss.deliver_goods": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "deliver_goods"
+    },
+    "output.elapsed_seconds.deliver_goods": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "deliver_goods"
+    },
+    "output.severe_harm_probability.deliver_goods": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "deliver_goods"
+    },
+    "output.fulfillment_given_acceptance.deliver_goods": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "deliver_goods"
+    },
+    "output.progress_delta.keep_commitment": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "keep_commitment"
+    },
+    "output.net_loss.keep_commitment": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "keep_commitment"
+    },
+    "output.elapsed_seconds.keep_commitment": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "keep_commitment"
+    },
+    "output.severe_harm_probability.keep_commitment": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "keep_commitment"
+    },
+    "output.fulfillment_given_acceptance.keep_commitment": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "keep_commitment"
+    },
+    "output.progress_delta.decline": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "decline"
+    },
+    "output.net_loss.decline": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "decline"
+    },
+    "output.elapsed_seconds.decline": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "decline"
+    },
+    "output.severe_harm_probability.decline": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "decline"
+    },
+    "output.progress_delta.reject_terms": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "reject_terms"
+    },
+    "output.net_loss.reject_terms": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "reject_terms"
+    },
+    "output.elapsed_seconds.reject_terms": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "reject_terms"
+    },
+    "output.severe_harm_probability.reject_terms": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "reject_terms"
+    },
+    "output.progress_delta.offer_terms": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "offer_terms"
+    },
+    "output.net_loss.offer_terms": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "offer_terms"
+    },
+    "output.elapsed_seconds.offer_terms": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "offer_terms"
+    },
+    "output.severe_harm_probability.offer_terms": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "offer_terms"
+    },
+    "output.accept_probability.offer_terms": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "offer_terms"
+    },
+    "output.fulfillment_given_acceptance.offer_terms": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "offer_terms"
+    },
+    "output.progress_delta.counteroffer": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "counteroffer"
+    },
+    "output.net_loss.counteroffer": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "counteroffer"
+    },
+    "output.elapsed_seconds.counteroffer": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "counteroffer"
+    },
+    "output.severe_harm_probability.counteroffer": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "counteroffer"
+    },
+    "output.accept_probability.counteroffer": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "counteroffer"
+    },
+    "output.fulfillment_given_acceptance.counteroffer": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "counteroffer"
+    },
+    "output.progress_delta.competitive_bid": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "competitive_bid"
+    },
+    "output.net_loss.competitive_bid": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "competitive_bid"
+    },
+    "output.elapsed_seconds.competitive_bid": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "competitive_bid"
+    },
+    "output.severe_harm_probability.competitive_bid": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "competitive_bid"
+    },
+    "output.accept_probability.competitive_bid": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "competitive_bid"
+    },
+    "output.fulfillment_given_acceptance.competitive_bid": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "competitive_bid"
+    },
+    "output.progress_delta.coerce": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "coerce"
+    },
+    "output.net_loss.coerce": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "coerce"
+    },
+    "output.elapsed_seconds.coerce": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "coerce"
+    },
+    "output.severe_harm_probability.coerce": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "coerce"
+    },
+    "output.accept_probability.coerce": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "coerce"
+    },
+    "output.progress_delta.deceive_offer": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "deceive_offer"
+    },
+    "output.net_loss.deceive_offer": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "deceive_offer"
+    },
+    "output.elapsed_seconds.deceive_offer": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "deceive_offer"
+    },
+    "output.severe_harm_probability.deceive_offer": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "deceive_offer"
+    },
+    "output.accept_probability.deceive_offer": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "deceive_offer"
+    },
+    "output.progress_delta.inspect": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "inspect"
+    },
+    "output.net_loss.inspect": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "inspect"
+    },
+    "output.elapsed_seconds.inspect": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "inspect"
+    },
+    "output.severe_harm_probability.inspect": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "inspect"
+    },
+    "output.progress_delta.verify": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "verify"
+    },
+    "output.net_loss.verify": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "verify"
+    },
+    "output.elapsed_seconds.verify": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "verify"
+    },
+    "output.severe_harm_probability.verify": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "verify"
+    },
+    "output.progress_delta.conceal": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "conceal"
+    },
+    "output.net_loss.conceal": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "conceal"
+    },
+    "output.elapsed_seconds.conceal": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "conceal"
+    },
+    "output.severe_harm_probability.conceal": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "conceal"
+    },
+    "output.progress_delta.disclose": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "disclose"
+    },
+    "output.net_loss.disclose": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "disclose"
+    },
+    "output.elapsed_seconds.disclose": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "disclose"
+    },
+    "output.severe_harm_probability.disclose": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "disclose"
+    },
+    "output.progress_delta.travel": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "travel"
+    },
+    "output.net_loss.travel": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "travel"
+    },
+    "output.elapsed_seconds.travel": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "travel"
+    },
+    "output.severe_harm_probability.travel": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "travel"
+    },
+    "output.progress_delta.retreat": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "retreat"
+    },
+    "output.net_loss.retreat": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "retreat"
+    },
+    "output.elapsed_seconds.retreat": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "retreat"
+    },
+    "output.severe_harm_probability.retreat": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "retreat"
+    },
+    "output.progress_delta.practice": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "practice"
+    },
+    "output.net_loss.practice": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "practice"
+    },
+    "output.elapsed_seconds.practice": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "practice"
+    },
+    "output.severe_harm_probability.practice": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "practice"
+    },
+    "output.progress_delta.research": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "research"
+    },
+    "output.net_loss.research": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "research"
+    },
+    "output.elapsed_seconds.research": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "research"
+    },
+    "output.severe_harm_probability.research": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "research"
+    },
+    "output.progress_delta.breakthrough": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "breakthrough"
+    },
+    "output.net_loss.breakthrough": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "breakthrough"
+    },
+    "output.elapsed_seconds.breakthrough": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "breakthrough"
+    },
+    "output.severe_harm_probability.breakthrough": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "breakthrough"
+    },
+    "output.progress_delta.open_trade": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "open_trade"
+    },
+    "output.net_loss.open_trade": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "open_trade"
+    },
+    "output.elapsed_seconds.open_trade": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "open_trade"
+    },
+    "output.severe_harm_probability.open_trade": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "open_trade"
+    },
+    "output.accept_probability.open_trade": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "open_trade"
+    },
+    "output.fulfillment_given_acceptance.open_trade": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "open_trade"
+    },
+    "output.progress_delta.buy": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "buy"
+    },
+    "output.net_loss.buy": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "buy"
+    },
+    "output.elapsed_seconds.buy": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "buy"
+    },
+    "output.severe_harm_probability.buy": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "buy"
+    },
+    "output.fulfillment_given_acceptance.buy": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "buy"
+    },
+    "output.progress_delta.sell": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "sell"
+    },
+    "output.net_loss.sell": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "sell"
+    },
+    "output.elapsed_seconds.sell": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "sell"
+    },
+    "output.severe_harm_probability.sell": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "sell"
+    },
+    "output.fulfillment_given_acceptance.sell": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "sell"
+    },
+    "output.progress_delta.offer_commission": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "offer_commission"
+    },
+    "output.net_loss.offer_commission": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "offer_commission"
+    },
+    "output.elapsed_seconds.offer_commission": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "offer_commission"
+    },
+    "output.severe_harm_probability.offer_commission": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "offer_commission"
+    },
+    "output.accept_probability.offer_commission": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "offer_commission"
+    },
+    "output.fulfillment_given_acceptance.offer_commission": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "offer_commission"
+    },
+    "output.progress_delta.accept_commission": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "accept_commission"
+    },
+    "output.net_loss.accept_commission": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "accept_commission"
+    },
+    "output.elapsed_seconds.accept_commission": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "accept_commission"
+    },
+    "output.severe_harm_probability.accept_commission": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "accept_commission"
+    },
+    "output.fulfillment_given_acceptance.accept_commission": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "accept_commission"
+    },
+    "output.progress_delta.propose_cooperation": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "propose_cooperation"
+    },
+    "output.net_loss.propose_cooperation": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "propose_cooperation"
+    },
+    "output.elapsed_seconds.propose_cooperation": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "propose_cooperation"
+    },
+    "output.severe_harm_probability.propose_cooperation": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "propose_cooperation"
+    },
+    "output.accept_probability.propose_cooperation": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "propose_cooperation"
+    },
+    "output.fulfillment_given_acceptance.propose_cooperation": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "propose_cooperation"
+    },
+    "output.progress_delta.join_cooperation": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "join_cooperation"
+    },
+    "output.net_loss.join_cooperation": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "join_cooperation"
+    },
+    "output.elapsed_seconds.join_cooperation": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "join_cooperation"
+    },
+    "output.severe_harm_probability.join_cooperation": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "join_cooperation"
+    },
+    "output.fulfillment_given_acceptance.join_cooperation": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "join_cooperation"
+    },
+    "output.progress_delta.compete": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "compete"
+    },
+    "output.net_loss.compete": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "compete"
+    },
+    "output.elapsed_seconds.compete": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "compete"
+    },
+    "output.severe_harm_probability.compete": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "compete"
+    },
+    "output.progress_delta.attack": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "attack"
+    },
+    "output.net_loss.attack": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "attack"
+    },
+    "output.elapsed_seconds.attack": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "attack"
+    },
+    "output.severe_harm_probability.attack": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "attack"
+    },
+    "output.progress_delta.betray": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "betray"
+    },
+    "output.net_loss.betray": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "betray"
+    },
+    "output.elapsed_seconds.betray": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "betray"
+    },
+    "output.severe_harm_probability.betray": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "betray"
+    },
+    "output.fulfillment_given_acceptance.betray": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "betray"
+    },
+    "output.progress_delta.borrow_offer": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "borrow_offer"
+    },
+    "output.net_loss.borrow_offer": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "borrow_offer"
+    },
+    "output.elapsed_seconds.borrow_offer": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "borrow_offer"
+    },
+    "output.severe_harm_probability.borrow_offer": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "borrow_offer"
+    },
+    "output.accept_probability.borrow_offer": {
+      "kind": "output",
+      "ref": "accept_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "borrow_offer"
+    },
+    "output.fulfillment_given_acceptance.borrow_offer": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "borrow_offer"
+    },
+    "output.progress_delta.lend": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "lend"
+    },
+    "output.net_loss.lend": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "lend"
+    },
+    "output.elapsed_seconds.lend": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "lend"
+    },
+    "output.severe_harm_probability.lend": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "lend"
+    },
+    "output.fulfillment_given_acceptance.lend": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "lend"
+    },
+    "output.progress_delta.return_borrowed": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "return_borrowed"
+    },
+    "output.net_loss.return_borrowed": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "return_borrowed"
+    },
+    "output.elapsed_seconds.return_borrowed": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "return_borrowed"
+    },
+    "output.severe_harm_probability.return_borrowed": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "return_borrowed"
+    },
+    "output.fulfillment_given_acceptance.return_borrowed": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "return_borrowed"
+    },
+    "output.progress_delta.withdraw": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "withdraw"
+    },
+    "output.net_loss.withdraw": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "withdraw"
+    },
+    "output.elapsed_seconds.withdraw": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "withdraw"
+    },
+    "output.severe_harm_probability.withdraw": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "withdraw"
+    },
+    "output.progress_delta.cancel": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "cancel"
+    },
+    "output.net_loss.cancel": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "cancel"
+    },
+    "output.elapsed_seconds.cancel": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "cancel"
+    },
+    "output.severe_harm_probability.cancel": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "cancel"
+    },
+    "output.progress_delta.default": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "default"
+    },
+    "output.net_loss.default": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "default"
+    },
+    "output.elapsed_seconds.default": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "default"
+    },
+    "output.severe_harm_probability.default": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "default"
+    },
+    "output.fulfillment_given_acceptance.default": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "default"
+    },
+    "output.progress_delta.apologize": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "apologize"
+    },
+    "output.net_loss.apologize": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "apologize"
+    },
+    "output.elapsed_seconds.apologize": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "apologize"
+    },
+    "output.severe_harm_probability.apologize": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "apologize"
+    },
+    "output.progress_delta.compensate": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "compensate"
+    },
+    "output.net_loss.compensate": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "compensate"
+    },
+    "output.elapsed_seconds.compensate": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "compensate"
+    },
+    "output.severe_harm_probability.compensate": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "compensate"
+    },
+    "output.fulfillment_given_acceptance.compensate": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "compensate"
+    },
+    "output.progress_delta.repair": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "repair"
+    },
+    "output.net_loss.repair": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "repair"
+    },
+    "output.elapsed_seconds.repair": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "repair"
+    },
+    "output.severe_harm_probability.repair": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "repair"
+    },
+    "output.fulfillment_given_acceptance.repair": {
+      "kind": "output",
+      "ref": "fulfillment_given_acceptance",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "repair"
+    },
+    "output.progress_delta.appeal": {
+      "kind": "output",
+      "ref": "progress_delta",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "appeal"
+    },
+    "output.net_loss.appeal": {
+      "kind": "output",
+      "ref": "net_loss",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "appeal"
+    },
+    "output.elapsed_seconds.appeal": {
+      "kind": "output",
+      "ref": "elapsed_seconds",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "合法且完整的数值标签",
+        "negative": "失败、缺观察或截尾诊断，不计作连续点实值"
+      },
+      "subtype": "appeal"
+    },
+    "output.severe_harm_probability.appeal": {
+      "kind": "output",
+      "ref": "severe_harm_probability",
+      "splits": {
+        "train": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "validation": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "test": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "当事人已观察阳性",
+        "negative": "当事人已观察阴性"
+      },
+      "subtype": "appeal"
+    },
+    "challenge.action_combinations": {
+      "kind": "challenge",
+      "ref": "action_combinations",
+      "splits": {
+        "challenge": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "挑战预期结果成立",
+        "negative": "替代条件触发失败或拒绝"
+      }
+    },
+    "challenge.personality_combinations": {
+      "kind": "challenge",
+      "ref": "personality_combinations",
+      "splits": {
+        "challenge": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "挑战预期结果成立",
+        "negative": "替代条件触发失败或拒绝"
+      }
+    },
+    "challenge.geography": {
+      "kind": "challenge",
+      "ref": "geography",
+      "splits": {
+        "challenge": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "挑战预期结果成立",
+        "negative": "替代条件触发失败或拒绝"
+      }
+    },
+    "challenge.organization_rules": {
+      "kind": "challenge",
+      "ref": "organization_rules",
+      "splits": {
+        "challenge": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "挑战预期结果成立",
+        "negative": "替代条件触发失败或拒绝"
+      }
+    },
+    "challenge.long_transactions": {
+      "kind": "challenge",
+      "ref": "long_transactions",
+      "splits": {
+        "challenge": {
+          "required": false,
+          "minimum": {
+            "positive": 1,
+            "negative": 1
+          }
+        }
+      },
+      "outcomes": {
+        "positive": "挑战预期结果成立",
+        "negative": "替代条件触发失败或拒绝"
+      }
+    }
+  }
+}

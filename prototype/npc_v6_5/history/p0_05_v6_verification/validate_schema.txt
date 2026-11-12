@@ -1,0 +1,13 @@
+{
+  "mind_schema": "urn:npc-v65:mind:3",
+  "feature_schema": "npc-features/4",
+  "dimensions": {
+    "state": 160,
+    "candidate": 153
+  },
+  "sha256": {
+    "mind_schema.json": "d205f043bf6786703ab07e955fea27fbc2210bbf81dfcd053ba1ae56b0ca128c",
+    "feature_manifest.json": "37ba6a2fb59fb0c6c294ed616bb1917626acfe47ef358cd2c60af4951b145b6a"
+  },
+  "freeze_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b"
+}

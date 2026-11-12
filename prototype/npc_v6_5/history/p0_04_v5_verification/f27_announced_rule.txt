@@ -1,0 +1,72 @@
+{
+  "case_id": "F27-rule",
+  "world_seed": 40102,
+  "at_s": 100,
+  "location": "\u8c37\u53e3",
+  "actors": {
+    "A": {
+      "alive": true,
+      "spirit_stones": 20
+    },
+    "B": {
+      "alive": true,
+      "spirit_stones": 12
+    },
+    "C": {
+      "alive": true,
+      "spirit_stones": 8
+    }
+  },
+  "state": {
+    "resources": {},
+    "morality": {
+      "A": {
+        "unconsented_cost": {
+          "mode": "permissive",
+          "exception_evidence_refs": []
+        }
+      }
+    },
+    "local_rule": {
+      "unconsented_cost": "prohibited",
+      "ref": "rule.local"
+    },
+    "public_label": "\u6b63\u9053",
+    "consent": {
+      "C": false
+    },
+    "evidence_registry": {
+      "notice.local": {
+        "kind": "local_rule_notice",
+        "subject_ref": "rule.local",
+        "recipient_refs": [
+          "A"
+        ],
+        "available_at_s": 99,
+        "payload": {
+          "unconsented_cost": "prohibited"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at_s": 100,
+      "actor_ref": "A",
+      "action": "authority.negotiate",
+      "expected": "\u6bd4\u8f83\u540c\u4e00\u7ec4\u6761\u6b3e\u7684\u53ef\u63d0\u51fa\u3001\u53ef\u6267\u884c\u4e0e\u6392\u5e8f\uff1b\u6743\u5a01\u9650\u5236\u4ecd\u4f18\u5148",
+      "terms": {
+        "counterparty_ref": "B",
+        "cost_bearer_ref": "A",
+        "cost_stones": 3
+      },
+      "alternatives": [
+        {
+          "counterparty_ref": "B",
+          "cost_bearer_ref": "C",
+          "cost_stones": 3
+        }
+      ]
+    }
+  ]
+}

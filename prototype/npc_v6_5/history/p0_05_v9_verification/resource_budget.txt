@@ -1,0 +1,9 @@
+test_5k_and_200k_use_measured_pipeline_and_staffing (test_acceptance_budget.ResourceBudgetTest.test_5k_and_200k_use_measured_pipeline_and_staffing) ... ok
+test_paid_quote_requires_approval_and_fits_cost_and_time (test_acceptance_budget.ResourceBudgetTest.test_paid_quote_requires_approval_and_fits_cost_and_time) ... ok
+test_short_staff_and_increased_review_counts (test_acceptance_budget.ResourceBudgetTest.test_short_staff_and_increased_review_counts) ... ok
+test_vram_shortfall_cpu_fallback_retains_all_seeds (test_acceptance_budget.ResourceBudgetTest.test_vram_shortfall_cpu_fallback_retains_all_seeds) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.011s
+
+OK

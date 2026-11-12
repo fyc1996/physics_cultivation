@@ -1,6 +1,18 @@
 # NPC决策模型阶段总结与恢复训练说明
 
-模型状态截至2026-11-05，文档整理更新于2026-11-06。**用户决定：模型训练先到此为止，待游戏其他方面完善后再开始训练。**本文是暂停期间的模型总入口；旧报告里的“下一步”“当前采用”属于当时记录，不自动触发训练或模拟。
+项目训练按当前开发任务、经历数据和验收结果推进。下文中的暂停和恢复均为对应版本的历史记录。
+
+2026-11-23定稿（训练／验收实际运行于2026-11-22）：最新 **v5.5** 工程／训练实验继承冻结v5.4父网，采用504维、先选目标再选动作，已接通实际教学／双人合作、三地点旅行、有限采集及组织加入／贡献／退出。七份GPU权重（4份R1、2份纠正、1份100次更新的新鲜经历重放）身份／加载有效；仅选中 **R1/64/619** 作实验观察模型，旧默认保留。100次回放候选退步，两份成功模仿纠正模型均退化为全等待，均未采用。已执行验收但能力／性能未达标：真实Edge、同一8人终档在两个全新进程中的精确接续，以及500人终档跨进程精确接续通过；500人预算内仅推进8模拟秒，8天目标失败；人格反事实0/56对改变语义选择，本次预算内自主教学／合作完成均为0。500人终档恢复在预算测试后另行核验通过，不计入600秒测试耗时。训练／工程检查有效不等于产品能力通过；完整治理、战斗与高阶技能未实现。范围见[v5.5架构](../prototype/NPC_DECISION_V55.md)，权重与实测见[v5.5报告](../validation/MIND_V55_TRAINING_REPORT.md)。实验观察模型manifest为 `prototype/npc_policy/checkpoints/mind-v55-20261122-r1/width64-seed619/model.manifest.json`。
+
+500人实测采用600秒墙钟预算：4359次决策覆盖500名NPC，世界仅推进8模拟秒，实际墙钟610.631秒；首500次决策39.125秒，未达到8天推进目标。该预算内的零完成与截断按实报告，不外推为无限时长不可能完成；500人终档在两个全新进程（PID 82996、80888）各接续8次，checkpoint／trace精确一致；该核验在预算测试后另行执行，不计入600秒耗时。
+
+前置实验（2026-11-21）为 **v5.4**：共享个人处境、版本化方案与真实社会义务，两容量×三种子GPU继承训练、2D浏览器及500人验收执行。旧能力保留通过；借还循环、后果预测与持续性能仍有未通过项。408维、当时选中64容量／种子616、123,863参数。[v5.4报告与使用方法](../validation/MIND_V54_TRAINING_REPORT.md)保留该版质量门槛和未通过项，不转记为v5.5验收。
+
+前置实验（2026-11-20）为 **v5.3**：280维256×128、106637参数，继承v5.2／v5.1／v5／511。八项目标共享计量，13项预测区分即时后果和后续价值；两容量真实GPU训练后，以开发世界实际推进选型。[v5.3报告和运行入口](../validation/MIND_V53_TRAINING_REPORT.md)记录连续课程全量审核、配对新世界、人格、真实Edge和500人串行／批评分结果，未通过能力逐项保留。[v5.2](../validation/MIND_V52_TRAINING_REPORT.md)、[v5.1](../validation/MIND_V51_TRAINING_REPORT.md)及下文前置v5、511按各自日期保留；旧默认不自动切换。
+
+下文编号各节保留截至2026-11-05的 **511 历史阶段**；其中“最新／当前”指当时版本，不覆盖上方v5.5状态。2026-11-18 曾暂停训练；**2026-11-20 用户明确授权实现新架构并开始训练，v5 已完成独立首轮 GPU 训练**，见当时的[v5 实测与运行方法](../validation/MIND_V5_TRAINING_REPORT.md)。原 511 与旧默认保留。旧报告里的“下一步”“当前采用”属于当时记录，不自动触发后续训练或模拟。
+
+2026-11-19 下一版设计已升版：[个体心智 v0.5.0](../../product/systems/NPC_MIND.md)以每名 NPC 独立的人格、经历、认识和目标为功能基线；[技术架构](../prototype/NPC_DECISION_V5.md)规定从 511 演进到分步选择、个人状态和在途通信。2026-11-20 首片实现并比较 64×32／128×64，新模型非全部设计验收；开放规划器实测也不能计为 511 能力。下文保留 511 历史阶段说明。
 
 ## 1. 先用直白的话说明
 
@@ -120,7 +132,7 @@ flowchart LR
 | 紧凑可查证据 | [validation/data的九份access_training副本](../validation/data/README.md)，包括[模型manifest副本](../validation/data/access_training_model.json)；不代替完整权重、课程和轨迹 |
 | 环境 | `prototype/policy_learning/round2/.venv-gpu/`，以及已构建的原生依赖；环境本身不是可跨机器直接搬运的安装方案 |
 
-`datasets/`、`checkpoints/`、`runs/`在当前[npc_policy忽略规则](../../../prototype/npc_policy/.gitignore)内。**只克隆GitHub仓库或保存Markdown，不能保证恢复本轮完整训练和历史审计。**重新开发前应另行备份这些本机原件、递归父来源和manifest所指向的代码/DLL；本次只登记位置并核验现存文件，不制作大包、不删除原件。
+`datasets/`、`checkpoints/`、`runs/`在当前[npc_policy忽略规则](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/.gitignore)内。**只克隆GitHub仓库或保存Markdown，不能保证恢复本轮完整训练和历史审计。**重新开发前应另行备份这些本机原件、递归父来源和manifest所指向的代码/DLL；本次只登记位置并核验现存文件，不制作大包、不删除原件。
 
 ### 固定身份摘要
 
@@ -138,18 +150,20 @@ flowchart LR
 
 | 模块 | 职责 |
 |---|---|
-| [unified_policy_v4.py](../../../prototype/npc_policy/unified_policy_v4.py)、[learning_access_policy.py](../../../prototype/npc_policy/learning_access_policy.py) | 候选继承、148维编码、本人书卷事实与多解教师 |
-| [unified_dataset_v4.py](../../../prototype/npc_policy/unified_dataset_v4.py) | 课程重编码、脚本、分组、来源回放和准入 |
-| [unified_train_v4.py](../../../prototype/npc_policy/unified_train_v4.py)、[训练配置](../../../prototype/npc_policy/configs/unified_access_gpu_v1.json) | 全量复训、三初始化、离线门槛和来源绑定 |
-| [model.py](../../../prototype/npc_policy/model.py)、[unified_backend_v4.py](../../../prototype/npc_policy/unified_backend_v4.py) | 评分网络、严格加载与实际选择来源 |
-| [access_runtime.py](../../../prototype/shared_world/access_runtime.py)、[access_experiment.py](../../../prototype/shared_world/tools/access_experiment.py) | 实际自主调度、持久游标、预登记/生成/独立审计/中断恢复 |
-| [access_behavior_probe.py](../../../prototype/npc_policy/access_behavior_probe.py) | 固定旧411/新511实际配对，不接受任意权重冒称511 |
+| [unified_policy_v4.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/unified_policy_v4.py)、[learning_access_policy.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/learning_access_policy.py) | 候选继承、148维编码、本人书卷事实与多解教师 |
+| [unified_dataset_v4.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/unified_dataset_v4.py) | 课程重编码、脚本、分组、来源回放和准入 |
+| [unified_train_v4.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/unified_train_v4.py)、[训练配置](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/configs/unified_access_gpu_v1.json) | 全量复训、三初始化、离线门槛和来源绑定 |
+| [model.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/model.py)、[unified_backend_v4.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/unified_backend_v4.py) | 评分网络、严格加载与实际选择来源 |
+| [access_runtime.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/access_runtime.py)、[access_experiment.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/tools/access_experiment.py) | 实际自主调度、持久游标、预登记/生成/独立审计/中断恢复 |
+| [access_behavior_probe.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/access_behavior_probe.py) | 固定旧411/新511实际配对，不接受任意权重冒称511 |
 
 新版已验证核心使用Python权威World/个人投影，复用原生修行算子；不等于全部世界状态已经移到C++或GPU。旧SP1的ONNX/C++回接结论也不自动证明511已有等价部署包。
 
 ## 10. 以后如何重新开始
 
-**从下面的检查开始，不从“再跑一次训练命令”开始。** 当前暂停不自动授权下一轮采样、模拟或GPU训练；后续用户明确恢复后，再确定具体范围。
+**从下面的检查开始，不从“再跑一次训练命令”开始。** 本次授权带有数据达标条件，不是立即重跑旧课程，也没有指定训练哪个模型。[开放式 NPC 决策原型](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/OPEN_AUTONOMY.md)的 Qwen 轨迹与旧 511 的候选评分课程不是同一协议。
+
+开放决策先完善个人可见反馈，再复跑相同初态。现有观察日志用于找失败和做开发对照，不直接把模型原动作当正确答案；已观察过的种子也不能回收为盲测。开训前先确定目标模型和课程格式，预登记每类行为需要的独立世界数、样本覆盖与验收指标；按世界而不是按日志行切分训练、开发和盲测。样本需有个人可见依据、可核验的执行结果和经检查的合理备选，覆盖失败后改道、信息变化后重评、主动发起、合理拒绝与不回应等情况；不以日志总行数或成交率单独判定达标。通过门槛后才用独立的新版本目录启动训练，保留旧检查点和默认模型。
 
 1. **读本总结并核验原件。** 确认代码/课程/原生依赖/权重仍在；按manifest检查完整来源。找不到原件先恢复依赖，不以改摘要或删校验解决。
 2. **比较游戏变化。** 列清新增了哪些动作、物品、地点、规则和个人认识；修复成长停滞的具体成因。如果只是表现变化且不影响编码/规则，不默认重新训练。
@@ -180,5 +194,5 @@ print(s.metadata['feature_schema'], s.metadata['feature_count'])
 
 - [分类实测记录](../validation/README.md)：最新训练、运行性能、成长子课程、早期SP1分别查阅。
 - [统一策略接口契约](../prototype/UNIFIED_POLICY_CONTRACT.md)及[能力逐项映射](../prototype/D7_CAPABILITY_MAPPING.md)：旧协议与领域边界；0.4新增语义以当前代码和模型manifest为准。
-- [训练主计划](../../superpowers/plans/2026-11-01-npc-policy-training-master.md)第27节：暂停决定优先；第26节及之前的下一步为历史候选。
-- [产品阶段复盘](../../product/STAGE_REVIEW.md)：游戏整体状态；[系统设计](../../product/systems/README.md)与[具体内容](../../game_content/README.md)继续分开维护。
+- [训练主计划](../../development/plans/training/2026-11-01-npc-policy-training-master.md)保留 511 阶段的历史计划和当时的暂停记录。
+- [产品阶段复盘](../../development/STAGE_REVIEW.md)：游戏整体状态；[系统设计](../../product/systems/README.md)与[具体内容](../../game_content/README.md)继续分开维护。

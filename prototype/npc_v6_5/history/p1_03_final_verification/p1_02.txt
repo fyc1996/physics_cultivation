@@ -1,0 +1,32 @@
+test_borrow_exclusive_access_return_and_refund (p1_tests.test_transactions.TransactionTest.test_borrow_exclusive_access_return_and_refund) ... ok
+test_breach_dispute_and_bilateral_compensation (p1_tests.test_transactions.TransactionTest.test_breach_dispute_and_bilateral_compensation) ... ok
+test_commission_rejects_wrong_delivery_and_settles_once (p1_tests.test_transactions.TransactionTest.test_commission_rejects_wrong_delivery_and_settles_once) ... ok
+test_concurrent_confirmation_of_same_lot_cannot_overbook (p1_tests.test_transactions.TransactionTest.test_concurrent_confirmation_of_same_lot_cannot_overbook) ... ok
+test_confirm_event_failure_rolls_back_holds_and_revision (p1_tests.test_transactions.TransactionTest.test_confirm_event_failure_rolls_back_holds_and_revision) ... ok
+test_cooperation_bilateral_work_goal_and_automatic_due_completion (p1_tests.test_transactions.TransactionTest.test_cooperation_bilateral_work_goal_and_automatic_due_completion) ... ok
+test_cooperation_booking_blocks_other_activity_and_consent_is_versioned (p1_tests.test_transactions.TransactionTest.test_cooperation_booking_blocks_other_activity_and_consent_is_versioned) ... ok
+test_cooperation_unfulfilled_duration_releases_both (p1_tests.test_transactions.TransactionTest.test_cooperation_unfulfilled_duration_releases_both) ... ok
+test_decline_withdraw_start_missed_offer_and_fulfillment_expiry (p1_tests.test_transactions.TransactionTest.test_decline_withdraw_start_missed_offer_and_fulfillment_expiry) ... ok
+test_no_fault_interruption_refunds_live_contract_on_death (p1_tests.test_transactions.TransactionTest.test_no_fault_interruption_refunds_live_contract_on_death) ... ok
+test_settlement_and_dispute_observations_are_party_local_and_journal_bound (p1_tests.test_transactions.TransactionTest.test_settlement_and_dispute_observations_are_party_local_and_journal_bound) ... ok
+test_trade_signed_version_and_atomic_settlement (p1_tests.test_transactions.TransactionTest.test_trade_signed_version_and_atomic_settlement) ... ok
+test_unregistered_party_and_item_are_rejected_without_an_offer (p1_tests.test_transactions.TransactionTest.test_unregistered_party_and_item_are_rejected_without_an_offer) ... ok
+test_transaction_hardening (unittest.loader._FailedTest.test_transaction_hardening) ... ERROR
+
+======================================================================
+ERROR: test_transaction_hardening (unittest.loader._FailedTest.test_transaction_hardening)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_transaction_hardening
+Traceback (most recent call last):
+  File "D:\anaconda3\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_transaction_hardening.py", line 10, in <module>
+    import test_transactions as prior
+ModuleNotFoundError: No module named 'test_transactions'
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.843s
+
+FAILED (errors=1)

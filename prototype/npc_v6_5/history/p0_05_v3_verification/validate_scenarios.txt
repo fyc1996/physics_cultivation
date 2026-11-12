@@ -1,0 +1,43 @@
+{
+  "catalog_version": "npc-scenario-catalog/5",
+  "protocol_version": "npc-scenario-split/3",
+  "regression": {
+    "contract_regression": 3,
+    "planned": 14
+  },
+  "base": {
+    "train": 32,
+    "validation": 4,
+    "test": 4
+  },
+  "clusters": {
+    "deal": 10,
+    "social": 6,
+    "growth": 8,
+    "duty": 6,
+    "ethics": 6,
+    "emergency": 4
+  },
+  "challenge": {
+    "action_combinations": 1,
+    "personality_combinations": 1,
+    "geography": 1,
+    "organization_rules": 1,
+    "long_transactions": 1
+  },
+  "p1_replay_designs": 5,
+  "fingerprint": {
+    "sha256": "2c740faf378ed3838ab23f0ae876bf676ef8cb7b01a597fc03c4892456fb8817",
+    "files": {
+      "SCENARIOS.md": "aa87bc0d3adff1b9daa3f468f82a58250b3d642428e9ee9b716b9174b6b1ed32",
+      "contracts/scenario_catalog.json": "60c81a82d6936c81e54cefc28972005838f7980b906d75d650cb075515ccb33f",
+      "contracts/scenario_split.json": "d8efdda42ba9bd3974f8daefba48166372581616f51eca54bb300c97d914aeee",
+      "npc_training/__main__.py": "515bfe925ac3f8d41809fe03f07c69bbb10357cf8fb20a5a9a3d890dce52e09f",
+      "npc_training/replays.py": "1f1690f909b36af96fde9768514592d01938ea9aec475c9bc264cd7797b6174f",
+      "npc_training/scenarios.py": "ff3c2900eb472df59a2836fc2fdfaa40a15cb171326272c29f5fe6034716bfa5",
+      "tests/test_scenarios.py": "fe4ed77a2fe9da444d523f4039ee46f1b8ba4d6d523025406702a79cce7a23a6"
+    }
+  },
+  "world_contract_sha256": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b"
+}

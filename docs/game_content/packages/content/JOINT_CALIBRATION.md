@@ -1,6 +1,6 @@
 # 成长、人口与供给的联合校准
 
-进度定位（2026-10-31）：原计划第5项的首轮静态核算；按当前日常生活/修仙边界的收尾已另见[联合校准v0.14](JOINT_CALIBRATION_CLOSURE.md)。本文保留原版及当时检查，后续任务统一见[阶段复盘](../../../product/STAGE_REVIEW.md)，历史“下一步”不自动生效。
+进度定位（2026-10-31）：原计划第5项的首轮静态核算；按当前日常生活/修仙边界的收尾已另见[联合校准v0.14](JOINT_CALIBRATION_CLOSURE.md)。本文保留原版及当时检查，后续任务统一见[阶段复盘](../../../development/STAGE_REVIEW.md)，历史“下一步”不自动生效。
 
 版本：0.9.0 · 2026-10-31。性质：【原创游戏参数与静态核算】。返回[内容索引](README.md)，配套[联合核算数据](../data/joint_calibration_v0.9.json)。依赖[成长v0.5](REALM_LIFESPAN_BASELINE.md)、[能力v0.6](ABILITY_LIBRARY.md)、[地区v0.7](REGIONS_PEOPLES.md)、[资源v0.8](RESOURCES_PROCESSES.md)。本批不更改这四版文件，不新增固定人物剧情，不构成可运行内容包或训练数据。
 

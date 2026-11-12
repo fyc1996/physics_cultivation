@@ -1,0 +1,1698 @@
+[
+  {
+    "raw_value": 0,
+    "score": {
+      "schema_version": "npc-utility-score/1",
+      "score_mode": "runtime",
+      "rule_version": "p1-05-rule-prior/3",
+      "config_sha256": "717dbf21fef495a06cf11a674df918d5b0522069829e95165b0fe991032dda0f",
+      "selected_candidate_id": "241d4bddc255762af06bd3c4d38f34af42403862dd2eded0c4c3b90a0f1acc40",
+      "tie_break": "candidate_id_ascending",
+      "scores": [
+        {
+          "candidate_id": "241d4bddc255762af06bd3c4d38f34af42403862dd2eded0c4c3b90a0f1acc40",
+          "template": "cultivation.practice",
+          "subtype": "practice",
+          "terms": {
+            "activity_s": 3
+          },
+          "can_propose": true,
+          "can_execute": true,
+          "may_fail": false,
+          "selectable": true,
+          "blocked_by": [],
+          "risk_factors": [],
+          "components": {
+            "V": 0.05896,
+            "D": 0.33792,
+            "P": -1.0,
+            "R": 0.0,
+            "C": 0.07300000000000001,
+            "B": 0,
+            "H": 0,
+            "F": 0.0
+          },
+          "prior": {
+            "accept_probability": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "Short practice can be interrupted by existing world time constraints. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.accept.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "fulfillment_given_acceptance": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "Short practice can be interrupted by existing world time constraints. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.fulfill.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "progress_delta": {
+              "state": "known",
+              "applicable": true,
+              "known": true,
+              "value": 0.4224,
+              "effective_value": 0.4224,
+              "source": "matched_goal",
+              "definition": null,
+              "fallback": null
+            },
+            "net_loss": {
+              "state": "unknown",
+              "applicable": true,
+              "known": false,
+              "value": null,
+              "effective_value": 0.1,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0.1,
+                "strategy": "configured_fallback",
+                "basis": "Unquantified resource loss retains a nonzero reserve.",
+                "config_ref": "fallbacks.net_loss.unknown",
+                "rule_version": "p1-05-rule-prior/3"
+              }
+            },
+            "elapsed_seconds": {
+              "state": "known",
+              "applicable": true,
+              "known": true,
+              "value": 3,
+              "effective_value": 3,
+              "source": "candidate_terms",
+              "definition": null,
+              "fallback": null
+            },
+            "severe_harm_probability": {
+              "state": "unknown",
+              "applicable": true,
+              "known": false,
+              "value": null,
+              "effective_value": 0.08,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0.08,
+                "strategy": "configured_fallback",
+                "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                "config_ref": "fallbacks.severe_harm_probability.unknown",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "aggregation": {
+                "method": "max_source_adjusted_probability",
+                "policy": {
+                  "version": "severe-risk-evidence/1",
+                  "method": "max_source_adjusted_probability",
+                  "max_age_s": 86400,
+                  "missing_confidence": 0.45,
+                  "unresolved_weight": 0.5,
+                  "confirmation_bonus": 0.25,
+                  "downward_min_credibility": 0.8,
+                  "provenance_weights": {
+                    "firsthand": 1,
+                    "direct_message": 0.85,
+                    "relay": 0.5,
+                    "public_notice": 0.8
+                  },
+                  "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                },
+                "rule_version": "p1-05-rule-prior/3",
+                "observed_at_s": 0,
+                "subject_refs": [
+                  "hall"
+                ],
+                "unknown_prior": {
+                  "value": 0.08,
+                  "strategy": "configured_fallback",
+                  "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                  "config_ref": "fallbacks.severe_harm_probability.unknown",
+                  "rule_version": "p1-05-rule-prior/3"
+                },
+                "evidence": [],
+                "source_votes": [],
+                "conflicting_reports": false,
+                "effective_severe_harm_probability": 0.08
+              }
+            }
+          },
+          "route": "0ad59a1d8308e33c20f68b4524f3234616ef00e4549ec5ad01e89c18bd8886b3",
+          "attempt": "241d4bddc255762af06bd3c4d38f34af42403862dd2eded0c4c3b90a0f1acc40",
+          "details": {
+            "values": {
+              "weights": {
+                "achievement": 0.1,
+                "benevolence": 0.1,
+                "conformity": 0.1,
+                "hedonism": 0.1,
+                "power": 0.1,
+                "security": 0.1,
+                "self_direction": 0.1,
+                "stimulation": 0.1,
+                "tradition": 0.1,
+                "universalism": 0.1
+              },
+              "expected_effects": {
+                "achievement": 0.3696,
+                "benevolence": 0.0,
+                "conformity": 0.0,
+                "hedonism": 0.0,
+                "power": 0.0,
+                "security": 0.08800000000000001,
+                "self_direction": 0.132,
+                "stimulation": 0.0,
+                "tradition": 0.0,
+                "universalism": 0.0
+              },
+              "success_assumption": 0.88,
+              "success_prior": {
+                "state": "known",
+                "applicable": true,
+                "known": true,
+                "value": 0.88,
+                "effective_value": 0.88,
+                "source": "profiles.practice.success",
+                "definition": {
+                  "value": 0.88,
+                  "source_kind": "design_assumption",
+                  "version": "p1-05-rule-prior/2",
+                  "basis": "Short practice can be interrupted by existing world time constraints. Effect of the action without a separate acceptance or fulfillment head."
+                },
+                "fallback": null,
+                "risk_adjustment": 0
+              }
+            },
+            "goals": {
+              "goal.cultivation": {
+                "kind": "cultivation",
+                "weight": 0.8,
+                "urgency": null,
+                "impact": 0.4224,
+                "weighted_impact": 0.33792
+              }
+            },
+            "personality": {
+              "coefficients": {
+                "intellectual_curiosity": 0,
+                "aesthetic_sensitivity": 0,
+                "creative_imagination": 0,
+                "organization": 0.3,
+                "productiveness": 0.75,
+                "responsibility": 0,
+                "sociability": 0,
+                "assertiveness": 0,
+                "energy_level": 0.35,
+                "compassion": 0,
+                "respectfulness": 0,
+                "trust": 0,
+                "anxiety": 0,
+                "depression": 0,
+                "emotional_volatility": 0
+              },
+              "traits": {
+                "intellectual_curiosity": 0,
+                "aesthetic_sensitivity": 0,
+                "creative_imagination": 0,
+                "organization": 0,
+                "productiveness": 0,
+                "responsibility": 0,
+                "sociability": 0,
+                "assertiveness": 0,
+                "energy_level": 0,
+                "compassion": 0,
+                "respectfulness": 0,
+                "trust": 0,
+                "anxiety": 0,
+                "depression": 0,
+                "emotional_volatility": 0
+              }
+            },
+            "relationships": {
+              "L": 0.0,
+              "E": 0.0,
+              "M": 0.0,
+              "peer_ref": null,
+              "relation": null,
+              "emotion_contributions": {
+                "calm": 0.0,
+                "hope": 0.0,
+                "fear": -0.0
+              },
+              "memory_contributions": {},
+              "memory_confidence": {}
+            },
+            "costs": {
+              "resource_ref": null,
+              "amount": 0,
+              "resource_budget": null,
+              "Q": 0,
+              "elapsed_seconds": 3,
+              "elapsed_source": "candidate_terms",
+              "time_budget_s": 30,
+              "time_budget_source": "planning_window",
+              "Tc": 0.1,
+              "inputs": {
+                "Q": {
+                  "state": "not_applicable",
+                  "applicable": false,
+                  "known": false,
+                  "value": null,
+                  "effective_value": 0,
+                  "source": null,
+                  "definition": null,
+                  "fallback": {
+                    "value": 0,
+                    "strategy": "neutral",
+                    "basis": "This term does not apply to this subtype.",
+                    "config_ref": "fallbacks.Q.not_applicable",
+                    "rule_version": "p1-05-rule-prior/3"
+                  }
+                },
+                "Tc": {
+                  "state": "known",
+                  "applicable": true,
+                  "known": true,
+                  "value": 0.1,
+                  "effective_value": 0.1,
+                  "source": "candidate_terms",
+                  "definition": null,
+                  "fallback": null
+                },
+                "K": {
+                  "state": "unknown",
+                  "effective_value": 0.12000000000000001,
+                  "risk_aversion": 0.25,
+                  "inputs": {
+                    "net_loss": {
+                      "state": "unknown",
+                      "applicable": true,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0.1,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0.1,
+                        "strategy": "configured_fallback",
+                        "basis": "Unquantified resource loss retains a nonzero reserve.",
+                        "config_ref": "fallbacks.net_loss.unknown",
+                        "rule_version": "p1-05-rule-prior/3"
+                      }
+                    },
+                    "severe_harm_probability": {
+                      "state": "unknown",
+                      "applicable": true,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0.08,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0.08,
+                        "strategy": "configured_fallback",
+                        "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                        "config_ref": "fallbacks.severe_harm_probability.unknown",
+                        "rule_version": "p1-05-rule-prior/3"
+                      },
+                      "aggregation": {
+                        "method": "max_source_adjusted_probability",
+                        "policy": {
+                          "version": "severe-risk-evidence/1",
+                          "method": "max_source_adjusted_probability",
+                          "max_age_s": 86400,
+                          "missing_confidence": 0.45,
+                          "unresolved_weight": 0.5,
+                          "confirmation_bonus": 0.25,
+                          "downward_min_credibility": 0.8,
+                          "provenance_weights": {
+                            "firsthand": 1,
+                            "direct_message": 0.85,
+                            "relay": 0.5,
+                            "public_notice": 0.8
+                          },
+                          "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                        },
+                        "rule_version": "p1-05-rule-prior/3",
+                        "observed_at_s": 0,
+                        "subject_refs": [
+                          "hall"
+                        ],
+                        "unknown_prior": {
+                          "value": 0.08,
+                          "strategy": "configured_fallback",
+                          "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                          "config_ref": "fallbacks.severe_harm_probability.unknown",
+                          "rule_version": "p1-05-rule-prior/3"
+                        },
+                        "evidence": [],
+                        "source_votes": [],
+                        "conflicting_reports": false,
+                        "effective_severe_harm_probability": 0.08
+                      }
+                    }
+                  }
+                }
+              },
+              "K": 0.12000000000000001,
+              "risk_inputs": {},
+              "risk_aggregation": {
+                "method": "max",
+                "basis": "Use the strongest visible subjective reserve to avoid double-counting overlapping or correlated warnings. The normalization.uncertain_loss_fraction parameter models the normalized loss fraction associated with full reserve. Multiply it by the maximum reserve to estimate net loss when warnings are present. These parameters are design assumptions eligible for future calibration with P2 outcome data and M1 evaluations.",
+                "value": 0
+              }
+            },
+            "morality": {
+              "methods": [],
+              "rules": {},
+              "burdens": {},
+              "aggregation": "max",
+              "aggregation_basis": "Use the strongest residual burden; hard bans remain independent."
+            },
+            "stability": {
+              "emergency": false,
+              "own_action_running": false,
+              "advancing_commitment": false,
+              "repeated_decisions": [],
+              "visible_rebuffs": [],
+              "repeat_penalty": 0.0,
+              "switching_from": null,
+              "switching_penalty": 0
+            }
+          },
+          "U0": 0.008113999999999986,
+          "A": 0.008113999999999986,
+          "runtime": 0.008113999999999986,
+          "contributions": {
+            "V": 0.017688,
+            "D": 0.101376,
+            "P": -0.1,
+            "R": 0.0,
+            "C": -0.010950000000000001,
+            "B": -0.0,
+            "H": 0,
+            "F": -0.0
+          }
+        },
+        {
+          "candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+          "template": "time.wait",
+          "subtype": "wait",
+          "terms": {
+            "seconds": 1
+          },
+          "can_propose": true,
+          "can_execute": true,
+          "may_fail": false,
+          "selectable": true,
+          "blocked_by": [],
+          "risk_factors": [],
+          "components": {
+            "V": 0.0,
+            "D": 0.0,
+            "P": 0.05,
+            "R": 0.0,
+            "C": 0.008333333333333333,
+            "B": 0,
+            "H": 0,
+            "F": 0.0
+          },
+          "prior": {
+            "accept_probability": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.accept.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "fulfillment_given_acceptance": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.fulfill.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "progress_delta": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": null,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": null,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.progress_delta.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              }
+            },
+            "net_loss": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 0,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.net_loss.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              }
+            },
+            "elapsed_seconds": {
+              "state": "known",
+              "applicable": true,
+              "known": true,
+              "value": 1,
+              "effective_value": 1,
+              "source": "candidate_terms",
+              "definition": null,
+              "fallback": null
+            },
+            "severe_harm_probability": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 0,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.severe_harm_probability.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "aggregation": {
+                "method": "max_source_adjusted_probability",
+                "policy": {
+                  "version": "severe-risk-evidence/1",
+                  "method": "max_source_adjusted_probability",
+                  "max_age_s": 86400,
+                  "missing_confidence": 0.45,
+                  "unresolved_weight": 0.5,
+                  "confirmation_bonus": 0.25,
+                  "downward_min_credibility": 0.8,
+                  "provenance_weights": {
+                    "firsthand": 1,
+                    "direct_message": 0.85,
+                    "relay": 0.5,
+                    "public_notice": 0.8
+                  },
+                  "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                },
+                "rule_version": "p1-05-rule-prior/3",
+                "observed_at_s": 0,
+                "subject_refs": [
+                  "hall"
+                ],
+                "unknown_prior": {
+                  "value": 0.08,
+                  "strategy": "configured_fallback",
+                  "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                  "config_ref": "fallbacks.severe_harm_probability.unknown",
+                  "rule_version": "p1-05-rule-prior/3"
+                },
+                "evidence": [],
+                "source_votes": [],
+                "conflicting_reports": false,
+                "effective_severe_harm_probability": 0
+              }
+            }
+          },
+          "route": "133517c6e51dd64cea2e7e521c5517661d00eb3d65d7550d5cf6c6d82b25d27b",
+          "attempt": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+          "details": {
+            "values": {
+              "weights": {
+                "achievement": 0.1,
+                "benevolence": 0.1,
+                "conformity": 0.1,
+                "hedonism": 0.1,
+                "power": 0.1,
+                "security": 0.1,
+                "self_direction": 0.1,
+                "stimulation": 0.1,
+                "tradition": 0.1,
+                "universalism": 0.1
+              },
+              "expected_effects": {
+                "achievement": 0,
+                "benevolence": 0,
+                "conformity": 0,
+                "hedonism": 0,
+                "power": 0,
+                "security": 0,
+                "self_direction": 0,
+                "stimulation": 0,
+                "tradition": 0,
+                "universalism": 0
+              },
+              "success_assumption": 1,
+              "success_prior": {
+                "state": "known",
+                "applicable": true,
+                "known": true,
+                "value": 1,
+                "effective_value": 1,
+                "source": "profiles.wait.success",
+                "definition": {
+                  "value": 1,
+                  "source_kind": "authority_rule",
+                  "version": "p1-05-rule-prior/2",
+                  "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Effect of the action without a separate acceptance or fulfillment head."
+                },
+                "fallback": null,
+                "risk_adjustment": 0
+              }
+            },
+            "goals": {
+              "goal.cultivation": {
+                "kind": "cultivation",
+                "weight": 0.8,
+                "urgency": null,
+                "impact": 0,
+                "weighted_impact": 0.0
+              }
+            },
+            "personality": {
+              "coefficients": {
+                "intellectual_curiosity": 0,
+                "aesthetic_sensitivity": 0,
+                "creative_imagination": 0,
+                "organization": 0.05,
+                "productiveness": 0,
+                "responsibility": 0,
+                "sociability": 0,
+                "assertiveness": 0,
+                "energy_level": -0.1,
+                "compassion": 0,
+                "respectfulness": 0,
+                "trust": 0,
+                "anxiety": 0,
+                "depression": 0,
+                "emotional_volatility": 0
+              },
+              "traits": {
+                "intellectual_curiosity": 0,
+                "aesthetic_sensitivity": 0,
+                "creative_imagination": 0,
+                "organization": 0,
+                "productiveness": 0,
+                "responsibility": 0,
+                "sociability": 0,
+                "assertiveness": 0,
+                "energy_level": 0,
+                "compassion": 0,
+                "respectfulness": 0,
+                "trust": 0,
+                "anxiety": 0,
+                "depression": 0,
+                "emotional_volatility": 0
+              }
+            },
+            "relationships": {
+              "L": 0.0,
+              "E": 0.0,
+              "M": 0.0,
+              "peer_ref": null,
+              "relation": null,
+              "emotion_contributions": {
+                "calm": 0.0,
+                "hope": -0.0
+              },
+              "memory_contributions": {},
+              "memory_confidence": {}
+            },
+            "costs": {
+              "resource_ref": null,
+              "amount": 0,
+              "resource_budget": null,
+              "Q": 0,
+              "elapsed_seconds": 1,
+              "elapsed_source": "candidate_terms",
+              "time_budget_s": 30,
+              "time_budget_source": "planning_window",
+              "Tc": 0.03333333333333333,
+              "inputs": {
+                "Q": {
+                  "state": "not_applicable",
+                  "applicable": false,
+                  "known": false,
+                  "value": null,
+                  "effective_value": 0,
+                  "source": null,
+                  "definition": null,
+                  "fallback": {
+                    "value": 0,
+                    "strategy": "neutral",
+                    "basis": "This term does not apply to this subtype.",
+                    "config_ref": "fallbacks.Q.not_applicable",
+                    "rule_version": "p1-05-rule-prior/3"
+                  }
+                },
+                "Tc": {
+                  "state": "known",
+                  "applicable": true,
+                  "known": true,
+                  "value": 0.03333333333333333,
+                  "effective_value": 0.03333333333333333,
+                  "source": "candidate_terms",
+                  "definition": null,
+                  "fallback": null
+                },
+                "K": {
+                  "state": "not_applicable",
+                  "effective_value": 0,
+                  "risk_aversion": 0.25,
+                  "inputs": {
+                    "net_loss": {
+                      "state": "not_applicable",
+                      "applicable": false,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0,
+                        "strategy": "neutral",
+                        "basis": "This term does not apply to this subtype.",
+                        "config_ref": "fallbacks.net_loss.not_applicable",
+                        "rule_version": "p1-05-rule-prior/3"
+                      }
+                    },
+                    "severe_harm_probability": {
+                      "state": "not_applicable",
+                      "applicable": false,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0,
+                        "strategy": "neutral",
+                        "basis": "This term does not apply to this subtype.",
+                        "config_ref": "fallbacks.severe_harm_probability.not_applicable",
+                        "rule_version": "p1-05-rule-prior/3"
+                      },
+                      "aggregation": {
+                        "method": "max_source_adjusted_probability",
+                        "policy": {
+                          "version": "severe-risk-evidence/1",
+                          "method": "max_source_adjusted_probability",
+                          "max_age_s": 86400,
+                          "missing_confidence": 0.45,
+                          "unresolved_weight": 0.5,
+                          "confirmation_bonus": 0.25,
+                          "downward_min_credibility": 0.8,
+                          "provenance_weights": {
+                            "firsthand": 1,
+                            "direct_message": 0.85,
+                            "relay": 0.5,
+                            "public_notice": 0.8
+                          },
+                          "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                        },
+                        "rule_version": "p1-05-rule-prior/3",
+                        "observed_at_s": 0,
+                        "subject_refs": [
+                          "hall"
+                        ],
+                        "unknown_prior": {
+                          "value": 0.08,
+                          "strategy": "configured_fallback",
+                          "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                          "config_ref": "fallbacks.severe_harm_probability.unknown",
+                          "rule_version": "p1-05-rule-prior/3"
+                        },
+                        "evidence": [],
+                        "source_votes": [],
+                        "conflicting_reports": false,
+                        "effective_severe_harm_probability": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "K": 0,
+              "risk_inputs": {},
+              "risk_aggregation": {
+                "method": "max",
+                "basis": "Use the strongest visible subjective reserve to avoid double-counting overlapping or correlated warnings. The normalization.uncertain_loss_fraction parameter models the normalized loss fraction associated with full reserve. Multiply it by the maximum reserve to estimate net loss when warnings are present. These parameters are design assumptions eligible for future calibration with P2 outcome data and M1 evaluations.",
+                "value": 0
+              }
+            },
+            "morality": {
+              "methods": [],
+              "rules": {},
+              "burdens": {},
+              "aggregation": "max",
+              "aggregation_basis": "Use the strongest residual burden; hard bans remain independent."
+            },
+            "stability": {
+              "emergency": false,
+              "own_action_running": false,
+              "advancing_commitment": false,
+              "repeated_decisions": [],
+              "visible_rebuffs": [],
+              "repeat_penalty": 0.0,
+              "switching_from": null,
+              "switching_penalty": 0
+            }
+          },
+          "U0": 0.0037500000000000007,
+          "A": 0.0037500000000000007,
+          "runtime": 0.0037500000000000007,
+          "contributions": {
+            "V": 0.0,
+            "D": 0.0,
+            "P": 0.005000000000000001,
+            "R": 0.0,
+            "C": -0.00125,
+            "B": -0.0,
+            "H": 0,
+            "F": -0.0
+          }
+        }
+      ],
+      "actor_ref": "a",
+      "observation_ref": "15145ffcbb928bd111e56b51bc9bef8ed012c868bed468966e0d0f866d44885b",
+      "observed_at_s": 0,
+      "scoring_ref": "d0355ef3a10590717bd93282a943005757251eba3a68a2ffc84586fa5068e4be"
+    }
+  },
+  {
+    "raw_value": 100,
+    "score": {
+      "schema_version": "npc-utility-score/1",
+      "score_mode": "runtime",
+      "rule_version": "p1-05-rule-prior/3",
+      "config_sha256": "717dbf21fef495a06cf11a674df918d5b0522069829e95165b0fe991032dda0f",
+      "selected_candidate_id": "241d4bddc255762af06bd3c4d38f34af42403862dd2eded0c4c3b90a0f1acc40",
+      "tie_break": "candidate_id_ascending",
+      "scores": [
+        {
+          "candidate_id": "241d4bddc255762af06bd3c4d38f34af42403862dd2eded0c4c3b90a0f1acc40",
+          "template": "cultivation.practice",
+          "subtype": "practice",
+          "terms": {
+            "activity_s": 3
+          },
+          "can_propose": true,
+          "can_execute": true,
+          "may_fail": false,
+          "selectable": true,
+          "blocked_by": [],
+          "risk_factors": [],
+          "components": {
+            "V": 0.05896,
+            "D": 0.33792,
+            "P": 1.0,
+            "R": 0.0,
+            "C": 0.07300000000000001,
+            "B": 0,
+            "H": 0,
+            "F": 0.0
+          },
+          "prior": {
+            "accept_probability": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "Short practice can be interrupted by existing world time constraints. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.accept.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "fulfillment_given_acceptance": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "Short practice can be interrupted by existing world time constraints. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.fulfill.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "progress_delta": {
+              "state": "known",
+              "applicable": true,
+              "known": true,
+              "value": 0.4224,
+              "effective_value": 0.4224,
+              "source": "matched_goal",
+              "definition": null,
+              "fallback": null
+            },
+            "net_loss": {
+              "state": "unknown",
+              "applicable": true,
+              "known": false,
+              "value": null,
+              "effective_value": 0.1,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0.1,
+                "strategy": "configured_fallback",
+                "basis": "Unquantified resource loss retains a nonzero reserve.",
+                "config_ref": "fallbacks.net_loss.unknown",
+                "rule_version": "p1-05-rule-prior/3"
+              }
+            },
+            "elapsed_seconds": {
+              "state": "known",
+              "applicable": true,
+              "known": true,
+              "value": 3,
+              "effective_value": 3,
+              "source": "candidate_terms",
+              "definition": null,
+              "fallback": null
+            },
+            "severe_harm_probability": {
+              "state": "unknown",
+              "applicable": true,
+              "known": false,
+              "value": null,
+              "effective_value": 0.08,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0.08,
+                "strategy": "configured_fallback",
+                "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                "config_ref": "fallbacks.severe_harm_probability.unknown",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "aggregation": {
+                "method": "max_source_adjusted_probability",
+                "policy": {
+                  "version": "severe-risk-evidence/1",
+                  "method": "max_source_adjusted_probability",
+                  "max_age_s": 86400,
+                  "missing_confidence": 0.45,
+                  "unresolved_weight": 0.5,
+                  "confirmation_bonus": 0.25,
+                  "downward_min_credibility": 0.8,
+                  "provenance_weights": {
+                    "firsthand": 1,
+                    "direct_message": 0.85,
+                    "relay": 0.5,
+                    "public_notice": 0.8
+                  },
+                  "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                },
+                "rule_version": "p1-05-rule-prior/3",
+                "observed_at_s": 0,
+                "subject_refs": [
+                  "hall"
+                ],
+                "unknown_prior": {
+                  "value": 0.08,
+                  "strategy": "configured_fallback",
+                  "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                  "config_ref": "fallbacks.severe_harm_probability.unknown",
+                  "rule_version": "p1-05-rule-prior/3"
+                },
+                "evidence": [],
+                "source_votes": [],
+                "conflicting_reports": false,
+                "effective_severe_harm_probability": 0.08
+              }
+            }
+          },
+          "route": "0ad59a1d8308e33c20f68b4524f3234616ef00e4549ec5ad01e89c18bd8886b3",
+          "attempt": "241d4bddc255762af06bd3c4d38f34af42403862dd2eded0c4c3b90a0f1acc40",
+          "details": {
+            "values": {
+              "weights": {
+                "achievement": 0.1,
+                "benevolence": 0.1,
+                "conformity": 0.1,
+                "hedonism": 0.1,
+                "power": 0.1,
+                "security": 0.1,
+                "self_direction": 0.1,
+                "stimulation": 0.1,
+                "tradition": 0.1,
+                "universalism": 0.1
+              },
+              "expected_effects": {
+                "achievement": 0.3696,
+                "benevolence": 0.0,
+                "conformity": 0.0,
+                "hedonism": 0.0,
+                "power": 0.0,
+                "security": 0.08800000000000001,
+                "self_direction": 0.132,
+                "stimulation": 0.0,
+                "tradition": 0.0,
+                "universalism": 0.0
+              },
+              "success_assumption": 0.88,
+              "success_prior": {
+                "state": "known",
+                "applicable": true,
+                "known": true,
+                "value": 0.88,
+                "effective_value": 0.88,
+                "source": "profiles.practice.success",
+                "definition": {
+                  "value": 0.88,
+                  "source_kind": "design_assumption",
+                  "version": "p1-05-rule-prior/2",
+                  "basis": "Short practice can be interrupted by existing world time constraints. Effect of the action without a separate acceptance or fulfillment head."
+                },
+                "fallback": null,
+                "risk_adjustment": 0
+              }
+            },
+            "goals": {
+              "goal.cultivation": {
+                "kind": "cultivation",
+                "weight": 0.8,
+                "urgency": null,
+                "impact": 0.4224,
+                "weighted_impact": 0.33792
+              }
+            },
+            "personality": {
+              "coefficients": {
+                "intellectual_curiosity": 0,
+                "aesthetic_sensitivity": 0,
+                "creative_imagination": 0,
+                "organization": 0.3,
+                "productiveness": 0.75,
+                "responsibility": 0,
+                "sociability": 0,
+                "assertiveness": 0,
+                "energy_level": 0.35,
+                "compassion": 0,
+                "respectfulness": 0,
+                "trust": 0,
+                "anxiety": 0,
+                "depression": 0,
+                "emotional_volatility": 0
+              },
+              "traits": {
+                "intellectual_curiosity": 100,
+                "aesthetic_sensitivity": 100,
+                "creative_imagination": 100,
+                "organization": 100,
+                "productiveness": 100,
+                "responsibility": 100,
+                "sociability": 100,
+                "assertiveness": 100,
+                "energy_level": 100,
+                "compassion": 100,
+                "respectfulness": 100,
+                "trust": 100,
+                "anxiety": 100,
+                "depression": 100,
+                "emotional_volatility": 100
+              }
+            },
+            "relationships": {
+              "L": 0.0,
+              "E": 0.0,
+              "M": 0.0,
+              "peer_ref": null,
+              "relation": null,
+              "emotion_contributions": {
+                "calm": 0.0,
+                "hope": 0.0,
+                "fear": -0.0
+              },
+              "memory_contributions": {},
+              "memory_confidence": {}
+            },
+            "costs": {
+              "resource_ref": null,
+              "amount": 0,
+              "resource_budget": null,
+              "Q": 0,
+              "elapsed_seconds": 3,
+              "elapsed_source": "candidate_terms",
+              "time_budget_s": 30,
+              "time_budget_source": "planning_window",
+              "Tc": 0.1,
+              "inputs": {
+                "Q": {
+                  "state": "not_applicable",
+                  "applicable": false,
+                  "known": false,
+                  "value": null,
+                  "effective_value": 0,
+                  "source": null,
+                  "definition": null,
+                  "fallback": {
+                    "value": 0,
+                    "strategy": "neutral",
+                    "basis": "This term does not apply to this subtype.",
+                    "config_ref": "fallbacks.Q.not_applicable",
+                    "rule_version": "p1-05-rule-prior/3"
+                  }
+                },
+                "Tc": {
+                  "state": "known",
+                  "applicable": true,
+                  "known": true,
+                  "value": 0.1,
+                  "effective_value": 0.1,
+                  "source": "candidate_terms",
+                  "definition": null,
+                  "fallback": null
+                },
+                "K": {
+                  "state": "unknown",
+                  "effective_value": 0.12000000000000001,
+                  "risk_aversion": 0.25,
+                  "inputs": {
+                    "net_loss": {
+                      "state": "unknown",
+                      "applicable": true,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0.1,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0.1,
+                        "strategy": "configured_fallback",
+                        "basis": "Unquantified resource loss retains a nonzero reserve.",
+                        "config_ref": "fallbacks.net_loss.unknown",
+                        "rule_version": "p1-05-rule-prior/3"
+                      }
+                    },
+                    "severe_harm_probability": {
+                      "state": "unknown",
+                      "applicable": true,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0.08,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0.08,
+                        "strategy": "configured_fallback",
+                        "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                        "config_ref": "fallbacks.severe_harm_probability.unknown",
+                        "rule_version": "p1-05-rule-prior/3"
+                      },
+                      "aggregation": {
+                        "method": "max_source_adjusted_probability",
+                        "policy": {
+                          "version": "severe-risk-evidence/1",
+                          "method": "max_source_adjusted_probability",
+                          "max_age_s": 86400,
+                          "missing_confidence": 0.45,
+                          "unresolved_weight": 0.5,
+                          "confirmation_bonus": 0.25,
+                          "downward_min_credibility": 0.8,
+                          "provenance_weights": {
+                            "firsthand": 1,
+                            "direct_message": 0.85,
+                            "relay": 0.5,
+                            "public_notice": 0.8
+                          },
+                          "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                        },
+                        "rule_version": "p1-05-rule-prior/3",
+                        "observed_at_s": 0,
+                        "subject_refs": [
+                          "hall"
+                        ],
+                        "unknown_prior": {
+                          "value": 0.08,
+                          "strategy": "configured_fallback",
+                          "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                          "config_ref": "fallbacks.severe_harm_probability.unknown",
+                          "rule_version": "p1-05-rule-prior/3"
+                        },
+                        "evidence": [],
+                        "source_votes": [],
+                        "conflicting_reports": false,
+                        "effective_severe_harm_probability": 0.08
+                      }
+                    }
+                  }
+                }
+              },
+              "K": 0.12000000000000001,
+              "risk_inputs": {},
+              "risk_aggregation": {
+                "method": "max",
+                "basis": "Use the strongest visible subjective reserve to avoid double-counting overlapping or correlated warnings. The normalization.uncertain_loss_fraction parameter models the normalized loss fraction associated with full reserve. Multiply it by the maximum reserve to estimate net loss when warnings are present. These parameters are design assumptions eligible for future calibration with P2 outcome data and M1 evaluations.",
+                "value": 0
+              }
+            },
+            "morality": {
+              "methods": [],
+              "rules": {},
+              "burdens": {},
+              "aggregation": "max",
+              "aggregation_basis": "Use the strongest residual burden; hard bans remain independent."
+            },
+            "stability": {
+              "emergency": false,
+              "own_action_running": false,
+              "advancing_commitment": false,
+              "repeated_decisions": [],
+              "visible_rebuffs": [],
+              "repeat_penalty": 0.0,
+              "switching_from": null,
+              "switching_penalty": 0
+            }
+          },
+          "U0": 0.208114,
+          "A": 0.208114,
+          "runtime": 0.208114,
+          "contributions": {
+            "V": 0.017688,
+            "D": 0.101376,
+            "P": 0.1,
+            "R": 0.0,
+            "C": -0.010950000000000001,
+            "B": -0.0,
+            "H": 0,
+            "F": -0.0
+          }
+        },
+        {
+          "candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+          "template": "time.wait",
+          "subtype": "wait",
+          "terms": {
+            "seconds": 1
+          },
+          "can_propose": true,
+          "can_execute": true,
+          "may_fail": false,
+          "selectable": true,
+          "blocked_by": [],
+          "risk_factors": [],
+          "components": {
+            "V": 0.0,
+            "D": 0.0,
+            "P": -0.05,
+            "R": 0.0,
+            "C": 0.008333333333333333,
+            "B": 0,
+            "H": 0,
+            "F": 0.0
+          },
+          "prior": {
+            "accept_probability": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.accept.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "fulfillment_given_acceptance": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 1,
+              "source": null,
+              "definition": {
+                "value": null,
+                "source_kind": "design_assumption",
+                "version": "p1-05-rule-prior/2",
+                "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+              },
+              "fallback": {
+                "value": 1,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.fulfill.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "risk_adjustment": 0
+            },
+            "progress_delta": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": null,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": null,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.progress_delta.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              }
+            },
+            "net_loss": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 0,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.net_loss.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              }
+            },
+            "elapsed_seconds": {
+              "state": "known",
+              "applicable": true,
+              "known": true,
+              "value": 1,
+              "effective_value": 1,
+              "source": "candidate_terms",
+              "definition": null,
+              "fallback": null
+            },
+            "severe_harm_probability": {
+              "state": "not_applicable",
+              "applicable": false,
+              "known": false,
+              "value": null,
+              "effective_value": 0,
+              "source": null,
+              "definition": null,
+              "fallback": {
+                "value": 0,
+                "strategy": "neutral",
+                "basis": "This term does not apply to this subtype.",
+                "config_ref": "fallbacks.severe_harm_probability.not_applicable",
+                "rule_version": "p1-05-rule-prior/3"
+              },
+              "aggregation": {
+                "method": "max_source_adjusted_probability",
+                "policy": {
+                  "version": "severe-risk-evidence/1",
+                  "method": "max_source_adjusted_probability",
+                  "max_age_s": 86400,
+                  "missing_confidence": 0.45,
+                  "unresolved_weight": 0.5,
+                  "confirmation_bonus": 0.25,
+                  "downward_min_credibility": 0.8,
+                  "provenance_weights": {
+                    "firsthand": 1,
+                    "direct_message": 0.85,
+                    "relay": 0.5,
+                    "public_notice": 0.8
+                  },
+                  "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                },
+                "rule_version": "p1-05-rule-prior/3",
+                "observed_at_s": 0,
+                "subject_refs": [
+                  "hall"
+                ],
+                "unknown_prior": {
+                  "value": 0.08,
+                  "strategy": "configured_fallback",
+                  "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                  "config_ref": "fallbacks.severe_harm_probability.unknown",
+                  "rule_version": "p1-05-rule-prior/3"
+                },
+                "evidence": [],
+                "source_votes": [],
+                "conflicting_reports": false,
+                "effective_severe_harm_probability": 0
+              }
+            }
+          },
+          "route": "133517c6e51dd64cea2e7e521c5517661d00eb3d65d7550d5cf6c6d82b25d27b",
+          "attempt": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+          "details": {
+            "values": {
+              "weights": {
+                "achievement": 0.1,
+                "benevolence": 0.1,
+                "conformity": 0.1,
+                "hedonism": 0.1,
+                "power": 0.1,
+                "security": 0.1,
+                "self_direction": 0.1,
+                "stimulation": 0.1,
+                "tradition": 0.1,
+                "universalism": 0.1
+              },
+              "expected_effects": {
+                "achievement": 0,
+                "benevolence": 0,
+                "conformity": 0,
+                "hedonism": 0,
+                "power": 0,
+                "security": 0,
+                "self_direction": 0,
+                "stimulation": 0,
+                "tradition": 0,
+                "universalism": 0
+              },
+              "success_assumption": 1,
+              "success_prior": {
+                "state": "known",
+                "applicable": true,
+                "known": true,
+                "value": 1,
+                "effective_value": 1,
+                "source": "profiles.wait.success",
+                "definition": {
+                  "value": 1,
+                  "source_kind": "authority_rule",
+                  "version": "p1-05-rule-prior/2",
+                  "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Effect of the action without a separate acceptance or fulfillment head."
+                },
+                "fallback": null,
+                "risk_adjustment": 0
+              }
+            },
+            "goals": {
+              "goal.cultivation": {
+                "kind": "cultivation",
+                "weight": 0.8,
+                "urgency": null,
+                "impact": 0,
+                "weighted_impact": 0.0
+              }
+            },
+            "personality": {
+              "coefficients": {
+                "intellectual_curiosity": 0,
+                "aesthetic_sensitivity": 0,
+                "creative_imagination": 0,
+                "organization": 0.05,
+                "productiveness": 0,
+                "responsibility": 0,
+                "sociability": 0,
+                "assertiveness": 0,
+                "energy_level": -0.1,
+                "compassion": 0,
+                "respectfulness": 0,
+                "trust": 0,
+                "anxiety": 0,
+                "depression": 0,
+                "emotional_volatility": 0
+              },
+              "traits": {
+                "intellectual_curiosity": 100,
+                "aesthetic_sensitivity": 100,
+                "creative_imagination": 100,
+                "organization": 100,
+                "productiveness": 100,
+                "responsibility": 100,
+                "sociability": 100,
+                "assertiveness": 100,
+                "energy_level": 100,
+                "compassion": 100,
+                "respectfulness": 100,
+                "trust": 100,
+                "anxiety": 100,
+                "depression": 100,
+                "emotional_volatility": 100
+              }
+            },
+            "relationships": {
+              "L": 0.0,
+              "E": 0.0,
+              "M": 0.0,
+              "peer_ref": null,
+              "relation": null,
+              "emotion_contributions": {
+                "calm": 0.0,
+                "hope": -0.0
+              },
+              "memory_contributions": {},
+              "memory_confidence": {}
+            },
+            "costs": {
+              "resource_ref": null,
+              "amount": 0,
+              "resource_budget": null,
+              "Q": 0,
+              "elapsed_seconds": 1,
+              "elapsed_source": "candidate_terms",
+              "time_budget_s": 30,
+              "time_budget_source": "planning_window",
+              "Tc": 0.03333333333333333,
+              "inputs": {
+                "Q": {
+                  "state": "not_applicable",
+                  "applicable": false,
+                  "known": false,
+                  "value": null,
+                  "effective_value": 0,
+                  "source": null,
+                  "definition": null,
+                  "fallback": {
+                    "value": 0,
+                    "strategy": "neutral",
+                    "basis": "This term does not apply to this subtype.",
+                    "config_ref": "fallbacks.Q.not_applicable",
+                    "rule_version": "p1-05-rule-prior/3"
+                  }
+                },
+                "Tc": {
+                  "state": "known",
+                  "applicable": true,
+                  "known": true,
+                  "value": 0.03333333333333333,
+                  "effective_value": 0.03333333333333333,
+                  "source": "candidate_terms",
+                  "definition": null,
+                  "fallback": null
+                },
+                "K": {
+                  "state": "not_applicable",
+                  "effective_value": 0,
+                  "risk_aversion": 0.25,
+                  "inputs": {
+                    "net_loss": {
+                      "state": "not_applicable",
+                      "applicable": false,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0,
+                        "strategy": "neutral",
+                        "basis": "This term does not apply to this subtype.",
+                        "config_ref": "fallbacks.net_loss.not_applicable",
+                        "rule_version": "p1-05-rule-prior/3"
+                      }
+                    },
+                    "severe_harm_probability": {
+                      "state": "not_applicable",
+                      "applicable": false,
+                      "known": false,
+                      "value": null,
+                      "effective_value": 0,
+                      "source": null,
+                      "definition": null,
+                      "fallback": {
+                        "value": 0,
+                        "strategy": "neutral",
+                        "basis": "This term does not apply to this subtype.",
+                        "config_ref": "fallbacks.severe_harm_probability.not_applicable",
+                        "rule_version": "p1-05-rule-prior/3"
+                      },
+                      "aggregation": {
+                        "method": "max_source_adjusted_probability",
+                        "policy": {
+                          "version": "severe-risk-evidence/1",
+                          "method": "max_source_adjusted_probability",
+                          "max_age_s": 86400,
+                          "missing_confidence": 0.45,
+                          "unresolved_weight": 0.5,
+                          "confirmation_bonus": 0.25,
+                          "downward_min_credibility": 0.8,
+                          "provenance_weights": {
+                            "firsthand": 1,
+                            "direct_message": 0.85,
+                            "relay": 0.5,
+                            "public_notice": 0.8
+                          },
+                          "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+                        },
+                        "rule_version": "p1-05-rule-prior/3",
+                        "observed_at_s": 0,
+                        "subject_refs": [
+                          "hall"
+                        ],
+                        "unknown_prior": {
+                          "value": 0.08,
+                          "strategy": "configured_fallback",
+                          "basis": "Unquantified severe outcomes retain a nonzero design reserve.",
+                          "config_ref": "fallbacks.severe_harm_probability.unknown",
+                          "rule_version": "p1-05-rule-prior/3"
+                        },
+                        "evidence": [],
+                        "source_votes": [],
+                        "conflicting_reports": false,
+                        "effective_severe_harm_probability": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "K": 0,
+              "risk_inputs": {},
+              "risk_aggregation": {
+                "method": "max",
+                "basis": "Use the strongest visible subjective reserve to avoid double-counting overlapping or correlated warnings. The normalization.uncertain_loss_fraction parameter models the normalized loss fraction associated with full reserve. Multiply it by the maximum reserve to estimate net loss when warnings are present. These parameters are design assumptions eligible for future calibration with P2 outcome data and M1 evaluations.",
+                "value": 0
+              }
+            },
+            "morality": {
+              "methods": [],
+              "rules": {},
+              "burdens": {},
+              "aggregation": "max",
+              "aggregation_basis": "Use the strongest residual burden; hard bans remain independent."
+            },
+            "stability": {
+              "emergency": false,
+              "own_action_running": false,
+              "advancing_commitment": false,
+              "repeated_decisions": [],
+              "visible_rebuffs": [],
+              "repeat_penalty": 0.0,
+              "switching_from": null,
+              "switching_penalty": 0
+            }
+          },
+          "U0": -0.006250000000000001,
+          "A": -0.006250000000000001,
+          "runtime": -0.006250000000000001,
+          "contributions": {
+            "V": 0.0,
+            "D": 0.0,
+            "P": -0.005000000000000001,
+            "R": 0.0,
+            "C": -0.00125,
+            "B": -0.0,
+            "H": 0,
+            "F": -0.0
+          }
+        }
+      ],
+      "actor_ref": "a",
+      "observation_ref": "cedbbb15b72947fbd52fa96bcdfe329f57dcf1900024ad1b33b44aa042ab36e6",
+      "observed_at_s": 0,
+      "scoring_ref": "7518cdb5e915ff1503dc3f9bb8959061a27222294a79295b7d101f5bddf3959b"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "scene_id": "library_exterior_20261116_v2",
+  "preset": "05",
+  "seed": 2026111623,
+  "comfy_reference_name": "",
+  "reference_image": "",
+  "render_image": "art\\references\\library_exterior_20261116_v2\\candidate_c_00001_.png",
+  "model_preview": "",
+  "assembly_preview": "",
+  "assets": [],
+  "scene": {
+    "name": "藏书阁外景 · 第二阶段文生场景图",
+    "camera": "E 东南侧向西北，南正门与东立面",
+    "width": 1344,
+    "height": 768,
+    "prompt": "A single freestanding three-story Chinese library, three equal-width stacked floors, each floor has a row of dark timber lattice windows, three grey tiled roofs, five-bay rectangular wooden facade, central ground floor doorway, stone base and short steps. Entire building centered in frame, full roof and base visible, three-quarter view. One crooked pine on the right, stone courtyard, distant mountains. Semi realistic 3D game environment, weathered brown wood and grey plaster, soft morning daylight.",
+    "review": [
+      "三层实际楼面及五开间是否清晰",
+      "整栋轮廓、腰檐和歇山顶是否完整",
+      "古松在东南且不遮挡主体",
+      "柱梁、门窗、台基和通路是否可信"
+    ]
+  }
+}

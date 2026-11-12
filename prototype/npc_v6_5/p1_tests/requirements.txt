@@ -1,0 +1,2 @@
+# Draft 2020-12 validation in the P1-03 regression suite.
+jsonschema==4.19.2

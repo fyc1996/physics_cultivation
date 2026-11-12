@@ -1,0 +1,113 @@
+{
+  "stage": "P0-05",
+  "status": "passed",
+  "started_at": "2026-12-05T07:08:09.288064+00:00",
+  "finished_at": "2026-12-05T07:08:22.456166+00:00",
+  "environment": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "win-amd64"
+  },
+  "freeze_sha256": "b9e0c81bf94d16390df2ee28ab0c535096f1431ad7dda66a985579012771c2ef",
+  "fingerprint": {
+    "sha256": "52910d2dac97c3eae3a636cf982753b6543b737b8d6850b09771ae7e5aaf9a44",
+    "files": {
+      "ACCEPTANCE.md": "587c973a7efbf6f98fdad4ae2eb54788e1b216a8e4c617bdfa8356cbc133702b",
+      "configs/p0_05_benchmark_host.json": "ada71aa3843da77dfaf17aaf6a188a7efd9a798c2cbae5001de950da94f446f6",
+      "contracts/acceptance_metrics.json": "0440b3532463a0a6129226498667d238d87597b8e77390f40154b50eb707a55c",
+      "contracts/acceptance_protocol.json": "c57067f31ab888d4aa49923f7b7e30256d1d7647bd2363ce601ea0e723c38409",
+      "npc_training/acceptance.py": "dec397d353becaf42de75e55e663aa641f0a64300a7c2caea6e920b97fd80aa8",
+      "npc_training/acceptance_results.py": "d27a1fb541c0c6f9e466f44c1072ec18b51822075e36764b574d03653edba3ff",
+      "tests/test_acceptance.py": "c663fcdee6de7ad732ee62f15ab021bc6b4d58c28c568a9c86b9e0623b44bc10"
+    }
+  },
+  "test_files": {
+    "sha256": "9dae55781b1a8a83c8806b4460392936d21c1c35690f22b04c6924590d33907d",
+    "files": {
+      "tests/test_acceptance.py": "c663fcdee6de7ad732ee62f15ab021bc6b4d58c28c568a9c86b9e0623b44bc10",
+      "tests/test_bootstrap.py": "b4fed51763c1d52d4b6aaccc7a75e18472d132ba658b3b27a14c867db66e7ada",
+      "tests/test_contract.py": "4cc36c20c87c57cf6e4aec2d2c5ca882367fc25ea059793bdec9e575679aabae",
+      "tests/test_domain.py": "c9e6318428d9548b99da4b743f911a2a248e097aba391d1ec1da8184c3d13bd3",
+      "tests/test_scenarios.py": "fe4ed77a2fe9da444d523f4039ee46f1b8ba4d6d523025406702a79cce7a23a6",
+      "tests/test_schema_conditions.py": "c20ddba64d870ed4a3c5e9daf5bc46169d45fa51cb93985b15974e4ab860c203",
+      "tests/test_versioning.py": "a15a6e06ff0c3388a896e78b5532ffc95af743b45f33ce8e0bd4a5f016be01ab",
+      "tests/test_world_semantics.py": "d63d1917ca44f9d228cc0199e54229eac322675c6461501a131092d93d32900b"
+    }
+  },
+  "results": {
+    "unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "unittest.txt",
+      "sha256": "bb68bde4d1a9a158842f9da987e188fc3401a37cf7176505f1710d8e71149263",
+      "tests_run": 113,
+      "skipped": 0
+    },
+    "validate_schema": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_schema"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_schema.txt",
+      "sha256": "e8caf6113898a4fd148614d9d9728efa3e7a091cbb9ac7fa9c747032356de7ef"
+    },
+    "validate_world": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_world"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_world.txt",
+      "sha256": "667b20ed0946165b1bdc767835b7385f1c63da02e56466b8bb890c79347eb2e6"
+    },
+    "validate_scenarios": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_scenarios"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_scenarios.txt",
+      "sha256": "319ab7eca8f450d4e2024885d2d06da8b310ccd55c956bfe112645596131b169"
+    },
+    "validate_acceptance": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_acceptance.txt",
+      "sha256": "a9f06deea8084d774ffcdf2b7f38f25bfb3b1dfe4f821efb12b45368f773b88a"
+    }
+  }
+}

@@ -1,0 +1,1517 @@
+{
+  "units": "metres",
+  "materials": {
+    "wood": [
+      [
+        0.24,
+        0.135,
+        0.065
+      ],
+      0.76,
+      0.0
+    ],
+    "wood_light": [
+      [
+        0.36,
+        0.245,
+        0.13
+      ],
+      0.72,
+      0.0
+    ],
+    "tile": [
+      [
+        0.115,
+        0.145,
+        0.15
+      ],
+      0.83,
+      0.0
+    ],
+    "stone": [
+      [
+        0.4,
+        0.44,
+        0.43
+      ],
+      0.87,
+      0.0
+    ],
+    "wet_stone": [
+      [
+        0.22,
+        0.28,
+        0.27
+      ],
+      0.4,
+      0.0
+    ],
+    "plaster": [
+      [
+        0.66,
+        0.635,
+        0.55
+      ],
+      0.94,
+      0.0
+    ],
+    "bronze": [
+      [
+        0.31,
+        0.245,
+        0.115
+      ],
+      0.51,
+      0.72
+    ],
+    "ceramic": [
+      [
+        0.32,
+        0.19,
+        0.105
+      ],
+      0.53,
+      0.0
+    ],
+    "cloth": [
+      [
+        0.47,
+        0.375,
+        0.255
+      ],
+      0.96,
+      0.0
+    ],
+    "red": [
+      [
+        0.31,
+        0.075,
+        0.045
+      ],
+      0.9,
+      0.0
+    ],
+    "foliage": [
+      [
+        0.13,
+        0.235,
+        0.12
+      ],
+      0.89,
+      0.0
+    ],
+    "bamboo": [
+      [
+        0.27,
+        0.34,
+        0.15
+      ],
+      0.86,
+      0.0
+    ],
+    "herb": [
+      [
+        0.3,
+        0.4,
+        0.18
+      ],
+      0.91,
+      0.0
+    ],
+    "soil": [
+      [
+        0.27,
+        0.235,
+        0.16
+      ],
+      0.98,
+      0.0
+    ],
+    "paper": [
+      [
+        0.81,
+        0.64,
+        0.34
+      ],
+      0.88,
+      0.0
+    ],
+    "water": [
+      [
+        0.115,
+        0.3,
+        0.29
+      ],
+      0.18,
+      0.05
+    ]
+  },
+  "assets": {
+    "column_wood": {
+      "id": "column_wood",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 120,
+      "faces": 22,
+      "dimensions_m": [
+        0.34,
+        0.34,
+        3.6
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_column_wood",
+      "fbx": "blender/exports/column_wood/column_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "beam_wood": {
+      "id": "beam_wood",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        3.6,
+        0.24,
+        0.36
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_beam_wood",
+      "fbx": "blender/exports/beam_wood/beam_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "sill_wood": {
+      "id": "sill_wood",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        3.6,
+        0.14,
+        0.18
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_sill_wood",
+      "fbx": "blender/exports/sill_wood/sill_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "purlin_wood": {
+      "id": "purlin_wood",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        3.6,
+        0.18,
+        0.2
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_purlin_wood",
+      "fbx": "blender/exports/purlin_wood/purlin_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "rafter_wood": {
+      "id": "rafter_wood",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        0.1,
+        2.4,
+        0.14
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_rafter_wood",
+      "fbx": "blender/exports/rafter_wood/rafter_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "brace_wood": {
+      "id": "brace_wood",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 36,
+      "faces": 8,
+      "dimensions_m": [
+        1.11023,
+        0.2,
+        1.11023
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_brace_wood",
+      "fbx": "blender/exports/brace_wood/brace_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "bracket_dougong": {
+      "id": "bracket_dougong",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 192,
+      "faces": 48,
+      "dimensions_m": [
+        0.88,
+        0.84,
+        0.66
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bracket_dougong",
+      "fbx": "blender/exports/bracket_dougong/bracket_dougong.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "floor_wood": {
+      "id": "floor_wood",
+      "category": "architecture",
+      "materials": [
+        "wood_light"
+      ],
+      "vertices": 288,
+      "faces": 72,
+      "dimensions_m": [
+        3.6,
+        3.586,
+        0.2
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_floor_wood",
+      "fbx": "blender/exports/floor_wood/floor_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "wall_plaster_bay": {
+      "id": "wall_plaster_bay",
+      "category": "architecture",
+      "materials": [
+        "plaster"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        3.6,
+        0.22,
+        3.2
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_wall_plaster_bay",
+      "fbx": "blender/exports/wall_plaster_bay/wall_plaster_bay.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "window_lattice_bay": {
+      "id": "window_lattice_bay",
+      "category": "architecture",
+      "materials": [
+        "plaster",
+        "wood",
+        "wood_light"
+      ],
+      "vertices": 480,
+      "faces": 120,
+      "dimensions_m": [
+        3.6,
+        0.22,
+        3.2
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_window_lattice_bay",
+      "fbx": "blender/exports/window_lattice_bay/window_lattice_bay.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "door_wood_bay": {
+      "id": "door_wood_bay",
+      "category": "architecture",
+      "materials": [
+        "plaster",
+        "wood"
+      ],
+      "vertices": 192,
+      "faces": 48,
+      "dimensions_m": [
+        3.6,
+        0.915,
+        3.2
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_door_wood_bay",
+      "fbx": "blender/exports/door_wood_bay/door_wood_bay.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "partition_wood": {
+      "id": "partition_wood",
+      "category": "architecture",
+      "materials": [
+        "wood",
+        "wood_light"
+      ],
+      "vertices": 384,
+      "faces": 96,
+      "dimensions_m": [
+        0.99,
+        0.12,
+        2.77
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_partition_wood",
+      "fbx": "blender/exports/partition_wood/partition_wood.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "wall_corner": {
+      "id": "wall_corner",
+      "category": "architecture",
+      "materials": [
+        "plaster"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        0.24,
+        0.24,
+        3.2
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_wall_corner",
+      "fbx": "blender/exports/wall_corner/wall_corner.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "wall_courtyard": {
+      "id": "wall_courtyard",
+      "category": "architecture",
+      "materials": [
+        "plaster",
+        "tile"
+      ],
+      "vertices": 48,
+      "faces": 12,
+      "dimensions_m": [
+        3.6,
+        0.55,
+        2.16
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_wall_courtyard",
+      "fbx": "blender/exports/wall_courtyard/wall_courtyard.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_tile_field": {
+      "id": "roof_tile_field",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 2196,
+      "faces": 498,
+      "dimensions_m": [
+        1.90801,
+        3.79,
+        1.4512
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_tile_field",
+      "fbx": "blender/exports/roof_tile_field/roof_tile_field.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_eave": {
+      "id": "roof_eave",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 456,
+      "faces": 96,
+      "dimensions_m": [
+        1.865,
+        0.49275,
+        0.34374
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_eave",
+      "fbx": "blender/exports/roof_eave/roof_eave.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_corner_left": {
+      "id": "roof_corner_left",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 2028,
+      "faces": 456,
+      "dimensions_m": [
+        1.90801,
+        1.99,
+        1.1012
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_corner_left",
+      "fbx": "blender/exports/roof_corner_left/roof_corner_left.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_corner_right": {
+      "id": "roof_corner_right",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 2028,
+      "faces": 456,
+      "dimensions_m": [
+        1.90801,
+        1.99,
+        1.1012
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_corner_right",
+      "fbx": "blender/exports/roof_corner_right/roof_corner_right.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_ridge": {
+      "id": "roof_ridge",
+      "category": "architecture",
+      "materials": [
+        "tile"
+      ],
+      "vertices": 72,
+      "faces": 14,
+      "dimensions_m": [
+        1.8,
+        0.21,
+        0.21
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_ridge",
+      "fbx": "blender/exports/roof_ridge/roof_ridge.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_ridge_end": {
+      "id": "roof_ridge_end",
+      "category": "architecture",
+      "materials": [
+        "tile"
+      ],
+      "vertices": 60,
+      "faces": 12,
+      "dimensions_m": [
+        0.59544,
+        0.24,
+        0.48635
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_ridge_end",
+      "fbx": "blender/exports/roof_ridge_end/roof_ridge_end.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_gable": {
+      "id": "roof_gable",
+      "category": "architecture",
+      "materials": [
+        "plaster"
+      ],
+      "vertices": 3,
+      "faces": 1,
+      "dimensions_m": [
+        3.6,
+        0.0,
+        1.3
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_gable",
+      "fbx": "blender/exports/roof_gable/roof_gable.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_soffit": {
+      "id": "roof_soffit",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        1.8,
+        0.8,
+        0.11
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_soffit",
+      "fbx": "blender/exports/roof_soffit/roof_soffit.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "column_stone_base": {
+      "id": "column_stone_base",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 192,
+      "faces": 48,
+      "dimensions_m": [
+        0.64,
+        0.64,
+        0.34
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_column_stone_base",
+      "fbx": "blender/exports/column_stone_base/column_stone_base.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "terrace_edge": {
+      "id": "terrace_edge",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 48,
+      "faces": 12,
+      "dimensions_m": [
+        1.8,
+        0.95,
+        1.1
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_terrace_edge",
+      "fbx": "blender/exports/terrace_edge/terrace_edge.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "stair_stone": {
+      "id": "stair_stone",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 144,
+      "faces": 36,
+      "dimensions_m": [
+        1.8,
+        1.8,
+        0.9
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_stair_stone",
+      "fbx": "blender/exports/stair_stone/stair_stone.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "paving_stone_a": {
+      "id": "paving_stone_a",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 198,
+      "faces": 46,
+      "dimensions_m": [
+        0.78913,
+        0.59286,
+        0.07187
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_paving_stone_a",
+      "fbx": "blender/exports/paving_stone_a/paving_stone_a.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "paving_stone_b": {
+      "id": "paving_stone_b",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 198,
+      "faces": 46,
+      "dimensions_m": [
+        0.50922,
+        0.3727,
+        0.04802
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_paving_stone_b",
+      "fbx": "blender/exports/paving_stone_b/paving_stone_b.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "rail_stone_post": {
+      "id": "rail_stone_post",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 120,
+      "faces": 30,
+      "dimensions_m": [
+        0.3,
+        0.3,
+        1.15
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_rail_stone_post",
+      "fbx": "blender/exports/rail_stone_post/rail_stone_post.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "rail_stone_span": {
+      "id": "rail_stone_span",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 168,
+      "faces": 42,
+      "dimensions_m": [
+        1.8,
+        0.17,
+        0.665
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_rail_stone_span",
+      "fbx": "blender/exports/rail_stone_span/rail_stone_span.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "drain_stone": {
+      "id": "drain_stone",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 72,
+      "faces": 18,
+      "dimensions_m": [
+        1.8,
+        0.6,
+        0.4
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_drain_stone",
+      "fbx": "blender/exports/drain_stone/drain_stone.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "bridge_deck_span": {
+      "id": "bridge_deck_span",
+      "category": "architecture",
+      "materials": [
+        "wood_light"
+      ],
+      "vertices": 480,
+      "faces": 120,
+      "dimensions_m": [
+        4.985,
+        5.0,
+        0.26
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bridge_deck_span",
+      "fbx": "blender/exports/bridge_deck_span/bridge_deck_span.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "bridge_girder": {
+      "id": "bridge_girder",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 168,
+      "faces": 38,
+      "dimensions_m": [
+        5.14406,
+        3.88,
+        2.12005
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bridge_girder",
+      "fbx": "blender/exports/bridge_girder/bridge_girder.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "bridge_pier": {
+      "id": "bridge_pier",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 48,
+      "faces": 12,
+      "dimensions_m": [
+        3.5,
+        5.5,
+        8.3
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bridge_pier",
+      "fbx": "blender/exports/bridge_pier/bridge_pier.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "bridge_rail": {
+      "id": "bridge_rail",
+      "category": "architecture",
+      "materials": [
+        "wood",
+        "wood_light"
+      ],
+      "vertices": 96,
+      "faces": 24,
+      "dimensions_m": [
+        2.63,
+        0.13,
+        1.1
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bridge_rail",
+      "fbx": "blender/exports/bridge_rail/bridge_rail.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "plaque_gate": {
+      "id": "plaque_gate",
+      "category": "architecture",
+      "materials": [
+        "wood",
+        "bronze"
+      ],
+      "vertices": 48,
+      "faces": 12,
+      "dimensions_m": [
+        3.6,
+        0.2225,
+        1.0
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_plaque_gate",
+      "fbx": "blender/exports/plaque_gate/plaque_gate.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "incense_burner": {
+      "id": "incense_burner",
+      "category": "props",
+      "materials": [
+        "bronze"
+      ],
+      "vertices": 1204,
+      "faces": 292,
+      "dimensions_m": [
+        1.3,
+        1.3,
+        1.32695
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_incense_burner",
+      "fbx": "blender/exports/incense_burner/incense_burner.fbx",
+      "source": "blender/assets/props/incense_burner/incense_burner.blend"
+    },
+    "furnace_alchemy": {
+      "id": "furnace_alchemy",
+      "category": "props",
+      "materials": [
+        "bronze",
+        "wood"
+      ],
+      "vertices": 1304,
+      "faces": 326,
+      "dimensions_m": [
+        2.0,
+        2.0,
+        2.25
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_furnace_alchemy",
+      "fbx": "blender/exports/furnace_alchemy/furnace_alchemy.fbx",
+      "source": "blender/assets/props/furnace_alchemy/furnace_alchemy.blend"
+    },
+    "chimney_workshop": {
+      "id": "chimney_workshop",
+      "category": "props",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 48,
+      "faces": 12,
+      "dimensions_m": [
+        0.85,
+        0.85,
+        3.74
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_chimney_workshop",
+      "fbx": "blender/exports/chimney_workshop/chimney_workshop.fbx",
+      "source": "blender/assets/props/chimney_workshop/chimney_workshop.blend"
+    },
+    "jar_ceramic": {
+      "id": "jar_ceramic",
+      "category": "props",
+      "materials": [
+        "ceramic"
+      ],
+      "vertices": 1024,
+      "faces": 256,
+      "dimensions_m": [
+        0.6,
+        0.6,
+        0.65
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_jar_ceramic",
+      "fbx": "blender/exports/jar_ceramic/jar_ceramic.fbx",
+      "source": "blender/assets/props/jar_ceramic/jar_ceramic.blend"
+    },
+    "crate_wood": {
+      "id": "crate_wood",
+      "category": "props",
+      "materials": [
+        "wood_light",
+        "wood"
+      ],
+      "vertices": 72,
+      "faces": 18,
+      "dimensions_m": [
+        0.8,
+        0.65,
+        0.6
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_crate_wood",
+      "fbx": "blender/exports/crate_wood/crate_wood.fbx",
+      "source": "blender/assets/props/crate_wood/crate_wood.blend"
+    },
+    "cloth_awning": {
+      "id": "cloth_awning",
+      "category": "props",
+      "materials": [
+        "cloth"
+      ],
+      "vertices": 864,
+      "faces": 216,
+      "dimensions_m": [
+        3.6,
+        2.4,
+        0.22811
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_cloth_awning",
+      "fbx": "blender/exports/cloth_awning/cloth_awning.fbx",
+      "source": "blender/assets/props/cloth_awning/cloth_awning.blend"
+    },
+    "training_rack": {
+      "id": "training_rack",
+      "category": "props",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 120,
+      "faces": 30,
+      "dimensions_m": [
+        2.0,
+        0.8,
+        1.6
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_training_rack",
+      "fbx": "blender/exports/training_rack/training_rack.fbx",
+      "source": "blender/assets/props/training_rack/training_rack.blend"
+    },
+    "desk_wood": {
+      "id": "desk_wood",
+      "category": "props",
+      "materials": [
+        "wood_light",
+        "wood"
+      ],
+      "vertices": 120,
+      "faces": 30,
+      "dimensions_m": [
+        1.4,
+        0.65,
+        0.765
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_desk_wood",
+      "fbx": "blender/exports/desk_wood/desk_wood.fbx",
+      "source": "blender/assets/props/desk_wood/desk_wood.blend"
+    },
+    "lantern_wood": {
+      "id": "lantern_wood",
+      "category": "props",
+      "materials": [
+        "paper",
+        "wood"
+      ],
+      "vertices": 372,
+      "faces": 90,
+      "dimensions_m": [
+        0.50894,
+        0.48,
+        0.6
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_lantern_wood",
+      "fbx": "blender/exports/lantern_wood/lantern_wood.fbx",
+      "source": "blender/assets/props/lantern_wood/lantern_wood.blend"
+    },
+    "banner_cloth": {
+      "id": "banner_cloth",
+      "category": "props",
+      "materials": [
+        "wood",
+        "red"
+      ],
+      "vertices": 84,
+      "faces": 18,
+      "dimensions_m": [
+        0.78,
+        0.09511,
+        4.0
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_banner_cloth",
+      "fbx": "blender/exports/banner_cloth/banner_cloth.fbx",
+      "source": "blender/assets/props/banner_cloth/banner_cloth.blend"
+    },
+    "cliff_layered_a": {
+      "id": "cliff_layered_a",
+      "category": "nature",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 1155,
+      "faces": 1102,
+      "dimensions_m": [
+        34.31481,
+        26.81228,
+        31.68117
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_cliff_layered_a",
+      "fbx": "blender/exports/cliff_layered_a/cliff_layered_a.fbx",
+      "source": "blender/assets/nature/cliff_layered_a/cliff_layered_a.blend"
+    },
+    "cliff_layered_b": {
+      "id": "cliff_layered_b",
+      "category": "nature",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 1155,
+      "faces": 1102,
+      "dimensions_m": [
+        40.69516,
+        28.67279,
+        38.39821
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_cliff_layered_b",
+      "fbx": "blender/exports/cliff_layered_b/cliff_layered_b.fbx",
+      "source": "blender/assets/nature/cliff_layered_b/cliff_layered_b.blend"
+    },
+    "boulder_bank_a": {
+      "id": "boulder_bank_a",
+      "category": "nature",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 1155,
+      "faces": 1102,
+      "dimensions_m": [
+        3.73855,
+        2.65194,
+        3.48549
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_boulder_bank_a",
+      "fbx": "blender/exports/boulder_bank_a/boulder_bank_a.fbx",
+      "source": "blender/assets/nature/boulder_bank_a/boulder_bank_a.blend"
+    },
+    "boulder_bank_b": {
+      "id": "boulder_bank_b",
+      "category": "nature",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 1155,
+      "faces": 1102,
+      "dimensions_m": [
+        1.59762,
+        1.20834,
+        1.45286
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_boulder_bank_b",
+      "fbx": "blender/exports/boulder_bank_b/boulder_bank_b.fbx",
+      "source": "blender/assets/nature/boulder_bank_b/boulder_bank_b.blend"
+    },
+    "pine_trunk_branch": {
+      "id": "pine_trunk_branch",
+      "category": "nature",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 120,
+      "faces": 24,
+      "dimensions_m": [
+        2.90989,
+        0.6,
+        6.06295
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_pine_trunk_branch",
+      "fbx": "blender/exports/pine_trunk_branch/pine_trunk_branch.fbx",
+      "source": "blender/assets/nature/pine_trunk_branch/pine_trunk_branch.blend"
+    },
+    "pine_needle_cluster": {
+      "id": "pine_needle_cluster",
+      "category": "nature",
+      "materials": [
+        "foliage"
+      ],
+      "vertices": 56,
+      "faces": 14,
+      "dimensions_m": [
+        1.29647,
+        0.43782,
+        0.4882
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_pine_needle_cluster",
+      "fbx": "blender/exports/pine_needle_cluster/pine_needle_cluster.fbx",
+      "source": "blender/assets/nature/pine_needle_cluster/pine_needle_cluster.blend"
+    },
+    "pine_tree": {
+      "id": "pine_tree",
+      "category": "nature",
+      "materials": [
+        "wood",
+        "foliage"
+      ],
+      "vertices": 11124,
+      "faces": 2738,
+      "dimensions_m": [
+        8.24491,
+        8.67689,
+        8.0358
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_pine_tree",
+      "fbx": "blender/exports/pine_tree/pine_tree.fbx",
+      "source": "blender/assets/nature/pine_tree/pine_tree.blend"
+    },
+    "pine_ancient": {
+      "id": "pine_ancient",
+      "category": "nature",
+      "materials": [
+        "wood",
+        "foliage"
+      ],
+      "vertices": 11124,
+      "faces": 2738,
+      "dimensions_m": [
+        20.75565,
+        18.37822,
+        15.58453
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_pine_ancient",
+      "fbx": "blender/exports/pine_ancient/pine_ancient.fbx",
+      "source": "blender/assets/nature/pine_ancient/pine_ancient.blend"
+    },
+    "bamboo_cluster": {
+      "id": "bamboo_cluster",
+      "category": "nature",
+      "materials": [
+        "bamboo",
+        "foliage"
+      ],
+      "vertices": 2044,
+      "faces": 483,
+      "dimensions_m": [
+        2.94484,
+        2.85946,
+        5.49199
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bamboo_cluster",
+      "fbx": "blender/exports/bamboo_cluster/bamboo_cluster.fbx",
+      "source": "blender/assets/nature/bamboo_cluster/bamboo_cluster.blend"
+    },
+    "understory_cluster": {
+      "id": "understory_cluster",
+      "category": "nature",
+      "materials": [
+        "herb"
+      ],
+      "vertices": 135,
+      "faces": 45,
+      "dimensions_m": [
+        1.43045,
+        1.40425,
+        0.59994
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_understory_cluster",
+      "fbx": "blender/exports/understory_cluster/understory_cluster.fbx",
+      "source": "blender/assets/nature/understory_cluster/understory_cluster.blend"
+    },
+    "cave_portal": {
+      "id": "cave_portal",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 192,
+      "faces": 48,
+      "dimensions_m": [
+        3.9,
+        1.0,
+        4.2
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_cave_portal",
+      "fbx": "blender/exports/cave_portal/cave_portal.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "terrace_field_wall": {
+      "id": "terrace_field_wall",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        3.6,
+        0.6,
+        1.0
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_terrace_field_wall",
+      "fbx": "blender/exports/terrace_field_wall/terrace_field_wall.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "herb_bed": {
+      "id": "herb_bed",
+      "category": "nature",
+      "materials": [
+        "soil",
+        "herb"
+      ],
+      "vertices": 294,
+      "faces": 96,
+      "dimensions_m": [
+        1.83654,
+        1.8,
+        0.37596
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_herb_bed",
+      "fbx": "blender/exports/herb_bed/herb_bed.fbx",
+      "source": "blender/assets/nature/herb_bed/herb_bed.blend"
+    },
+    "roof_house": {
+      "id": "roof_house",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 28284,
+      "faces": 6680,
+      "dimensions_m": [
+        13.07778,
+        9.19,
+        3.14213
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_house",
+      "fbx": "blender/exports/roof_house/roof_house.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_hall": {
+      "id": "roof_hall",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 101916,
+      "faces": 24680,
+      "dimensions_m": [
+        29.57778,
+        19.19,
+        5.14213
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_hall",
+      "fbx": "blender/exports/roof_hall/roof_hall.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_library": {
+      "id": "roof_library",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 52956,
+      "faces": 12764,
+      "dimensions_m": [
+        16.57816,
+        16.69,
+        3.44213
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_library",
+      "fbx": "blender/exports/roof_library/roof_library.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_pavilion": {
+      "id": "roof_pavilion",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 16188,
+      "faces": 3788,
+      "dimensions_m": [
+        7.87858,
+        7.99,
+        2.34213
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_pavilion",
+      "fbx": "blender/exports/roof_pavilion/roof_pavilion.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_gate": {
+      "id": "roof_gate",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 34284,
+      "faces": 8084,
+      "dimensions_m": [
+        17.07778,
+        8.79,
+        2.94213
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_gate",
+      "fbx": "blender/exports/roof_gate/roof_gate.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_workshop": {
+      "id": "roof_workshop",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 40956,
+      "faces": 9770,
+      "dimensions_m": [
+        16.27778,
+        12.19,
+        3.44213
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_workshop",
+      "fbx": "blender/exports/roof_workshop/roof_workshop.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "unit_box": {
+      "id": "unit_box",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 24,
+      "faces": 6,
+      "dimensions_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_unit_box",
+      "fbx": "blender/exports/unit_box/unit_box.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "axis_calibration": {
+      "id": "axis_calibration",
+      "category": "architecture",
+      "materials": [
+        "red",
+        "bamboo",
+        "bronze"
+      ],
+      "vertices": 72,
+      "faces": 18,
+      "dimensions_m": [
+        2.0,
+        1.0,
+        1.5
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_axis_calibration",
+      "fbx": "blender/exports/axis_calibration/axis_calibration.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_library_lower": {
+      "id": "roof_library_lower",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 37248,
+      "faces": 8864,
+      "dimensions_m": [
+        17.07815,
+        17.19,
+        1.34367
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_library_lower",
+      "fbx": "blender/exports/roof_library_lower/roof_library_lower.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_library_middle": {
+      "id": "roof_library_middle",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 28512,
+      "faces": 6766,
+      "dimensions_m": [
+        13.47825,
+        13.59,
+        1.32378
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_library_middle",
+      "fbx": "blender/exports/roof_library_middle/roof_library_middle.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_library_upper": {
+      "id": "roof_library_upper",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 22524,
+      "faces": 5324,
+      "dimensions_m": [
+        9.87842,
+        9.99,
+        2.64213
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_library_upper",
+      "fbx": "blender/exports/roof_library_upper/roof_library_upper.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "roof_hall_lower": {
+      "id": "roof_hall_lower",
+      "category": "architecture",
+      "materials": [
+        "tile",
+        "wood"
+      ],
+      "vertices": 83016,
+      "faces": 19888,
+      "dimensions_m": [
+        33.07778,
+        22.19,
+        1.9793
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_roof_hall_lower",
+      "fbx": "blender/exports/roof_hall_lower/roof_hall_lower.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "column_hall": {
+      "id": "column_hall",
+      "category": "architecture",
+      "materials": [
+        "wood"
+      ],
+      "vertices": 144,
+      "faces": 26,
+      "dimensions_m": [
+        0.58,
+        0.58,
+        6.0
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_column_hall",
+      "fbx": "blender/exports/column_hall/column_hall.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "bookshelf": {
+      "id": "bookshelf",
+      "category": "props",
+      "materials": [
+        "wood",
+        "paper"
+      ],
+      "vertices": 1224,
+      "faces": 306,
+      "dimensions_m": [
+        1.49,
+        0.45,
+        2.135
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bookshelf",
+      "fbx": "blender/exports/bookshelf/bookshelf.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "bridge_pier_tall": {
+      "id": "bridge_pier_tall",
+      "category": "architecture",
+      "materials": [
+        "stone"
+      ],
+      "vertices": 48,
+      "faces": 12,
+      "dimensions_m": [
+        3.6,
+        5.6,
+        16.3
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_bridge_pier_tall",
+      "fbx": "blender/exports/bridge_pier_tall/bridge_pier_tall.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    },
+    "training_round": {
+      "id": "training_round",
+      "category": "architecture",
+      "materials": [
+        "stone",
+        "wet_stone"
+      ],
+      "vertices": 3456,
+      "faces": 896,
+      "dimensions_m": [
+        86.0,
+        86.0,
+        0.262
+      ],
+      "pivot": "module assembly origin",
+      "object": "SM_training_round",
+      "fbx": "blender/exports/training_round/training_round.fbx",
+      "source": "blender/assets/architecture/lanchuan_kit/lanchuan_kit.blend"
+    }
+  }
+}

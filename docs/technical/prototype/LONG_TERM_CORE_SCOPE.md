@@ -1,8 +1,8 @@
 # 长期领域原型：首个运行范围与实现顺序
 
-版本：0.1.0 · 2026-10-31。状态：【M3a已验证，M3b/M4必要共享子集已运行并进入500人联测，其余范围分段接入】。依据[联合校准收尾v0.14](../../game_content/packages/content/JOINT_CALIBRATION_CLOSURE.md)和[阶段复盘](../../product/STAGE_REVIEW.md)。这是工程范围，不新增功法、资源或剧情；M3a证据见[实施进度](../../superpowers/plans/2026-10-31-long-term-growth-core-progress.md)，新增共享子集见[首轮实测](../validation/SHARED_NPC_REPORT.md)。
+版本：0.1.0 · 2026-10-31。状态：【M3a已验证，M3b/M4必要共享子集已运行并进入500人联测，其余范围分段接入】。依据[联合校准收尾v0.14](../../game_content/packages/content/JOINT_CALIBRATION_CLOSURE.md)和[阶段复盘](../../development/STAGE_REVIEW.md)。这是工程范围，不新增功法、资源或剧情；M3a证据见[实施进度](../../development/ledgers/2026-10-31-long-term-growth-core-progress.md)，新增共享子集见[首轮实测](../validation/runtime/SHARED_NPC_REPORT.md)。
 
-用户最新验收重点：优先验证[至少500名NPC的共享自主世界](../validation/SHARED_NPC_AUTONOMY.md)，包含自主计划及NPC间往来。以下里程碑保留功能边界，实施上先联合接M3b必要底座与M4决策/调度并做500人集成验证，不等所有G1/3D内容完成；借炉切片与500个独立World不能替代。
+用户最新验收重点：优先验证[至少500名NPC的共享自主世界](../validation/protocols/SHARED_NPC_AUTONOMY.md)，包含自主计划及NPC间往来。以下里程碑保留功能边界，实施上先联合接M3b必要底座与M4决策/调度并做500人集成验证，不等所有G1/3D内容完成；借炉切片与500个独立World不能替代。
 
 ## 1. 已采用的范围选择
 
@@ -22,7 +22,7 @@
 | M4：自主与策略衔接 | 可观察需求/计划、拒绝/合作/受阻重评、NPC彼此互动；规则基线及可替换决策接口 | 行为来自各人K和偏好；脚本不代劳主要规划；审核标签/多解评估后再决定网络接入或新增训练 |
 | M5：共享500人验证 | 完整共享状态、真实资源竞争、公平决策、事件/存档增长、快进和负载报告 | 至少500名独立持续NPC，含NPC间往来；容量结果含投影/候选/决策/执行/维护，不用500个独立World替代 |
 
-这些是实现阶段的交付拆分，不是重开内容设计。M3a已按[M3a实施计划](../../superpowers/plans/2026-10-31-long-term-growth-core.md)交付；不得把M3a的修炼演示标为整个首运行范围已完成。
+这些是实现阶段的交付拆分，不是重开内容设计。M3a已按[M3a实施计划](../../development/plans/world/2026-10-31-long-term-growth-core.md)交付；不得把M3a的修炼演示标为整个首运行范围已完成。
 
 ## 3. M3a的有限执行契约
 

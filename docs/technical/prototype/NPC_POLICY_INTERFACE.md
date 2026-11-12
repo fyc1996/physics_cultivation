@@ -1,6 +1,6 @@
 # 专用策略网络首版接口与语义审计
 
-版本：0.2 · 2026-11-01。性质：【工程约定／游戏取舍】；不是原著事实。依据[实施计划Task1](../../superpowers/plans/2026-11-01-npc-policy-training.md)、[共用契约](../../product/systems/COMMON_CONTRACTS.md)、[个人目标](../../product/systems/PERSONAL_GOALS.md)。实现见[contracts.py](../../../prototype/npc_policy/contracts.py)，评价边界见[独立验收](../validation/NPC_POLICY_EVALUATION.md)。已实现个人白名单编码、真实轨迹、GPU训练、ONNX/C++及DirectML回接。首版事实与限制以[运行报告](../validation/NPC_POLICY_REPORT.md)为准；完整游戏能力不由当前15种策略替代。
+版本：0.2 · 2026-11-01。性质：【工程约定／游戏取舍】；不是原著事实。依据[实施计划Task1](../../development/plans/training/2026-11-01-npc-policy-training.md)、[共用契约](../../product/systems/COMMON_CONTRACTS.md)、[个人目标](../../product/systems/PERSONAL_GOALS.md)。实现见[contracts.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/contracts.py)，评价边界见[独立验收](../validation/protocols/NPC_POLICY_EVALUATION.md)。已实现个人白名单编码、真实轨迹、GPU训练、ONNX/C++及DirectML回接。首版事实与限制以[运行报告](../validation/sp1/NPC_POLICY_REPORT.md)为准；完整游戏能力不由当前15种策略替代。
 
 ## 1. 数据边界与版本
 
@@ -94,9 +94,9 @@ DecisionResult回带request_id/actor_id/k_version、choice（本人候选索引�
 
 ## 3. 现有候选逐项审计
 
-旧Qwen基线审核来源：[decisions.py](../../../prototype/shared_world/decisions.py)、[simulation.py](../../../prototype/shared_world/simulation.py)、[knowledge.py](../../../prototype/shared_world/knowledge.py)、[C++权威规则](../../../prototype/shared_world/cpp/engine.cpp)。参数是当前测试配置／原创工程取舍；[profile](../../../prototype/shared_world/profile.json)绑定原有工艺内容，不是把所有原著规则都实现了。
+旧Qwen基线审核来源：[decisions.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/decisions.py)、[simulation.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/simulation.py)、[knowledge.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/knowledge.py)、[C++权威规则](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/cpp/engine.cpp)。参数是当前测试配置／原创工程取舍；[profile](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/profile.json)绑定原有工艺内容，不是把所有原著规则都实现了。
 
-新网络候选实现另见[candidates.py](../../../prototype/npc_policy/candidates.py)，已采用的有限变体记于下表；其余更广参数空间仍未训练。
+新网络候选实现另见[candidates.py](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/candidates.py)，已采用的有限变体记于下表；其余更广参数空间仍未训练。
 
 下表“重评”统一指本人观察到失败/取消/完成，或本人选择的检查时刻后重评；不会因为未见真相变化而提前获知。当前普通失败通常至少等1世界小时再评、busy默认复用、集中重评可处理busy；新入口已接本人结果/失败触发与有期限的目标连续性；宏观人生目标仍未覆盖。
 
@@ -125,7 +125,7 @@ Candidate所需能力按全部步骤检查：gather_and_make不能仅声明proce
 
 当前C++允许0..10000的挂牌价格、合法数量和不同已知报价对象；新生成器已接有限价/量/等待变体，原Qwen生成器仍保留。**Task2/3已接入少量实际合法变体**，如可负担的不同价格/出售量/等待时长，且逐项测试真实结算；初期不穷举连续空间。不先扩展尚无执行器的借贷、强取、鉴定、突破或战斗。固定条件现阶段只能训练对象/策略选择，不能宣称会定价/预算分配。
 
-不增加没有行为作用的人物花字段，不拿普通吃饭/住宿制造训练需求。完整产品与后续包的覆盖登记唯一见[验收表](../validation/NPC_POLICY_EVALUATION.md)。
+不增加没有行为作用的人物花字段，不拿普通吃饭/住宿制造训练需求。完整产品与后续包的覆盖登记唯一见[验收表](../validation/protocols/NPC_POLICY_EVALUATION.md)。
 
 
 ## 5. 已实施的编码与执行补充（v0.2）
@@ -149,7 +149,7 @@ Candidate所需能力按全部步骤检查：gather_and_make不能仅声明proce
 
 无成功步骤的旧尝试、本人已见过期/撤回/失败报价、精确来源的零收益取消修炼可abandoned；已接受仍履行的晚课程和未结责任保留。事件引用和报价引用分别解释，未知旧来源不凭整数相似清账。
 
-checkpoint/0.2为执行持久化协议：来源绑定、规范JSON证据前缀摘要、世界/RNG/个人K/目标/预算、原子最新指针。parts/0.1将完整快照分块落盘，事实页仍独立恢复给各人。archive目录与索引必须一起复制；原单体读取路径继续支持，严格恢复需要完整证明。存储派生缓存和校验前缀不进模型输入。详情见[修复报告](../validation/NPC_POLICY_REPAIR_REPORT.md)。
+checkpoint/0.2为执行持久化协议：来源绑定、规范JSON证据前缀摘要、世界/RNG/个人K/目标/预算、原子最新指针。parts/0.1将完整快照分块落盘，事实页仍独立恢复给各人。archive目录与索引必须一起复制；原单体读取路径继续支持，严格恢复需要完整证明。存储派生缓存和校验前缀不进模型输入。详情见[修复报告](../validation/sp1/NPC_POLICY_REPAIR_REPORT.md)。
 
 
 分块清单字段仅为执行持久化数据，不进入模型张量；它们不改变人物能看见什么。

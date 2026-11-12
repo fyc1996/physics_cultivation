@@ -1,0 +1,1269 @@
+{
+  "prompt": [
+    4,
+    "8913dcf5-0fc8-4c08-8c93-4afcaab2d8cf",
+    {
+      "1": {
+        "class_type": "CheckpointLoaderSimple",
+        "inputs": {
+          "ckpt_name": "sd_xl_base_1.0.safetensors"
+        },
+        "_meta": {
+          "title": "SDXL Base"
+        }
+      },
+      "2": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "sdxl_vae_fp16fix.safetensors"
+        },
+        "_meta": {
+          "title": "SDXL fp16 fix"
+        }
+      },
+      "3": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "physics_cultivation/lanchuan_a660da830902634d.png"
+        },
+        "_meta": {
+          "title": "Actual Blender geometry reference"
+        }
+      },
+      "4": {
+        "class_type": "ImageScaleToTotalPixels",
+        "inputs": {
+          "upscale_method": "lanczos",
+          "megapixels": 1.4,
+          "resolution_steps": 8,
+          "image": [
+            "3",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "1.4MP refinement"
+        }
+      },
+      "5": {
+        "class_type": "GetImageSize",
+        "inputs": {
+          "image": [
+            "4",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Automatic conditioning size"
+        }
+      },
+      "6": {
+        "class_type": "CLIPTextEncodeSDXL",
+        "inputs": {
+          "width": [
+            "5",
+            0
+          ],
+          "height": [
+            "5",
+            1
+          ],
+          "crop_w": 0,
+          "crop_h": 0,
+          "target_width": [
+            "5",
+            0
+          ],
+          "target_height": [
+            "5",
+            1
+          ],
+          "text_g": "A single three-storey Chinese scripture library, isolated full building exterior, same precise building silhouette and five structural bays as the input. Three inhabited floors, three charcoal grey clay tiled hip roofs with thick eaves, visible timber brackets and square columns, recessed lattice windows and a central double door, shallow stone plinth and broad entrance steps. Semi-realistic Chinese cultivation game asset, weathered dark brown timber, muted grey lime plaster, blue grey cut stone, subtle authentic wear, soft bright morning daylight, readable architectural structure, quiet dignified academy, complete unobstructed silhouette, neutral muted background.",
+          "text_l": "A single three-storey Chinese scripture library, isolated full building exterior, same precise building silhouette and five structural bays as the input. Three inhabited floors, three charcoal grey clay tiled hip roofs with thick eaves, visible timber brackets and square columns, recessed lattice windows and a central double door, shallow stone plinth and broad entrance steps. Semi-realistic Chinese cultivation game asset, weathered dark brown timber, muted grey lime plaster, blue grey cut stone, subtle authentic wear, soft bright morning daylight, readable architectural structure, quiet dignified academy, complete unobstructed silhouette, neutral muted background.",
+          "clip": [
+            "1",
+            1
+          ]
+        },
+        "_meta": {
+          "title": "Architectural style"
+        }
+      },
+      "7": {
+        "class_type": "CLIPTextEncodeSDXL",
+        "inputs": {
+          "width": [
+            "5",
+            0
+          ],
+          "height": [
+            "5",
+            1
+          ],
+          "crop_w": 0,
+          "crop_h": 0,
+          "target_width": [
+            "5",
+            0
+          ],
+          "target_height": [
+            "5",
+            1
+          ],
+          "text_g": "extra floors, extra towers, pagoda spire, floating architecture, castle, gold palace, red palace, trees obscuring the facade, fog, people, text, watermark, cartoon, anime, flat illustration, plastic wood, melted beams, warped windows, neon, excessive bloom, blur",
+          "text_l": "extra floors, extra towers, pagoda spire, floating architecture, castle, gold palace, red palace, trees obscuring the facade, fog, people, text, watermark, cartoon, anime, flat illustration, plastic wood, melted beams, warped windows, neon, excessive bloom, blur",
+          "clip": [
+            "1",
+            1
+          ]
+        },
+        "_meta": {
+          "title": "Excluded defects"
+        }
+      },
+      "8": {
+        "class_type": "VAEEncodeTiled",
+        "inputs": {
+          "tile_size": 512,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8,
+          "pixels": [
+            "4",
+            0
+          ],
+          "vae": [
+            "2",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Geometry encoding"
+        }
+      },
+      "9": {
+        "class_type": "KSampler",
+        "inputs": {
+          "seed": 2026111617,
+          "steps": 24,
+          "cfg": 4.5,
+          "sampler_name": "dpmpp_2m",
+          "scheduler": "karras",
+          "denoise": 0.2,
+          "model": [
+            "1",
+            0
+          ],
+          "positive": [
+            "6",
+            0
+          ],
+          "negative": [
+            "7",
+            0
+          ],
+          "latent_image": [
+            "8",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Low-denoise exterior refinement"
+        }
+      },
+      "10": {
+        "class_type": "VAEDecodeTiled",
+        "inputs": {
+          "tile_size": 512,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8,
+          "samples": [
+            "9",
+            0
+          ],
+          "vae": [
+            "2",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Decode"
+        }
+      },
+      "11": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "filename_prefix": "PhysicsCultivation/library_exterior_v1/refined",
+          "images": [
+            "10",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Retain diffusion output"
+        }
+      },
+      "12": {
+        "class_type": "UpscaleModelLoader",
+        "inputs": {
+          "model_name": "RealESRGAN_x2.pth"
+        },
+        "_meta": {
+          "title": "RealESRGAN x2"
+        }
+      },
+      "13": {
+        "class_type": "ImageUpscaleWithModel",
+        "inputs": {
+          "upscale_model": [
+            "12",
+            0
+          ],
+          "image": [
+            "10",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Super resolution"
+        }
+      },
+      "14": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "filename_prefix": "PhysicsCultivation/library_exterior_v1/exterior_hd",
+          "images": [
+            "13",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Final high-resolution PNG"
+        }
+      }
+    },
+    {
+      "extra_pnginfo": {
+        "workflow": {
+          "last_node_id": 15,
+          "last_link_id": 24,
+          "nodes": [
+            {
+              "id": 1,
+              "type": "CheckpointLoaderSimple",
+              "title": "SDXL Base",
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 0,
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "MODEL",
+                  "type": "MODEL",
+                  "links": [
+                    15
+                  ],
+                  "slot_index": 0
+                },
+                {
+                  "name": "CLIP",
+                  "type": "CLIP",
+                  "links": [
+                    3,
+                    8
+                  ],
+                  "slot_index": 1
+                },
+                {
+                  "name": "VAE",
+                  "type": "VAE",
+                  "links": [],
+                  "slot_index": 2
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "CheckpointLoaderSimple",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                "sd_xl_base_1.0.safetensors"
+              ]
+            },
+            {
+              "id": 2,
+              "type": "VAELoader",
+              "title": "SDXL fp16 fix",
+              "pos": [
+                0,
+                200
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 1,
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "VAE",
+                  "type": "VAE",
+                  "links": [
+                    14,
+                    20
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "VAELoader",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                "sdxl_vae_fp16fix.safetensors"
+              ]
+            },
+            {
+              "id": 3,
+              "type": "LoadImage",
+              "title": "Actual Blender geometry reference",
+              "pos": [
+                0,
+                400
+              ],
+              "size": [
+                320,
+                400
+              ],
+              "flags": {},
+              "order": 2,
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "IMAGE",
+                  "type": "IMAGE",
+                  "links": [
+                    1
+                  ],
+                  "slot_index": 0
+                },
+                {
+                  "name": "MASK",
+                  "type": "MASK",
+                  "links": [],
+                  "slot_index": 1
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "LoadImage",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                "physics_cultivation/lanchuan_a660da830902634d.png",
+                "image"
+              ]
+            },
+            {
+              "id": 4,
+              "type": "ImageScaleToTotalPixels",
+              "title": "1.4MP refinement",
+              "pos": [
+                0,
+                860
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 3,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "image",
+                  "type": "IMAGE",
+                  "link": 1
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "IMAGE",
+                  "type": "IMAGE",
+                  "links": [
+                    2,
+                    13
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "ImageScaleToTotalPixels",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                "lanczos",
+                1.4,
+                8
+              ]
+            },
+            {
+              "id": 5,
+              "type": "GetImageSize",
+              "title": "Automatic conditioning size",
+              "pos": [
+                0,
+                1080
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 4,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "image",
+                  "type": "IMAGE",
+                  "link": 2
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "width",
+                  "type": "INT",
+                  "links": [
+                    4,
+                    6,
+                    9,
+                    11
+                  ],
+                  "slot_index": 0
+                },
+                {
+                  "name": "height",
+                  "type": "INT",
+                  "links": [
+                    5,
+                    7,
+                    10,
+                    12
+                  ],
+                  "slot_index": 1
+                },
+                {
+                  "name": "batch_size",
+                  "type": "INT",
+                  "links": [],
+                  "slot_index": 2
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "GetImageSize",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": []
+            },
+            {
+              "id": 6,
+              "type": "CLIPTextEncodeSDXL",
+              "title": "Architectural style",
+              "pos": [
+                420,
+                0
+              ],
+              "size": [
+                550,
+                470
+              ],
+              "flags": {},
+              "order": 5,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "clip",
+                  "type": "CLIP",
+                  "link": 3
+                },
+                {
+                  "name": "width",
+                  "type": "INT",
+                  "link": 4,
+                  "widget": {
+                    "name": "width"
+                  }
+                },
+                {
+                  "name": "height",
+                  "type": "INT",
+                  "link": 5,
+                  "widget": {
+                    "name": "height"
+                  }
+                },
+                {
+                  "name": "target_width",
+                  "type": "INT",
+                  "link": 6,
+                  "widget": {
+                    "name": "target_width"
+                  }
+                },
+                {
+                  "name": "target_height",
+                  "type": "INT",
+                  "link": 7,
+                  "widget": {
+                    "name": "target_height"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "CONDITIONING",
+                  "type": "CONDITIONING",
+                  "links": [
+                    16
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "CLIPTextEncodeSDXL",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                1280,
+                1152,
+                0,
+                0,
+                1280,
+                1152,
+                "A single three-storey Chinese scripture library, isolated full building exterior, same precise building silhouette and five structural bays as the input. Three inhabited floors, three charcoal grey clay tiled hip roofs with thick eaves, visible timber brackets and square columns, recessed lattice windows and a central double door, shallow stone plinth and broad entrance steps. Semi-realistic Chinese cultivation game asset, weathered dark brown timber, muted grey lime plaster, blue grey cut stone, subtle authentic wear, soft bright morning daylight, readable architectural structure, quiet dignified academy, complete unobstructed silhouette, neutral muted background.",
+                "A single three-storey Chinese scripture library, isolated full building exterior, same precise building silhouette and five structural bays as the input. Three inhabited floors, three charcoal grey clay tiled hip roofs with thick eaves, visible timber brackets and square columns, recessed lattice windows and a central double door, shallow stone plinth and broad entrance steps. Semi-realistic Chinese cultivation game asset, weathered dark brown timber, muted grey lime plaster, blue grey cut stone, subtle authentic wear, soft bright morning daylight, readable architectural structure, quiet dignified academy, complete unobstructed silhouette, neutral muted background."
+              ]
+            },
+            {
+              "id": 7,
+              "type": "CLIPTextEncodeSDXL",
+              "title": "Excluded defects",
+              "pos": [
+                420,
+                540
+              ],
+              "size": [
+                550,
+                470
+              ],
+              "flags": {},
+              "order": 6,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "clip",
+                  "type": "CLIP",
+                  "link": 8
+                },
+                {
+                  "name": "width",
+                  "type": "INT",
+                  "link": 9,
+                  "widget": {
+                    "name": "width"
+                  }
+                },
+                {
+                  "name": "height",
+                  "type": "INT",
+                  "link": 10,
+                  "widget": {
+                    "name": "height"
+                  }
+                },
+                {
+                  "name": "target_width",
+                  "type": "INT",
+                  "link": 11,
+                  "widget": {
+                    "name": "target_width"
+                  }
+                },
+                {
+                  "name": "target_height",
+                  "type": "INT",
+                  "link": 12,
+                  "widget": {
+                    "name": "target_height"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "CONDITIONING",
+                  "type": "CONDITIONING",
+                  "links": [
+                    17
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "CLIPTextEncodeSDXL",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                1280,
+                1152,
+                0,
+                0,
+                1280,
+                1152,
+                "extra floors, extra towers, pagoda spire, floating architecture, castle, gold palace, red palace, trees obscuring the facade, fog, people, text, watermark, cartoon, anime, flat illustration, plastic wood, melted beams, warped windows, neon, excessive bloom, blur",
+                "extra floors, extra towers, pagoda spire, floating architecture, castle, gold palace, red palace, trees obscuring the facade, fog, people, text, watermark, cartoon, anime, flat illustration, plastic wood, melted beams, warped windows, neon, excessive bloom, blur"
+              ]
+            },
+            {
+              "id": 8,
+              "type": "VAEEncodeTiled",
+              "title": "Geometry encoding",
+              "pos": [
+                420,
+                1080
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 7,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "pixels",
+                  "type": "IMAGE",
+                  "link": 13
+                },
+                {
+                  "name": "vae",
+                  "type": "VAE",
+                  "link": 14
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "LATENT",
+                  "type": "LATENT",
+                  "links": [
+                    18
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "VAEEncodeTiled",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                512,
+                64,
+                64,
+                8
+              ]
+            },
+            {
+              "id": 9,
+              "type": "KSampler",
+              "title": "Low-denoise exterior refinement",
+              "pos": [
+                1060,
+                0
+              ],
+              "size": [
+                330,
+                330
+              ],
+              "flags": {},
+              "order": 8,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "model",
+                  "type": "MODEL",
+                  "link": 15
+                },
+                {
+                  "name": "positive",
+                  "type": "CONDITIONING",
+                  "link": 16
+                },
+                {
+                  "name": "negative",
+                  "type": "CONDITIONING",
+                  "link": 17
+                },
+                {
+                  "name": "latent_image",
+                  "type": "LATENT",
+                  "link": 18
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "LATENT",
+                  "type": "LATENT",
+                  "links": [
+                    19
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "KSampler",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                2026111617,
+                "fixed",
+                24,
+                4.5,
+                "dpmpp_2m",
+                "karras",
+                0.2
+              ]
+            },
+            {
+              "id": 10,
+              "type": "VAEDecodeTiled",
+              "title": "Decode",
+              "pos": [
+                1450,
+                0
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 9,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "samples",
+                  "type": "LATENT",
+                  "link": 19
+                },
+                {
+                  "name": "vae",
+                  "type": "VAE",
+                  "link": 20
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "IMAGE",
+                  "type": "IMAGE",
+                  "links": [
+                    21,
+                    23
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "VAEDecodeTiled",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                512,
+                64,
+                64,
+                8
+              ]
+            },
+            {
+              "id": 11,
+              "type": "SaveImage",
+              "title": "Retain diffusion output",
+              "pos": [
+                1810,
+                0
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 10,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "images",
+                  "type": "IMAGE",
+                  "link": 21
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "IMAGE",
+                  "type": "IMAGE",
+                  "links": [],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "SaveImage",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                "PhysicsCultivation/library_exterior_v1/refined"
+              ]
+            },
+            {
+              "id": 12,
+              "type": "UpscaleModelLoader",
+              "title": "RealESRGAN x2",
+              "pos": [
+                1450,
+                400
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 11,
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "UPSCALE_MODEL",
+                  "type": "UPSCALE_MODEL",
+                  "links": [
+                    22
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "UpscaleModelLoader",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                "RealESRGAN_x2.pth"
+              ]
+            },
+            {
+              "id": 13,
+              "type": "ImageUpscaleWithModel",
+              "title": "Super resolution",
+              "pos": [
+                1810,
+                400
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 12,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "upscale_model",
+                  "type": "UPSCALE_MODEL",
+                  "link": 22
+                },
+                {
+                  "name": "image",
+                  "type": "IMAGE",
+                  "link": 23
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "IMAGE",
+                  "type": "IMAGE",
+                  "links": [
+                    24
+                  ],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "ImageUpscaleWithModel",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": []
+            },
+            {
+              "id": 14,
+              "type": "SaveImage",
+              "title": "Final high-resolution PNG",
+              "pos": [
+                2200,
+                400
+              ],
+              "size": [
+                320,
+                150
+              ],
+              "flags": {},
+              "order": 13,
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "images",
+                  "type": "IMAGE",
+                  "link": 24
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "IMAGE",
+                  "type": "IMAGE",
+                  "links": [],
+                  "slot_index": 0
+                }
+              ],
+              "properties": {
+                "Node name for S&R": "SaveImage",
+                "cnr_id": "comfy-core"
+              },
+              "widgets_values": [
+                "PhysicsCultivation/library_exterior_v1/exterior_hd"
+              ]
+            },
+            {
+              "id": 15,
+              "type": "Note",
+              "title": "使用说明 / 当前镜头",
+              "pos": [
+                20,
+                -270
+              ],
+              "size": [
+                1320,
+                230
+              ],
+              "flags": {},
+              "order": 0,
+              "mode": 0,
+              "inputs": [],
+              "outputs": [],
+              "properties": {},
+              "widgets_values": [
+                "Library exterior: actual mesh guidance, low-denoise style refinement, then learned x2 upscale. AI image and actual mesh renders are reviewed separately. Hidden structure is an authored estimate."
+              ],
+              "color": "#432",
+              "bgcolor": "#653"
+            }
+          ],
+          "links": [
+            [
+              1,
+              3,
+              0,
+              4,
+              0,
+              "IMAGE"
+            ],
+            [
+              2,
+              4,
+              0,
+              5,
+              0,
+              "IMAGE"
+            ],
+            [
+              3,
+              1,
+              1,
+              6,
+              0,
+              "CLIP"
+            ],
+            [
+              4,
+              5,
+              0,
+              6,
+              1,
+              "INT"
+            ],
+            [
+              5,
+              5,
+              1,
+              6,
+              2,
+              "INT"
+            ],
+            [
+              6,
+              5,
+              0,
+              6,
+              3,
+              "INT"
+            ],
+            [
+              7,
+              5,
+              1,
+              6,
+              4,
+              "INT"
+            ],
+            [
+              8,
+              1,
+              1,
+              7,
+              0,
+              "CLIP"
+            ],
+            [
+              9,
+              5,
+              0,
+              7,
+              1,
+              "INT"
+            ],
+            [
+              10,
+              5,
+              1,
+              7,
+              2,
+              "INT"
+            ],
+            [
+              11,
+              5,
+              0,
+              7,
+              3,
+              "INT"
+            ],
+            [
+              12,
+              5,
+              1,
+              7,
+              4,
+              "INT"
+            ],
+            [
+              13,
+              4,
+              0,
+              8,
+              0,
+              "IMAGE"
+            ],
+            [
+              14,
+              2,
+              0,
+              8,
+              1,
+              "VAE"
+            ],
+            [
+              15,
+              1,
+              0,
+              9,
+              0,
+              "MODEL"
+            ],
+            [
+              16,
+              6,
+              0,
+              9,
+              1,
+              "CONDITIONING"
+            ],
+            [
+              17,
+              7,
+              0,
+              9,
+              2,
+              "CONDITIONING"
+            ],
+            [
+              18,
+              8,
+              0,
+              9,
+              3,
+              "LATENT"
+            ],
+            [
+              19,
+              9,
+              0,
+              10,
+              0,
+              "LATENT"
+            ],
+            [
+              20,
+              2,
+              0,
+              10,
+              1,
+              "VAE"
+            ],
+            [
+              21,
+              10,
+              0,
+              11,
+              0,
+              "IMAGE"
+            ],
+            [
+              22,
+              12,
+              0,
+              13,
+              0,
+              "UPSCALE_MODEL"
+            ],
+            [
+              23,
+              10,
+              0,
+              13,
+              1,
+              "IMAGE"
+            ],
+            [
+              24,
+              13,
+              0,
+              14,
+              0,
+              "IMAGE"
+            ]
+          ],
+          "groups": [],
+          "config": {},
+          "version": 0.4,
+          "extra": {
+            "ds": {
+              "scale": 0.65,
+              "offset": [
+                50,
+                310
+              ]
+            },
+            "physics_cultivation": {
+              "scene": "05",
+              "mode": "library_exterior",
+              "status": "WORKFLOW_SETUP_ONLY",
+              "preset_file": "scene_presets.json"
+            }
+          }
+        }
+      },
+      "client_id": "32a36ac9-4687-4b91-8cd1-c091dc1bf5d7",
+      "create_time": 1794838574118
+    },
+    [
+      "14",
+      "11"
+    ]
+  ],
+  "outputs": {
+    "11": {
+      "images": [
+        {
+          "filename": "refined_00001_.png",
+          "subfolder": "PhysicsCultivation\\library_exterior_v1",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1280,
+            "height": 1152
+          }
+        }
+      ]
+    },
+    "14": {
+      "images": [
+        {
+          "filename": "exterior_hd_00001_.png",
+          "subfolder": "PhysicsCultivation\\library_exterior_v1",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 2560,
+            "height": 2304
+          }
+        }
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "8913dcf5-0fc8-4c08-8c93-4afcaab2d8cf",
+          "timestamp": 1794838574122
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2"
+          ],
+          "prompt_id": "8913dcf5-0fc8-4c08-8c93-4afcaab2d8cf",
+          "timestamp": 1794838574138
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "8913dcf5-0fc8-4c08-8c93-4afcaab2d8cf",
+          "timestamp": 1794838778179
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "11": {
+      "node_id": "11",
+      "display_node": "11",
+      "parent_node": null,
+      "real_node_id": "11"
+    },
+    "14": {
+      "node_id": "14",
+      "display_node": "14",
+      "parent_node": null,
+      "real_node_id": "14"
+    }
+  }
+}

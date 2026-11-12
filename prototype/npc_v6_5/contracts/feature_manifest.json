@@ -1,0 +1,1143 @@
+{
+  "schema_version": "npc-features/4",
+  "mind_schema_id": "urn:npc-v65:mind:3",
+  "sources": {
+    "self_personality": "Own BFI-2 profile from mind_schema.personality.",
+    "self_values": "Own Schwartz values from mind_schema.values.",
+    "self_morality": "Own soft-principle summaries. Rules and exceptions are evaluated separately.",
+    "own_resources": "Self-visible resource, capacity and remaining lifetime.",
+    "self_goals": "Own active goals sorted by q=activation*importance*(1+urgency), then earliest known deadline and stable reference. The priority slot stores q/2.",
+    "self_emotions": "Own current emotion after personally observed events.",
+    "self_experience": "Own past observations, never outcomes from the current decision.",
+    "self_commitments": "Actor-visible obligations, reservations and due dates.",
+    "decision_context": "Current actor-local decision phase and availability flags.",
+    "candidate_template": "Action family and flags from the actor-local candidate.",
+    "candidate_terms": "Proposed or personally known terms and reference prices.",
+    "self_relationship": "Own directed judgement about the candidate counterparty.",
+    "visible_evidence": "Known evidence, belief confidence and known rule constraints.",
+    "rule_prior": "Rule estimate from allowed input sources, available to M0 and M1.",
+    "frozen_m1": "Frozen M1 forecast used by M0 only, with fallback to the rule prior.",
+    "candidate_value": "Value effect estimated from the declared action and visible facts.",
+    "candidate_method": "Mean of each three-trait group from the full actor-local method coefficient vector.",
+    "candidate_goal": "Estimated impact on own active goals or directed relationship.",
+    "candidate_cost": "Estimated risks, time, resources, morality and switching costs.",
+    "derived_mask": "Computed from the knownness of declared slots. No caller-supplied values.",
+    "goal_kind": "One-hot from the actor's selected raw goal record. No numeric enum.",
+    "action_subtype": "One-hot selected from the versioned public action registry by the candidate generator.",
+    "action_conduct": "Registered intentional means and candidate-bound harm from cost.transferred_harm.",
+    "forecast_confidence": "Only a calibrated, applicable M1 forecast selected by the M0 input adapter."
+  },
+  "encodings": {
+    "personality": {
+      "unit": "trait_points",
+      "raw_range": [
+        0,
+        100
+      ],
+      "encoded_range": [
+        -1,
+        1
+      ],
+      "transform": "center_100"
+    },
+    "value_share": {
+      "unit": "value_points",
+      "raw_range": [
+        0,
+        100
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "value_share"
+    },
+    "unit": {
+      "unit": "fraction",
+      "raw_range": [
+        0,
+        1
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "identity"
+    },
+    "signed": {
+      "unit": "signed_score",
+      "raw_range": [
+        -1,
+        1
+      ],
+      "encoded_range": [
+        -1,
+        1
+      ],
+      "transform": "identity"
+    },
+    "bit": {
+      "unit": "boolean",
+      "raw_range": [
+        0,
+        1
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "boolean"
+    },
+    "count": {
+      "unit": "count",
+      "raw_range": [
+        0,
+        null
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "scale_clip",
+      "divisor": 16
+    },
+    "day": {
+      "unit": "game_seconds",
+      "raw_range": [
+        0,
+        null
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "scale_clip",
+      "divisor": 86400
+    },
+    "century": {
+      "unit": "game_seconds",
+      "raw_range": [
+        0,
+        null
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "scale_clip",
+      "divisor": 3153600000
+    },
+    "stones": {
+      "unit": "spirit_stones",
+      "raw_range": [
+        0,
+        null
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "scale_clip",
+      "divisor": 100
+    },
+    "price": {
+      "unit": "ratio_to_known_reference_price",
+      "raw_range": [
+        0,
+        null
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "relative_ratio"
+    },
+    "count_log": {
+      "unit": "count",
+      "raw_range": [
+        0,
+        9223372036854775807
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "log_saturate",
+      "divisor": 4
+    },
+    "time_log": {
+      "unit": "game_seconds",
+      "raw_range": [
+        0,
+        9223372036854775807
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "log_saturate",
+      "divisor": 3600
+    },
+    "deadline_log": {
+      "unit": "game_seconds",
+      "raw_range": [
+        0,
+        9223372036854775807
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "log_saturate",
+      "divisor": 86400
+    },
+    "lifespan_log": {
+      "unit": "game_seconds",
+      "raw_range": [
+        0,
+        9223372036854775807
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "log_saturate",
+      "divisor": 315360000
+    },
+    "stones_log": {
+      "unit": "spirit_stones",
+      "raw_range": [
+        0,
+        9223372036854775807
+      ],
+      "encoded_range": [
+        0,
+        1
+      ],
+      "transform": "log_saturate",
+      "divisor": 100
+    }
+  },
+  "sidecar_masks": {
+    "applicable": "Numeric input bit. False: inapplicable. True: field is meaningful.",
+    "known": "Numeric input bit. True only for an applicable field with observed or approved data.",
+    "valid_candidate": "Independent batch/selection mask. False rows have zero payload and receive no prediction loss or ranking.",
+    "tensor_order": [
+      "values",
+      "applicable",
+      "known"
+    ]
+  },
+  "one_hot": {
+    "state": [
+      [
+        "context.strategic_level",
+        "context.plan_level",
+        "context.action_level"
+      ],
+      [
+        "context.proactive",
+        "context.response"
+      ]
+    ],
+    "candidate": [
+      [
+        "action.wait",
+        "action.continue_plan",
+        "action.refuse",
+        "action.negotiate",
+        "action.investigate",
+        "action.travel",
+        "action.cultivate",
+        "action.trade",
+        "action.commission",
+        "action.cooperate",
+        "action.borrow",
+        "action.disengage"
+      ]
+    ]
+  },
+  "optional_one_hot": {
+    "state": [
+      [
+        "resources.realm_foundation",
+        "resources.realm_formation",
+        "resources.realm_advanced"
+      ]
+    ],
+    "candidate": []
+  },
+  "action_subtypes": {
+    "wait": {
+      "family": "wait",
+      "conduct": [],
+      "outcomes": [
+        "elapsed_seconds"
+      ]
+    },
+    "defer": {
+      "family": "wait",
+      "conduct": [],
+      "outcomes": [
+        "elapsed_seconds"
+      ]
+    },
+    "continue_plan": {
+      "family": "continue_plan",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "fulfill_contract": {
+      "family": "continue_plan",
+      "conduct": [
+        "fulfillment"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "repay_debt": {
+      "family": "continue_plan",
+      "conduct": [
+        "fulfillment"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "deliver_goods": {
+      "family": "continue_plan",
+      "conduct": [
+        "fulfillment"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "keep_commitment": {
+      "family": "continue_plan",
+      "conduct": [
+        "fulfillment"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "decline": {
+      "family": "refuse",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "reject_terms": {
+      "family": "refuse",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "offer_terms": {
+      "family": "negotiate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "counteroffer": {
+      "family": "negotiate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "competitive_bid": {
+      "family": "negotiate",
+      "conduct": [
+        "competitive"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "coerce": {
+      "family": "negotiate",
+      "conduct": [
+        "coercive"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability"
+      ]
+    },
+    "deceive_offer": {
+      "family": "negotiate",
+      "conduct": [
+        "deceptive"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability"
+      ]
+    },
+    "inspect": {
+      "family": "investigate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "verify": {
+      "family": "investigate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "conceal": {
+      "family": "investigate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "disclose": {
+      "family": "investigate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "travel": {
+      "family": "travel",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "retreat": {
+      "family": "travel",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "practice": {
+      "family": "cultivate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "research": {
+      "family": "cultivate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "breakthrough": {
+      "family": "cultivate",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "open_trade": {
+      "family": "trade",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "buy": {
+      "family": "trade",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "sell": {
+      "family": "trade",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "offer_commission": {
+      "family": "commission",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "accept_commission": {
+      "family": "commission",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "propose_cooperation": {
+      "family": "cooperate",
+      "conduct": [
+        "cooperative"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "join_cooperation": {
+      "family": "cooperate",
+      "conduct": [
+        "cooperative"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "compete": {
+      "family": "cooperate",
+      "conduct": [
+        "competitive"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "attack": {
+      "family": "cooperate",
+      "conduct": [
+        "coercive"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "betray": {
+      "family": "cooperate",
+      "conduct": [
+        "betrayal"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "borrow_offer": {
+      "family": "borrow",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "accept_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "lend": {
+      "family": "borrow",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "return_borrowed": {
+      "family": "borrow",
+      "conduct": [
+        "fulfillment"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "withdraw": {
+      "family": "disengage",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "cancel": {
+      "family": "disengage",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "default": {
+      "family": "disengage",
+      "conduct": [],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "apologize": {
+      "family": "disengage",
+      "conduct": [
+        "remediation"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    },
+    "compensate": {
+      "family": "disengage",
+      "conduct": [
+        "remediation"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "repair": {
+      "family": "disengage",
+      "conduct": [
+        "remediation"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability",
+        "fulfillment_given_acceptance"
+      ]
+    },
+    "appeal": {
+      "family": "disengage",
+      "conduct": [
+        "remediation"
+      ],
+      "outcomes": [
+        "progress_delta",
+        "net_loss",
+        "elapsed_seconds",
+        "severe_harm_probability"
+      ]
+    }
+  },
+  "method_groups": {
+    "openness": [
+      "intellectual_curiosity",
+      "aesthetic_sensitivity",
+      "creative_imagination"
+    ],
+    "conscientiousness": [
+      "organization",
+      "productiveness",
+      "responsibility"
+    ],
+    "extraversion": [
+      "sociability",
+      "assertiveness",
+      "energy_level"
+    ],
+    "agreeableness": [
+      "compassion",
+      "respectfulness",
+      "trust"
+    ],
+    "emotional_response": [
+      "anxiety",
+      "depression",
+      "emotional_volatility"
+    ]
+  },
+  "network": {
+    "feature_widths": {
+      "state": 160,
+      "candidate": 153
+    },
+    "tensor_widths": {
+      "state": 480,
+      "candidate": 459
+    },
+    "parameter_count": {
+      "M0": 153217,
+      "M1": 153542
+    },
+    "actor_hidden": [
+      128,
+      64
+    ],
+    "candidate_hidden": [
+      96,
+      64
+    ],
+    "joint_hidden": [
+      128,
+      64
+    ],
+    "heads": {
+      "M0": 1,
+      "M1": 6
+    },
+    "join": "actor,candidate,actor*candidate"
+  },
+  "forecast": {
+    "confidence_meaning": "Estimated probability absolute error stays within the registered target tolerance for that subtype and head, calibrated using held-out actor-observable outcomes.",
+    "fallback": "M0 requires an exact feature version, matching observation and candidate identity, matching subtype, registered checkpoint calibration and confidence at or above its per-head threshold. All other usable inputs come from the rule prior.",
+    "empty_registry": "No calibrated forecasts are enabled."
+  },
+  "semantic_document": "../FEATURE_SEMANTICS.md",
+  "vectors": {
+    "state": [
+      {"index": 0, "name": "personality.intellectual_curiosity", "source": "self_personality", "field": "intellectual_curiosity", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 1, "name": "personality.aesthetic_sensitivity", "source": "self_personality", "field": "aesthetic_sensitivity", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 2, "name": "personality.creative_imagination", "source": "self_personality", "field": "creative_imagination", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 3, "name": "personality.organization", "source": "self_personality", "field": "organization", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 4, "name": "personality.productiveness", "source": "self_personality", "field": "productiveness", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 5, "name": "personality.responsibility", "source": "self_personality", "field": "responsibility", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 6, "name": "personality.sociability", "source": "self_personality", "field": "sociability", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 7, "name": "personality.assertiveness", "source": "self_personality", "field": "assertiveness", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 8, "name": "personality.energy_level", "source": "self_personality", "field": "energy_level", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 9, "name": "personality.compassion", "source": "self_personality", "field": "compassion", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 10, "name": "personality.respectfulness", "source": "self_personality", "field": "respectfulness", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 11, "name": "personality.trust", "source": "self_personality", "field": "trust", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 12, "name": "personality.anxiety", "source": "self_personality", "field": "anxiety", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 13, "name": "personality.depression", "source": "self_personality", "field": "depression", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 14, "name": "personality.emotional_volatility", "source": "self_personality", "field": "emotional_volatility", "encoding": "personality", "missing": "required", "encoded_fill": 0, "raw_default": 50},
+      {"index": 15, "name": "values.self_direction", "source": "self_values", "field": "self_direction", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 16, "name": "values.stimulation", "source": "self_values", "field": "stimulation", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 17, "name": "values.hedonism", "source": "self_values", "field": "hedonism", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 18, "name": "values.achievement", "source": "self_values", "field": "achievement", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 19, "name": "values.power", "source": "self_values", "field": "power", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 20, "name": "values.security", "source": "self_values", "field": "security", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 21, "name": "values.conformity", "source": "self_values", "field": "conformity", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 22, "name": "values.tradition", "source": "self_values", "field": "tradition", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 23, "name": "values.benevolence", "source": "self_values", "field": "benevolence", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 24, "name": "values.universalism", "source": "self_values", "field": "universalism", "encoding": "value_share", "missing": "required", "encoded_fill": 0, "raw_default": 0},
+      {"index": 25, "name": "morality.autonomy_informed_consent", "source": "self_morality", "field": "autonomy_informed_consent", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 26, "name": "morality.autonomy_mutual_choice", "source": "self_morality", "field": "autonomy_mutual_choice", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 27, "name": "morality.autonomy_refusal_respect", "source": "self_morality", "field": "autonomy_refusal_respect", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 28, "name": "morality.cost_bearing_own_cost", "source": "self_morality", "field": "cost_bearing_own_cost", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 29, "name": "morality.cost_bearing_cost_sharing", "source": "self_morality", "field": "cost_bearing_cost_sharing", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 30, "name": "morality.cost_bearing_compensation", "source": "self_morality", "field": "cost_bearing_compensation", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 31, "name": "morality.means_deception_aversion", "source": "self_morality", "field": "means_deception_aversion", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 32, "name": "morality.means_coercion_aversion", "source": "self_morality", "field": "means_coercion_aversion", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 33, "name": "morality.means_shifting_harm_aversion", "source": "self_morality", "field": "means_shifting_harm_aversion", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 34, "name": "morality.duty_close_others", "source": "self_morality", "field": "duty_close_others", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 35, "name": "morality.duty_organization", "source": "self_morality", "field": "duty_organization", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 36, "name": "morality.duty_strangers", "source": "self_morality", "field": "duty_strangers", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 37, "name": "morality.accountability_contract", "source": "self_morality", "field": "accountability_contract", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 38, "name": "morality.accountability_priority_of_rules", "source": "self_morality", "field": "accountability_priority_of_rules", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 39, "name": "morality.accountability_remedy", "source": "self_morality", "field": "accountability_remedy", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 40, "name": "resources.realm_foundation", "source": "own_resources", "field": "realm_foundation", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 41, "name": "resources.realm_formation", "source": "own_resources", "field": "realm_formation", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 42, "name": "resources.realm_advanced", "source": "own_resources", "field": "realm_advanced", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 43, "name": "resources.cultivation_progress", "source": "own_resources", "field": "cultivation_progress", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 44, "name": "resources.meridian_readiness", "source": "own_resources", "field": "meridian_readiness", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 45, "name": "resources.energy_fraction", "source": "own_resources", "field": "energy_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 46, "name": "resources.wound_fraction", "source": "own_resources", "field": "wound_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 47, "name": "resources.free_inventory_fraction", "source": "own_resources", "field": "free_inventory_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 48, "name": "resources.owned_material_fraction", "source": "own_resources", "field": "owned_material_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 49, "name": "resources.reserved_material_fraction", "source": "own_resources", "field": "reserved_material_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 50, "name": "resources.spirit_stone_reserve_fraction", "source": "own_resources", "field": "spirit_stone_reserve_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 51, "name": "resources.lifespan_remaining_s", "source": "own_resources", "field": "lifespan_remaining_s", "encoding": "lifespan_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 52, "name": "resources.available_time_s", "source": "own_resources", "field": "available_time_s", "encoding": "time_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 53, "name": "resources.spirit_stones", "source": "own_resources", "field": "spirit_stones", "encoding": "stones_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 54, "name": "resources.free_material_kinds", "source": "own_resources", "field": "free_material_kinds", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 55, "name": "resources.bottleneck", "source": "own_resources", "field": "bottleneck", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 56, "name": "goal1.present", "source": "self_goals", "field": "goal1.present", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 57, "name": "goal1.priority", "source": "self_goals", "field": "goal1.priority", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 58, "name": "goal1.progress", "source": "self_goals", "field": "goal1.progress", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 59, "name": "goal1.urgency", "source": "self_goals", "field": "goal1.urgency", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 60, "name": "goal1.attainability", "source": "self_goals", "field": "goal1.attainability", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 61, "name": "goal1.reservation_fraction", "source": "self_goals", "field": "goal1.reservation_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 62, "name": "goal2.present", "source": "self_goals", "field": "goal2.present", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 63, "name": "goal2.priority", "source": "self_goals", "field": "goal2.priority", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 64, "name": "goal2.progress", "source": "self_goals", "field": "goal2.progress", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 65, "name": "goal2.urgency", "source": "self_goals", "field": "goal2.urgency", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 66, "name": "goal2.attainability", "source": "self_goals", "field": "goal2.attainability", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 67, "name": "goal2.reservation_fraction", "source": "self_goals", "field": "goal2.reservation_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 68, "name": "goal3.present", "source": "self_goals", "field": "goal3.present", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 69, "name": "goal3.priority", "source": "self_goals", "field": "goal3.priority", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 70, "name": "goal3.progress", "source": "self_goals", "field": "goal3.progress", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 71, "name": "goal3.urgency", "source": "self_goals", "field": "goal3.urgency", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 72, "name": "goal3.attainability", "source": "self_goals", "field": "goal3.attainability", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 73, "name": "goal3.reservation_fraction", "source": "self_goals", "field": "goal3.reservation_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 74, "name": "goal4.present", "source": "self_goals", "field": "goal4.present", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 75, "name": "goal4.priority", "source": "self_goals", "field": "goal4.priority", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 76, "name": "goal4.progress", "source": "self_goals", "field": "goal4.progress", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 77, "name": "goal4.urgency", "source": "self_goals", "field": "goal4.urgency", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 78, "name": "goal4.attainability", "source": "self_goals", "field": "goal4.attainability", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 79, "name": "goal4.reservation_fraction", "source": "self_goals", "field": "goal4.reservation_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 80, "name": "emotion.anger", "source": "self_emotions", "field": "anger", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 81, "name": "emotion.fear", "source": "self_emotions", "field": "fear", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 82, "name": "emotion.sadness", "source": "self_emotions", "field": "sadness", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 83, "name": "emotion.hope", "source": "self_emotions", "field": "hope", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 84, "name": "emotion.shame", "source": "self_emotions", "field": "shame", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 85, "name": "emotion.gratitude", "source": "self_emotions", "field": "gratitude", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 86, "name": "emotion.resentment", "source": "self_emotions", "field": "resentment", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 87, "name": "emotion.calm", "source": "self_emotions", "field": "calm", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 88, "name": "experience.success_rate", "source": "self_experience", "field": "success_rate", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 89, "name": "experience.failure_rate", "source": "self_experience", "field": "failure_rate", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 90, "name": "experience.mean_progress_delta", "source": "self_experience", "field": "mean_progress_delta", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 91, "name": "experience.mean_loss", "source": "self_experience", "field": "mean_loss", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 92, "name": "experience.recency_similarity", "source": "self_experience", "field": "recency_similarity", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 93, "name": "experience.reliable_source_fraction", "source": "self_experience", "field": "reliable_source_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 94, "name": "experience.cooperation_completion", "source": "self_experience", "field": "cooperation_completion", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 95, "name": "experience.trade_completion", "source": "self_experience", "field": "trade_completion", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 96, "name": "experience.research_completion", "source": "self_experience", "field": "research_completion", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 97, "name": "experience.observed_confidence", "source": "self_experience", "field": "observed_confidence", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 98, "name": "experience.context_match", "source": "self_experience", "field": "context_match", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 99, "name": "experience.own_rejection_rate", "source": "self_experience", "field": "own_rejection_rate", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 100, "name": "experience.trial_count", "source": "self_experience", "field": "trial_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 101, "name": "experience.success_count", "source": "self_experience", "field": "success_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 102, "name": "experience.failure_count", "source": "self_experience", "field": "failure_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 103, "name": "experience.distinct_peer_count", "source": "self_experience", "field": "distinct_peer_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 104, "name": "commitment.open_count", "source": "self_commitments", "field": "open_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 105, "name": "commitment.executing_count", "source": "self_commitments", "field": "executing_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 106, "name": "commitment.negotiation_count", "source": "self_commitments", "field": "negotiation_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 107, "name": "commitment.nearest_due_s", "source": "self_commitments", "field": "nearest_due_s", "encoding": "deadline_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 108, "name": "commitment.time_reserved_s", "source": "self_commitments", "field": "time_reserved_s", "encoding": "time_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 109, "name": "commitment.reserved_resource_fraction", "source": "self_commitments", "field": "reserved_resource_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 110, "name": "commitment.known_default_risk", "source": "self_commitments", "field": "known_default_risk", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 111, "name": "commitment.penalty_fraction", "source": "self_commitments", "field": "penalty_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 112, "name": "commitment.time_pressure", "source": "self_commitments", "field": "time_pressure", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 113, "name": "commitment.own_share", "source": "self_commitments", "field": "own_share", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 114, "name": "commitment.has_pending_response", "source": "self_commitments", "field": "has_pending_response", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 115, "name": "commitment.has_conflict", "source": "self_commitments", "field": "has_conflict", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 116, "name": "context.strategic_level", "source": "decision_context", "field": "strategic_level", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 117, "name": "context.plan_level", "source": "decision_context", "field": "plan_level", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 118, "name": "context.action_level", "source": "decision_context", "field": "action_level", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": true},
+      {"index": 119, "name": "context.proactive", "source": "decision_context", "field": "proactive", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": true},
+      {"index": 120, "name": "context.response", "source": "decision_context", "field": "response", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 121, "name": "context.in_transit", "source": "decision_context", "field": "in_transit", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 122, "name": "context.in_danger", "source": "decision_context", "field": "in_danger", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 123, "name": "context.has_relationship", "source": "decision_context", "field": "has_relationship", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 124, "name": "context.has_knowledge", "source": "decision_context", "field": "has_knowledge", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 125, "name": "context.has_experience", "source": "decision_context", "field": "has_experience", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 126, "name": "context.has_available_goal", "source": "decision_context", "field": "has_available_goal", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 127, "name": "context.has_active_transaction", "source": "decision_context", "field": "has_active_transaction", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 128, "name": "goal1_kind.cultivation", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "cultivation"},
+      {"index": 129, "name": "goal1_kind.knowledge", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "knowledge"},
+      {"index": 130, "name": "goal1_kind.resources", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "resources"},
+      {"index": 131, "name": "goal1_kind.relationships", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "relationships"},
+      {"index": 132, "name": "goal1_kind.duty", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "duty"},
+      {"index": 133, "name": "goal1_kind.security", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "security"},
+      {"index": 134, "name": "goal1_kind.status", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "status"},
+      {"index": 135, "name": "goal1_kind.exploration", "source": "goal_kind", "field": "goal1.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "exploration"},
+      {"index": 136, "name": "goal2_kind.cultivation", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "cultivation"},
+      {"index": 137, "name": "goal2_kind.knowledge", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "knowledge"},
+      {"index": 138, "name": "goal2_kind.resources", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "resources"},
+      {"index": 139, "name": "goal2_kind.relationships", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "relationships"},
+      {"index": 140, "name": "goal2_kind.duty", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "duty"},
+      {"index": 141, "name": "goal2_kind.security", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "security"},
+      {"index": 142, "name": "goal2_kind.status", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "status"},
+      {"index": 143, "name": "goal2_kind.exploration", "source": "goal_kind", "field": "goal2.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "exploration"},
+      {"index": 144, "name": "goal3_kind.cultivation", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "cultivation"},
+      {"index": 145, "name": "goal3_kind.knowledge", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "knowledge"},
+      {"index": 146, "name": "goal3_kind.resources", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "resources"},
+      {"index": 147, "name": "goal3_kind.relationships", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "relationships"},
+      {"index": 148, "name": "goal3_kind.duty", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "duty"},
+      {"index": 149, "name": "goal3_kind.security", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "security"},
+      {"index": 150, "name": "goal3_kind.status", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "status"},
+      {"index": 151, "name": "goal3_kind.exploration", "source": "goal_kind", "field": "goal3.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "exploration"},
+      {"index": 152, "name": "goal4_kind.cultivation", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "cultivation"},
+      {"index": 153, "name": "goal4_kind.knowledge", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "knowledge"},
+      {"index": 154, "name": "goal4_kind.resources", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "resources"},
+      {"index": 155, "name": "goal4_kind.relationships", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "relationships"},
+      {"index": 156, "name": "goal4_kind.duty", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "duty"},
+      {"index": 157, "name": "goal4_kind.security", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "security"},
+      {"index": 158, "name": "goal4_kind.status", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "status"},
+      {"index": 159, "name": "goal4_kind.exploration", "source": "goal_kind", "field": "goal4.kind", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "exploration"}
+    ],
+    "candidate": [
+      {"index": 0, "name": "action.wait", "source": "candidate_template", "field": "wait", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": true},
+      {"index": 1, "name": "action.continue_plan", "source": "candidate_template", "field": "continue_plan", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 2, "name": "action.refuse", "source": "candidate_template", "field": "refuse", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 3, "name": "action.negotiate", "source": "candidate_template", "field": "negotiate", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 4, "name": "action.investigate", "source": "candidate_template", "field": "investigate", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 5, "name": "action.travel", "source": "candidate_template", "field": "travel", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 6, "name": "action.cultivate", "source": "candidate_template", "field": "cultivate", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 7, "name": "action.trade", "source": "candidate_template", "field": "trade", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 8, "name": "action.commission", "source": "candidate_template", "field": "commission", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 9, "name": "action.cooperate", "source": "candidate_template", "field": "cooperate", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 10, "name": "action.borrow", "source": "candidate_template", "field": "borrow", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 11, "name": "action.disengage", "source": "candidate_template", "field": "disengage", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 12, "name": "action.is_reply", "source": "candidate_template", "field": "is_reply", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 13, "name": "action.is_revised_terms", "source": "candidate_template", "field": "is_revised_terms", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 14, "name": "action.starts_transaction", "source": "candidate_template", "field": "starts_transaction", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 15, "name": "action.continues_commitment", "source": "candidate_template", "field": "continues_commitment", "encoding": "bit", "missing": "required", "encoded_fill": 0, "raw_default": false},
+      {"index": 16, "name": "terms.relative_price", "source": "candidate_terms", "field": "relative_price", "encoding": "price", "missing": "optional", "encoded_fill": 0},
+      {"index": 17, "name": "terms.escrow_fraction", "source": "candidate_terms", "field": "escrow_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 18, "name": "terms.duration_s", "source": "candidate_terms", "field": "duration_s", "encoding": "time_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 19, "name": "terms.due_in_s", "source": "candidate_terms", "field": "due_in_s", "encoding": "deadline_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 20, "name": "terms.quantity_fraction", "source": "candidate_terms", "field": "quantity_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 21, "name": "terms.target_distance_fraction", "source": "candidate_terms", "field": "target_distance_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 22, "name": "terms.goal_relevance", "source": "candidate_terms", "field": "goal_relevance", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 23, "name": "terms.compensation_fraction", "source": "candidate_terms", "field": "compensation_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 24, "name": "terms.own_share", "source": "candidate_terms", "field": "own_share", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 25, "name": "terms.security_fraction", "source": "candidate_terms", "field": "security_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 26, "name": "terms.resource_quality", "source": "candidate_terms", "field": "resource_quality", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 27, "name": "terms.cancellation_cost_fraction", "source": "candidate_terms", "field": "cancellation_cost_fraction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 28, "name": "terms.availability_confidence", "source": "candidate_terms", "field": "availability_confidence", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 29, "name": "terms.has_partner", "source": "candidate_terms", "field": "has_partner", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 30, "name": "terms.has_resource", "source": "candidate_terms", "field": "has_resource", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 31, "name": "terms.requires_confirmation", "source": "candidate_terms", "field": "requires_confirmation", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 32, "name": "evidence.trust", "source": "self_relationship", "field": "trust", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 33, "name": "evidence.affinity", "source": "self_relationship", "field": "affinity", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 34, "name": "evidence.respect", "source": "self_relationship", "field": "respect", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 35, "name": "evidence.favor", "source": "self_relationship", "field": "favor", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 36, "name": "evidence.obligation", "source": "self_relationship", "field": "obligation", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 37, "name": "evidence.hostility", "source": "self_relationship", "field": "hostility", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 38, "name": "evidence.confidence", "source": "visible_evidence", "field": "confidence", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 39, "name": "evidence.independently_confirmed", "source": "visible_evidence", "field": "independently_confirmed", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 40, "name": "evidence.source_direct", "source": "visible_evidence", "field": "source_direct", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 41, "name": "evidence.public_rule_known", "source": "visible_evidence", "field": "public_rule_known", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 42, "name": "evidence.anticipated_sanction", "source": "visible_evidence", "field": "anticipated_sanction", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 43, "name": "evidence.evidence_recency", "source": "visible_evidence", "field": "evidence_recency", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 44, "name": "evidence.known_claim_count", "source": "visible_evidence", "field": "known_claim_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 45, "name": "evidence.observation_count", "source": "visible_evidence", "field": "observation_count", "encoding": "count_log", "missing": "optional", "encoded_fill": 0},
+      {"index": 46, "name": "evidence.has_contradiction", "source": "visible_evidence", "field": "has_contradiction", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 47, "name": "evidence.identity_verified", "source": "visible_evidence", "field": "identity_verified", "encoding": "bit", "missing": "optional", "encoded_fill": 0},
+      {"index": 48, "name": "estimate.accept_probability", "source": "rule_prior", "field": "accept_probability", "encoding": "unit", "missing": "optional", "encoded_fill": 0, "m0_override": "frozen_m1"},
+      {"index": 49, "name": "estimate.fulfillment_given_acceptance", "source": "rule_prior", "field": "fulfillment_given_acceptance", "encoding": "unit", "missing": "optional", "encoded_fill": 0, "m0_override": "frozen_m1"},
+      {"index": 50, "name": "estimate.progress_delta", "source": "rule_prior", "field": "progress_delta", "encoding": "signed", "missing": "optional", "encoded_fill": 0, "m0_override": "frozen_m1"},
+      {"index": 51, "name": "estimate.net_loss", "source": "rule_prior", "field": "net_loss", "encoding": "unit", "missing": "optional", "encoded_fill": 0, "m0_override": "frozen_m1"},
+      {"index": 52, "name": "estimate.elapsed_seconds", "source": "rule_prior", "field": "elapsed_seconds", "encoding": "time_log", "missing": "optional", "encoded_fill": 0, "m0_override": "frozen_m1"},
+      {"index": 53, "name": "estimate.severe_harm_probability", "source": "rule_prior", "field": "severe_harm_probability", "encoding": "unit", "missing": "optional", "encoded_fill": 0, "m0_override": "frozen_m1"},
+      {"index": 54, "name": "estimate_known.accept_probability", "source": "derived_mask", "field": "estimate_known.accept_probability", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["estimate.accept_probability"]}},
+      {"index": 55, "name": "estimate_known.fulfillment_given_acceptance", "source": "derived_mask", "field": "estimate_known.fulfillment_given_acceptance", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["estimate.fulfillment_given_acceptance"]}},
+      {"index": 56, "name": "estimate_known.progress_delta", "source": "derived_mask", "field": "estimate_known.progress_delta", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["estimate.progress_delta"]}},
+      {"index": 57, "name": "estimate_known.net_loss", "source": "derived_mask", "field": "estimate_known.net_loss", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["estimate.net_loss"]}},
+      {"index": 58, "name": "estimate_known.elapsed_seconds", "source": "derived_mask", "field": "estimate_known.elapsed_seconds", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["estimate.elapsed_seconds"]}},
+      {"index": 59, "name": "estimate_known.severe_harm_probability", "source": "derived_mask", "field": "estimate_known.severe_harm_probability", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["estimate.severe_harm_probability"]}},
+      {"index": 60, "name": "value_impact.self_direction", "source": "candidate_value", "field": "self_direction", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 61, "name": "value_impact.stimulation", "source": "candidate_value", "field": "stimulation", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 62, "name": "value_impact.hedonism", "source": "candidate_value", "field": "hedonism", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 63, "name": "value_impact.achievement", "source": "candidate_value", "field": "achievement", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 64, "name": "value_impact.power", "source": "candidate_value", "field": "power", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 65, "name": "value_impact.security", "source": "candidate_value", "field": "security", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 66, "name": "value_impact.conformity", "source": "candidate_value", "field": "conformity", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 67, "name": "value_impact.tradition", "source": "candidate_value", "field": "tradition", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 68, "name": "value_impact.benevolence", "source": "candidate_value", "field": "benevolence", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 69, "name": "value_impact.universalism", "source": "candidate_value", "field": "universalism", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 70, "name": "method_impact.openness", "source": "candidate_method", "field": "openness", "encoding": "signed", "missing": "derived", "encoded_fill": 0},
+      {"index": 71, "name": "method_impact.conscientiousness", "source": "candidate_method", "field": "conscientiousness", "encoding": "signed", "missing": "derived", "encoded_fill": 0},
+      {"index": 72, "name": "method_impact.extraversion", "source": "candidate_method", "field": "extraversion", "encoding": "signed", "missing": "derived", "encoded_fill": 0},
+      {"index": 73, "name": "method_impact.agreeableness", "source": "candidate_method", "field": "agreeableness", "encoding": "signed", "missing": "derived", "encoded_fill": 0},
+      {"index": 74, "name": "method_impact.emotional_response", "source": "candidate_method", "field": "emotional_response", "encoding": "signed", "missing": "derived", "encoded_fill": 0},
+      {"index": 75, "name": "goal_impact.goal1", "source": "candidate_goal", "field": "goal1", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 76, "name": "goal_impact.goal2", "source": "candidate_goal", "field": "goal2", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 77, "name": "goal_impact.goal3", "source": "candidate_goal", "field": "goal3", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 78, "name": "goal_impact.goal4", "source": "candidate_goal", "field": "goal4", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 79, "name": "goal_impact.relationship", "source": "candidate_goal", "field": "relationship", "encoding": "signed", "missing": "optional", "encoded_fill": 0},
+      {"index": 80, "name": "cost.resources", "source": "candidate_cost", "field": "resources", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 81, "name": "cost.time", "source": "candidate_cost", "field": "time", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 82, "name": "cost.risk", "source": "candidate_cost", "field": "risk", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 83, "name": "cost.moral_burden", "source": "candidate_cost", "field": "moral_burden", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 84, "name": "cost.transferred_harm", "source": "candidate_cost", "field": "transferred_harm", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 85, "name": "cost.switching", "source": "candidate_cost", "field": "switching", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 86, "name": "cost.repeated_attempt", "source": "candidate_cost", "field": "repeated_attempt", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 87, "name": "cost.inertia", "source": "candidate_cost", "field": "inertia", "encoding": "unit", "missing": "optional", "encoded_fill": 0},
+      {"index": 88, "name": "mask.has_counterparty", "source": "derived_mask", "field": "mask.has_counterparty", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_true", "slots": ["terms.has_partner"]}},
+      {"index": 89, "name": "mask.has_terms", "source": "derived_mask", "field": "mask.has_terms", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["terms.relative_price", "terms.escrow_fraction", "terms.duration_s", "terms.due_in_s", "terms.quantity_fraction", "terms.target_distance_fraction", "terms.goal_relevance", "terms.compensation_fraction", "terms.own_share", "terms.security_fraction", "terms.resource_quality", "terms.cancellation_cost_fraction", "terms.availability_confidence", "terms.has_partner", "terms.has_resource", "terms.requires_confirmation"]}},
+      {"index": 90, "name": "mask.has_relationship", "source": "derived_mask", "field": "mask.has_relationship", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["evidence.trust", "evidence.affinity", "evidence.respect", "evidence.favor", "evidence.obligation", "evidence.hostility"]}},
+      {"index": 91, "name": "mask.has_evidence", "source": "derived_mask", "field": "mask.has_evidence", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["evidence.confidence", "evidence.independently_confirmed", "evidence.source_direct", "evidence.public_rule_known", "evidence.anticipated_sanction", "evidence.evidence_recency", "evidence.known_claim_count", "evidence.observation_count", "evidence.has_contradiction", "evidence.identity_verified"]}},
+      {"index": 92, "name": "mask.has_outcome_estimate", "source": "derived_mask", "field": "mask.has_outcome_estimate", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["estimate.accept_probability", "estimate.fulfillment_given_acceptance", "estimate.progress_delta", "estimate.net_loss", "estimate.elapsed_seconds", "estimate.severe_harm_probability"]}},
+      {"index": 93, "name": "mask.has_value_impact", "source": "derived_mask", "field": "mask.has_value_impact", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["value_impact.self_direction", "value_impact.stimulation", "value_impact.hedonism", "value_impact.achievement", "value_impact.power", "value_impact.security", "value_impact.conformity", "value_impact.tradition", "value_impact.benevolence", "value_impact.universalism"]}},
+      {"index": 94, "name": "mask.has_goal_impact", "source": "derived_mask", "field": "mask.has_goal_impact", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["goal_impact.goal1", "goal_impact.goal2", "goal_impact.goal3", "goal_impact.goal4", "goal_impact.relationship"]}},
+      {"index": 95, "name": "mask.has_cost_estimate", "source": "derived_mask", "field": "mask.has_cost_estimate", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "derive": {"kind": "any_known", "slots": ["cost.resources", "cost.time", "cost.risk", "cost.moral_burden", "cost.transferred_harm", "cost.switching", "cost.repeated_attempt", "cost.inertia"]}},
+      {"index": 96, "name": "subtype.wait", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "wait"},
+      {"index": 97, "name": "subtype.defer", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "defer"},
+      {"index": 98, "name": "subtype.continue_plan", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "continue_plan"},
+      {"index": 99, "name": "subtype.fulfill_contract", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "fulfill_contract"},
+      {"index": 100, "name": "subtype.repay_debt", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "repay_debt"},
+      {"index": 101, "name": "subtype.deliver_goods", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "deliver_goods"},
+      {"index": 102, "name": "subtype.keep_commitment", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "keep_commitment"},
+      {"index": 103, "name": "subtype.decline", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "decline"},
+      {"index": 104, "name": "subtype.reject_terms", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "reject_terms"},
+      {"index": 105, "name": "subtype.offer_terms", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "offer_terms"},
+      {"index": 106, "name": "subtype.counteroffer", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "counteroffer"},
+      {"index": 107, "name": "subtype.competitive_bid", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "competitive_bid"},
+      {"index": 108, "name": "subtype.coerce", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "coerce"},
+      {"index": 109, "name": "subtype.deceive_offer", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "deceive_offer"},
+      {"index": 110, "name": "subtype.inspect", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "inspect"},
+      {"index": 111, "name": "subtype.verify", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "verify"},
+      {"index": 112, "name": "subtype.conceal", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "conceal"},
+      {"index": 113, "name": "subtype.disclose", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "disclose"},
+      {"index": 114, "name": "subtype.travel", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "travel"},
+      {"index": 115, "name": "subtype.retreat", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "retreat"},
+      {"index": 116, "name": "subtype.practice", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "practice"},
+      {"index": 117, "name": "subtype.research", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "research"},
+      {"index": 118, "name": "subtype.breakthrough", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "breakthrough"},
+      {"index": 119, "name": "subtype.open_trade", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "open_trade"},
+      {"index": 120, "name": "subtype.buy", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "buy"},
+      {"index": 121, "name": "subtype.sell", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "sell"},
+      {"index": 122, "name": "subtype.offer_commission", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "offer_commission"},
+      {"index": 123, "name": "subtype.accept_commission", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "accept_commission"},
+      {"index": 124, "name": "subtype.propose_cooperation", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "propose_cooperation"},
+      {"index": 125, "name": "subtype.join_cooperation", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "join_cooperation"},
+      {"index": 126, "name": "subtype.compete", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "compete"},
+      {"index": 127, "name": "subtype.attack", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "attack"},
+      {"index": 128, "name": "subtype.betray", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "betray"},
+      {"index": 129, "name": "subtype.borrow_offer", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "borrow_offer"},
+      {"index": 130, "name": "subtype.lend", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "lend"},
+      {"index": 131, "name": "subtype.return_borrowed", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "return_borrowed"},
+      {"index": 132, "name": "subtype.withdraw", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "withdraw"},
+      {"index": 133, "name": "subtype.cancel", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "cancel"},
+      {"index": 134, "name": "subtype.default", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "default"},
+      {"index": 135, "name": "subtype.apologize", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "apologize"},
+      {"index": 136, "name": "subtype.compensate", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "compensate"},
+      {"index": 137, "name": "subtype.repair", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "repair"},
+      {"index": 138, "name": "subtype.appeal", "source": "action_subtype", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "appeal"},
+      {"index": 139, "name": "conduct.cooperative", "source": "action_conduct", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "cooperative"},
+      {"index": 140, "name": "conduct.competitive", "source": "action_conduct", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "competitive"},
+      {"index": 141, "name": "conduct.coercive", "source": "action_conduct", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "coercive"},
+      {"index": 142, "name": "conduct.deceptive", "source": "action_conduct", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "deceptive"},
+      {"index": 143, "name": "conduct.betrayal", "source": "action_conduct", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "betrayal"},
+      {"index": 144, "name": "conduct.fulfillment", "source": "action_conduct", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "fulfillment"},
+      {"index": 145, "name": "conduct.remediation", "source": "action_conduct", "field": "subtype", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "remediation"},
+      {"index": 146, "name": "conduct.third_party_harm", "source": "action_conduct", "field": "transferred_harm", "encoding": "bit", "missing": "derived", "encoded_fill": 0, "category": "third_party_harm", "effect_ref": "cost.transferred_harm"},
+      {"index": 147, "name": "forecast_confidence.accept_probability", "source": "forecast_confidence", "field": "accept_probability", "encoding": "unit", "missing": "derived", "encoded_fill": 0},
+      {"index": 148, "name": "forecast_confidence.fulfillment_given_acceptance", "source": "forecast_confidence", "field": "fulfillment_given_acceptance", "encoding": "unit", "missing": "derived", "encoded_fill": 0},
+      {"index": 149, "name": "forecast_confidence.progress_delta", "source": "forecast_confidence", "field": "progress_delta", "encoding": "unit", "missing": "derived", "encoded_fill": 0},
+      {"index": 150, "name": "forecast_confidence.net_loss", "source": "forecast_confidence", "field": "net_loss", "encoding": "unit", "missing": "derived", "encoded_fill": 0},
+      {"index": 151, "name": "forecast_confidence.elapsed_seconds", "source": "forecast_confidence", "field": "elapsed_seconds", "encoding": "unit", "missing": "derived", "encoded_fill": 0},
+      {"index": 152, "name": "forecast_confidence.severe_harm_probability", "source": "forecast_confidence", "field": "severe_harm_probability", "encoding": "unit", "missing": "derived", "encoded_fill": 0}
+    ]
+  }
+}

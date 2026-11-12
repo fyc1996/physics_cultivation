@@ -1,0 +1,17 @@
+{
+  "schema_version": "npc-scenario-split/3",
+  "catalog_version": "npc-scenario-catalog/5",
+  "base_group_counts": {"train": 32, "validation": 4, "test": 4},
+  "target_ratios": {"train": 0.8, "validation": 0.1, "test": 0.1},
+  "isolation_keys": ["world_seed", "template_family", "episode_group", "counterfactual_group"],
+  "assignment_stage": "before_expansion",
+  "regression_usage": "contract_only",
+  "challenge_usage": "reserved_test_only",
+  "challenge_axes": ["action_combinations", "personality_combinations", "geography", "organization_rules", "long_transactions"],
+  "dataset_usage": {
+    "train": "fit",
+    "validation": "tune",
+    "test": "final_evaluation",
+    "challenge": "separate_final_evaluation"
+  }
+}

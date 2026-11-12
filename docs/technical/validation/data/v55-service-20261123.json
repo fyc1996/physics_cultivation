@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:6766",
+  "actors": 8,
+  "checked_at": "2026-11-23T07:50:04.5512207+08:00",
+  "now": 31104000000,
+  "model": "30ea4573a092c210085a3b58a7fbaa90dbf5e2ff513230250b8dfcdabfa392c7",
+  "matches_validated_model": true,
+  "schema": "mind55-observer/1",
+  "revision": 12
+}

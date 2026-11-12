@@ -1,0 +1,7 @@
+test_a08_concurrent_contention_and_activity_cancellation (test_world_hardening.WorldHardeningTest.test_a08_concurrent_contention_and_activity_cancellation) ... ok
+test_a08_unique_npcs_compete_for_one_funds_source (test_world_hardening.WorldHardeningTest.test_a08_unique_npcs_compete_for_one_funds_source) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.024s
+
+OK

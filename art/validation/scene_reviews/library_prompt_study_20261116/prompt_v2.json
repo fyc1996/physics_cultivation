@@ -1,0 +1,482 @@
+{
+  "last_node_id": 9,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "title": "01 模型 / 本机 SDXL Base",
+      "pos": [
+        20,
+        40
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1,
+            2
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "sd_xl_base_1.0.safetensors"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "VAELoader",
+      "title": "02 VAE / SDXL fp16 fix",
+      "pos": [
+        20,
+        240
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "sdxl_vae_fp16fix.safetensors"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncodeSDXL",
+      "title": "03 场景、风格与构造 / 正向",
+      "pos": [
+        420,
+        40
+      ],
+      "size": [
+        560,
+        440
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncodeSDXL",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        1344,
+        768,
+        0,
+        0,
+        1344,
+        768,
+        "(a tall freestanding three-storey Chinese timber pagoda library:1.5), (complete building standing on the left rocky terrace:1.3), (a gnarled ancient pine with a curved trunk and broad sideways branches at center right:1.4), stone stairs winding up between library and pine, a small low teaching pavilion at far right. Medium-wide architectural composition, handcrafted semi-realistic 3D game environment, warm sunlight on aged brown wood, cool blue-grey rock, green mountain sanctuary.",
+        "Three visible stacked habitable storeys, each with dark wooden lattice windows and a projecting charcoal grey tiled eave. Compact tall rectangular tower, stone plinth, carved timber columns, full roof ridge and base in frame. Crooked pine rooted in a separate rocky terrace to the right, horizontal dark green needle canopy, stone stairs and low railings in foreground. Few small robed scholars, flowering shrubs and moss, softly sunlit layered mountains behind, clear bright air."
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncodeSDXL",
+      "title": "04 排除风格 / 负向",
+      "pos": [
+        420,
+        540
+      ],
+      "size": [
+        560,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncodeSDXL",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        1344,
+        768,
+        0,
+        0,
+        1344,
+        768,
+        "sprawling courtyard complex, continuous row of buildings, multiple towers, cropped building, foreground tree blocking tower, round broadleaf tree, dark storm clouds, monochrome, heavy fog, aerial view, anime, cartoon, flat painting, photography, plastic, neon, gold palace, text, watermark, collage",
+        "sprawling courtyard complex, continuous row of buildings, multiple towers, cropped building, foreground tree blocking tower, round broadleaf tree, dark storm clouds, monochrome, heavy fog, aerial view, anime, cartoon, flat painting, photography, plastic, neon, gold palace, text, watermark, collage"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "title": "05 构图尺寸 / 单张",
+      "pos": [
+        20,
+        460
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        1344,
+        768,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "title": "08 采样 / 记录种子与降噪",
+      "pos": [
+        1050,
+        40
+      ],
+      "size": [
+        330,
+        320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 4
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        2026111602,
+        "fixed",
+        30,
+        5.5,
+        "dpmpp_2m",
+        "karras",
+        1.0
+      ]
+    },
+    {
+      "id": 7,
+      "type": "VAEDecodeTiled",
+      "title": "09 分块解码 / 不代表采样分块",
+      "pos": [
+        1460,
+        40
+      ],
+      "size": [
+        330,
+        210
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 8,
+      "type": "SaveImage",
+      "title": "10 保存 PNG / 自带提示词和工作流",
+      "pos": [
+        1880,
+        40
+      ],
+      "size": [
+        520,
+        500
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "PhysicsCultivation/scenes/library_prompt_study_20261116/prompt_v2"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "Note",
+      "title": "使用说明 / 当前镜头",
+      "pos": [
+        20,
+        -270
+      ],
+      "size": [
+        1320,
+        230
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "05 藏经阁 / 同提示词对照 / explore"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      1,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      1,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      3,
+      0,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      4,
+      0,
+      6,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      3,
+      "LATENT"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      0,
+      "LATENT"
+    ],
+    [
+      8,
+      2,
+      0,
+      7,
+      1,
+      "VAE"
+    ],
+    [
+      9,
+      7,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "version": 0.4,
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        50,
+        310
+      ]
+    },
+    "physics_cultivation": {
+      "scene": "05",
+      "mode": "explore",
+      "status": "WORKFLOW_SETUP_ONLY",
+      "preset_file": "scene_presets.json"
+    }
+  }
+}

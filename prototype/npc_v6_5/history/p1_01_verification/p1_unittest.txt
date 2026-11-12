@@ -1,0 +1,14 @@
+test_bad_references_and_future_observation_rejected (test_world_runtime.WorldRuntimeTest.test_bad_references_and_future_observation_rejected) ... ok
+test_completion_precedes_lifespan_expiry_at_same_second (test_world_runtime.WorldRuntimeTest.test_completion_precedes_lifespan_expiry_at_same_second) ... ok
+test_concurrent_duplicate_command_emits_once (test_world_runtime.WorldRuntimeTest.test_concurrent_duplicate_command_emits_once) ... ok
+test_deadline_interrupts_work_releases_booking_and_keeps_assets (test_world_runtime.WorldRuntimeTest.test_deadline_interrupts_work_releases_booking_and_keeps_assets) ... ok
+test_explicit_wait_advances_world_and_headless_entry_is_reproducible (test_world_runtime.WorldRuntimeTest.test_explicit_wait_advances_world_and_headless_entry_is_reproducible) ... ok
+test_ledger_conserves_wallets_and_lots_and_batch_rolls_back (test_world_runtime.WorldRuntimeTest.test_ledger_conserves_wallets_and_lots_and_batch_rolls_back) ... ok
+test_same_second_work_is_fifo_and_research_requires_access (test_world_runtime.WorldRuntimeTest.test_same_second_work_is_fifo_and_research_requires_access) ... ok
+test_time_conflict_retry_revision_and_registration (test_world_runtime.WorldRuntimeTest.test_time_conflict_retry_revision_and_registration) ... ok
+test_travel_and_step_partition_keep_same_outcome_and_log (test_world_runtime.WorldRuntimeTest.test_travel_and_step_partition_keep_same_outcome_and_log) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.513s
+
+OK

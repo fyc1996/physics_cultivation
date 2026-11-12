@@ -1,0 +1,9 @@
+{
+  "verdict": "passed",
+  "reviewer": "independent_component_visual_review",
+  "observations": [
+    "Single isolated stone solid, complete outline and visible top and two sides",
+    "Thin side, dark side face and unseen underside require thickness check after 3D generation",
+    "Long rectangular outline will be normalized to the recorded prototype dimensions"
+  ]
+}

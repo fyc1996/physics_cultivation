@@ -1,0 +1,26 @@
+{
+  "layers": [
+    {
+      "name": "Base Landscape",
+      "index": 0
+    },
+    {
+      "name": "Flat Middle",
+      "index": 1
+    }
+  ],
+  "previous_export_pixels": {
+    "(983, 1078)": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "(728, 1443)": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

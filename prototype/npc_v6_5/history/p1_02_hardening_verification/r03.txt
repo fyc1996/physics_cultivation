@@ -1,0 +1,16 @@
+test_r03_both_counter_deposit_and_deadline_then_sign_same_version (test_transaction_hardening.BorrowLifecycleTest.test_r03_both_counter_deposit_and_deadline_then_sign_same_version) ... ok
+test_r03_confirmation_fail_then_same_command_recovers (test_transaction_hardening.BorrowLifecycleTest.test_r03_confirmation_fail_then_same_command_recovers) ... ok
+test_r03_confirmation_reserves_furnace_but_does_not_grant_early_access (test_transaction_hardening.BorrowLifecycleTest.test_r03_confirmation_reserves_furnace_but_does_not_grant_early_access) ... ok
+test_r03_confirmed_cancel_releases_furnace_and_deposit (test_transaction_hardening.BorrowLifecycleTest.test_r03_confirmed_cancel_releases_furnace_and_deposit) ... ok
+test_r03_lender_counteroffer_changes_signed_terms (test_transaction_hardening.BorrowLifecycleTest.test_r03_lender_counteroffer_changes_signed_terms) ... ok
+test_r03_lender_decline_creates_no_hold (test_transaction_hardening.BorrowLifecycleTest.test_r03_lender_decline_creates_no_hold) ... ok
+test_r03_lifespan_interrupt_records_no_fault_without_blame (test_transaction_hardening.BorrowLifecycleTest.test_r03_lifespan_interrupt_records_no_fault_without_blame) ... ok
+test_r03_offer_identifies_furnace_and_payer (test_transaction_hardening.BorrowLifecycleTest.test_r03_offer_identifies_furnace_and_payer) ... ok
+test_r03_return_releases_exact_deposit_and_duplicate_does_not_refund_again (test_transaction_hardening.BorrowLifecycleTest.test_r03_return_releases_exact_deposit_and_duplicate_does_not_refund_again) ... ok
+test_r03_started_access_ends_at_return (test_transaction_hardening.BorrowLifecycleTest.test_r03_started_access_ends_at_return) ... ok
+test_r03_timeout_releases_held_assets_and_disables_access (test_transaction_hardening.BorrowLifecycleTest.test_r03_timeout_releases_held_assets_and_disables_access) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.303s
+
+OK

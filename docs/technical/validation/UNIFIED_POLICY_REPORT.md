@@ -8,7 +8,7 @@
 
 当前约束保持160h理论、480h实修、三个不同实际检验、独立控制20及每日8有效小时；理论不授运功，实修不赠控制或成长。普通生活继续背景处理。有限规程/校验器是明确T0前史的测试配套，须持有人实际公布，不等于游戏世界已经可以生产该来源。没有加理论书、发钱或降低门槛。
 
-见[策略契约](../prototype/UNIFIED_POLICY_CONTRACT.md)、[实施计划](../../superpowers/plans/2026-11-04-unified-policy.md)和[逐项能力映射](../prototype/D7_CAPABILITY_MAPPING.md)。当前接口只覆盖已经执行的有界能力，不是全部社会行为、教学、高境或战斗。
+见[策略契约](../prototype/UNIFIED_POLICY_CONTRACT.md)、[实施计划](../../development/plans/training/2026-11-04-unified-policy.md)和[逐项能力映射](../prototype/D7_CAPABILITY_MAPPING.md)。当前接口只覆盖已经执行的有界能力，不是全部社会行为、教学、高境或战斗。
 
 ## 首轮负面结果与纠错依据
 

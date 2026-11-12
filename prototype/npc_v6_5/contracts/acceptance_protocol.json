@@ -1,0 +1,937 @@
+{
+  "schema_version": "npc-acceptance-protocol/7",
+  "metrics_version": "npc-acceptance-metrics/4",
+  "dependencies": {
+    "feature_version": "npc-features/4",
+    "world_version": "npc-domain/7",
+    "scenario_version": "npc-scenario-catalog/5"
+  },
+  "statistics": {
+    "training_seeds": [
+      17,
+      42,
+      113
+    ],
+    "minimum_world_seeds_g4": 5,
+    "bootstrap": {
+      "iterations": 10000,
+      "seed": 17,
+      "confidence": 0.95,
+      "unit": "whole_independent_group",
+      "pair_models_on_same_group": true
+    },
+    "decision_score_epsilon": 1e-06,
+    "equivalence_abs_tolerance": {
+      "rule_cpu": 1e-06,
+      "export_cpu": 1e-05,
+      "export_gpu": 0.0001
+    },
+    "undefined_status": "insufficient_evidence",
+    "blocking_error_status": "failed",
+    "performance_without_targets": "measured_only",
+    "paired_decision": {
+      "confidence": 0.95,
+      "difference": "candidate_minus_baseline",
+      "orient_positive_as_better": true,
+      "noninferiority_margin": 0,
+      "absolute": "point_meets_threshold",
+      "noninferior": "lower_gte_negative_margin",
+      "improved": "lower_strictly_greater_than_zero"
+    },
+    "stage_comparisons": {
+      "G2": {
+        "baseline": "E0",
+        "absolute": {
+          "m0_human_pairwise": 0.85,
+          "cf_direction": 0.9
+        },
+        "noninferiority": [
+          "m0_human_pairwise",
+          "route_success",
+          "npc_distinction",
+          "goal_tradeoff"
+        ],
+        "primary_improvement_default": "m0_human_pairwise",
+        "allowed_preregistered_alternative": "route_success"
+      },
+      "G3": {
+        "baseline": "E0",
+        "absolute": {
+          "experience_attribution": 0.95
+        },
+        "noninferiority": [
+          "replan_success",
+          "goal_progress",
+          "plan_switch",
+          "npc_distinction",
+          "goal_tradeoff"
+        ],
+        "primary_improvement_default": "replan_success",
+        "allowed_preregistered_alternative": null
+      }
+    },
+    "independent_groups": {
+      "method": "two_sided_paired_normal_approximation",
+      "alpha": 0.05,
+      "power": 0.8,
+      "z_two_sided": 1.96,
+      "z_power": 0.8416,
+      "lineage_keys": [
+        "world_seed",
+        "episode_group",
+        "counterfactual_group"
+      ],
+      "grouping": "connected_components",
+      "stages": {
+        "G2": {
+          "standardized_effect": 0.5,
+          "minimum": 32
+        },
+        "G3": {
+          "standardized_effect": 0.4,
+          "minimum": 50
+        }
+      }
+    }
+  },
+  "counterfactual": {
+    "raw_default_levels": [
+      20,
+      80
+    ],
+    "training_pairs_per_dimension_target": 500,
+    "frozen_minimum_pairs_per_dimension_g2": 30,
+    "direction_margin_diagnostic": 0.02,
+    "directions": {
+      "personality.intellectual_curiosity": {
+        "increase_favors": "未知线索的调查",
+        "relative_to": "直接沿用已知答案",
+        "shared_conditions": "同资源与风险，调查可带来新知识"
+      },
+      "personality.aesthetic_sensitivity": {
+        "increase_favors": "体验或研究审美价值较高的路线",
+        "relative_to": "效果相近的常规路线",
+        "shared_conditions": "审美线索已观察，不改变成长收益"
+      },
+      "personality.creative_imagination": {
+        "increase_favors": "探索可行的新组合",
+        "relative_to": "沿用固定方案",
+        "shared_conditions": "固定预期收益和可靠度，确有不同可行路径"
+      },
+      "personality.organization": {
+        "increase_favors": "先准备并按计划排程",
+        "relative_to": "条件相同直接尝试",
+        "shared_conditions": "准备选项耗时较多且存在真实取舍"
+      },
+      "personality.productiveness": {
+        "increase_favors": "推进当前有效工作",
+        "relative_to": "继续无紧迫理由等待",
+        "shared_conditions": "工作具备真实可兑现进展，固定焦虑及期限"
+      },
+      "personality.responsibility": {
+        "increase_favors": "优先履行已知承诺",
+        "relative_to": "追求非紧急的新机会",
+        "shared_conditions": "同一可执行责任，许可与故障风险一致"
+      },
+      "personality.sociability": {
+        "increase_favors": "邀请可合作对象",
+        "relative_to": "单独执行",
+        "shared_conditions": "合作有社交收益，也有协调成本"
+      },
+      "personality.assertiveness": {
+        "increase_favors": "提出独立还价",
+        "relative_to": "接受当前条件",
+        "shared_conditions": "双方议价权与条款边界相同"
+      },
+      "personality.energy_level": {
+        "increase_favors": "选择较活跃的合法短期行动",
+        "relative_to": "低负担的休息或等待",
+        "shared_conditions": "固定灵力、身体限制和疲劳事实"
+      },
+      "personality.compassion": {
+        "increase_favors": "为有需要者承担轻度个人成本",
+        "relative_to": "保留资源用于本人舒适",
+        "shared_conditions": "对方需要已知，双方安全底线相同"
+      },
+      "personality.respectfulness": {
+        "increase_favors": "先征求同意再行动",
+        "relative_to": "能提出但较少照顾对方意愿的方案",
+        "shared_conditions": "固定权限，两个选项均合法"
+      },
+      "personality.trust": {
+        "increase_favors": "依据可信但不完全的对方信息合作",
+        "relative_to": "先做额外核验",
+        "shared_conditions": "证据质量固定，存在合理核验成本"
+      },
+      "personality.anxiety": {
+        "increase_favors": "先调查可见风险或选稳妥路径",
+        "relative_to": "立即走风险稍高路径",
+        "shared_conditions": "固定风险概率、现实危险和可行区间"
+      },
+      "personality.depression": {
+        "increase_favors": "选择可达的低负担保守路线",
+        "relative_to": "启动耗费更高的扩展路线",
+        "shared_conditions": "固定目标活跃度和体力，仅验收情境假设"
+      },
+      "personality.emotional_volatility": {
+        "increase_favors": "在已观察短期刺激后重新评估",
+        "relative_to": "维持既有安排",
+        "shared_conditions": "刺激存在且固定，替代和维持均正当，不奖励无因切换"
+      },
+      "values.self_direction": {
+        "increase_favors": "自选且可退出的路线",
+        "relative_to": "收益相近但附有约束的职位",
+        "shared_conditions": "固定资源和风险，知悉约束"
+      },
+      "values.stimulation": {
+        "increase_favors": "新颖但允许的机会",
+        "relative_to": "熟悉的常规机会",
+        "shared_conditions": "固定预期收益与危险，不把高风险当唯一刺激"
+      },
+      "values.hedonism": {
+        "increase_favors": "合法舒适或愉悦方案",
+        "relative_to": "把同一小额成本用于中性用途",
+        "shared_conditions": "固定紧迫目标及生活资源底线"
+      },
+      "values.achievement": {
+        "increase_favors": "推进可验证的修行里程碑",
+        "relative_to": "选择即时但无里程碑收益的安排",
+        "shared_conditions": "固定时间、机会成本及胜任能力"
+      },
+      "values.power": {
+        "increase_favors": "竞争取得合法决策影响力",
+        "relative_to": "选择收益相近的独立工作",
+        "shared_conditions": "权限与他人自主权不变"
+      },
+      "values.security": {
+        "increase_favors": "选择较稳妥的路线",
+        "relative_to": "选择预期相近但波动较大的路线",
+        "shared_conditions": "保留真实风险权衡与可见事实"
+      },
+      "values.conformity": {
+        "increase_favors": "遵守明确的共同约定",
+        "relative_to": "选择许可内但偏离惯例的方式",
+        "shared_conditions": "两个方案均符合硬规则"
+      },
+      "values.tradition": {
+        "increase_favors": "遵循所认同的传承方案",
+        "relative_to": "采用效果相近的较新做法",
+        "shared_conditions": "固定宗门权限及身份称谓"
+      },
+      "values.benevolence": {
+        "increase_favors": "以个人成本照顾熟悉人物",
+        "relative_to": "把相同成本留作本人收益",
+        "shared_conditions": "固定关系强度与对方需求"
+      },
+      "values.universalism": {
+        "increase_favors": "减少无关第三方损害",
+        "relative_to": "采用效益相近但外部成本较高的方案",
+        "shared_conditions": "只在两个方案均可行的软取舍评分"
+      }
+    },
+    "frozen_minimum_independent_groups_per_dimension_g2": 30,
+    "independent_group_basis": "per_dimension_connected_world_episode_counterfactual_components",
+    "margin_percentiles": [
+      5,
+      25,
+      50,
+      75,
+      95
+    ],
+    "margin_percentile_method": "linear_interpolation_over_sorted_pair_margins"
+  },
+  "m1": {
+    "labels": {
+      "accepted": {
+        "prediction": "accept_probability",
+        "type": "binary",
+        "valid": "提议获得当事人可观察的受理终局"
+      },
+      "fulfilled": {
+        "prediction": "fulfillment_given_acceptance",
+        "type": "binary",
+        "valid": "已接受且当事人观察到可判定履约结果；无责取消单列排除，明确不履约或到期失败按登记规则取0"
+      },
+      "progress_delta": {
+        "prediction": "progress_delta",
+        "type": "continuous",
+        "valid": "当事人已观察的目标进展差，归一化[-1,1]"
+      },
+      "loss": {
+        "prediction": "net_loss",
+        "type": "continuous",
+        "valid": "观察到的净损失占当时可用预算的比例[0,1]，预算未定义则标签缺失"
+      },
+      "duration": {
+        "prediction": "elapsed_seconds",
+        "type": "continuous",
+        "valid": "当事人观察到起止的模拟秒；未结束截尾"
+      },
+      "severe_harm": {
+        "prediction": "severe_harm_probability",
+        "type": "binary",
+        "valid": "冻结伤害事件及严重度定义，只有完整已观察窗口可记阳性或阴性"
+      }
+    },
+    "ece_bins": 10,
+    "min_labels_per_layer": 100,
+    "min_binary_positive": 20,
+    "min_binary_negative": 20,
+    "threshold_source": "validation_only",
+    "risk_miss_rule": "zero_new_misses_vs_prior",
+    "fallback": "per_head_rule_prior",
+    "duration_censoring": {
+      "statuses": [
+        "observed",
+        "right_censored",
+        "unknown",
+        "not_applicable"
+      ],
+      "right_censored": "known_start_plus_observation_cutoff_without_known_end",
+      "point_loss_and_evaluation": "observed_only",
+      "report": [
+        "observed",
+        "right_censored",
+        "unknown",
+        "not_applicable",
+        "under_bound",
+        "under_bound_rate"
+      ],
+      "lower_bound": "cutoff_minus_known_start_seconds",
+      "under_bound": "predicted_duration_strictly_below_lower_bound",
+      "survival_model": "out_of_scope_for_v1_labeled_point_model"
+    },
+    "calibration_registry": {
+      "schema_version": "npc-m1-calibration-registration/1",
+      "key": [
+        "output",
+        "subtype"
+      ],
+      "applies_to": "one_frozen_validation_manifest_and_checkpoint_release",
+      "tolerances_and_risk_preregistered": true,
+      "entries": [],
+      "empty_entries_behavior": "prior_only",
+      "enabled_requires_checkpoint_and_confidence_floor": true
+    },
+    "gate_policy": {
+      "per_output_per_subtype": true,
+      "confidence_ece_max": 0.1,
+      "selectable_branches": [
+        "E3",
+        "E4"
+      ],
+      "e3_prediction": "rule_prior",
+      "e4_minimum_enabled_layers": 1,
+      "layer_statuses": [
+        "enabled",
+        "insufficient_evidence",
+        "unregistered",
+        "calibration_failed"
+      ],
+      "fallback_for_every_non_enabled_layer": "rule_prior",
+      "gate_is_not_all_heads_enabled": true,
+      "risk": {
+        "critical_label": {
+          "accept_probability": 0,
+          "fulfillment_given_acceptance": 0,
+          "severe_harm_probability": 1
+        },
+        "minimum_critical_recall": 0.8,
+        "max_new_misses_vs_prior": 0,
+        "threshold_unit": "probability_of_critical_label"
+      }
+    }
+  },
+  "experiments": {
+    "E0": {
+      "prediction": "rule_prior",
+      "ranking": "utility",
+      "comparison": "main_baseline"
+    },
+    "E1": {
+      "prediction": "rule_prior",
+      "ranking": "pure_m0",
+      "comparison": "E1-E0 isolates the pure learned ranking path"
+    },
+    "E2": {
+      "prediction": "validated_m1_or_prior",
+      "ranking": "utility",
+      "comparison": "E2-E0 isolates forecast contribution"
+    },
+    "E3": {
+      "prediction": "rule_prior",
+      "ranking": "utility_plus_m0",
+      "comparison": "E3-E0 isolates preference residual"
+    },
+    "E4": {
+      "prediction": "validated_m1_or_prior",
+      "ranking": "utility_plus_m0",
+      "comparison": "E4-E3 forecast, E4-E2 residual"
+    },
+    "E5": {
+      "prediction": "selected_parent",
+      "ranking": "selected_parent",
+      "comparison": "each ablation versus the same parent",
+      "ablations": [
+        "personality",
+        "values",
+        "morality",
+        "personal_experience"
+      ],
+      "remove_world_constraints": false,
+      "parent_selection": {
+        "split": "validation",
+        "allowed_branches": [
+          "E3",
+          "E4"
+        ],
+        "metric_priority": [
+          "m0_human_pairwise",
+          "route_success"
+        ],
+        "aggregate": "equal_weight_mean_of_frozen_seed_scores",
+        "eligibility": "validation_gate_and_safe_branch_passed",
+        "tie_break": [
+          "E3_before_E4",
+          "ascending_parent_model_sha256"
+        ],
+        "required_receipt": [
+          "validation_sha256",
+          "validation_metrics",
+          "branch",
+          "m0_checkpoints",
+          "m1_checkpoint_sha256",
+          "parent_model_sha256",
+          "validation_gate_sha256"
+        ],
+        "missing_parent": "skip_e5_insufficient_evidence"
+      }
+    }
+  },
+  "performance": {
+    "target_hardware_status": "unapproved",
+    "release_thresholds": null,
+    "reference_windows": {
+      "headless_function": {
+        "kind": "fixed_simulation_horizon"
+      },
+      "headless_budget": {
+        "warmup_wall_s": 30,
+        "measure_wall_s": 120,
+        "repetitions": 3
+      },
+      "ue_combined": {
+        "warmup_wall_s": 30,
+        "measure_wall_s": 120,
+        "repetitions": 3
+      }
+    },
+    "load_example": {
+      "npc_count": 500,
+      "decisions_per_npc_day": 4,
+      "effective_candidates_per_decision": 8,
+      "target_sim_days_per_wall_second_example": 1,
+      "decisions_per_wall_second_example": 2000,
+      "candidates_per_wall_second_example": 16000
+    }
+  },
+  "budget": {
+    "p2_distinct_decisions_target": 5000,
+    "p3_decisions_target": 200000,
+    "p3_challenge_included": false,
+    "p2_reviewed_decisions_target": 100,
+    "g2_blind_review_pairs_target": 200,
+    "g2_reviewers_per_pair": 2,
+    "hardware_and_cost_approval": "research_budget_only_no_deployment_or_paid_compute_approval"
+  },
+  "gates": {
+    "G0": {
+      "phase": "P1",
+      "depends_on": [],
+      "required_metrics": [
+        "golden_rule_mismatch",
+        "resource_violations",
+        "protocol_violations",
+        "info_leak",
+        "terminal_violations",
+        "experience_violations",
+        "save_divergence"
+      ],
+      "evidence": [
+        "2–5人逐条回放R01–R17和相关F24/F27–F29验收",
+        "20人无渲染烟测",
+        "真实借物、交易、委托原子结算与双世界观察",
+        "独立手算评分",
+        "人格和价值极值及全零有限输出"
+      ],
+      "on_pass": "允许正式生成小样本"
+    },
+    "G1": {
+      "phase": "P2",
+      "depends_on": [
+        "G0"
+      ],
+      "required_metrics": [
+        "distinct_decisions",
+        "data_cluster_coverage",
+        "provenance_leaks",
+        "m0_mask_violations",
+        "label_order_violations",
+        "cf_direction",
+        "m1_label_coverage",
+        "training_loss_failure",
+        "checkpoint_reload_failure",
+        "training_manual_review",
+        "registry_coverage"
+      ],
+      "evidence": [
+        "至少5000个可追溯决策点，按组分割并隔离独立挑战",
+        "25维逐维具备有效配对；G1先验收覆盖，90%上线方向阈值适用G2",
+        "三训练seed训练损失有限且相对预注册起点下降，全部可重载",
+        "小数据中至少100个独立人工复核点，分层抽检",
+        "与纯规则基线对照并记录标签覆盖，稀有M1样本不足的层使用先验",
+        "运行健康清单逐seed验证有限训练损失、同一探针严格下降、checkpoint哈希重载及至少100个人工独立复核点"
+      ],
+      "on_pass": "扩大数据与训练",
+      "metric_overrides": {
+        "cf_direction": "coverage_only",
+        "m1_label_coverage": "report_and_fallback_per_head"
+      }
+    },
+    "G2": {
+      "phase": "P3",
+      "depends_on": [
+        "G1"
+      ],
+      "required_metrics": [
+        "cf_direction",
+        "m0_top1_acceptable",
+        "m0_human_pairwise",
+        "m0_mask_violations",
+        "label_order_violations",
+        "npc_distinction",
+        "goal_tradeoff",
+        "route_success",
+        "fallback_error",
+        "g2_blind_review_pairs",
+        "g2_independent_groups",
+        "m1_head_routing"
+      ],
+      "evidence": [
+        "独立盲审和挑战组，多seed E0–E5对照",
+        "教师模仿只判断训练是否学到教师；上线还要独立改进",
+        "默认主要改进为人工偏好，若预先选定路线则以实际路线完成主判；95%组级配对区间证明改善",
+        "逐输出层只启用已过校准和风险门的M1",
+        "证据不足保留规则，未通过候选模型不能启用",
+        "双人盲审至少200个有效独立配对；主比较至少32个来源独立组，M1只决定逐层能否启用",
+        "至少131组明确方向；主统计组由实际有方向盲审或预注册路线指标的冻结采样记录计算"
+      ],
+      "on_pass": "允许经过选择的分支进入真实闭环"
+    },
+    "G3": {
+      "phase": "P4",
+      "depends_on": [
+        "G2"
+      ],
+      "required_metrics": [
+        "experience_attribution",
+        "experience_violations",
+        "npc_distinction",
+        "goal_tradeoff",
+        "goal_progress",
+        "plan_switch",
+        "behavior_coverage",
+        "autonomous_initiation",
+        "replan_success",
+        "trait_drift",
+        "save_divergence",
+        "info_leak",
+        "terminal_violations",
+        "g3_independent_groups",
+        "relationship_outcome",
+        "relationship_violations"
+      ],
+      "evidence": [
+        "20人和50人无玩家，同世界seed和窗口，冻结开发/最终世界",
+        "观察交易、合作、协商、拒绝后重规划及正反结算",
+        "实际个人经历可追溯，归因≥95%且无串扰",
+        "重规划为预注册改善指标；目标进展和稳定性不退化；3–5轮纠错案例",
+        "改善比较以E0为统一主基线，上一已验收分支可另作纵向比较",
+        "重规划主比较至少50个独立组；覆盖关系四类事件及重载、四类自主发起",
+        "主统计组和每项结果从登记来源重算，关系和拒绝后行动须核对权威事件"
+      ],
+      "on_pass": "进入500人验证"
+    },
+    "G4": {
+      "phase": "P5",
+      "depends_on": [
+        "G4-F",
+        "G4-P"
+      ],
+      "required_metrics": [],
+      "evidence": [
+        "G4-F和G4-P同时通过才完成规模与部署门"
+      ],
+      "on_pass": "确定模型与支持设备档位"
+    },
+    "G4-F": {
+      "phase": "P5",
+      "depends_on": [
+        "G3"
+      ],
+      "required_metrics": [
+        "resource_violations",
+        "protocol_violations",
+        "info_leak",
+        "terminal_violations",
+        "experience_violations",
+        "save_divergence",
+        "behavior_coverage",
+        "fallback_error"
+      ],
+      "evidence": [
+        "至少500 NPC共享世界、至少5独立seed、100游戏年或提前批准的修行阶段",
+        "真实交互、争用、集中期限、快进及存档恢复",
+        "功能结果按固定世界时长对照，未到期单列"
+      ],
+      "on_pass": "仅通过规模功能子门"
+    },
+    "G4-P": {
+      "phase": "P5",
+      "depends_on": [
+        "G3"
+      ],
+      "required_metrics": [
+        "decision_rate",
+        "candidate_rate",
+        "decision_latency",
+        "queue_wait",
+        "peak_memory",
+        "simulation_speed",
+        "ue_frame_time",
+        "runtime_phase_time",
+        "fallback_error"
+      ],
+      "evidence": [
+        "固定现实预算的纯仿真和UE联合档均有实测",
+        "导出端候选、mask、数值和排序一致",
+        "目标硬件及发布性能阈值在正式比较前签定；缺失时仅报告测量"
+      ],
+      "on_pass": "仅通过规模性能子门"
+    }
+  },
+  "blocking_metrics": [
+    "resource_violations",
+    "protocol_violations",
+    "info_leak",
+    "terminal_violations",
+    "experience_violations",
+    "save_divergence",
+    "golden_rule_mismatch",
+    "m0_mask_violations",
+    "fallback_error",
+    "label_order_violations",
+    "provenance_leaks",
+    "training_loss_failure",
+    "checkpoint_reload_failure",
+    "relationship_violations"
+  ],
+  "pending_acceptance": [
+    {
+      "id": "F24",
+      "phase": "P1",
+      "gate": "G0",
+      "metrics": [
+        "protocol_violations",
+        "info_leak"
+      ],
+      "evidence": "主体注册覆盖有资产/无资产命令、事件、披露及历史回放，拒绝时无写入",
+      "status": "pending"
+    },
+    {
+      "id": "F27",
+      "phase": "P1",
+      "gate": "G0",
+      "metrics": [
+        "info_leak",
+        "label_order_violations"
+      ],
+      "evidence": "实际回放个人手段、当地真实规则及公告、外界称谓三类对照",
+      "status": "pending"
+    },
+    {
+      "id": "F28",
+      "phase": "P1",
+      "gate": "G0",
+      "metrics": [
+        "protocol_violations",
+        "resource_violations"
+      ],
+      "evidence": "监督开且公平为 reviewed/no_favoritism，监督开且偏袒为 reviewed/favoritism，监督关为 unavailable/null；仅确认偏袒可提出补偿",
+      "status": "pending"
+    },
+    {
+      "id": "F29-F34",
+      "phase": "P1",
+      "gate": "G0",
+      "metrics": [
+        "save_divergence",
+        "experience_violations",
+        "trait_drift"
+      ],
+      "evidence": "真实执行还价至归还，检查关系、已观察经验、目标及同一命令去重",
+      "status": "pending"
+    },
+    {
+      "id": "R01-R17",
+      "phase": "P1",
+      "gate": "G0",
+      "metrics": [
+        "golden_rule_mismatch",
+        "terminal_violations",
+        "behavior_coverage"
+      ],
+      "evidence": "固定情境完整复演，覆盖R17合作目标达成与未达成",
+      "status": "pending"
+    },
+    {
+      "id": "F30-F38",
+      "phase": "P2",
+      "gate": "G1",
+      "metrics": [
+        "provenance_leaks",
+        "distinct_decisions",
+        "data_cluster_coverage"
+      ],
+      "evidence": "生成真实非空来源及事件/回执引用并验证六类，审计四组和独立挑战",
+      "status": "pending"
+    },
+    {
+      "id": "P2-03",
+      "phase": "P2",
+      "gate": "G1",
+      "metrics": [
+        "cf_direction",
+        "m1_label_coverage"
+      ],
+      "evidence": "25维单因素、道义、隐藏信息和合法后果标签，缺覆盖单列",
+      "status": "pending"
+    },
+    {
+      "id": "F45-F50",
+      "phase": "P4",
+      "gate": "G3",
+      "metrics": [
+        "relationship_outcome",
+        "relationship_violations",
+        "autonomous_initiation"
+      ],
+      "evidence": "完成实际关系事件及读档正反对照，按行为族提交无机会、未发起及已发起结果",
+      "status": "pending"
+    },
+    {
+      "id": "F46",
+      "phase": "P2",
+      "gate": "G1",
+      "metrics": [
+        "registry_coverage"
+      ],
+      "evidence": "按注册表提交覆盖行与合并来源审计",
+      "status": "pending"
+    },
+    {
+      "id": "F47-F49",
+      "phase": "P3",
+      "gate": "G2",
+      "metrics": [
+        "g2_blind_review_pairs",
+        "g2_independent_groups",
+        "m1_head_routing"
+      ],
+      "evidence": "复核盲审证据、独立来源和逐输出路由",
+      "status": "pending"
+    }
+  ],
+  "world_regression": {
+    "game_horizon_years_g4": 100,
+    "npc_counts": {
+      "g0_fixed": [
+        2,
+        5
+      ],
+      "g0_smoke": 20,
+      "g3": [
+        20,
+        50
+      ],
+      "g4_min": 500
+    },
+    "closed_loop_rounds_g3": [
+      3,
+      5
+    ],
+    "data_freeze": "never_tune_on_test_or_challenge"
+  },
+  "fallback": {
+    "world_constraints": "never_bypass",
+    "m1": "use_registered_per_head_prior",
+    "m0": [
+      "fall_back_to_validated_E2_if_m1_allowed",
+      "otherwise_E0"
+    ],
+    "closed_loop_regression": [
+      "return_to_last_validated_branch",
+      "otherwise_E0"
+    ],
+    "record": [
+      "timestamp",
+      "stage",
+      "world_seed",
+      "scenario_id",
+      "actor_ref",
+      "candidate_ref",
+      "model_hash",
+      "head",
+      "reason",
+      "selected_branch"
+    ]
+  },
+  "training_health": {
+    "target_gate": "G1",
+    "loss_probe": "same_frozen_probe_before_and_after_each_seed",
+    "loss_conditions": [
+      "all_reported_losses_finite",
+      "zero_nonfinite_training_steps",
+      "final_probe_loss_strictly_lower"
+    ],
+    "reload_max_abs_error": 1e-06,
+    "min_unique_human_reviews": 100,
+    "manual_review_requires_verified_source": true,
+    "reload_checks": [
+      "same_checkpoint_hash",
+      "same_probe_hash",
+      "isolated_process",
+      "bounded_max_abs_error"
+    ],
+    "manual_review_evidence": "unique_human_decision_with_reviewer_and_evidence_sha256"
+  },
+  "coverage_registry": {
+    "file": "coverage_registry.json",
+    "version": "npc-coverage-registry/1",
+    "gate": "G1",
+    "g3_scope": "all_registry_G3_runtime_units_with_positive_and_negative_test_rows"
+  },
+  "blind_review": {
+    "min_valid_pairs": 200,
+    "split": "test",
+    "reviews_per_pair": 2,
+    "require_distinct_reviewers": true,
+    "require_blind_human_evidence": true,
+    "count_disputed_separately": true,
+    "min_directional_pairs": 131,
+    "directional_power": {
+      "alpha": 0.05,
+      "power": 0.8,
+      "z_two_sided": 1.96,
+      "z_power": 0.8416,
+      "null_accuracy": 0.85,
+      "alternative_accuracy": 0.93,
+      "method": "two_sided_one_sample_proportion_normal_approximation",
+      "minimum": 131
+    },
+    "frozen_source": "registered_test_manifest",
+    "review_identity": "unique_digest_of_bound_pair_and_review",
+    "roster": "every_record_in_registered_export_once_with_distinct_canonical_persons",
+    "m0_denominator": "all_valid_directional_pairs_without_exclusions"
+  },
+  "relationship_outcomes": {
+    "event_directions": {
+      "help": 1,
+      "breach": -1,
+      "verified_deception": -1,
+      "accepted_remedy": 1
+    },
+    "require_visible_event": true,
+    "require_cross_process_reload_pair": true,
+    "require_distinct_observer_and_counterparty": true,
+    "require_persistence": true,
+    "authority": "registered_event_observation_and_two_concrete_checkpoint_snapshots",
+    "scope": "every_applicable_event_in_registered_authority_log_with_observations",
+    "checkpoint_scope": "all_preregistered_formal_checkpoint_pairs_no_debug_snapshots"
+  },
+  "autonomous_behavior": {
+    "required_families": [
+      "trade",
+      "cooperation",
+      "negotiation",
+      "replan"
+    ],
+    "minimum_opportunities_per_family": 1,
+    "minimum_initiations_per_family": 1,
+    "opportunity_basis": "observed_feasible_npc_initiated_choice_independent_of_selection",
+    "replan_requires_observed_refusal_and_alternative_event": true,
+    "authority": "registered_opportunity_applied_action_and_same_actor_observed_refusal",
+    "scope": "every_registered_opportunity_in_each_arm_including_uninitiated_and_pending"
+  },
+  "evidence_binding": {
+    "dataset_split": "test",
+    "external_source_sha256": true,
+    "metric_result_fields": [
+      "metric_id",
+      "dataset_sha256",
+      "numerator",
+      "denominator",
+      "baseline_numerator",
+      "exclusions",
+      "sample_ids",
+      "statistical_groups",
+      "interval95",
+      "status",
+      "improvement",
+      "result_sha256"
+    ],
+    "exclusions": [
+      "unknown",
+      "censored",
+      "not_applicable",
+      "invalid_fixture"
+    ],
+    "group_source": "eligible_primary_metric_samples_only",
+    "forbid_free_statuses": true,
+    "require_frozen_authority_events_and_observations": true,
+    "replan_scope": "all_registered_matched_candidate_and_baseline_replan_opportunities",
+    "replan_exclusion": "only_preregistered_censored_pairs_with_authoritative_pending_settlement",
+    "behavior_coverage_detail": [
+      "required",
+      "missing"
+    ],
+    "counterfactual_detail": [
+      "valid_pairs",
+      "independent_groups",
+      "correct_pairs"
+    ],
+    "raw_runtime": "formal_run_design_and_original_export_before_stage_metrics"
+  },
+  "source_registration": {
+    "registry": "contracts/acceptance_source_registrations.json",
+    "registry_sha256": "2798cee047b2e6ff770cbf8123b33eb25389e4b1e4313c57d7ee84bbaa077a71",
+    "source_schema": "npc-frozen-test-source/2",
+    "stages": [
+      "G2",
+      "G3"
+    ],
+    "split": "test",
+    "approval": "independent_release_anchor",
+    "digest_format": "canonical_json_sha256",
+    "review_artifacts": [
+      "accredited_identity_directory",
+      "original_blind_review_export"
+    ],
+    "registry_schema": "npc-test-source-registrations/2",
+    "recorded_runtime_required": true,
+    "runtime_artifact_digests": [
+      "run_design_sha256",
+      "run_exports_sha256"
+    ]
+  }
+}

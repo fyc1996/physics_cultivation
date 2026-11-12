@@ -1,0 +1,13 @@
+{
+  "device_preference": "gpu",
+  "architectures": [[64, 32]],
+  "initialization_seeds": [511, 519, 521],
+  "minibatch_seed": 1073,
+  "updates": 2000,
+  "batch_size": 128,
+  "validate_every": 100,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "purpose": "complete v3 regression and personal copy-knowledge correction; engineering labels",
+  "selection": "first initialization511 fixed before660xx/661xx behavior; old411/default unchanged"
+}

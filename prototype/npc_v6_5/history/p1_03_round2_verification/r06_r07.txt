@@ -1,0 +1,14 @@
+test_r06_authorized_disclosure_is_local_timed_and_survives_secret_destruction (p1_tests.test_actor_mind.GoalVisibilityTest.test_r06_authorized_disclosure_is_local_timed_and_survives_secret_destruction) ... ok
+test_r06_hidden_resource_and_nonexistent_object_have_identical_rejection (p1_tests.test_actor_mind.GoalVisibilityTest.test_r06_hidden_resource_and_nonexistent_object_have_identical_rejection) ... ok
+test_r06_own_resources_and_registered_initial_knowledge_can_be_targets (p1_tests.test_actor_mind.GoalVisibilityTest.test_r06_own_resources_and_registered_initial_knowledge_can_be_targets) ... ok
+test_r06_registered_nonresource_requires_a_personal_source (p1_tests.test_actor_mind.GoalVisibilityTest.test_r06_registered_nonresource_requires_a_personal_source) ... ok
+test_r07_authority_names_cannot_occupy_the_personal_alias_namespace (p1_tests.test_actor_mind.PersonalResourceReferenceTest.test_r07_authority_names_cannot_occupy_the_personal_alias_namespace) ... ok
+test_r07_host_can_disclose_a_delivery_without_exposing_its_global_number (p1_tests.test_actor_mind.PersonalResourceReferenceTest.test_r07_host_can_disclose_a_delivery_without_exposing_its_global_number) ... ok
+test_r07_indirect_delivery_alias_is_not_reassigned_after_transfer (p1_tests.test_actor_mind.PersonalResourceReferenceTest.test_r07_indirect_delivery_alias_is_not_reassigned_after_transfer) ... ok
+test_r07_resolves_observed_alias_and_rejects_unknown_or_private_alias (p1_tests.test_actor_mind.PersonalResourceReferenceTest.test_r07_resolves_observed_alias_and_rejects_unknown_or_private_alias) ... ok
+test_r07_visible_delivery_alias_is_independent_of_hidden_transaction_number (p1_tests.test_actor_mind.PersonalResourceReferenceTest.test_r07_visible_delivery_alias_is_independent_of_hidden_transaction_number) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.277s
+
+OK

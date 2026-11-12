@@ -1,0 +1,96 @@
+{
+  "checked_at_local": "2026-11-16T01:35:18+0800",
+  "server": "http://127.0.0.1:8188",
+  "system_stats": {
+    "system": {
+      "os": "win32",
+      "ram_total": 16878043136,
+      "ram_free": 5237784576,
+      "comfyui_version": "0.45.3",
+      "required_frontend_version": "1.58.5",
+      "installed_templates_version": null,
+      "required_templates_version": "0.11.107",
+      "comfy_package_versions": [
+        {
+          "name": "comfyui-frontend-package",
+          "installed": "1.58.5",
+          "required": "1.58.5"
+        },
+        {
+          "name": "comfyui-workflow-templates",
+          "installed": null,
+          "required": "0.11.107"
+        },
+        {
+          "name": "comfyui-embedded-docs",
+          "installed": "0.5.16",
+          "required": "0.5.16"
+        },
+        {
+          "name": "comfy-aimdo",
+          "installed": "0.6.0",
+          "required": "0.6.0"
+        },
+        {
+          "name": "comfy-kitchen",
+          "installed": "0.2.41",
+          "required": "0.2.41"
+        }
+      ],
+      "python_version": "3.12.10 | packaged by conda-forge | (main, Apr 10 2025, 22:08:16) [MSC v.1943 64 bit (AMD64)]",
+      "pytorch_version": "2.13.0+rocm10.1.0",
+      "embedded_python": false,
+      "deploy_environment": "local-git",
+      "argv": [
+        "main.py"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cuda:0 AMD Radeon RX 6750 GRE 12GB : native",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 12868124672,
+        "vram_free": 12708806656,
+        "torch_vram_total": 2097152,
+        "torch_vram_free": 2097152
+      }
+    ]
+  },
+  "queue": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "scope": "live_schema_and_ui_api_consistency_only; no inference submitted",
+  "workflows": [
+    {
+      "file": "lanchuan_explore.api.json",
+      "nodes": 8,
+      "outputs": [
+        "8"
+      ],
+      "sha256": "e602cd4c25853f1e8158c22b5017d3dc803f496a540749bff11d35a93be06045",
+      "errors": []
+    },
+    {
+      "file": "lanchuan_reference.api.json",
+      "nodes": 11,
+      "outputs": [
+        "11"
+      ],
+      "sha256": "b415b5ee1640778405fd76188f24810290fd7c7ce2fbcee9471a5000021acf00",
+      "errors": []
+    },
+    {
+      "file": "lanchuan_refine.api.json",
+      "nodes": 11,
+      "outputs": [
+        "11"
+      ],
+      "sha256": "b5f574de28f071f65d3cb78189da708b0cb3c9322a78c23d0ba6ffb2fc99aa93",
+      "errors": []
+    }
+  ],
+  "passed": true,
+  "errors": []
+}

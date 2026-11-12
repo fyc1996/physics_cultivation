@@ -1,0 +1,10 @@
+{
+  "verdict": "needs_fix",
+  "issues": [
+    {
+      "location": "whole image",
+      "cause": "Three separate stone slabs instead of one standalone base",
+      "repair": "User decision required after two unsuccessful corrections"
+    }
+  ]
+}

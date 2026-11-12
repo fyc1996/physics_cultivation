@@ -1,0 +1,14 @@
+test_capture_checks_model_bytes_and_state_before_running_backend (test_acceptance_runtime.RuntimeEvidenceTest.test_capture_checks_model_bytes_and_state_before_running_backend) ... ok
+test_cf_margin_recomputes_raw_scores_and_reports_missing_axes (test_acceptance_runtime.RuntimeEvidenceTest.test_cf_margin_recomputes_raw_scores_and_reports_missing_axes) ... ok
+test_cf_margin_reports_quantiles_and_does_not_count_same_source_as_independent (test_acceptance_runtime.RuntimeEvidenceTest.test_cf_margin_reports_quantiles_and_does_not_count_same_source_as_independent) ... ok
+test_negative_forged_or_hidden_observation_detected_by_raw_trace (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_forged_or_hidden_observation_detected_by_raw_trace) ... ok
+test_negative_g3_raw_world_observation_cannot_be_omitted_or_replaced (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_g3_raw_world_observation_cannot_be_omitted_or_replaced) ... ok
+test_negative_missing_or_forged_original_evidence (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_missing_or_forged_original_evidence) ... ok
+test_negative_run_model_seed_window_or_initial_state (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_run_model_seed_window_or_initial_state) ... ok
+test_negative_synthetic_origin_cannot_enter_formal_gate (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_synthetic_origin_cannot_enter_formal_gate) ... ok
+test_score_based_adapter_recreates_receipt (test_acceptance_runtime.RuntimeEvidenceTest.test_score_based_adapter_recreates_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.265s
+
+OK

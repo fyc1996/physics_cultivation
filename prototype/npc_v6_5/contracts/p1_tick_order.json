@@ -1,0 +1,21 @@
+{
+  "schema_version": "npc-p1-tick-order/3",
+  "time_unit": "integer_simulated_seconds",
+  "scheduled_phases": {
+    "activity_complete": 0,
+    "lifespan_expired": 1,
+    "resource_change": 2,
+    "transaction_deadline": 1,
+    "transaction_completion": 0,
+    "remedy_deadline": 1
+  },
+  "tie_breaker": "original_job_registration_order",
+  "external_commands": "after_due_scheduled_work_at_current_second",
+  "admission": "strictly_after_any_started_or_drained_second_and_never_in_the_past",
+  "failure": "rollback_failing_second_keep_its_registration_closed_retry_at_original_order",
+  "read_only_retry": "return_existing_receipt_before_dispatch",
+  "scheduler_cursors": [
+    "registration_closed_through_s",
+    "scheduler_drained_through_s"
+  ]
+}

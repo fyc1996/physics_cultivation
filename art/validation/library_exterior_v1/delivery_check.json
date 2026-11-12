@@ -1,0 +1,64 @@
+{
+  "status": "READY_FOR_USER_REVIEW",
+  "human_approved": false,
+  "ai_image_size": [
+    2560,
+    2304
+  ],
+  "glb_fbx_round_trip": {
+    "glb_import": "PASSED",
+    "mesh_count": 34,
+    "dimensions_m": [
+      14.949999809265137,
+      14.529999732971191,
+      15.643959045410156
+    ],
+    "vertices": 426304,
+    "triangles": 213152,
+    "all_meshes_have_uv": true,
+    "all_meshes_have_materials": true,
+    "files": {
+      "scripture_library_exterior_v1.fbx": 8396156,
+      "scripture_library_exterior_v1.glb": 19036400
+    },
+    "fbx_import": "PASSED",
+    "fbx_dimensions_m": [
+      14.950000762939453,
+      14.53000020980835,
+      15.643959045410156
+    ]
+  },
+  "visual_review": [
+    "三层屋顶、台基、阶梯及门窗在整体视图中可辨认",
+    "SDXL重绘引入了局部瓦片与窗格变化，精确几何以实际模型多视图为准",
+    "材质仍为统一木石的外观初版，木纹频率和屋脊细节可继续美术打磨"
+  ],
+  "design_choices": [
+    "采用三层、正面五开间、侧面三开间",
+    "建筑尺寸与不可见立面为制作者设计估算",
+    "交付外部建筑，室内楼梯与陈设未制作",
+    "当前约21.3万三角面，尚未制作LOD与UE碰撞"
+  ],
+  "files": [
+    {
+      "path": "blender/assets/architecture/scripture_library_exterior_v1/scripture_library_exterior_v1.blend",
+      "bytes": 995328,
+      "sha256": "375ae2bf4edbb8785556144f7225e0baea4297466b46ac60f063b8a77259962d"
+    },
+    {
+      "path": "blender/exports/scripture_library_exterior_v1/scripture_library_exterior_v1.glb",
+      "bytes": 19036400,
+      "sha256": "7705dbdf06780909d8380a2400d0b75cbb43be31c6153350b5ebee125a9c35b6"
+    },
+    {
+      "path": "blender/exports/scripture_library_exterior_v1/scripture_library_exterior_v1.fbx",
+      "bytes": 8396156,
+      "sha256": "929864a908a35b7067ed1aac618c65837789c53f4d54992b85f38d4255ca4359"
+    },
+    {
+      "path": "art/references/library_exterior_v1/exterior_hd_00001_.png",
+      "bytes": 5320578,
+      "sha256": "9098a74a91e455d845dd16c1792261747209366208a0803ef85e97208c121953"
+    }
+  ]
+}

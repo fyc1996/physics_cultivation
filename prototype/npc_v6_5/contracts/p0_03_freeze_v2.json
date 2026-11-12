@@ -1,0 +1,37 @@
+{
+  "stage": "P0-03",
+  "status": "frozen",
+  "domain_schema": "npc-domain/2",
+  "world_schema": "urn:npc-v65:world:2",
+  "feature_version": "npc-features/4",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "git_revision": "e4816d86cc37bbdd86fb07fe523a246abadfbec6",
+  "verification": {
+    "tests_passed": 50,
+    "skipped": 0,
+    "schema_dialect": "Draft 2020-12",
+    "action_templates": 21,
+    "transaction_kinds": 4,
+    "transitions": 21
+  },
+  "p1_responsibilities": [
+    "advance_authoritative_clock_and_dispatch_due_events",
+    "atomically_persist_reservations_ledger_and_receipts",
+    "recheck_permissions_and_disclosure_at_event_time",
+    "enforce_one_terminal_effect_and_deduplicate_experience",
+    "restore_and_replay_world_under_contention"
+  ],
+  "fingerprint": {
+    "sha256": "6671c73a815bcbb1a4a8dc99c08417c459d5762a499ed4392ec8bf3615c92aab",
+    "files": {
+      "WORLD_CONTRACT.md": "97ec808569050120855086dd9b426167584b74dea316e187f403b0f0def98607",
+      "contracts/p0_02_freeze.json": "bed5a09a6d5b970f0b4bcd912ea414b6b893ec5f54260e04e89d0225f8e58840",
+      "contracts/world_contract.json": "83cdaa4361b46eddedcef012d455a1633f33c17f5872aecc345dfe29672ff5af",
+      "contracts/world_schema.json": "25de57dd7e270586f1d12ec7deb72c58b29f98621ce05b5ee79409a038163d2f",
+      "npc_training/domain.py": "5923f73444cf9d54386601c35da3a0442473c1540053c6b30831008d41a1753f",
+      "npc_training/world_semantics.py": "75f5ce9fe1a964c51e59948e356f723e89284b7ce8f136787c6929b07079e3b1",
+      "tests/test_domain.py": "c9e6318428d9548b99da4b743f911a2a248e097aba391d1ec1da8184c3d13bd3",
+      "tests/test_world_semantics.py": "26f090c4c6c2bc55823150012192376d01210d27879527add4b707022693013e"
+    }
+  }
+}

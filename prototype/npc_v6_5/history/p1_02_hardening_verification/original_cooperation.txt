@@ -1,0 +1,8 @@
+test_cooperation_bilateral_work_goal_and_automatic_due_completion (test_transactions.TransactionTest.test_cooperation_bilateral_work_goal_and_automatic_due_completion) ... ok
+test_cooperation_booking_blocks_other_activity_and_consent_is_versioned (test_transactions.TransactionTest.test_cooperation_booking_blocks_other_activity_and_consent_is_versioned) ... ok
+test_cooperation_unfulfilled_duration_releases_both (test_transactions.TransactionTest.test_cooperation_unfulfilled_duration_releases_both) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.141s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "stage": "P0-02",
+  "status": "frozen",
+  "feature_version": "npc-features/3",
+  "mind_schema": "urn:npc-v65:mind:3",
+  "dimensions": {
+    "state": 160,
+    "candidate": 153
+  },
+  "verification": {
+    "tests_passed": 32,
+    "schema_dialect": "Draft 2020-12"
+  },
+  "fingerprint": {
+    "sha256": "e63014313864c638c3889023906291ea1b8f35783e83b0216590135e516c44cb",
+    "files": {
+      "CONTRACTS.md": "f2727fb8be739b903d54d2d503605c864ac363f8e1c4b95475613f29032d6c08",
+      "FEATURE_SEMANTICS.md": "360fd384340656f889284dc5522edb1a8b3a26c73c27811117684d34335d8738",
+      "contracts/feature_manifest.json": "3c632289ca9248de2ab4bb57b1c6752c4c973146c01e71318e84c40c6216a1e6",
+      "contracts/mind_schema.json": "d205f043bf6786703ab07e955fea27fbc2210bbf81dfcd053ba1ae56b0ca128c",
+      "npc_training/contract.py": "9553fc1ba182eb305c722203a838cc663cc1d8f8a5e4ef5482add7689d9da984",
+      "npc_training/projection.py": "72c5e978d4b03a3d881222b80d3addb2f162cd898351ca7b2f43d41d7a5531c6",
+      "npc_training/schema_rules.py": "751ed7f132233ce2daa2cae790def118310d1d4f73e8193d538717aa3e42169b",
+      "tests/test_contract.py": "9d431a16c96ba11ce987dbe68fe3935ce95b4e99a0febe4ef3391e8fe472a798",
+      "tests/test_schema_conditions.py": "c20ddba64d870ed4a3c5e9daf5bc46169d45fa51cb93985b15974e4ab860c203"
+    }
+  }
+}

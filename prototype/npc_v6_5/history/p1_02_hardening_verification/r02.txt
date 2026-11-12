@@ -1,0 +1,12 @@
+test_r02_accept_and_retry_cannot_double_pay (test_transaction_hardening.DisputeAndCompensationTest.test_r02_accept_and_retry_cannot_double_pay) ... ok
+test_r02_expiry_releases_before_same_second_command (test_transaction_hardening.DisputeAndCompensationTest.test_r02_expiry_releases_before_same_second_command) ... ok
+test_r02_held_funds_allow_only_other_stones_to_move (test_transaction_hardening.DisputeAndCompensationTest.test_r02_held_funds_allow_only_other_stones_to_move) ... ok
+test_r02_history_rejects_a_forged_remedy_release_amount (test_transaction_hardening.DisputeAndCompensationTest.test_r02_history_rejects_a_forged_remedy_release_amount) ... ok
+test_r02_hold_blocks_new_trade_and_second_compensation (test_transaction_hardening.DisputeAndCompensationTest.test_r02_hold_blocks_new_trade_and_second_compensation) ... ok
+test_r02_reject_releases_reservation_without_debit (test_transaction_hardening.DisputeAndCompensationTest.test_r02_reject_releases_reservation_without_debit) ... ok
+test_r02_withdraw_releases_and_old_version_cannot_accept_new_hold (test_transaction_hardening.DisputeAndCompensationTest.test_r02_withdraw_releases_and_old_version_cannot_accept_new_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.275s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "domain_schema": "npc-domain/7",
+  "action_templates": 21,
+  "transaction_kinds": 4,
+  "transitions": 21,
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "world_contract_sha256": "f35ca64b926f9a64a415e6b2a6c8f5a11a641eac71a3654d33bbe6044fe8c43c"
+}

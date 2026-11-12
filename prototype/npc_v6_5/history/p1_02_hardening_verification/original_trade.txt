@@ -1,0 +1,6 @@
+test_trade_signed_version_and_atomic_settlement (test_transactions.TransactionTest.test_trade_signed_version_and_atomic_settlement) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.093s
+
+OK

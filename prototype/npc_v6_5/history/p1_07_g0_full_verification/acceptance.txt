@@ -1,0 +1,67 @@
+{
+  "metric_count": 52,
+  "counterfactual_dimensions": 25,
+  "experiments": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G4-F",
+    "G4-P"
+  ],
+  "pending_tasks": 10,
+  "performance_status": "measurement_only",
+  "coverage_units": 219,
+  "fingerprint": {
+    "sha256": "a05dce536711fac5fb443ef96b6d0a377c966f07d952b56c1574d29356fe4687",
+    "files": {
+      "ACCEPTANCE.md": "ce8508d90d48da59ce5b14a09a371611a4cb175d64c3d242a2cf6e645aaf9ae1",
+      "configs/p0_05_benchmark_host.json": "99111564f6727007bef6ebd95a6ca09c4f64d5ecdace0f8d5739dcf7d7e6da4e",
+      "contracts/acceptance_metrics.json": "29fcdc560467b0cdd313288d873ce6dce914d22a6ce183901e236690b35261d7",
+      "contracts/acceptance_protocol.json": "68a5eb32b83a09f5700a95740672dfa15b020d0f6b835aeec6c6514564881d0a",
+      "contracts/acceptance_source_registrations.json": "2798cee047b2e6ff770cbf8123b33eb25389e4b1e4313c57d7ee84bbaa077a71",
+      "contracts/coverage_registry.json": "a8cc0e882e0bc6676e3d9767a7fa1748ed0693abf30ee4e7245a1a164c95af7d",
+      "contracts/frozen_test_source.schema.json": "2653ccb7d6829e776284441166f4c87c390666655b234acf9fbe0ea5ccb768b9",
+      "history/plans/NPC_PERSONALITY_VALUE_TRAINING_PLAN_V1_2.md": "68a0fb681328418b2f3982e3f1c33d054597136622020c579fc0cf7720322f14",
+      "npc_training/acceptance.py": "7e1963faace16e0fdc25c6f2e0b9337ced8220e779f8c4c989cd09c2fea14aa4",
+      "npc_training/acceptance_budget.py": "41dd3c1fd0a4fd3bc94e4fadf3878281518795d194c44c175321fec32ef8943a",
+      "npc_training/acceptance_evidence.py": "1cd119a06f4e23a7195e9bbc7741266a70b57ada5834aabbabb7d230d1208e27",
+      "npc_training/acceptance_provenance.py": "6bdeb789a792f9efaa5077f9d78207353af75c96489cb19cae7cc85b8bdf98b8",
+      "npc_training/acceptance_results.py": "7f0c25fb8b4fe5d4383187b4221f35fc3db72aa8a5dc432c36b2b2eb4796229b",
+      "npc_training/acceptance_runtime.py": "3c77a738d6a7a964d6dd5448e7f57c385c790d8c499230cfb6f59b204d12b146",
+      "npc_training/versioning.py": "55d71e6710343cd9c51f3c297a0404e14b414049d8f0dd41b861ddf0c884a363",
+      "tests/test_acceptance.py": "aef7e16e0c845769055f0e89dd5fb3adda3b9c8510f13da148be3ed293d084ef",
+      "tests/test_acceptance_budget.py": "86a620b742bf123829e65c4d0ac53528660d17100d275f90d688086257a599f5",
+      "tests/test_acceptance_runtime.py": "afc9f12357a5c9578036256dfefbb59d28e45733c0813e74316106ec028b2747",
+      "tests/test_g3_acceptance.py": "b6e9338c378984cb657cc0cad2a3e44dca80c4781ff3e731f9a22ee9a0ed93aa",
+      "tests/test_versioning.py": "26bf47f054966768e0d75ae1ff3b4ea3987c4b1c9a53d4be23373b8a4b9bfb11",
+      "tools/verify_acceptance_release.ps1": "3630a55c80c5a96e97005b8d51720bbe96c675856769238445cd674f1412f9a4",
+      "tools/verify_acceptance_release.py": "4b8a7b25fe8804b81f8d8a34e8f6165f3caeb68398da910a6c663a3521b07570"
+    }
+  },
+  "dependency_fingerprints": {
+    "feature": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+    "world": "f35ca64b926f9a64a415e6b2a6c8f5a11a641eac71a3654d33bbe6044fe8c43c",
+    "scenario": "818b85f7ca4bf4603f111c61ce6d405cbf3a26667c23b9dc3caa4a7663d1718a"
+  },
+  "status": "frozen",
+  "stage_gate_status": {
+    "G0": "pending",
+    "G1": "pending",
+    "G2": "pending",
+    "G3": "pending",
+    "G4": "pending",
+    "G4-F": "pending",
+    "G4-P": "pending"
+  },
+  "manifest": "history/p0_05_v9_verification/manifest.json"
+}

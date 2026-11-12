@@ -1,0 +1,6 @@
+test_twenty_npcs_resume_utility_work_and_keep_decision_ids (p1_tests.test_savegame.SaveGameTest.test_twenty_npcs_resume_utility_work_and_keep_decision_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.282s
+
+OK

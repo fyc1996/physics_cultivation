@@ -1,0 +1,22 @@
+test_handoff_arithmetic (p1_tests.test_utility.UtilityGoldenTest.test_handoff_arithmetic) ... ok
+test_baseline_a_and_runtime_scores_use_the_same_candidates (p1_tests.test_utility.UtilityRuntimeTest.test_baseline_a_and_runtime_scores_use_the_same_candidates) ... ok
+test_blocked_rows_and_ties_are_explicit_and_order_independent (p1_tests.test_utility.UtilityRuntimeTest.test_blocked_rows_and_ties_are_explicit_and_order_independent) ... ok
+test_goal_progress_uses_all_active_goals_and_does_not_reward_completed_ones (p1_tests.test_utility.UtilityRuntimeTest.test_goal_progress_uses_all_active_goals_and_does_not_reward_completed_ones) ... ok
+test_memory_uses_past_personal_results_and_rules_preserve_unknown_masks (p1_tests.test_utility.UtilityRuntimeTest.test_memory_uses_past_personal_results_and_rules_preserve_unknown_masks) ... ok
+test_moral_absolute_and_conditional_gates_require_personal_evidence (p1_tests.test_utility.UtilityRuntimeTest.test_moral_absolute_and_conditional_gates_require_personal_evidence) ... ok
+test_raw_value_personality_and_relationship_inputs_change_the_correct_components (p1_tests.test_utility.UtilityRuntimeTest.test_raw_value_personality_and_relationship_inputs_change_the_correct_components) ... ok
+test_runtime_scores_and_replay_audit_bind_before_world_execution (p1_tests.test_utility.UtilityRuntimeTest.test_runtime_scores_and_replay_audit_bind_before_world_execution) ... ok
+test_same_personal_view_gives_same_ranking_with_hidden_location_and_stock (p1_tests.test_utility.UtilityRuntimeTest.test_same_personal_view_gives_same_ranking_with_hidden_location_and_stock) ... ok
+test_scored_runtime_completes_trade_end_to_end (p1_tests.test_utility.UtilityRuntimeTest.test_scored_runtime_completes_trade_end_to_end) ... ok
+test_stability_rewards_current_action_and_records_rejected_attempt (p1_tests.test_utility.UtilityRuntimeTest.test_stability_rewards_current_action_and_records_rejected_attempt) ... ok
+test_stability_switch_penalty_is_bounded_and_emergency_bypasses_it (p1_tests.test_utility.UtilityRuntimeTest.test_stability_switch_penalty_is_bounded_and_emergency_bypasses_it) ... ok
+test_twenty_actor_smoke_runs_with_utility_as_the_decision_entry_point (p1_tests.test_utility.UtilityRuntimeTest.test_twenty_actor_smoke_runs_with_utility_as_the_decision_entry_point) ... ok
+test_r01_missing_losses_hazards_and_confidence_have_logged_fallbacks (p1_tests.test_utility.UtilityEvidenceTest.test_r01_missing_losses_hazards_and_confidence_have_logged_fallbacks) ... ok
+test_r01_resource_and_time_known_unknown_and_inapplicable (p1_tests.test_utility.UtilityEvidenceTest.test_r01_resource_and_time_known_unknown_and_inapplicable) ... ok
+test_r02_config_version_coverage_and_aggregation (p1_tests.test_utility.UtilityEvidenceTest.test_r02_config_version_coverage_and_aggregation) ... ok
+test_r02_unknown_accept_and_fulfillment_keep_separate_fallbacks (p1_tests.test_utility.UtilityEvidenceTest.test_r02_unknown_accept_and_fulfillment_keep_separate_fallbacks) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.259s
+
+OK

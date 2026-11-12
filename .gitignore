@@ -68,3 +68,15 @@ prototype/**/datasets/**/source_snapshot/
 
 # Local generated art workspaces remain outside version control
 art/workspace/
+
+# Blender recovery files (keep .blend source assets)
+*.blend[0-9]
+*.blend[0-9][0-9]
+
+# Unreal Engine generated files (keep Content, Config and .uproject)
+ue5/**/Binaries/
+ue5/**/DerivedDataCache/
+ue5/**/Intermediate/
+ue5/**/Saved/
+ue5/**/.vs/
+ue5/**/*.sln

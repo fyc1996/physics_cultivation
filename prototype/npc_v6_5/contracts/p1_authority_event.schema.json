@@ -1,0 +1,1143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1 authority journal event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_ref",
+    "sequence",
+    "at_s",
+    "kind",
+    "actor_refs",
+    "resource_refs",
+    "source",
+    "result",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "npc-authority-event/2"
+    },
+    "event_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "at_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "kind": {
+      "enum": [
+        "activity_started",
+        "activity_ended",
+        "time_advanced",
+        "resource_changed",
+        "lifespan_expired",
+        "transaction_transition",
+        "transaction_note"
+      ]
+    },
+    "actor_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "resource_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "actor_command",
+            "authority_command",
+            "scheduled"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "result": {
+      "const": "applied"
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "activity_started"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "event_ref",
+              "sequence",
+              "at_s",
+              "effect",
+              "command_id",
+              "actor_ref",
+              "action_template",
+              "transaction_ref",
+              "transaction_event",
+              "activity_ref",
+              "resource_deltas",
+              "consequences",
+              "disclosures",
+              "activity_state",
+              "person_reservation"
+            ],
+            "properties": {
+              "event_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              "at_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              "effect": {
+                "enum": [
+                  "schedule_work",
+                  "schedule_travel"
+                ]
+              },
+              "command_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "actor_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "action_template": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transaction_ref": {
+                "const": null
+              },
+              "transaction_event": {
+                "const": null
+              },
+              "activity_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "resource_deltas": {
+                "const": []
+              },
+              "consequences": {
+                "const": []
+              },
+              "disclosures": {
+                "const": []
+              },
+              "activity_state": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "activity_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "transaction_ref": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "time_reservation_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "phase": {
+                    "enum": [
+                      "scheduled",
+                      "running",
+                      "completed",
+                      "failed",
+                      "canceled"
+                    ]
+                  },
+                  "actual_start_s": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "actual_end_s": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "outcome_cause": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "completed",
+                          "refused",
+                          "withdrawn",
+                          "offer_expired",
+                          "start_missed",
+                          "fulfillment_expired",
+                          "no_fault",
+                          "deliberate_breach",
+                          "unattributed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "created_at_s": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  }
+                },
+                "required": [
+                  "activity_ref",
+                  "kind",
+                  "transaction_ref",
+                  "time_reservation_refs",
+                  "phase",
+                  "actual_start_s",
+                  "actual_end_s",
+                  "outcome_cause",
+                  "created_at_s"
+                ]
+              },
+              "person_reservation": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reservation_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "actor_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "activity_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "transaction_ref": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "start_s": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  },
+                  "end_s": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9223372036854775807
+                  },
+                  "status": {
+                    "enum": [
+                      "held",
+                      "running",
+                      "released",
+                      "completed"
+                    ]
+                  },
+                  "released_at_s": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reserved_at_s": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  }
+                },
+                "required": [
+                  "reservation_ref",
+                  "actor_ref",
+                  "activity_ref",
+                  "transaction_ref",
+                  "start_s",
+                  "end_s",
+                  "status",
+                  "released_at_s",
+                  "reserved_at_s"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "activity_ended"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "event_ref",
+              "sequence",
+              "at_s",
+              "effect",
+              "command_id",
+              "actor_ref",
+              "action_template",
+              "transaction_ref",
+              "transaction_event",
+              "activity_ref",
+              "resource_deltas",
+              "consequences",
+              "disclosures",
+              "activity_state",
+              "person_reservation"
+            ],
+            "properties": {
+              "event_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              "at_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              "effect": {
+                "const": "activity_ended"
+              },
+              "command_id": {
+                "const": null
+              },
+              "actor_ref": {
+                "const": null
+              },
+              "action_template": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transaction_ref": {
+                "const": null
+              },
+              "transaction_event": {
+                "const": null
+              },
+              "activity_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "resource_deltas": {
+                "const": []
+              },
+              "consequences": {
+                "const": []
+              },
+              "disclosures": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "recipient_ref",
+                    "observed_at_s",
+                    "kind",
+                    "payload"
+                  ],
+                  "properties": {
+                    "recipient_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "observed_at_s": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9223372036854775807
+                    },
+                    "kind": {
+                      "const": "activity_result"
+                    },
+                    "payload": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "subject_ref",
+                        "phase",
+                        "cause",
+                        "firsthand"
+                      ],
+                      "properties": {
+                        "subject_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "phase": {
+                          "enum": [
+                            "completed",
+                            "failed",
+                            "canceled"
+                          ]
+                        },
+                        "cause": {
+                          "enum": [
+                            "completed",
+                            "withdrawn",
+                            "no_fault"
+                          ]
+                        },
+                        "firsthand": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "activity_state": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "activity_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "transaction_ref": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "time_reservation_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "phase": {
+                    "enum": [
+                      "scheduled",
+                      "running",
+                      "completed",
+                      "failed",
+                      "canceled"
+                    ]
+                  },
+                  "actual_start_s": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "actual_end_s": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "outcome_cause": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "completed",
+                          "refused",
+                          "withdrawn",
+                          "offer_expired",
+                          "start_missed",
+                          "fulfillment_expired",
+                          "no_fault",
+                          "deliberate_breach",
+                          "unattributed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "created_at_s": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  }
+                },
+                "required": [
+                  "activity_ref",
+                  "kind",
+                  "transaction_ref",
+                  "time_reservation_refs",
+                  "phase",
+                  "actual_start_s",
+                  "actual_end_s",
+                  "outcome_cause",
+                  "created_at_s"
+                ]
+              },
+              "person_reservation": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reservation_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "actor_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "activity_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "transaction_ref": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "start_s": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  },
+                  "end_s": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9223372036854775807
+                  },
+                  "status": {
+                    "enum": [
+                      "held",
+                      "running",
+                      "released",
+                      "completed"
+                    ]
+                  },
+                  "released_at_s": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reserved_at_s": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  }
+                },
+                "required": [
+                  "reservation_ref",
+                  "actor_ref",
+                  "activity_ref",
+                  "transaction_ref",
+                  "start_s",
+                  "end_s",
+                  "status",
+                  "released_at_s",
+                  "reserved_at_s"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "time_advanced"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "event_ref",
+              "sequence",
+              "at_s",
+              "effect",
+              "command_id",
+              "actor_ref",
+              "action_template",
+              "transaction_ref",
+              "transaction_event",
+              "activity_ref",
+              "resource_deltas",
+              "consequences",
+              "disclosures",
+              "until_s"
+            ],
+            "properties": {
+              "event_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              "at_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              "effect": {
+                "const": "advance_time"
+              },
+              "command_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "actor_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "action_template": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transaction_ref": {
+                "const": null
+              },
+              "transaction_event": {
+                "const": null
+              },
+              "activity_ref": {
+                "const": null
+              },
+              "resource_deltas": {
+                "const": []
+              },
+              "consequences": {
+                "const": []
+              },
+              "disclosures": {
+                "const": []
+              },
+              "until_s": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "resource_changed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "postings",
+              "before",
+              "after",
+              "supply_delta",
+              "operations"
+            ],
+            "properties": {
+              "postings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "resource_ref",
+                    "account_ref",
+                    "kind",
+                    "bucket",
+                    "quantity_delta",
+                    "operation"
+                  ],
+                  "properties": {
+                    "resource_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "account_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "kind": {
+                      "enum": [
+                        "spirit_stones",
+                        "cultivation_material",
+                        "furnace"
+                      ]
+                    },
+                    "bucket": {
+                      "const": "owned"
+                    },
+                    "quantity_delta": {
+                      "type": "integer",
+                      "minimum": -9223372036854775807,
+                      "maximum": 9223372036854775807,
+                      "not": {
+                        "const": 0
+                      }
+                    },
+                    "operation": {
+                      "enum": [
+                        "transfer",
+                        "generate",
+                        "consume",
+                        "destroy",
+                        "process"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "before": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "resource_ref",
+                        "owner_ref",
+                        "kind",
+                        "quantity",
+                        "site_ref"
+                      ],
+                      "properties": {
+                        "resource_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "owner_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "kind": {
+                          "enum": [
+                            "spirit_stones",
+                            "cultivation_material",
+                            "furnace"
+                          ]
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9223372036854775807
+                        },
+                        "site_ref": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "after": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "resource_ref",
+                        "owner_ref",
+                        "kind",
+                        "quantity",
+                        "site_ref"
+                      ],
+                      "properties": {
+                        "resource_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "owner_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "kind": {
+                          "enum": [
+                            "spirit_stones",
+                            "cultivation_material",
+                            "furnace"
+                          ]
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9223372036854775807
+                        },
+                        "site_ref": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "supply_delta": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "spirit_stones",
+                    "cultivation_material",
+                    "furnace"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "not": {
+                    "const": 0
+                  }
+                }
+              },
+              "operations": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "operation"
+                  ],
+                  "properties": {
+                    "operation": {
+                      "enum": [
+                        "transfer",
+                        "generate",
+                        "consume",
+                        "destroy",
+                        "process"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "lifespan_expired"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor_ref",
+              "lifespan_end_s"
+            ],
+            "properties": {
+              "actor_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "lifespan_end_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "transaction_transition"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "event",
+              "before",
+              "transaction",
+              "activity",
+              "bookings",
+              "resources_before",
+              "resources_after"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "event": {},
+              "before": {},
+              "transaction": {},
+              "activity": {},
+              "bookings": {},
+              "resources_before": {},
+              "resources_after": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "transaction_note"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "transaction_ref",
+              "actor_ref",
+              "roles",
+              "terms_version",
+              "operation",
+              "details",
+              "command_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "transaction_ref": {},
+              "actor_ref": {},
+              "roles": {},
+              "terms_version": {},
+              "operation": {},
+              "details": {},
+              "command_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

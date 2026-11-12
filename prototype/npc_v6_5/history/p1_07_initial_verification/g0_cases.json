@@ -1,0 +1,122 @@
+{
+  "regression": {
+    "R01": {
+      "status": "contract_regression_passed",
+      "evidence": "p0.txt / test_reg_01_cooperation_cannot_reserve_unrelated_furnace"
+    },
+    "R02": {
+      "status": "contract_regression_passed",
+      "evidence": "p0.txt / test_reg_02_escrow_cannot_first_bind_at_start"
+    },
+    "R03": {
+      "status": "contract_regression_passed",
+      "evidence": "p0.txt / test_reserved_furnace_only_becomes_usable_during_actual_execution"
+    },
+    "R04": {
+      "status": "partial",
+      "evidence": "five-borrow",
+      "remaining": "同炉位同秒确认、第二笔拒绝无托管。运行参数为烟测夹具。"
+    },
+    "R05": {
+      "status": "partial",
+      "evidence": "tests/test_world_semantics.py",
+      "remaining": "角色保留和签名版本有契约回归。待逐条运行冻结买卖报价。"
+    },
+    "R06": {
+      "status": "partial",
+      "evidence": "p1_tests/test_transactions.py",
+      "remaining": "有报价到期覆盖。待冻结同秒普通接受和重新发起对照。"
+    },
+    "R07": {
+      "status": "partial",
+      "evidence": "p1_tests/test_transactions.py",
+      "remaining": "有合作到期结算回归。待冻结交易到期、手动交割的同秒对照。"
+    },
+    "R08": {
+      "status": "partial",
+      "evidence": "three-replan",
+      "remaining": "实际拒绝后改选卖家并结算。待冻结借炉及独立研习替代双分支。"
+    },
+    "R09": {
+      "status": "partial",
+      "evidence": "five-borrow",
+      "remaining": "实际在途保存、加载、退押和重复归还。使用独立烟测时点。"
+    },
+    "R10": {
+      "status": "partial",
+      "evidence": "r10.json",
+      "remaining": "冻结种子、时点和隐藏库存的报价及确认对照已运行。询价入口仍待实现。"
+    },
+    "R11": {
+      "status": "partial",
+      "evidence": "p1_tests/test_transactions.py",
+      "remaining": "第三方结果不可见有正反回归。待复演同一冻结披露、调查对照。"
+    },
+    "R12": {
+      "status": "partial",
+      "evidence": "p1_tests/test_world_hardening.py",
+      "remaining": "活动冲突与取消有实际回归。待按冻结 90 至 120 秒窗口复演。"
+    },
+    "R13": {
+      "status": "partial",
+      "evidence": "tests/test_contract.py",
+      "remaining": "保密与欺骗编码有静态回归。待冻结动作对照的运行证据。"
+    },
+    "R14": {
+      "status": "partial",
+      "evidence": "p1_tests/test_utility.py",
+      "remaining": "多目标效用已通过相关运行测试。待冻结紧迫和激活参数的逐条对照。"
+    },
+    "R15": {
+      "status": "partial",
+      "evidence": "p1_tests/test_actor_mind.py",
+      "remaining": "无责与故意违约有既存分项回归。待同一冻结基线的补偿对照。"
+    },
+    "R16": {
+      "status": "partial",
+      "evidence": "p1_tests/test_world_runtime.py",
+      "remaining": "有寿尽调度和活动先后证据。待冻结 5 秒及 20 秒备选对照。"
+    },
+    "R17": {
+      "status": "partial",
+      "evidence": "p1_tests/test_transactions.py",
+      "remaining": "已测合作达成、欠一方贡献及自动到期；待冻结 100 秒手动完成的成对回放。"
+    }
+  },
+  "pending": {
+    "F24": {
+      "status": "partial",
+      "evidence": [
+        "p0.txt",
+        "p1.txt"
+      ],
+      "remaining": "汇总同一验收案例的注册拒绝、权限披露和历史加载证据。"
+    },
+    "F27-means": {
+      "status": "not_run",
+      "remaining": "缺少冻结 authority.negotiate 的权威提交绑定。"
+    },
+    "F27-rule": {
+      "status": "not_run",
+      "remaining": "缺少同一协商动作的当地规则和授权公告绑定。"
+    },
+    "F27-label": {
+      "status": "partial",
+      "evidence": [
+        "p1.txt"
+      ],
+      "remaining": "现有组织和规划称谓隔离测试已执行；冻结协商候选重放待接入。"
+    },
+    "F28": {
+      "status": "not_run",
+      "remaining": "现有世界没有冻结分配、独立复核与依赖复核的补偿执行入口。"
+    },
+    "F29-F34": {
+      "status": "failed",
+      "evidence": [
+        "f29.json"
+      ],
+      "remaining": "真实六步及重试已运行；冻结目标完成断言未满足。"
+    }
+  }
+}

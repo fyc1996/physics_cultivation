@@ -1,0 +1,7 @@
+test_breach_dispute_and_bilateral_compensation (test_transactions.TransactionTest.test_breach_dispute_and_bilateral_compensation) ... ok
+test_settlement_and_dispute_observations_are_party_local_and_journal_bound (test_transactions.TransactionTest.test_settlement_and_dispute_observations_are_party_local_and_journal_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.093s
+
+OK

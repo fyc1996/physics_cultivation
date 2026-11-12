@@ -1,0 +1,15 @@
+test_r05_01_reliable_firsthand_placement_has_no_hearsay_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_01_reliable_firsthand_placement_has_no_hearsay_risk) ... ok
+test_r05_02_high_confidence_unconfirmed_report_still_risky (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_02_high_confidence_unconfirmed_report_still_risky) ... ok
+test_r05_03_unspecified_confidence_is_visible_as_uncertainty (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_03_unspecified_confidence_is_visible_as_uncertainty) ... ok
+test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone) ... ok
+test_r05_05_refuted_report_supersedes_prior_report_from_same_source (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_05_refuted_report_supersedes_prior_report_from_same_source) ... ok
+test_r05_06_conflicting_locations_are_preserved_independent_of_arrival_order (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_06_conflicting_locations_are_preserved_independent_of_arrival_order) ... ok
+test_r05_07_real_independent_corroboration_removes_only_unverified_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_07_real_independent_corroboration_removes_only_unverified_risk) ... ok
+test_r05_08_identical_beliefs_and_different_hidden_world_truth_yield_same_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_08_identical_beliefs_and_different_hidden_world_truth_yield_same_risk) ... ok
+test_r05_09_wrong_report_is_attemptable_and_rejected_by_world (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_09_wrong_report_is_attemptable_and_rejected_by_world) ... ok
+test_r05_10_correct_uncertain_report_executes_and_completes_in_world (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_10_correct_uncertain_report_executes_and_completes_in_world) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK

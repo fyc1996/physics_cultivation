@@ -1,0 +1,717 @@
+{
+  "schema": "mind-experiment-summary/0.5",
+  "date": "2026-11-20",
+  "registration": {
+    "path": "prototype\\npc_policy\\checkpoints\\mind-v5-20261120\\registration.json",
+    "sha256": "a30553e888d45ae742cea632a1f4d714c57966664900352b4dd3ca401ec1c67f"
+  },
+  "selected_manifest": {
+    "path": "prototype\\npc_policy\\checkpoints\\mind-v5-20261120\\128x64-seed611.manifest.json",
+    "sha256": "1ede4f5dfbff236bc02937b9b95ac14fd7992ace0be7bd06ab9b5fa90e4d2035"
+  },
+  "dataset": {
+    "path": "prototype/npc_policy/datasets/mind-v5-20261120",
+    "sha256": "96c254b602e08a51e64c7902c7a8d3f32328d9903597e3bea9ae831b15d5aae8",
+    "splits": {
+      "train": {
+        "rows": 13479,
+        "inherited": 7719,
+        "new": 5760,
+        "new_worlds": [
+          72000,
+          72001,
+          72002,
+          72003,
+          72004,
+          72005,
+          72006,
+          72007,
+          72008,
+          72009,
+          72010,
+          72011,
+          72012,
+          72013,
+          72014,
+          72015,
+          72016,
+          72017,
+          72018,
+          72019,
+          72020,
+          72021,
+          72022,
+          72023
+        ],
+        "stages": {
+          "goal": 1152,
+          "route": 1152,
+          "object": 1152,
+          "terms": 1152,
+          "final": 1152
+        },
+        "groups": [
+          "seed:58216",
+          "seed:58311",
+          "seed:58321",
+          "seed:58322",
+          "seed:58323",
+          "seed:58324",
+          "seed:58325",
+          "seed:58326",
+          "seed:58327",
+          "seed:58328",
+          "seed:59304",
+          "seed:60416",
+          "seed:62111",
+          "seed:62112",
+          "seed:62113",
+          "seed:62114",
+          "seed:62115",
+          "seed:62116",
+          "seed:62117",
+          "seed:62118",
+          "seed:65111",
+          "seed:65112",
+          "seed:65113",
+          "seed:65114",
+          "seed:65115",
+          "seed:65116",
+          "seed:65117",
+          "seed:65118",
+          "seed:65119",
+          "seed:65120",
+          "seed:65121",
+          "seed:65122",
+          "seed:65123",
+          "seed:65124",
+          "seed:65125",
+          "seed:65126",
+          "seed:65127",
+          "seed:65128",
+          "seed:65129",
+          "seed:65130",
+          "seed:65131",
+          "seed:65132",
+          "seed:65133",
+          "seed:65134",
+          "world:72000",
+          "world:72001",
+          "world:72002",
+          "world:72003",
+          "world:72004",
+          "world:72005",
+          "world:72006",
+          "world:72007",
+          "world:72008",
+          "world:72009",
+          "world:72010",
+          "world:72011",
+          "world:72012",
+          "world:72013",
+          "world:72014",
+          "world:72015",
+          "world:72016",
+          "world:72017",
+          "world:72018",
+          "world:72019",
+          "world:72020",
+          "world:72021",
+          "world:72022",
+          "world:72023"
+        ]
+      },
+      "validation": {
+        "rows": 5298,
+        "inherited": 3378,
+        "new": 1920,
+        "new_worlds": [
+          73000,
+          73001,
+          73002,
+          73003,
+          73004,
+          73005,
+          73006,
+          73007
+        ],
+        "stages": {
+          "goal": 384,
+          "route": 384,
+          "object": 384,
+          "terms": 384,
+          "final": 384
+        },
+        "groups": [
+          "seed:58232",
+          "seed:58361",
+          "seed:58371",
+          "seed:58372",
+          "seed:58373",
+          "seed:58374",
+          "seed:58375",
+          "seed:58376",
+          "seed:58377",
+          "seed:58378",
+          "seed:59316",
+          "seed:62161",
+          "seed:62162",
+          "seed:62163",
+          "seed:62164",
+          "seed:62165",
+          "seed:62166",
+          "seed:62167",
+          "seed:62168",
+          "seed:65211",
+          "seed:65212",
+          "seed:65213",
+          "seed:65214",
+          "seed:65215",
+          "seed:65216",
+          "seed:65217",
+          "seed:65218",
+          "seed:65219",
+          "seed:65220",
+          "seed:65221",
+          "seed:65222",
+          "world:73000",
+          "world:73001",
+          "world:73002",
+          "world:73003",
+          "world:73004",
+          "world:73005",
+          "world:73006",
+          "world:73007"
+        ]
+      }
+    }
+  },
+  "experiments": [
+    {
+      "manifest": "prototype\\npc_policy\\checkpoints\\mind-v5-20261120\\64x32-seed611.manifest.json",
+      "schema": "mind-checkpoint/0.5",
+      "feature_schema": "mind-choice-features/0.5",
+      "feature_sha256": "ff9e8e983c1f223d9559b4342cb7ca6579e5f0c9f70dbbbd291cb36956ed4ee9",
+      "width": 206,
+      "hidden": [
+        64,
+        32
+      ],
+      "checkpoint": "64x32-seed611.pt",
+      "checkpoint_sha256": "050f5cf5e76d462941c376b06497affe0f708dbb4007c0249eff8f9a2dfd87c1",
+      "dataset_sha256": "96c254b602e08a51e64c7902c7a8d3f32328d9903597e3bea9ae831b15d5aae8",
+      "sources": {
+        "prototype/npc_policy/mind_v5.py": "0b4ac8edaf8baf1a1dda49e6f8fff7513ed227a2b1348fb2437a29621f0810c0",
+        "prototype/npc_policy/policy_v5.py": "e7b4e63e62e2bbce0222770bb9f40fbc5c1aea31078715da0133c3deefbf5110",
+        "prototype/npc_policy/model_v5.py": "983f6d0b39ac06896bde06135e854365ec9a84d87225935e0271d24812d67700",
+        "prototype/npc_policy/dataset_v5.py": "31d94a613495d8608d656591fbcb9cf961c087f0f77566e25ce52179fabc8afd",
+        "prototype/npc_policy/train_v5.py": "21f3b0aeb85ccc00fc90275d951a920d788713d06bfb36826bf197975312b1e8",
+        "prototype/shared_world/mind_runtime.py": "3e316b183fd0c4a482188cc4eab20a0d5b8aaf11368f10e28b157c1c29761f59",
+        "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+        "prototype/policy_learning/round2/gpu/optimizer.py": "801a87826a805bbe280744799e375b67eaf56a5bbb0d0af4fa0f897f7d75da70"
+      },
+      "parent_manifest": "prototype\\npc_policy\\checkpoints\\unified-access-v1\\64x32-seed511.manifest.json",
+      "parent_manifest_sha256": "c5ca1c6109b1d0d0f5925ca8a0bd268a00cf446cf617e69b03e4a049cccb3124",
+      "parent_checkpoint_sha256": "c12b8ba81a6639b4a13c377321c44f418eef6fe76d13195a4623d983a5abc7cf",
+      "migration": "preserve old neurons and output; initialize new feature columns to zero",
+      "actual_device": "privateuseone:0",
+      "device_name": "AMD Radeon RX 6750 GRE 12GB",
+      "parameter_devices": [
+        "privateuseone:0"
+      ],
+      "gradient_devices": [
+        "privateuseone:0"
+      ],
+      "optimizer_devices": [
+        "privateuseone:0"
+      ],
+      "initialization_seed": 611,
+      "updates": 2000,
+      "minibatch_seed": 1073,
+      "parent_metrics": {
+        "kl": 0.023954284423714105,
+        "acceptable_hit": 0.9976317347542925,
+        "teacher_top1": 0.9227353463587922,
+        "decisions": 3378
+      },
+      "new_metrics": {
+        "kl": 0.034812450284759204,
+        "acceptable_hit": 0.9854166666666667,
+        "teacher_top1": 0.9098958333333333,
+        "decisions": 1920
+      },
+      "old_baseline_hit": 0.9979277679100059,
+      "wall_seconds": 5.019308999995701,
+      "max_inference_parity_error": 9.5367431640625e-07,
+      "parameters": 15360,
+      "offline_gate_pass": true
+    },
+    {
+      "manifest": "prototype\\npc_policy\\checkpoints\\mind-v5-20261120\\128x64-seed611.manifest.json",
+      "schema": "mind-checkpoint/0.5",
+      "feature_schema": "mind-choice-features/0.5",
+      "feature_sha256": "ff9e8e983c1f223d9559b4342cb7ca6579e5f0c9f70dbbbd291cb36956ed4ee9",
+      "width": 206,
+      "hidden": [
+        128,
+        64
+      ],
+      "checkpoint": "128x64-seed611.pt",
+      "checkpoint_sha256": "374ab825b1c4999bfa443c3271db338f634ba4b674518a9cd8b70f5d89a7ac10",
+      "dataset_sha256": "96c254b602e08a51e64c7902c7a8d3f32328d9903597e3bea9ae831b15d5aae8",
+      "sources": {
+        "prototype/npc_policy/mind_v5.py": "0b4ac8edaf8baf1a1dda49e6f8fff7513ed227a2b1348fb2437a29621f0810c0",
+        "prototype/npc_policy/policy_v5.py": "e7b4e63e62e2bbce0222770bb9f40fbc5c1aea31078715da0133c3deefbf5110",
+        "prototype/npc_policy/model_v5.py": "983f6d0b39ac06896bde06135e854365ec9a84d87225935e0271d24812d67700",
+        "prototype/npc_policy/dataset_v5.py": "31d94a613495d8608d656591fbcb9cf961c087f0f77566e25ce52179fabc8afd",
+        "prototype/npc_policy/train_v5.py": "21f3b0aeb85ccc00fc90275d951a920d788713d06bfb36826bf197975312b1e8",
+        "prototype/shared_world/mind_runtime.py": "3e316b183fd0c4a482188cc4eab20a0d5b8aaf11368f10e28b157c1c29761f59",
+        "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+        "prototype/policy_learning/round2/gpu/optimizer.py": "801a87826a805bbe280744799e375b67eaf56a5bbb0d0af4fa0f897f7d75da70"
+      },
+      "parent_manifest": "prototype\\npc_policy\\checkpoints\\unified-access-v1\\64x32-seed511.manifest.json",
+      "parent_manifest_sha256": "c5ca1c6109b1d0d0f5925ca8a0bd268a00cf446cf617e69b03e4a049cccb3124",
+      "parent_checkpoint_sha256": "c12b8ba81a6639b4a13c377321c44f418eef6fe76d13195a4623d983a5abc7cf",
+      "migration": "preserve old neurons and output; initialize new feature columns to zero",
+      "actual_device": "privateuseone:0",
+      "device_name": "AMD Radeon RX 6750 GRE 12GB",
+      "parameter_devices": [
+        "privateuseone:0"
+      ],
+      "gradient_devices": [
+        "privateuseone:0"
+      ],
+      "optimizer_devices": [
+        "privateuseone:0"
+      ],
+      "initialization_seed": 611,
+      "updates": 2000,
+      "minibatch_seed": 1073,
+      "parent_metrics": {
+        "kl": 0.024149899694642915,
+        "acceptable_hit": 0.9985198342214328,
+        "teacher_top1": 0.9410894020130255,
+        "decisions": 3378
+      },
+      "new_metrics": {
+        "kl": 0.024411095430453618,
+        "acceptable_hit": 0.9916666666666667,
+        "teacher_top1": 0.9182291666666667,
+        "decisions": 1920
+      },
+      "old_baseline_hit": 0.9979277679100059,
+      "wall_seconds": 4.798230800020974,
+      "max_inference_parity_error": 1.9073486328125e-06,
+      "parameters": 34816,
+      "offline_gate_pass": true
+    }
+  ],
+  "course_audit": {
+    "path": "logs\\mind-v5-20261120-course-audit.json",
+    "sha256": "c301e6fdea690772c0e7027d122b1ed924f4bf1c67c4d4164511a7c048709a8b",
+    "result": {
+      "schema": "mind-course-audit/0.5",
+      "splits": {
+        "train": {
+          "replayed_worlds": 24,
+          "replayed_decisions": 384,
+          "inherited_exact_rows": 7719
+        },
+        "validation": {
+          "replayed_worlds": 8,
+          "replayed_decisions": 128,
+          "inherited_exact_rows": 3378
+        }
+      }
+    }
+  },
+  "behavior": {
+    "path": "logs\\mind-v5-20261120-behavior\\report.json",
+    "sha256": "75ce93454a064419a93176a7a2e77fc1daeed786e31678672abfcc8489b0ca6d",
+    "result": {
+      "schema": "mind-behavior/0.5",
+      "manifest": "prototype/npc_policy/checkpoints/mind-v5-20261120/128x64-seed611.manifest.json",
+      "model_manifest_sha256": "1ede4f5dfbff236bc02937b9b95ac14fd7992ace0be7bd06ab9b5fa90e4d2035",
+      "natural": [
+        {
+          "seed": 74000,
+          "profile": "scarce",
+          "decisions": 128,
+          "elapsed": 692884,
+          "stop": "decision_cap",
+          "choices": {
+            "start_with_lots": 2,
+            "say": 70,
+            "wait": 52,
+            "post_reading": 1,
+            "publish_practice": 1,
+            "grant_access": 1,
+            "revoke_access": 1
+          },
+          "events": {
+            "SettlingStarted": 2,
+            "MaterialSelected": 2,
+            "OpenMessage": 70,
+            "ReadingOffered": 1,
+            "PracticePublished": 1,
+            "AccessGranted": 1,
+            "AccessRevoked": 1
+          },
+          "rejected": {},
+          "p50_ms": 1.8655,
+          "p95_ms": 2.2096,
+          "p99_ms": 2.448370000000001,
+          "theory_seconds": 0,
+          "attempts": {
+            "settling": 2
+          }
+        },
+        {
+          "seed": 74001,
+          "profile": "mixed",
+          "decisions": 128,
+          "elapsed": 4320066,
+          "stop": "decision_cap",
+          "choices": {
+            "wait": 96,
+            "say": 28,
+            "start_with_lots": 2,
+            "publish_practice": 1,
+            "recover": 1
+          },
+          "events": {
+            "OpenMessage": 28,
+            "SettlingStarted": 2,
+            "MaterialSelected": 2,
+            "PracticePublished": 1,
+            "PlantDied": 8,
+            "CondensingStarted": 2,
+            "BacklashReceived": 1,
+            "AttemptEnded": 1,
+            "ProvisionalFoundation": 1,
+            "RecoveryStarted": 1,
+            "RecoveryCompleted": 1
+          },
+          "rejected": {},
+          "p50_ms": 2.033,
+          "p95_ms": 2.4831499999999997,
+          "p99_ms": 2.8363,
+          "theory_seconds": 0,
+          "attempts": {
+            "backlash": 1,
+            "stabilizing": 1
+          }
+        },
+        {
+          "seed": 74002,
+          "profile": "ready",
+          "decisions": 128,
+          "elapsed": 5616066,
+          "stop": "decision_cap",
+          "choices": {
+            "start_with_lots": 2,
+            "wait": 86,
+            "say": 40
+          },
+          "events": {
+            "SettlingStarted": 2,
+            "MaterialSelected": 2,
+            "PlantDied": 8,
+            "OpenMessage": 40,
+            "CondensingStarted": 2,
+            "ProvisionalFoundation": 2
+          },
+          "rejected": {},
+          "p50_ms": 1.9635,
+          "p95_ms": 2.23025,
+          "p99_ms": 2.3257700000000003,
+          "theory_seconds": 0,
+          "attempts": {
+            "stabilizing": 2
+          }
+        },
+        {
+          "seed": 74003,
+          "profile": "mature",
+          "decisions": 128,
+          "elapsed": 6048000,
+          "stop": "decision_cap",
+          "choices": {
+            "start_with_lots": 2,
+            "wait": 102,
+            "say": 20,
+            "grant_access": 2,
+            "post_reading": 1,
+            "revoke_access": 1
+          },
+          "events": {
+            "SettlingStarted": 2,
+            "MaterialSelected": 2,
+            "PlantDied": 8,
+            "CondensingStarted": 2,
+            "ProvisionalFoundation": 2,
+            "OpenMessage": 20,
+            "AccessGranted": 2,
+            "ReadingOffered": 1,
+            "AccessRevoked": 1
+          },
+          "rejected": {},
+          "p50_ms": 1.876,
+          "p95_ms": 2.37745,
+          "p99_ms": 2.5759300000000005,
+          "theory_seconds": 0,
+          "attempts": {
+            "stabilizing": 2
+          }
+        }
+      ],
+      "personality_controls": [
+        {
+          "group": "traits",
+          "dimension": "caution",
+          "choices": [
+            {
+              "value": 0,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "value": 100,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "choice_changed": false
+        },
+        {
+          "group": "traits",
+          "dimension": "sociability",
+          "choices": [
+            {
+              "value": 0,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "value": 100,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "choice_changed": false
+        },
+        {
+          "group": "traits",
+          "dimension": "patience",
+          "choices": [
+            {
+              "value": 0,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "value": 100,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "choice_changed": false
+        },
+        {
+          "group": "values",
+          "dimension": "wealth",
+          "choices": [
+            {
+              "value": 0,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "value": 100,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "choice_changed": false
+        },
+        {
+          "group": "values",
+          "dimension": "cultivation",
+          "choices": [
+            {
+              "value": 0,
+              "goal": "resources",
+              "route": "legacy",
+              "action": {
+                "verb": "tend",
+                "terms": {
+                  "days": 30
+                }
+              }
+            },
+            {
+              "value": 100,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "choice_changed": true
+        },
+        {
+          "group": "values",
+          "dimension": "reciprocity",
+          "choices": [
+            {
+              "value": 0,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "value": 100,
+              "goal": "growth",
+              "route": "legacy",
+              "action": {
+                "verb": "start_with_lots",
+                "terms": {
+                  "inputs": [
+                    {
+                      "lot": "medium.0",
+                      "quantity": 4
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "choice_changed": false
+        }
+      ],
+      "exact_resume": true,
+      "population500": {
+        "count": 500,
+        "actual_distinct_actors": 500,
+        "neural_decisions": 500,
+        "wall_seconds": 9.69128189998446,
+        "target_seconds": 1,
+        "budget_pass": false,
+        "bounded_cold_start_only": true,
+        "p95_decision_ms": 3.55505
+      },
+      "behavior_worlds_not_used_for_model_selection": true,
+      "full_product_acceptance": false
+    }
+  },
+  "default_replaced": false,
+  "full_product_acceptance": false,
+  "browser_verification": "not completed: loopback sandbox access denied; approval review timed out"
+}

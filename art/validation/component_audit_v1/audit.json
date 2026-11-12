@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "purpose": "component_validation",
+  "correction_limit": 2,
+  "nodes": {
+    "plinth:part_detail": {
+      "status": "passed",
+      "revision": 4,
+      "corrections": 1,
+      "history": [
+        {
+          "revision": 1,
+          "hashes": {
+            "art\\references\\component_audit_v1\\plinth.png": "7757ccd9d45e2bf079d10e62557f4cc8892051e5d6671851c080d68328ab60bc",
+            "art\\validation\\component_audit_v1\\plinth_image.api.json": "9a488975469eaca6c9dd14d5370ece0397bf330624edbdb13d68c2898ff1709e",
+            "art\\validation\\component_audit_v1\\plinth_image_check.json": "ada6ebfef203e8c9e16e8e4748e703ede2fa1dd44d1477ab51cb1f25f3342725",
+            "art\\validation\\component_audit_v1\\plinth_visual_initial.json": "0e443b48b302dfa7d8e89e167f5b8f9d9bf212c0aec25a280d13535f752155af"
+          },
+          "technical": {
+            "verdict": "passed",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_image_check.json"
+            ]
+          },
+          "visual": {
+            "verdict": "needs_fix",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_visual_initial.json",
+              "art/references/component_audit_v1/plinth.png"
+            ]
+          },
+          "issues": [
+            {
+              "location": "whole image",
+              "cause": "Two tall stone columns and a cornice instead of one low square stone base",
+              "repair": "Generate one squat square stone solid with broad top and no attached column"
+            }
+          ],
+          "action": "Remove tall-column wording; request one low square foundation stone",
+          "reviewer": "independent_component_visual_review",
+          "time": 1794840325.1106837,
+          "dependency_versions": {}
+        },
+        {
+          "revision": 2,
+          "hashes": {
+            "art\\references\\component_audit_v1\\plinth_r1.png": "602d10e6c03be233b8d2e7d9f78da3e5bf7f874ecd71bba061e72bab05f1f9a4",
+            "art\\validation\\component_audit_v1\\plinth_image_r1.api.json": "fb07642da7dc7b1673d98b4ad9fa53dd02d38b478f0647964af6eabe78865279",
+            "art\\validation\\component_audit_v1\\plinth_image_check_r1.json": "961e9bfcae9d873f2475b950017c02046bcba2e8c4a74321647a05a7eaf33ef6",
+            "art\\validation\\component_audit_v1\\plinth_visual_r1.json": "fc80796704318d70535ef7781b0ffebcf20c590fe223cc85873587a6eeaf6ebd"
+          },
+          "technical": {
+            "verdict": "passed",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_image_check_r1.json"
+            ]
+          },
+          "visual": {
+            "verdict": "needs_fix",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_visual_r1.json"
+            ]
+          },
+          "issues": [
+            {
+              "location": "whole block proportions and top",
+              "cause": "Base is too tall, top maze-like grooves conflict with a broad bearing plane",
+              "repair": "One thin solid paving slab with smooth top"
+            }
+          ],
+          "action": "Flatten base proportions and remove top grooves",
+          "reviewer": "executor_visual",
+          "time": 1794840391.875335,
+          "dependency_versions": {}
+        },
+        {
+          "revision": 3,
+          "hashes": {
+            "art\\references\\component_audit_v1\\plinth_r2.png": "b7389a9f4b4ad76e16b516bdbef48c09a0a0f2f48a105e4897d0efae8d664515",
+            "art\\validation\\component_audit_v1\\plinth_image_r2.api.json": "532818e967633137b7aaa687ef59bfc0266277c144d1d9e7b97727feafe49fa1",
+            "art\\validation\\component_audit_v1\\plinth_image_check_r2.json": "d676baceafa594178894969624da5a28e5840297d22a6b020556bd8c4c926eb7",
+            "art\\validation\\component_audit_v1\\plinth_visual_r2.json": "9e77ffc51641f8ad74e25a51a671e6e7c0fed063fe70b509640aa05262ea5e0f"
+          },
+          "technical": {
+            "verdict": "passed",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_image_check_r2.json"
+            ]
+          },
+          "visual": {
+            "verdict": "needs_fix",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_visual_r2.json"
+            ]
+          },
+          "issues": [
+            {
+              "location": "whole image",
+              "cause": "Three separate stone slabs instead of one standalone base",
+              "repair": "User decision required after two unsuccessful corrections"
+            }
+          ],
+          "action": "Stop plinth retrying and await user decision",
+          "reviewer": "executor",
+          "time": 1794840536.679587,
+          "dependency_versions": {}
+        },
+        {
+          "revision": 4,
+          "hashes": {
+            "art\\references\\component_audit_v1\\plinth_isolated.png": "7eb273052c9fee392de7d8115450e5ce8a97c974921a95b97683ef89cffaa219",
+            "art\\validation\\component_audit_v1\\plinth_isolation.json": "580c0b3ec465ad99ede603658abfdb7b63a5eb6b5cf8380d26310212b8645818",
+            "art\\validation\\component_audit_v1\\plinth_isolated_check.json": "dbcfd149ba3e658b8bc197c35dd4ff8240318eecb46ff2e85d09f4e7b42e2c3e",
+            "art\\validation\\component_audit_v1\\plinth_isolated_visual.json": "f4b8058bd9496645a663085e43fcc2ab9b0a8944016c3f95e944cf31b13d22f9"
+          },
+          "technical": {
+            "verdict": "passed",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_isolated_check.json"
+            ]
+          },
+          "visual": {
+            "verdict": "passed",
+            "evidence": [
+              "art\\validation\\component_audit_v1\\plinth_isolated_visual.json"
+            ]
+          },
+          "issues": [],
+          "action": "User-authorized isolation passed; inspect mesh thickness next",
+          "reviewer": "independent_component_visual_review",
+          "time": 1794840768.4003751,
+          "dependency_versions": {}
+        }
+      ],
+      "stopped": false
+    }
+  },
+  "human": {
+    "design": null,
+    "final": null
+  },
+  "events": [
+    {
+      "event": "correction",
+      "node": "plinth:part_detail",
+      "round": 1,
+      "action": "Replace two high columns with a single low stone base",
+      "time": 1794840325.1240969
+    },
+    {
+      "event": "correction",
+      "node": "plinth:part_detail",
+      "round": 2,
+      "action": "Generate a single flat stone slab, thin side and broad smooth top",
+      "time": 1794840391.8864844
+    },
+    {
+      "event": "user_resume",
+      "node": "plinth:part_detail",
+      "previous_corrections": 2,
+      "evidence": "art\\validation\\component_audit_v1\\user_plinth_resume.json",
+      "sha256": "0995bb3b80057a96c8119235610a8e044cebe357ff3cfaccb255056198d19a78",
+      "message": "允许从最后一张图裁取主石块，作为柱础继续验证（推荐）",
+      "time": 1794840707.9401577
+    },
+    {
+      "event": "correction",
+      "node": "plinth:part_detail",
+      "round": 1,
+      "action": "User-authorized isolation of the central stone block; preserve source silhouette",
+      "time": 1794840707.9515507
+    }
+  ]
+}

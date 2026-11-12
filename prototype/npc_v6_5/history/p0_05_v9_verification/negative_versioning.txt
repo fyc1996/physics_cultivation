@@ -1,0 +1,9 @@
+test_negative_independent_root_blocks_three_versioning_mutations_before_execution (test_versioning.VersioningTest.test_negative_independent_root_blocks_three_versioning_mutations_before_execution) ... ok
+test_negative_release_bootstrap_rejects_replaced_verifier_and_anchor (test_versioning.VersioningTest.test_negative_release_bootstrap_rejects_replaced_verifier_and_anchor) ... ok
+test_negative_replaced_powershell_launcher_fails_external_preflight (test_versioning.VersioningTest.test_negative_replaced_powershell_launcher_fails_external_preflight) ... ok
+test_negative_unapproved_registry_change_breaks_release_anchor (test_versioning.VersioningTest.test_negative_unapproved_registry_change_breaks_release_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.376s
+
+OK

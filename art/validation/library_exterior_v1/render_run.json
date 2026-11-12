@@ -1,0 +1,13 @@
+{
+  "prompt_id": "8913dcf5-0fc8-4c08-8c93-4afcaab2d8cf",
+  "outputs": [
+    "art\\references\\library_exterior_v1\\refined_00001_.png",
+    "art\\references\\library_exterior_v1\\exterior_hd_00001_.png"
+  ],
+  "input_image": "blender\\previews\\scripture_library_exterior_v1\\exterior_three_quarter.png",
+  "seconds": 205.39,
+  "method": "Blender geometry guidance + SDXL denoise 0.20 + RealESRGAN x2",
+  "reviewed": true,
+  "completed_at": "2026-11-16T22:19:39.498280+08:00",
+  "visual_assessment": "delivery_check.json"
+}

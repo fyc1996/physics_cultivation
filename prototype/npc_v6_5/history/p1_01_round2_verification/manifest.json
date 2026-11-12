@@ -1,0 +1,241 @@
+{
+  "stage": "P1-01",
+  "status": "passed",
+  "revision": "round2/1",
+  "reviewed_version": "npc_v6_5(20261205-144303)",
+  "started_at": "2026-12-05T14:57:53.879267+00:00",
+  "finished_at": "2026-12-05T14:58:13.781497+00:00",
+  "environment": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "win-amd64"
+  },
+  "source": {
+    "sha256": "b215b6f27e4cca186e8613258cf39b19effbb1f89408cf7146550a19b6ba85d0",
+    "files": {
+      "P1_01_WORLD_RUNTIME.md": "8c95fb6d0f220c92294823c12fca87f60fd207521b1c885822dc28f6a72d8047",
+      "contracts/p1_actor_state.schema.json": "bf30d4d3a5f4e0643d5b5d9299286ebab590b297224e6f47a62561240dba1e7a",
+      "contracts/p1_authority_event.schema.json": "347b05d0df32c18b413d1ff6caa547ecfa743eb05ea024115c417c632de1dd45",
+      "contracts/p1_tick_order.json": "78ce140e974082252fd049d7b83cfe2d518839303d6d223412e71c2bcf394624",
+      "npc_training/world_events.py": "b1911980d9a95cadd747e584ea15244186aff29e59ba2fc33d1ed617f788a5e9",
+      "npc_training/world_ledger.py": "5b8bca0261d8d370cd6b9879489874b6c6b3798ee285c73b2b91065fb217cd40",
+      "npc_training/world_runtime.py": "b4bf4404e990104734fcfe81767d0ad747e352237c4f787b1a6804410df5189b",
+      "npc_training/world_schedule.py": "49d6f00fd13781635228eae3b3669ba37152b97909a887431e940188af2def19",
+      "npc_training/world_state.py": "a0666e2592b6c073dc4c413927c06414eb19eea51fb7d651c3d477a6ff1f7278",
+      "p1_tests/test_world_hardening.py": "5378d8c4786a1761265d2d6738f39f30fa5a03f2742e9340579cac99978b49f5",
+      "p1_tests/test_world_round2.py": "3c2717228939bd19b9052747563e6047a5afe0164f165c843148b99b21157f11",
+      "p1_tests/test_world_runtime.py": "7fcef87a3de96b0daea2cb0fe9ea3e088ecbd1f673820e27774e5d0e787ac617"
+    }
+  },
+  "results": {
+    "p1_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "p1_tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "p1_unittest.txt",
+      "sha256": "cd184f215fad117a940039f4a10c5fdc3a13d6d7d5bd1e9442be82273f1dfa2f",
+      "tests_run": 36,
+      "failures": 0,
+      "errors": 0
+    },
+    "round2_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "p1_tests",
+        "-p",
+        "test_world_round2.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "round2_unittest.txt",
+      "sha256": "569a688a4397a9a333d47a70374e616d266a4fe54f10e2b6e3052ded669678f9",
+      "tests_run": 12,
+      "failures": 0,
+      "errors": 0
+    },
+    "contention": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "p1_tests",
+        "-p",
+        "test_world_hardening.py",
+        "-k",
+        "test_a08",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "contention.txt",
+      "sha256": "73b4b5e3c1ff5e7e5c37e5b66aeb4f86697c68aca2f67122ebe7559a8560e6c5",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "p0_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "p0_unittest.txt",
+      "sha256": "f558d314c41e172f02681652d0f697b2bbf7c5b9a081bc86da9ab102cc5c2c51",
+      "tests_run": 154,
+      "failures": 0,
+      "errors": 0
+    },
+    "validate_schema": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_schema"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_schema.txt",
+      "sha256": "e8caf6113898a4fd148614d9d9728efa3e7a091cbb9ac7fa9c747032356de7ef"
+    },
+    "validate_world": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_world"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_world.txt",
+      "sha256": "667b20ed0946165b1bdc767835b7385f1c63da02e56466b8bb890c79347eb2e6"
+    },
+    "validate_scenarios": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_scenarios"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_scenarios.txt",
+      "sha256": "319ab7eca8f450d4e2024885d2d06da8b310ccd55c956bfe112645596131b169"
+    },
+    "validate_acceptance": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_acceptance.txt",
+      "sha256": "b81b8d5cdfe1127a214690118a312cce099eb997c69548b6e59fe43d57d5cd72"
+    },
+    "smoke_2": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.world_runtime",
+        "--seed",
+        "17",
+        "--actors",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "smoke_2.json",
+      "sha256": "61834ef3fa3c875a835581ec7438be0a79236ccdddefb8b6c85902f71fbe780f"
+    },
+    "smoke_20": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.world_runtime",
+        "--seed",
+        "17",
+        "--actors",
+        "20"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "smoke_20.json",
+      "sha256": "c9c3e3e28dbe77f9da897ed3e84a662c78135a5d0c232cd7f80ac486bbe451a3"
+    }
+  },
+  "smoke": {
+    "smoke_2": {
+      "actors": 2,
+      "sites": 3,
+      "at_s": 60,
+      "events": 6,
+      "completed_actors": 2,
+      "resource_actors": 2,
+      "activity_kinds": [
+        "practice",
+        "travel"
+      ],
+      "resource_conserved": true,
+      "repeated_output_matches": true
+    },
+    "smoke_20": {
+      "actors": 20,
+      "sites": 3,
+      "at_s": 60,
+      "events": 42,
+      "completed_actors": 20,
+      "resource_actors": 20,
+      "activity_kinds": [
+        "practice",
+        "research",
+        "travel"
+      ],
+      "resource_conserved": true,
+      "repeated_output_matches": true
+    }
+  },
+  "previous_manifest": "history/p1_01_hardening_verification/manifest.json",
+  "world_contract_sha256": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+  "p0_acceptance_sha256": "95591d8ffe95eb40988a74e79f287f8aab5d01e2f4d5d0eb714f485124529504"
+}

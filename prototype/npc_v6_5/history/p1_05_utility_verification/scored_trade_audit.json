@@ -1,0 +1,3228 @@
+[
+  {
+    "schema_version": "npc-utility-score/1",
+    "score_mode": "runtime",
+    "rule_version": "p1-05-rule-prior/1",
+    "config_sha256": "5bace228cc88a1ec46a45cad6793875854363eee0a8f481f8693c136d97e3ed6",
+    "selected_candidate_id": "0401a21e5f2e60917ac9199a2fdf547cc3fd950c562ad0a568b48825c2abe893",
+    "tie_break": "candidate_id_ascending",
+    "scores": [
+      {
+        "candidate_id": "0401a21e5f2e60917ac9199a2fdf547cc3fd950c562ad0a568b48825c2abe893",
+        "template": "trade.offer",
+        "subtype": "open_trade",
+        "terms": {
+          "counterparty_ref": "b",
+          "offer_valid_for_s": 8,
+          "start_not_before_s": 1,
+          "start_before_s": 8,
+          "item_ref": "herbs",
+          "quantity": 1,
+          "price_stones": 3,
+          "exchange_within_s": 5
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": true,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [
+          "counterparty_or_terms_unconfirmed"
+        ],
+        "components": {
+          "V": 0.024917749999999995,
+          "D": 0.18122,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.0675,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": true,
+            "known": true,
+            "value": 0.5525,
+            "source": "subtype_rule"
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": true,
+            "known": true,
+            "value": 0.82,
+            "source": "conditional_subtype_rule"
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0.22652499999999998,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": true,
+            "value": 0.0375,
+            "source": "visible_risk_reserve"
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "5a0431e0b4b4d59f633c5869d1905fb4fad5ed34078cec2210566d9878ac6aa0",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0.099671,
+              "benevolence": 0.06795749999999999,
+              "conformity": 0.0,
+              "hedonism": 0.0,
+              "power": 0.0,
+              "security": 0.0,
+              "self_direction": 0.08154899999999998,
+              "stimulation": 0.0,
+              "tradition": 0.0,
+              "universalism": 0.0
+            },
+            "success_assumption": 0.45304999999999995
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0.22652499999999998,
+              "weighted_impact": 0.18122
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.4,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0.5,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0.3,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "hope": 0.0,
+              "gratitude": 0.0,
+              "resentment": -0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": "spirit_stones",
+            "amount": 3,
+            "resource_budget": 20,
+            "Q": 0.15,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0.0375,
+            "risk_inputs": {
+              "counterparty_or_terms_unconfirmed": 0.15
+            }
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.051716324999999994,
+        "A": 0.051716324999999994,
+        "runtime": 0.051716324999999994,
+        "contributions": {
+          "V": 0.007475324999999998,
+          "D": 0.054366,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.010125,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+        "template": "time.wait",
+        "subtype": "wait",
+        "terms": {
+          "seconds": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.008333333333333333,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "net_loss": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": true,
+            "value": 1,
+            "source": "candidate_terms"
+          },
+          "severe_harm_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "133517c6e51dd64cea2e7e521c5517661d00eb3d65d7550d5cf6c6d82b25d27b",
+        "attempt": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": 0,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0,
+              "self_direction": 0,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.05,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": -0.1,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": null,
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": -0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": 1,
+            "elapsed_source": "candidate_terms",
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": 0.03333333333333333,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.00125,
+        "A": -0.00125,
+        "runtime": -0.00125,
+        "contributions": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.00125,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "e2b4fd43b6341ea88262939e3463d4ea497a87d8d37ac0b8e6f11e2d620428fc",
+        "template": "trade.offer",
+        "subtype": "open_trade",
+        "terms": {
+          "counterparty_ref": "b",
+          "offer_valid_for_s": 8,
+          "start_not_before_s": 1,
+          "start_before_s": 8,
+          "item_ref": "herbs",
+          "quantity": 1,
+          "price_stones": 4,
+          "exchange_within_s": 5
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": true,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [
+          "counterparty_or_terms_unconfirmed"
+        ],
+        "components": {
+          "V": 0.024917749999999995,
+          "D": 0.18122,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.08499999999999999,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": true,
+            "known": true,
+            "value": 0.5525,
+            "source": "subtype_rule"
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": true,
+            "known": true,
+            "value": 0.82,
+            "source": "conditional_subtype_rule"
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0.22652499999999998,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": true,
+            "value": 0.0375,
+            "source": "visible_risk_reserve"
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "eef9474c6530a99edb9ae936844ad238ea0977f3812264a34e99b4107b6f42dc",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0.099671,
+              "benevolence": 0.06795749999999999,
+              "conformity": 0.0,
+              "hedonism": 0.0,
+              "power": 0.0,
+              "security": 0.0,
+              "self_direction": 0.08154899999999998,
+              "stimulation": 0.0,
+              "tradition": 0.0,
+              "universalism": 0.0
+            },
+            "success_assumption": 0.45304999999999995
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0.22652499999999998,
+              "weighted_impact": 0.18122
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.4,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0.5,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0.3,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "hope": 0.0,
+              "gratitude": 0.0,
+              "resentment": -0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": "spirit_stones",
+            "amount": 4,
+            "resource_budget": 20,
+            "Q": 0.2,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0.0375,
+            "risk_inputs": {
+              "counterparty_or_terms_unconfirmed": 0.15
+            }
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.049091325,
+        "A": 0.049091325,
+        "runtime": 0.049091325,
+        "contributions": {
+          "V": 0.007475324999999998,
+          "D": 0.054366,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.01275,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      }
+    ],
+    "actor_ref": "a",
+    "observation_ref": "342ca6c259836e8908476c4c62edb23412e99eee235ffed7183f509eb18fd0f3",
+    "observed_at_s": 0,
+    "scoring_ref": "de1fafbe054cb75eb2c11597dd541132ddc04cc34228881cb991a2bd9962a81e",
+    "decision_id": "utility.0",
+    "execution": {
+      "command_id": "utility.0",
+      "at_s": 0,
+      "decision": "accepted",
+      "reason": null
+    }
+  },
+  {
+    "schema_version": "npc-utility-score/1",
+    "score_mode": "runtime",
+    "rule_version": "p1-05-rule-prior/1",
+    "config_sha256": "5bace228cc88a1ec46a45cad6793875854363eee0a8f481f8693c136d97e3ed6",
+    "selected_candidate_id": "b2243e32397e741f5dcc6eb35e00e4d3ee6722987183fc244bf8465d64dc894c",
+    "tie_break": "candidate_id_ascending",
+    "scores": [
+      {
+        "candidate_id": "05f192ff7d073b0b8bdb478a1ecaaba0881c64fa37c8d08b707355a7e8c59c5d",
+        "template": "transaction.counter",
+        "subtype": "counteroffer",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1,
+          "kind": "trade",
+          "revised_terms": {
+            "exchange_within_s": 5,
+            "item_ref": "stock:herbs",
+            "price_stones": 4,
+            "quantity": 1
+          },
+          "offer_valid_for_s": 8,
+          "start_not_before_s": 1,
+          "start_before_s": 8
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": true,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [
+          "counteroffer_may_be_declined"
+        ],
+        "components": {
+          "V": 0.021987104,
+          "D": 0.09098112,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.014000000000000002,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": true,
+            "known": true,
+            "value": 0.49879999999999997,
+            "source": "subtype_rule"
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": true,
+            "known": true,
+            "value": 0.76,
+            "source": "conditional_subtype_rule"
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0.11372639999999999,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": true,
+            "value": 0.035,
+            "source": "visible_risk_reserve"
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "a6d7a65ff0f92cb6ce021f125ba6f0e8dae394b4329599deda2a767daf59f39e",
+        "attempt": "80700dd0553ed4923c03ae6086fb85bba49248908699afa4ef02d0ef299117dc",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0.0,
+              "benevolence": 0.0,
+              "conformity": 0.0,
+              "hedonism": 0.0,
+              "power": 0.0758176,
+              "security": 0.06065408,
+              "self_direction": 0.08339935999999999,
+              "stimulation": 0.0,
+              "tradition": 0.0,
+              "universalism": 0.0
+            },
+            "success_assumption": 0.379088
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0.11372639999999999,
+              "weighted_impact": 0.09098112
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.4,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0.65,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0.25,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "a",
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "resentment": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0.035,
+            "risk_inputs": {
+              "counteroffer_may_be_declined": 0.14
+            }
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.0317904672,
+        "A": 0.0317904672,
+        "runtime": 0.0317904672,
+        "contributions": {
+          "V": 0.0065961312,
+          "D": 0.027294336,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0021000000000000003,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "6f2125e7485ea677768565083cb5e8b505ea1429b812975bd837bc37c3c9af33",
+        "template": "transaction.decline",
+        "subtype": "decline",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": 0.021000000000000005,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.0,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "a6d7a65ff0f92cb6ce021f125ba6f0e8dae394b4329599deda2a767daf59f39e",
+        "attempt": "6f2125e7485ea677768565083cb5e8b505ea1429b812975bd837bc37c3c9af33",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": 0,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0.07,
+              "self_direction": 0.14,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0.3,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0.15,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": -0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "a",
+            "relation": null,
+            "emotion_contributions": {
+              "fear": 0.0,
+              "resentment": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.006300000000000001,
+        "A": 0.006300000000000001,
+        "runtime": 0.006300000000000001,
+        "contributions": {
+          "V": 0.006300000000000001,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "930d0f22ce0eacaa006ac18db19362627fee319133af9c5bddef75cc6480eb06",
+        "template": "time.wait",
+        "subtype": "wait",
+        "terms": {
+          "seconds": 8
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.06666666666666667,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "net_loss": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": true,
+            "value": 8,
+            "source": "candidate_terms"
+          },
+          "severe_harm_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "133517c6e51dd64cea2e7e521c5517661d00eb3d65d7550d5cf6c6d82b25d27b",
+        "attempt": "930d0f22ce0eacaa006ac18db19362627fee319133af9c5bddef75cc6480eb06",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": 0,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0,
+              "self_direction": 0,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.05,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": -0.1,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": null,
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": -0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": 8,
+            "elapsed_source": "candidate_terms",
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": 0.26666666666666666,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.01,
+        "A": -0.01,
+        "runtime": -0.01,
+        "contributions": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.01,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "b2243e32397e741f5dcc6eb35e00e4d3ee6722987183fc244bf8465d64dc894c",
+        "template": "transaction.accept",
+        "subtype": "continue_plan",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": true,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [
+          "counterparty_commitment_unconfirmed"
+        ],
+        "components": {
+          "V": 0.050688000000000004,
+          "D": 0.27878400000000003,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.012,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0.34848,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": true,
+            "value": 0.03,
+            "source": "visible_risk_reserve"
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "a6d7a65ff0f92cb6ce021f125ba6f0e8dae394b4329599deda2a767daf59f39e",
+        "attempt": "b2243e32397e741f5dcc6eb35e00e4d3ee6722987183fc244bf8465d64dc894c",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0.19008,
+              "benevolence": 0.0,
+              "conformity": 0.198,
+              "hedonism": 0.0,
+              "power": 0.0,
+              "security": 0.1188,
+              "self_direction": 0.0,
+              "stimulation": 0.0,
+              "tradition": 0.0,
+              "universalism": 0.0
+            },
+            "success_assumption": 0.792
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0.34848,
+              "weighted_impact": 0.27878400000000003
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0,
+              "productiveness": 0.3,
+              "responsibility": 0.72,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "a",
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0.03,
+            "risk_inputs": {
+              "counterparty_commitment_unconfirmed": 0.12
+            }
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.0970416,
+        "A": 0.0970416,
+        "runtime": 0.0970416,
+        "contributions": {
+          "V": 0.0152064,
+          "D": 0.0836352,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0018,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      }
+    ],
+    "actor_ref": "b",
+    "observation_ref": "cfc2741b58cf27949df68e0b298c430da49599ed7555ef2f53076bc7ba5ea132",
+    "observed_at_s": 0,
+    "scoring_ref": "db28b69302b80fd3d6dba4fb3ab47b5142c76a6134a5e2b12b8ffb50822333bd",
+    "decision_id": "utility.1",
+    "execution": {
+      "command_id": "utility.1",
+      "at_s": 0,
+      "decision": "accepted",
+      "reason": null
+    }
+  },
+  {
+    "schema_version": "npc-utility-score/1",
+    "score_mode": "runtime",
+    "rule_version": "p1-05-rule-prior/1",
+    "config_sha256": "5bace228cc88a1ec46a45cad6793875854363eee0a8f481f8693c136d97e3ed6",
+    "selected_candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+    "tie_break": "candidate_id_ascending",
+    "scores": [
+      {
+        "candidate_id": "5c9b57ef97cf8a588fda3f961c0b90bbc9f6cbc888c5fd6c8bed8c9ac1aa3e81",
+        "template": "transaction.cancel",
+        "subtype": "cancel",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": -0.014,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.0,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "5c9b57ef97cf8a588fda3f961c0b90bbc9f6cbc888c5fd6c8bed8c9ac1aa3e81",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": -0.25,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0.05,
+              "self_direction": 0.06,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0,
+              "productiveness": 0,
+              "responsibility": -0.45,
+              "sociability": 0,
+              "assertiveness": 0.2,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": -0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "fear": 0.0,
+              "resentment": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.0042,
+        "A": -0.0042,
+        "runtime": -0.0042,
+        "contributions": {
+          "V": -0.0042,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+        "template": "time.wait",
+        "subtype": "wait",
+        "terms": {
+          "seconds": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.008333333333333333,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "net_loss": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": true,
+            "value": 1,
+            "source": "candidate_terms"
+          },
+          "severe_harm_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "133517c6e51dd64cea2e7e521c5517661d00eb3d65d7550d5cf6c6d82b25d27b",
+        "attempt": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": 0,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0,
+              "self_direction": 0,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.05,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": -0.1,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": null,
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": -0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": 1,
+            "elapsed_source": "candidate_terms",
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": 0.03333333333333333,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.00125,
+        "A": -0.00125,
+        "runtime": -0.00125,
+        "contributions": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.00125,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "f1ade64b05e5ce2fdb4947d6a48bbd5ec8d94b01dfc8b14c5d352d08a65e5894",
+        "template": "transaction.start",
+        "subtype": "continue_plan",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": false,
+        "may_fail": true,
+        "selectable": false,
+        "blocked_by": [
+          "outside_scheduled_start"
+        ],
+        "risk_factors": [
+          "execution_requires_world_validation"
+        ],
+        "components": {
+          "V": 0.05184000000000001,
+          "D": 0.28512000000000004,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.060000000000000005,
+          "B": 0,
+          "H": 0.045,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0.35640000000000005,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": true,
+            "value": 0.025,
+            "source": "visible_risk_reserve"
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": true,
+            "value": 6,
+            "source": "visible_fulfillment_window"
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "f1ade64b05e5ce2fdb4947d6a48bbd5ec8d94b01dfc8b14c5d352d08a65e5894",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0.19440000000000002,
+              "benevolence": 0.0,
+              "conformity": 0.2025,
+              "hedonism": 0.0,
+              "power": 0.0,
+              "security": 0.1215,
+              "self_direction": 0.0,
+              "stimulation": 0.0,
+              "tradition": 0.0,
+              "universalism": 0.0
+            },
+            "success_assumption": 0.81
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0.35640000000000005,
+              "weighted_impact": 0.28512000000000004
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0,
+              "productiveness": 0.3,
+              "responsibility": 0.72,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": 6,
+            "elapsed_source": "visible_fulfillment_window",
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": 0.2,
+            "K": 0.025,
+            "risk_inputs": {
+              "execution_requires_world_validation": 0.1
+            }
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": true,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.09208800000000002,
+        "A": 0.09208800000000002,
+        "runtime": 0.13708800000000002,
+        "contributions": {
+          "V": 0.015552000000000003,
+          "D": 0.08553600000000001,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.009000000000000001,
+          "B": -0.0,
+          "H": 0.045,
+          "F": -0.0
+        }
+      }
+    ],
+    "actor_ref": "a",
+    "observation_ref": "0886e5c1c83edfa35831b55d3b51177f6ada0578d4cfe2bead28f2ae03a18f0f",
+    "observed_at_s": 0,
+    "scoring_ref": "b6ef922dff5c7f8f3c28190adb15a94036bf8c488cccc685939ac29b39c6f9aa",
+    "decision_id": "utility.2",
+    "execution": {
+      "command_id": "utility.2",
+      "at_s": 1,
+      "decision": "accepted",
+      "reason": null
+    }
+  },
+  {
+    "schema_version": "npc-utility-score/1",
+    "score_mode": "runtime",
+    "rule_version": "p1-05-rule-prior/1",
+    "config_sha256": "5bace228cc88a1ec46a45cad6793875854363eee0a8f481f8693c136d97e3ed6",
+    "selected_candidate_id": "f1ade64b05e5ce2fdb4947d6a48bbd5ec8d94b01dfc8b14c5d352d08a65e5894",
+    "tie_break": "candidate_id_ascending",
+    "scores": [
+      {
+        "candidate_id": "5c9b57ef97cf8a588fda3f961c0b90bbc9f6cbc888c5fd6c8bed8c9ac1aa3e81",
+        "template": "transaction.cancel",
+        "subtype": "cancel",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": -0.014,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.0,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "5c9b57ef97cf8a588fda3f961c0b90bbc9f6cbc888c5fd6c8bed8c9ac1aa3e81",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": -0.25,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0.05,
+              "self_direction": 0.06,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0,
+              "productiveness": 0,
+              "responsibility": -0.45,
+              "sociability": 0,
+              "assertiveness": 0.2,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": -0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "fear": 0.0,
+              "resentment": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.0042,
+        "A": -0.0042,
+        "runtime": -0.0042,
+        "contributions": {
+          "V": -0.0042,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+        "template": "time.wait",
+        "subtype": "wait",
+        "terms": {
+          "seconds": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.008333333333333333,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "net_loss": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": true,
+            "value": 1,
+            "source": "candidate_terms"
+          },
+          "severe_harm_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "133517c6e51dd64cea2e7e521c5517661d00eb3d65d7550d5cf6c6d82b25d27b",
+        "attempt": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": 0,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0,
+              "self_direction": 0,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.05,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": -0.1,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": null,
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": -0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": 1,
+            "elapsed_source": "candidate_terms",
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": 0.03333333333333333,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.00125,
+        "A": -0.00125,
+        "runtime": -0.00125,
+        "contributions": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.00125,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "f1ade64b05e5ce2fdb4947d6a48bbd5ec8d94b01dfc8b14c5d352d08a65e5894",
+        "template": "transaction.start",
+        "subtype": "continue_plan",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": true,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [
+          "execution_requires_world_validation"
+        ],
+        "components": {
+          "V": 0.05184000000000001,
+          "D": 0.28512000000000004,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.051666666666666666,
+          "B": 0,
+          "H": 0.045,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0.35640000000000005,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": true,
+            "value": 0.025,
+            "source": "visible_risk_reserve"
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": true,
+            "value": 5,
+            "source": "visible_fulfillment_window"
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "f1ade64b05e5ce2fdb4947d6a48bbd5ec8d94b01dfc8b14c5d352d08a65e5894",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0.19440000000000002,
+              "benevolence": 0.0,
+              "conformity": 0.2025,
+              "hedonism": 0.0,
+              "power": 0.0,
+              "security": 0.1215,
+              "self_direction": 0.0,
+              "stimulation": 0.0,
+              "tradition": 0.0,
+              "universalism": 0.0
+            },
+            "success_assumption": 0.81
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0.35640000000000005,
+              "weighted_impact": 0.28512000000000004
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0,
+              "productiveness": 0.3,
+              "responsibility": 0.72,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": 5,
+            "elapsed_source": "visible_fulfillment_window",
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": 0.16666666666666666,
+            "K": 0.025,
+            "risk_inputs": {
+              "execution_requires_world_validation": 0.1
+            }
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": true,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.09333800000000002,
+        "A": 0.09333800000000002,
+        "runtime": 0.13833800000000002,
+        "contributions": {
+          "V": 0.015552000000000003,
+          "D": 0.08553600000000001,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.00775,
+          "B": -0.0,
+          "H": 0.045,
+          "F": -0.0
+        }
+      }
+    ],
+    "actor_ref": "a",
+    "observation_ref": "a8cd37b5a44d79ad9d64e152157e913853502ef412504dc4f20e8e1d1aacb95e",
+    "observed_at_s": 1,
+    "scoring_ref": "f3bdded4b08a4dd161e5636187e8485c4a3691dd249ee9b71e2eec394374120f",
+    "decision_id": "utility.3",
+    "execution": {
+      "command_id": "utility.3",
+      "at_s": 1,
+      "decision": "accepted",
+      "reason": null
+    }
+  },
+  {
+    "schema_version": "npc-utility-score/1",
+    "score_mode": "runtime",
+    "rule_version": "p1-05-rule-prior/1",
+    "config_sha256": "5bace228cc88a1ec46a45cad6793875854363eee0a8f481f8693c136d97e3ed6",
+    "selected_candidate_id": "8b270fa737720e26f22d1fe9c2d91a1b3ddfb7cd9dd84917ea2576a84fb290fb",
+    "tie_break": "candidate_id_ascending",
+    "scores": [
+      {
+        "candidate_id": "5c9b57ef97cf8a588fda3f961c0b90bbc9f6cbc888c5fd6c8bed8c9ac1aa3e81",
+        "template": "transaction.cancel",
+        "subtype": "cancel",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": -0.014,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.0,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "5c9b57ef97cf8a588fda3f961c0b90bbc9f6cbc888c5fd6c8bed8c9ac1aa3e81",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": -0.25,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0.05,
+              "self_direction": 0.06,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0,
+              "productiveness": 0,
+              "responsibility": -0.45,
+              "sociability": 0,
+              "assertiveness": 0.2,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": -0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "fear": 0.0,
+              "resentment": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.0042,
+        "A": -0.0042,
+        "runtime": -0.0042,
+        "contributions": {
+          "V": -0.0042,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "8b270fa737720e26f22d1fe9c2d91a1b3ddfb7cd9dd84917ea2576a84fb290fb",
+        "template": "trade.complete",
+        "subtype": "buy",
+        "terms": {
+          "transaction_ref": "commitment.1",
+          "expected_version": 1
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": true,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [
+          "settlement_requires_world_validation"
+        ],
+        "components": {
+          "V": 0.07785960000000001,
+          "D": 0.479136,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.008,
+          "B": 0,
+          "H": 0.045,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": true,
+            "known": true,
+            "value": 0.8556,
+            "source": "conditional_subtype_rule"
+          },
+          "progress_delta": {
+            "applicable": true,
+            "known": true,
+            "value": 0.59892,
+            "source": "matched_goal"
+          },
+          "net_loss": {
+            "applicable": true,
+            "known": true,
+            "value": 0.02,
+            "source": "visible_risk_reserve"
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "severe_harm_probability": {
+            "applicable": true,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "372cbb886961d60200aea6b86a3423b46fc7d92728b1160a7b1f7549634568df",
+        "attempt": "8b270fa737720e26f22d1fe9c2d91a1b3ddfb7cd9dd84917ea2576a84fb290fb",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0.34224000000000004,
+              "benevolence": 0.0,
+              "conformity": 0.265236,
+              "hedonism": 0.0,
+              "power": 0.0,
+              "security": 0.17112000000000002,
+              "self_direction": 0.0,
+              "stimulation": 0.0,
+              "tradition": 0.0,
+              "universalism": 0.0
+            },
+            "success_assumption": 0.8556
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0.59892,
+              "weighted_impact": 0.479136
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.3,
+              "productiveness": 0,
+              "responsibility": 0.65,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": 0,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": "b",
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "gratitude": 0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": null,
+            "elapsed_source": null,
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": null,
+            "K": 0.02,
+            "risk_inputs": {
+              "settlement_requires_world_validation": 0.08
+            }
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": true,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": 0.16589868,
+        "A": 0.16589868,
+        "runtime": 0.21089868,
+        "contributions": {
+          "V": 0.023357880000000004,
+          "D": 0.1437408,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0012,
+          "B": -0.0,
+          "H": 0.045,
+          "F": -0.0
+        }
+      },
+      {
+        "candidate_id": "c44433bc6083ead4762be3d3e87e4a6d12c041cdad38abf6768d902c2526dae9",
+        "template": "time.wait",
+        "subtype": "wait",
+        "terms": {
+          "seconds": 5
+        },
+        "can_propose": true,
+        "can_execute": true,
+        "may_fail": false,
+        "selectable": true,
+        "blocked_by": [],
+        "risk_factors": [],
+        "components": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": 0.041666666666666664,
+          "B": 0,
+          "H": 0,
+          "F": 0.0
+        },
+        "prior": {
+          "accept_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "fulfillment_given_acceptance": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "progress_delta": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "net_loss": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          },
+          "elapsed_seconds": {
+            "applicable": true,
+            "known": true,
+            "value": 5,
+            "source": "candidate_terms"
+          },
+          "severe_harm_probability": {
+            "applicable": false,
+            "known": false,
+            "value": null,
+            "source": null
+          }
+        },
+        "route": "133517c6e51dd64cea2e7e521c5517661d00eb3d65d7550d5cf6c6d82b25d27b",
+        "attempt": "c44433bc6083ead4762be3d3e87e4a6d12c041cdad38abf6768d902c2526dae9",
+        "details": {
+          "values": {
+            "weights": {
+              "achievement": 0.1,
+              "benevolence": 0.1,
+              "conformity": 0.1,
+              "hedonism": 0.1,
+              "power": 0.1,
+              "security": 0.1,
+              "self_direction": 0.1,
+              "stimulation": 0.1,
+              "tradition": 0.1,
+              "universalism": 0.1
+            },
+            "expected_effects": {
+              "achievement": 0,
+              "benevolence": 0,
+              "conformity": 0,
+              "hedonism": 0,
+              "power": 0,
+              "security": 0,
+              "self_direction": 0,
+              "stimulation": 0,
+              "tradition": 0,
+              "universalism": 0
+            },
+            "success_assumption": 1
+          },
+          "goals": {
+            "resources": {
+              "kind": "resources",
+              "weight": 0.8,
+              "urgency": null,
+              "impact": 0,
+              "weighted_impact": 0.0
+            }
+          },
+          "personality": {
+            "coefficients": {
+              "intellectual_curiosity": 0,
+              "aesthetic_sensitivity": 0,
+              "creative_imagination": 0,
+              "organization": 0.05,
+              "productiveness": 0,
+              "responsibility": 0,
+              "sociability": 0,
+              "assertiveness": 0,
+              "energy_level": -0.1,
+              "compassion": 0,
+              "respectfulness": 0,
+              "trust": 0,
+              "anxiety": 0,
+              "depression": 0,
+              "emotional_volatility": 0
+            },
+            "traits": {
+              "intellectual_curiosity": 50,
+              "aesthetic_sensitivity": 50,
+              "creative_imagination": 50,
+              "organization": 50,
+              "productiveness": 50,
+              "responsibility": 50,
+              "sociability": 50,
+              "assertiveness": 50,
+              "energy_level": 50,
+              "compassion": 50,
+              "respectfulness": 50,
+              "trust": 50,
+              "anxiety": 50,
+              "depression": 50,
+              "emotional_volatility": 50
+            }
+          },
+          "relationships": {
+            "L": 0.0,
+            "E": 0.0,
+            "M": 0.0,
+            "peer_ref": null,
+            "relation": null,
+            "emotion_contributions": {
+              "calm": 0.0,
+              "hope": -0.0
+            },
+            "memory_contributions": {}
+          },
+          "costs": {
+            "resource_ref": null,
+            "amount": 0,
+            "resource_budget": null,
+            "Q": 0.0,
+            "elapsed_seconds": 5,
+            "elapsed_source": "candidate_terms",
+            "time_budget_s": 30,
+            "time_budget_source": "planning_window",
+            "Tc": 0.16666666666666666,
+            "K": 0,
+            "risk_inputs": {}
+          },
+          "morality": {
+            "methods": [],
+            "rules": {},
+            "burdens": {}
+          },
+          "stability": {
+            "emergency": false,
+            "own_action_running": false,
+            "advancing_commitment": false,
+            "repeated_decisions": [],
+            "visible_rebuffs": [],
+            "repeat_penalty": 0.0,
+            "switching_from": null,
+            "switching_penalty": 0
+          }
+        },
+        "U0": -0.0062499999999999995,
+        "A": -0.0062499999999999995,
+        "runtime": -0.0062499999999999995,
+        "contributions": {
+          "V": 0.0,
+          "D": 0.0,
+          "P": 0.0,
+          "R": 0.0,
+          "C": -0.0062499999999999995,
+          "B": -0.0,
+          "H": 0,
+          "F": -0.0
+        }
+      }
+    ],
+    "actor_ref": "a",
+    "observation_ref": "807195dad295c87e052bc2cf56656cf14764d2d0fa7cb1d14f92c01aacecb96e",
+    "observed_at_s": 1,
+    "scoring_ref": "0b535fc3b165dcb1394a397698476ce5875be30acfded008728ebda69d2ae83f",
+    "decision_id": "utility.4",
+    "execution": {
+      "command_id": "utility.4",
+      "at_s": 1,
+      "decision": "accepted",
+      "reason": null
+    }
+  }
+]

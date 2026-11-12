@@ -1,0 +1,127 @@
+.................................................................................................................................
+----------------------------------------------------------------------
+Ran 129 tests in 14.783s
+
+OK
+{
+  "mind_schema": "urn:npc-v65:mind:3",
+  "feature_schema": "npc-features/4",
+  "dimensions": {
+    "state": 160,
+    "candidate": 153
+  },
+  "sha256": {
+    "mind_schema.json": "d205f043bf6786703ab07e955fea27fbc2210bbf81dfcd053ba1ae56b0ca128c",
+    "feature_manifest.json": "37ba6a2fb59fb0c6c294ed616bb1917626acfe47ef358cd2c60af4951b145b6a"
+  },
+  "freeze_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b"
+}
+{
+  "domain_schema": "npc-domain/7",
+  "action_templates": 21,
+  "transaction_kinds": 4,
+  "transitions": 21,
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "world_contract_sha256": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5"
+}
+{
+  "catalog_version": "npc-scenario-catalog/5",
+  "protocol_version": "npc-scenario-split/3",
+  "regression": {
+    "contract_regression": 3,
+    "planned": 14
+  },
+  "base": {
+    "train": 32,
+    "validation": 4,
+    "test": 4
+  },
+  "clusters": {
+    "deal": 10,
+    "social": 6,
+    "growth": 8,
+    "duty": 6,
+    "ethics": 6,
+    "emergency": 4
+  },
+  "challenge": {
+    "action_combinations": 1,
+    "personality_combinations": 1,
+    "geography": 1,
+    "organization_rules": 1,
+    "long_transactions": 1
+  },
+  "p1_replay_designs": 5,
+  "fingerprint": {
+    "sha256": "2c740faf378ed3838ab23f0ae876bf676ef8cb7b01a597fc03c4892456fb8817",
+    "files": {
+      "SCENARIOS.md": "aa87bc0d3adff1b9daa3f468f82a58250b3d642428e9ee9b716b9174b6b1ed32",
+      "contracts/scenario_catalog.json": "60c81a82d6936c81e54cefc28972005838f7980b906d75d650cb075515ccb33f",
+      "contracts/scenario_split.json": "d8efdda42ba9bd3974f8daefba48166372581616f51eca54bb300c97d914aeee",
+      "npc_training/__main__.py": "515bfe925ac3f8d41809fe03f07c69bbb10357cf8fb20a5a9a3d890dce52e09f",
+      "npc_training/replays.py": "1f1690f909b36af96fde9768514592d01938ea9aec475c9bc264cd7797b6174f",
+      "npc_training/scenarios.py": "ff3c2900eb472df59a2836fc2fdfaa40a15cb171326272c29f5fe6034716bfa5",
+      "tests/test_scenarios.py": "fe4ed77a2fe9da444d523f4039ee46f1b8ba4d6d523025406702a79cce7a23a6"
+    }
+  },
+  "world_contract_sha256": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b"
+}
+{
+  "metric_count": 52,
+  "counterfactual_dimensions": 25,
+  "experiments": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G4-F",
+    "G4-P"
+  ],
+  "pending_tasks": 10,
+  "performance_status": "measurement_only",
+  "coverage_units": 219,
+  "fingerprint": {
+    "sha256": "6753a7f9057e2b957a2fc7a7041dcdb2e4f4937f2473261dde77f59440284030",
+    "files": {
+      "ACCEPTANCE.md": "f44a97a0a8aa49eea12e9550a8920335cc605233d684e26afb770ce4c6951c13",
+      "configs/p0_05_benchmark_host.json": "ada71aa3843da77dfaf17aaf6a188a7efd9a798c2cbae5001de950da94f446f6",
+      "contracts/acceptance_metrics.json": "29fcdc560467b0cdd313288d873ce6dce914d22a6ce183901e236690b35261d7",
+      "contracts/acceptance_protocol.json": "2a72ccdaf3ff5366c56501fd99659571ad5f4a49a41ffd3876126d1d8648eea3",
+      "contracts/coverage_registry.json": "0076f636d5a0713a19b3ef06064899dc70944e213f7dc5cc192035d2fe45bf1f",
+      "npc_training/acceptance.py": "6f7d9abbc85101ca7850a39da50dc652d38197f45a73fa7a4333e877f4701732",
+      "npc_training/acceptance_evidence.py": "c49d856f1d33f6ec0f5c4c94c68583f848a962e9454ccdf9deaeb9e6457361c6",
+      "npc_training/acceptance_provenance.py": "285989808dcd9bf69e7a0f279d8a993cbc68fd32b8a22716f02684513eaba073",
+      "npc_training/acceptance_results.py": "9e9cab23c562025061c8413a501f351a0b4378b44160d361b5bf8d316d73947f",
+      "npc_training/versioning.py": "55d71e6710343cd9c51f3c297a0404e14b414049d8f0dd41b861ddf0c884a363",
+      "tests/test_acceptance.py": "b88c05362b96763a45b7438853444445b2f738df2b6a273931023058d7db71b8",
+      "tests/test_versioning.py": "d00e1fd56bf2705cb6df31b2dc8508cfd2e76db9e57cc7c3b350d05982d07947",
+      "tools/verify_acceptance_release.py": "a7da9bf93653bb6c187b300ab6ced133faba49f5b46e42d5044d6cd120bc6b01"
+    }
+  },
+  "dependency_fingerprints": {
+    "feature": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+    "world": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+    "scenario": "2c740faf378ed3838ab23f0ae876bf676ef8cb7b01a597fc03c4892456fb8817"
+  },
+  "status": "frozen",
+  "stage_gate_status": {
+    "G0": "pending",
+    "G1": "pending",
+    "G2": "pending",
+    "G3": "pending",
+    "G4": "pending",
+    "G4-F": "pending",
+    "G4-P": "pending"
+  },
+  "manifest": "history/p0_05_v5_verification/manifest.json"
+}

@@ -1,0 +1,124 @@
+test_r12_initial_inventory_order_is_host_order_across_worlds (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_initial_inventory_order_is_host_order_across_worlds) ... FAIL
+test_r12_replay_does_not_append_event_or_allocate_an_alias (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_replay_does_not_append_event_or_allocate_an_alias) ... FAIL
+test_r12_retransfer_uses_separate_personal_maps_and_keeps_sender_history (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_retransfer_uses_separate_personal_maps_and_keeps_sender_history) ... FAIL
+test_r12_reversed_global_numbers_keep_location_quantity_and_kind (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_reversed_global_numbers_keep_location_quantity_and_kind) ... FAIL
+test_r12_reversed_hidden_numbers_do_not_swap_personal_identities (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_reversed_hidden_numbers_do_not_swap_personal_identities) ... FAIL
+test_r12_same_event_batch_uses_posting_order_across_worlds (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_same_event_batch_uses_posting_order_across_worlds) ... FAIL
+test_r12_successive_batches_keep_old_aliases_and_number_new_ones (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_successive_batches_keep_old_aliases_and_number_new_ones) ... FAIL
+test_r12_trade_settlements_keep_owned_postings_and_direct_delivery_local (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_trade_settlements_keep_owned_postings_and_direct_delivery_local) ... ok
+
+======================================================================
+FAIL: test_r12_initial_inventory_order_is_host_order_across_worlds (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_initial_inventory_order_is_host_order_across_worlds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 712, in test_r12_initial_inventory_order_is_host_order_across_worlds
+    self.assert_acquisitions(sim, "a", rows)
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 646, in assert_acquisitions
+    self.assertEqual(ref, row["resource_ref"])
+AssertionError: 'tx.5.delivery' != 'tx.31.delivery'
+- tx.5.delivery
+?    ^
++ tx.31.delivery
+?    ^^
+
+
+======================================================================
+FAIL: test_r12_replay_does_not_append_event_or_allocate_an_alias (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_replay_does_not_append_event_or_allocate_an_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 727, in test_r12_replay_does_not_append_event_or_allocate_an_alias
+    self.assert_acquisitions(sim, "a", rows)
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 646, in assert_acquisitions
+    self.assertEqual(ref, row["resource_ref"])
+AssertionError: 'tx.6.delivery' != 'tx.9.delivery'
+- tx.6.delivery
+?    ^
++ tx.9.delivery
+?    ^
+
+
+======================================================================
+FAIL: test_r12_retransfer_uses_separate_personal_maps_and_keeps_sender_history (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_retransfer_uses_separate_personal_maps_and_keeps_sender_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 689, in test_r12_retransfer_uses_separate_personal_maps_and_keeps_sender_history
+    self.assert_acquisitions(sim, "a", [left, right])
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 646, in assert_acquisitions
+    self.assertEqual(ref, row["resource_ref"])
+AssertionError: 'tx.7.delivery' != 'tx.19.delivery'
+- tx.7.delivery
+?    ^
++ tx.19.delivery
+?    ^^
+
+
+======================================================================
+FAIL: test_r12_reversed_global_numbers_keep_location_quantity_and_kind (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_reversed_global_numbers_keep_location_quantity_and_kind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 670, in test_r12_reversed_global_numbers_keep_location_quantity_and_kind
+    self.assert_double_batch((("tx.17.delivery", "tx.5.delivery"), ("tx.5.delivery", "tx.17.delivery")),
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 659, in assert_double_batch
+    self.assert_acquisitions(sim, "a", rows)
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 646, in assert_acquisitions
+    self.assertEqual(ref, row["resource_ref"])
+AssertionError: 'tx.5.delivery' != 'tx.17.delivery'
+- tx.5.delivery
+?    ^
++ tx.17.delivery
+?    ^^
+
+
+======================================================================
+FAIL: test_r12_reversed_hidden_numbers_do_not_swap_personal_identities (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_reversed_hidden_numbers_do_not_swap_personal_identities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 667, in test_r12_reversed_hidden_numbers_do_not_swap_personal_identities
+    self.assert_double_batch((("tx.5.delivery", "tx.17.delivery"), ("tx.17.delivery", "tx.5.delivery")))
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 659, in assert_double_batch
+    self.assert_acquisitions(sim, "a", rows)
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 646, in assert_acquisitions
+    self.assertEqual(ref, row["resource_ref"])
+AssertionError: 'tx.5.delivery' != 'tx.17.delivery'
+- tx.5.delivery
+?    ^
++ tx.17.delivery
+?    ^^
+
+
+======================================================================
+FAIL: test_r12_same_event_batch_uses_posting_order_across_worlds (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_same_event_batch_uses_posting_order_across_worlds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 664, in test_r12_same_event_batch_uses_posting_order_across_worlds
+    self.assert_double_batch((("tx.17.delivery", "tx.5.delivery"), ("tx.31.delivery", "tx.29.delivery")))
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 659, in assert_double_batch
+    self.assert_acquisitions(sim, "a", rows)
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 646, in assert_acquisitions
+    self.assertEqual(ref, row["resource_ref"])
+AssertionError: 'tx.5.delivery' != 'tx.17.delivery'
+- tx.5.delivery
+?    ^
++ tx.17.delivery
+?    ^^
+
+
+======================================================================
+FAIL: test_r12_successive_batches_keep_old_aliases_and_number_new_ones (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_successive_batches_keep_old_aliases_and_number_new_ones)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 680, in test_r12_successive_batches_keep_old_aliases_and_number_new_ones
+    self.assert_acquisitions(sim, "a", rows[: (index + 1) * 2])
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_actor_mind.py", line 646, in assert_acquisitions
+    self.assertEqual(ref, row["resource_ref"])
+AssertionError: 'tx.31.delivery' != 'tx.80.delivery'
+- tx.31.delivery
+?    ^^
++ tx.80.delivery
+?    ^^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.445s
+
+FAILED (failures=7)

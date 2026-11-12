@@ -1,0 +1,6 @@
+test_r10_committed_transfer_gives_recipient_a_stable_private_alias (p1_tests.test_actor_mind.PersonalResourceReferenceTest.test_r10_committed_transfer_gives_recipient_a_stable_private_alias) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

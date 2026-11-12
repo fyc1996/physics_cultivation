@@ -1,0 +1,228 @@
+{
+  "asset_id": "scripture_library_exterior_v1",
+  "units": "metres",
+  "storeys": 3,
+  "front_bays": 5,
+  "side_bays": 3,
+  "floor_base_z_m": [
+    1.18,
+    5.38,
+    9.58
+  ],
+  "roof_rise_m": [
+    1.82,
+    1.82,
+    2.1
+  ],
+  "design_decisions": [
+    "Dimensions estimated for this exterior asset",
+    "Hidden elevations authored consistently",
+    "Doors closed; upper interior circulation not modeled"
+  ],
+  "parts": [
+    {
+      "name": "G01_Stone_plinth",
+      "vertices": 24,
+      "polygons": 18,
+      "uv_layers": 1
+    },
+    {
+      "name": "G01_Entrance_steps",
+      "vertices": 56,
+      "polygons": 42,
+      "uv_layers": 1
+    },
+    {
+      "name": "G01_Platform_courses",
+      "vertices": 640,
+      "polygons": 480,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Floor_and_balcony_L1",
+      "vertices": 8,
+      "polygons": 6,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Columns_and_beams_L1",
+      "vertices": 224,
+      "polygons": 168,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Wall_infill_L1",
+      "vertices": 240,
+      "polygons": 180,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Window_recess_L1",
+      "vertices": 120,
+      "polygons": 90,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Door_window_lattice_L1",
+      "vertices": 1472,
+      "polygons": 1104,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Brackets_and_rafters_L1",
+      "vertices": 640,
+      "polygons": 480,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Roof_tiles_L1",
+      "vertices": 17004,
+      "polygons": 5668,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Roof_underlay_L1",
+      "vertices": 416,
+      "polygons": 104,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Fascia_and_hips_L1",
+      "vertices": 1048,
+      "polygons": 786,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Floor_and_balcony_L2",
+      "vertices": 8,
+      "polygons": 6,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Columns_and_beams_L2",
+      "vertices": 224,
+      "polygons": 168,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Wall_infill_L2",
+      "vertices": 256,
+      "polygons": 192,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Window_recess_L2",
+      "vertices": 128,
+      "polygons": 96,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Door_window_lattice_L2",
+      "vertices": 1536,
+      "polygons": 1152,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Brackets_and_rafters_L2",
+      "vertices": 640,
+      "polygons": 480,
+      "uv_layers": 1
+    },
+    {
+      "name": "G05_Balustrade_L2",
+      "vertices": 832,
+      "polygons": 624,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Roof_tiles_L2",
+      "vertices": 15132,
+      "polygons": 5044,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Roof_underlay_L2",
+      "vertices": 416,
+      "polygons": 104,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Fascia_and_hips_L2",
+      "vertices": 1048,
+      "polygons": 786,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Floor_and_balcony_L3",
+      "vertices": 8,
+      "polygons": 6,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Columns_and_beams_L3",
+      "vertices": 224,
+      "polygons": 168,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Wall_infill_L3",
+      "vertices": 256,
+      "polygons": 192,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Window_recess_L3",
+      "vertices": 128,
+      "polygons": 96,
+      "uv_layers": 1
+    },
+    {
+      "name": "G03_Door_window_lattice_L3",
+      "vertices": 1536,
+      "polygons": 1152,
+      "uv_layers": 1
+    },
+    {
+      "name": "G02_Brackets_and_rafters_L3",
+      "vertices": 640,
+      "polygons": 480,
+      "uv_layers": 1
+    },
+    {
+      "name": "G05_Balustrade_L3",
+      "vertices": 832,
+      "polygons": 624,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Roof_tiles_L3",
+      "vertices": 13416,
+      "polygons": 4472,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Roof_underlay_L3",
+      "vertices": 416,
+      "polygons": 104,
+      "uv_layers": 1
+    },
+    {
+      "name": "G04_Fascia_and_hips_L3",
+      "vertices": 1048,
+      "polygons": 786,
+      "uv_layers": 1
+    },
+    {
+      "name": "G06_Entrance_plaque",
+      "vertices": 8,
+      "polygons": 6,
+      "uv_layers": 1
+    },
+    {
+      "name": "G06_Plaque_bronze_border",
+      "vertices": 32,
+      "polygons": 24,
+      "uv_layers": 1
+    }
+  ]
+}

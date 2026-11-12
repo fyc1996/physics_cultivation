@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "default_scene": "02",
+  "style_global": "Semi-realistic Chinese cultivation game environment, credible three-dimensional architecture and terrain, restrained fantasy, quiet lived-in mountain sanctuary, weathered dark timber, charcoal grey clay roof tiles, rough blue-grey stone, faded lime plaster, muted forest green vegetation, soft natural morning daylight, subtle cool warm contrast, readable foreground middle ground and distant mountains, physically plausible materials, restrained ornament, natural human scale.",
+  "style_local": "Readable timber columns and beam joints, layered roof tiles with substantial eaves, naturally worn paving embedded in soil, irregular rock strata, sparse moss in damp joints, asymmetrical old pine branches, realistic bamboo clusters, fine material detail subordinate to large forms, clear near-field silhouettes.",
+  "negative": "anime, cartoon, chibi, flat illustration, ink painting, watercolor, cyberpunk, science fiction, western castle, Japanese torii, oversaturated colors, neon, glowing buildings, floating islands, floating architecture, excessive gold, giant exaggerated eaves, plastic materials, polished wet surfaces everywhere, excessive bloom, overexposure, heavy fog hiding architecture, oversharpening, repetitive buildings, impossible stairs, disconnected roads, warped beams, crooked pillars, melted roof tiles, duplicate bridges, text, labels, captions, lettering, watermark, logo, frame, collage, contact sheet, multi-panel image",
+  "spatial_authority": "docs/art/岚川山宗_空间母版_v2.md",
+  "scenes": {
+    "01": {
+      "name": "宗门正射规划氛围草图",
+      "camera": "正上方俯视，北向上；生成结果不替代坐标母版",
+      "width": 1024, "height": 1024,
+      "prompt": "Top-down orthographic terrain study of one Chinese mountain monastery valley, north at top, low southern entrance at bottom center, main hall in center, residential courtyard groups to southwest, terraced herb fields on west, a three-storey scripture library to northwest, meditation caves in northern cliffs. One main stream runs from northeast to southeast on the eastern side, with one principal multi-span timber bridge on stone piers east of the main hall, workshops on northeast east bank, training court on southeast east bank, animal enclosure further southeast. Broad forest buffers and sparse buildable terraces, connected roads, buildings occupy only a small portion of the valley. One continuous image, no diagrams or labels.",
+      "review": ["以空间母版坐标为准，不将生成图反向替换规划", "南低北高、主轴连续、东西不镜像", "唯一主要木桥 G；溪流东北向东南"]
+    },
+    "02": {
+      "name": "宗门南向北鸟瞰总览",
+      "camera": "南侧高处向北，宽幅环境镜头",
+      "width": 1344, "height": 768,
+      "prompt": "Wide aerial view looking north from above the southern entrance of Lanchuan mountain sect, a spacious mountain valley settlement with generous woodland gaps. A modest timber and stone entrance gate in foreground leads along a continuous central road to a south-facing main hall in the middle distance. Grouped residential courtyards and terraced medicinal fields lie west of the axis, a three-storey scripture library and a bent old pine on the northwest teaching terrace, a few meditation cave entrances on the northern cliffs. A main stream follows the eastern valley from northeast to southeast, one principal multi-span timber beam bridge on stone piers crosses east of the main hall. Workshops stand on the northeastern east-bank terrace, an open training court lies further south on the east bank. Buildings sit on accessible terraces and gentle slopes, natural forest covers most hills, mountains frame the distant horizon. One continuous environment view.",
+      "review": ["避免建筑填满山脊，保留山林缓冲", "A/B/C/D/E/F/G/H/I/J 方位符合母版", "主桥多跨木梁与石桥墩，无凭空新增主要跨河桥"]
+    },
+    "03": {
+      "name": "南部山门与来客货运院",
+      "camera": "A 南侧外部山道，向北，约人眼高度",
+      "width": 1344, "height": 768,
+      "prompt": "Eye-level view looking north along the outer mountain road toward the single southern entrance gate of a modest Chinese cultivation sect. Credible timber beams and stone gate piers, dark grey tiled roof, understated faded vermilion details. The entrance opens onto a continuous road with grouped residential courtyards beyond and a distant glimpse of the main hall roof. A small visitor guard shelter and freight courtyard sit to the southeast of the entrance, a handcart, baskets and stacked goods establish daily use. Worn stone road with a parallel gentle freight ramp, irregular pine and bamboo at the valley edges, only a few small human figures for scale.",
+      "review": ["唯一南山门；东南来客/货运设施", "A 内主路通 B，不以长阶切断物流", "避免巨型牌楼和过度金饰"]
+    },
+    "04": {
+      "name": "主殿与南广场",
+      "camera": "B 南侧广场向北，约人眼高度",
+      "width": 1344, "height": 768,
+      "prompt": "View looking north from a human-scale stone courtyard toward a south-facing Chinese sect main hall. Dark timber columns, readable structural beam joints, substantial charcoal tiled eaves, restrained bronze fittings and sparse faded red cloth. Modest ceremonial steps rise to the entrance while an accessible freight ramp continues beside them. Varied old paving stones sit naturally in earth with sparse moss, trees frame the courtyard, northern cliffs and the northwest teaching hillside form the backdrop. Calm usable open space, a few small disciples, clear near-field material texture, no giant magical floor pattern.",
+      "review": ["B 朝南，广场在南", "仪式阶梯与缓坡物资路线并行", "梁柱承重清晰、瓦层厚实、材质不塑料"]
+    },
+    "05": {
+      "name": "藏经阁与教学台地",
+      "camera": "E 东南侧向西北",
+      "width": 1344, "height": 768,
+      "prompt": "View looking northwest from a teaching terrace toward a three-storey Chinese timber scripture library. Exactly three storeys, coherent stacked floor heights and grey clay roofs, dark wooden lattice windows recessed in pale plaster walls. A distinctive bent ancient pine stands on the southeast side of the library in the near foreground, directional branches and tapered needle clusters. Small reading and teaching spaces connect to a walkable winding hillside path. Natural blue-grey rock terraces, scattered bamboo, quiet daylight, restrained scholarly atmosphere.",
+      "review": ["E 固定为三层", "东南永久标志为弯曲古松", "教学步道与北部折返步道有可通行关系"]
+    },
+    "06": {
+      "name": "弟子生活院落",
+      "camera": "C 主巷向北偏东",
+      "width": 1344, "height": 768,
+      "prompt": "View north-northeast along a gently sloping residential lane in a Chinese mountain sect, several distinct groups of modest timber and plaster courtyard dwellings rather than one dormitory building. A branch lane on the eastern side connects to the central road. Recessed doors and lattice windows, irregular grey roof tiles, small communal kitchen yard, laundry, ceramic water jars, wood piles and baskets, sparse residents performing everyday tasks. Worn uneven stone paving blends into soil and grass at edges, natural pines and bamboo between courtyards, quiet inhabited atmosphere.",
+      "review": ["多组庭院而非单栋宿舍", "东侧支路连接中央路", "日常储藏、炊事、供水与运输空间可读"]
+    },
+    "07": {
+      "name": "西部药谷与运输口",
+      "camera": "D 中层梯田向东北",
+      "width": 1344, "height": 768,
+      "prompt": "View northeast across medicinal herb terraces in the western low valley of a Chinese cultivation sect. Believable varied herb plants grow in irregular terraced beds supported by weathered stone retaining walls. Small gravity-fed irrigation channels arrive from a northwest mountain spring and reservoir, with damp moss only near water. A practical cart-accessible track leads to washing sheds and processing storage on the eastern edge toward residential courtyards. Modest bamboo trellises, baskets, sparse workers, natural slopes and forest buffers, restrained tiny hints of unusual medicinal plants without glow.",
+      "review": ["西北山涧/蓄水池独立灌溉", "东侧加工仓与车马物流口", "不为药谷凭空新增跨主溪桥"]
+    },
+    "08": {
+      "name": "东北炼丹炼器工坊",
+      "camera": "H 东岸台地向西北",
+      "width": 1344, "height": 768,
+      "prompt": "View northwest across the northeastern east-bank workshop terrace of a Chinese cultivation sect. Modest furnace workshops, a separate alchemy courtyard and material storage sheds connect to a broad pack-animal freight lane. The main stream lies west of the terrace and appears toward the left side of this northwest-facing view. Credible stone furnace bases, soot restricted to hot work areas, dark timber frames, clay tile roofs, stacked ore, charcoal baskets, copper vessels and tool racks. Medicinal washing work remains separated from furnace heat and sparks. Soft daylight with localized warm firelight, quiet practical production atmosphere.",
+      "review": ["H 东岸，主溪在西侧", "热作业与药材清洗分区", "料场、炉具、运输道有用途和尺寸"]
+    },
+    "09": {
+      "name": "东南演武场",
+      "camera": "I 东南边缘向北",
+      "width": 1344, "height": 768,
+      "prompt": "View north from the southeastern edge of an open martial training courtyard on the eastern bank of a Chinese mountain sect. Human-scale weathered stone and compacted-earth practice areas, modest timber weapon racks, a low timber railing and sparse disciples with simple training equipment. Northeastern workshop courtyards appear beyond the northern edge at a credible distance, main stream follows the western side. Generous usable open space, irregular natural rock slopes and pine woodland around the terrace, no gigantic glowing arena emblem.",
+      "review": ["I 北侧为 H，避开热作业", "演武尺度真实、留出活动空间", "河岸方向与全景一致"]
+    },
+    "10": {
+      "name": "北部崖壁洞府",
+      "camera": "F 崖上石阶向南",
+      "width": 1344, "height": 768,
+      "prompt": "View south from a walkable stone stair and ledge among a small group of meditation cave dwellings in the northern cliffs of a Chinese mountain sect. A few cave doors at different elevations open directly onto solid accessible platforms, no inaccessible holes suspended in the rock. Naturally layered blue-grey cliff faces, worn timber doors, modest stone thresholds, sparse pine roots and damp moss. Far below, the south-facing main hall roof is visible in the valley; the scripture library remains on the northwest hillside. Quiet restrained spiritual atmosphere, tiny stone ritual markers only, no bright runes or giant waterfalls from every cave.",
+      "review": ["入口落在实际可走平台", "F 分高低层，不无限复制洞府", "向南看见下方 B，E 世界位置保持西北"]
+    },
+    "11": {
+      "name": "主殿内部木构细节",
+      "camera": "B 内部，自南入口向北看",
+      "width": 1216, "height": 832,
+      "prompt": "Interior view looking north from the southern entrance of the same modest Chinese sect main hall. Credible heavy timber posts and beams with readable mortise and tenon connections, real recessed lattice windows and doors, coherent structural spacing and roof load paths. Natural side daylight reveals weathered dark wood grain, low sheen stone flooring, restrained bronze fittings, simple desks, scroll storage and a few cushions. Quiet inhabited scholarly space, clear foreground geometry and depth between wall panels and frames, small warm lantern accents, decoration remains subordinate to structure.",
+      "review": ["B 外部体量、开间、门窗朝向一致", "木框、墙面、窗洞有真实前后层次", "不靠浓雾、泛光、金饰掩盖构造"]
+    },
+    "12": {
+      "name": "北部向南反向俯瞰",
+      "camera": "F 北部高处向南；画面左东右西",
+      "width": 1344, "height": 768,
+      "prompt": "Wide elevated reverse view looking south from the northern meditation cliffs over the same Chinese mountain sect valley. The main hall lies below in the middle distance and the single southern entrance gate is far away at the valley exit. Because the camera faces south, the eastern stream and its one principal multi-span timber bridge appear on the left of the image, while western residences and medicinal terraces appear on the right. The northwest scripture library remains near the camera on the western side. Main road stays continuous, forest buffers separate buildable terraces, roofs become smaller toward the distant southern gate, natural layered mountains and soft atmospheric distance.",
+      "review": ["相机朝南，画面左东右西；不是世界地标镜像", "最远南端 A、下方 B、G 世界桥位不变", "与 02 同地形同建筑身份，不能仅靠相同种子证明一致"]
+    }
+  }
+}

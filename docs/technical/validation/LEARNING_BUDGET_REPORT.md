@@ -33,7 +33,7 @@
 .\prototype\policy_learning\round2\.venv-gpu\Scripts\python.exe -X utf8 -m prototype.npc_policy.learning_budget_audit --output prototype/npc_policy/runs/my-budget-audit
 ```
 
-依赖本地完整v2轨迹/摘要，紧凑副本不能代替完整原件。实施账本见[学习预算首片计划](../../superpowers/plans/2026-11-05-learning-budget.md)。
+依赖本地完整v2轨迹/摘要，紧凑副本不能代替完整原件。实施账本见[学习预算首片计划](../../development/plans/training/2026-11-05-learning-budget.md)。
 
 
 本片4项预算检查及完整294项策略回归通过。一次独立只读审查无Critical/Important；根据审查补足实际接受子集计数，旧审计v1保留。Minor暂缓：自有书免费分支、缺报价掩码的专门额外测试；当前免费测试针对零价持续授权，没有把它称为自有书覆盖。

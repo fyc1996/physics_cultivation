@@ -1,0 +1,72 @@
+"""v5.1 controller with measured world, mind, choice and submission costs."""
+
+from copy import deepcopy
+from time import perf_counter
+import random
+
+from prototype.npc_policy.mind_v5 import digest
+from prototype.npc_policy.mind_v51 import Mind
+from prototype.npc_policy.policy_v51 import choose,teacher
+from .mind_runtime import MindRuntime as Previous
+from .open_autonomy import OpenRuntime
+from .open_checkpoint import snapshot,restore
+from .open_work import current_work
+
+
+class Teacher:
+    source='ENGINEERING_MIND_TEACHER_V51'
+    def score(self,values):return teacher(values)
+
+
+class MindRuntime(Previous):
+    def __init__(self,world,scorer,**kwargs):
+        super().__init__(world,scorer,**kwargs)
+        rng=random.Random(world.state['seed']+510005)
+        self.minds={actor:Mind.create(actor,rng.randrange(2**31)) for actor in sorted(world.state['actors'])}
+        self.scorer=scorer if scorer is not None else Teacher()
+
+    def _decide(self,actor):
+        started=perf_counter();view=self.world.observe(actor);observed=perf_counter()
+        if not view['self']['alive']:
+            del self.reviews[actor];return dict(actor=actor,at=view['at'],status='inactive')
+        now=view['at'];self.last_review[actor]=now;self.reviews[actor]=now+60
+        context=self._context(view);mind=self.minds[actor];mind.observe(context);context['mind']=mind.dump()
+        prepared=perf_counter();profile={}
+        selected,trace=choose(context,mind,self.scorer,collect=getattr(self,'collect',None),profile=profile)
+        action=selected['action'];self.goals[actor]=selected['goal']
+        row=dict(actor=actor,at=now,source=self.scorer.source,context=context,goal=selected['goal'],
+                 action=deepcopy(action),model_ms=round(profile['choice_ms'],3),work_before=current_work(view),
+                 stimuli=self.pending_stimuli[actor],mind_decision=dict(schema='mind-decision/0.5.1',
+                 request=digest(context),selected=selected['key'],route=selected['route'],trace=trace,
+                 operation=selected.get('operation','continue'),model=getattr(self.scorer,'identity',None)))
+        self.pending_stimuli[actor]=[];receipt=None;submitted=perf_counter()
+        if action['verb']=='wait':
+            self.reviews[actor]=now+action['terms']['seconds'];row['status']='waiting'
+        else:
+            receipt=self._submit(view,action);row.update(status='submitted',receipt=receipt)
+            work=current_work(self.world.observe(actor))
+            if receipt['accepted'] and work and work['due'] is not None and work['due']>now:self.reviews[actor]=work['due']
+        executed=perf_counter();mind.record(context,selected,receipt)
+        row['mind_after']=mind.dump()
+        row=self._finish(view,row)
+        profile.update(observe_ms=(observed-started)*1000,mind_context_ms=(prepared-observed)*1000,
+                       submit_ms=(executed-submitted)*1000,finish_ms=(perf_counter()-executed)*1000,
+                       decision_ms=(perf_counter()-started)*1000)
+        row['profile_ms']={key:round(value,4) for key,value in profile.items()}
+        return row
+
+    def checkpoint(self):
+        return dict(schema='mind-runtime/0.5.1',runtime=snapshot(self),model=getattr(self.scorer,'identity',None),
+                    minds={actor:mind.dump() for actor,mind in self.minds.items()})
+
+    @classmethod
+    def restore(cls,saved,scorer):
+        if saved.get('schema')!='mind-runtime/0.5.1' or saved.get('model')!=getattr(scorer,'identity',None):
+            raise ValueError('mind51 checkpoint identity')
+        base=restore(saved['runtime'],scorer,instrument=True)
+        runtime=cls(base.world,scorer,player=base.player)
+        for key,value in vars(base).items():setattr(runtime,key,value)
+        if set(saved['minds'])!=set(runtime.minds):raise ValueError('mind51 population')
+        runtime.minds={actor:Mind.load(state) for actor,state in saved['minds'].items()}
+        if any(actor!=mind.state['actor'] for actor,mind in runtime.minds.items()):raise ValueError('mind51 ownership')
+        return runtime

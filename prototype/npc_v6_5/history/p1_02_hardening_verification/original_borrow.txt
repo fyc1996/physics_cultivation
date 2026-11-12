@@ -1,0 +1,6 @@
+test_borrow_exclusive_access_return_and_refund (test_transactions.TransactionTest.test_borrow_exclusive_access_return_and_refund) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK

@@ -1,0 +1,45 @@
+{
+  "status": "NEEDS_REVISION",
+  "human_approved": false,
+  "method": "SDXL Base text-to-image",
+  "dimensions": [
+    {
+      "file": "art\\references\\library_exterior_20261116_v2\\scene_00001_.png",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "art\\references\\library_exterior_20261116_v2\\candidate_b_00001_.png",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "art\\references\\library_exterior_20261116_v2\\candidate_c_00001_.png",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "seeds": [
+    2026111621,
+    2026111622,
+    2026111623
+  ],
+  "steps": 30,
+  "cfg": 5.5,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "denoise": 1.0,
+  "notes": [
+    "A: 单层横向院落；三层楼面与古松缺失。",
+    "B: 多余侧翼、楼层不明确；古松和缓坡未落实。",
+    "C: 多楼组合、轮廓裁切，光照过暗；古松缺失。"
+  ],
+  "hd_executed": false,
+  "next_condition": "需要更强结构约束的二维引导或另一个实际可用的二维模型，再生成独栋三层外景。"
+}

@@ -1,0 +1,10 @@
+{
+  "verdict": "needs_fix",
+  "issues": [
+    {
+      "location": "whole block proportions and top",
+      "cause": "Base is too tall, top maze-like grooves conflict with a broad bearing plane",
+      "repair": "One thin solid paving slab with smooth top"
+    }
+  ]
+}

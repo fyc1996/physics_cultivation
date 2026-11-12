@@ -1,0 +1,1 @@
+D:\anaconda3\python.exe: can't open file 'D:\\AI\\physics_cultivation\\prototype\\npc_v6_5\\utf8': [Errno 2] No such file or directory

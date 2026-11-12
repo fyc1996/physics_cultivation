@@ -1,0 +1,23 @@
+# SDD ledger — plan: docs/development/plans/world/2026-10-29-npc-lending.md
+
+- Scope: M2a 按个人用炉安排与谨慎程度协商，并让林岚实际执行加工、研习。全套社会认知与模型仍在后续。
+- Ruling: 在当前功能分支延续未提交原型路径，不新建 worktree；代价是集成前需按本轮路径审查用户与本轮改动。
+- Ruling: 先用可解释的借用规则子集实现接受、单字段反提议和拒绝，再扩展通用效用评分；代价是尚不能将该模块当作完整目标规划器。
+- Pre-flight: 新枚举值只追加；v1 读取保持原字段顺序，v2 才读取 NPC 配置、反提议关系及公开回应代码。旧 M1 Core 直接执行仍保持固定行为。
+- RED: 核心31/31、菜单9/9，新增NPC1/10；反提议、拒绝、配置保存、升级、处境判断与自主工作缺失均已观察失败。
+- Task 1: complete — 核心31/31、菜单9/9、新NPC6/10；权威反提议、拒绝、保存配置、真实v1中途动作升级及引用校验均通过。
+- Task 2: 视图、规则选择及事件边界自主工作已写，待 GREEN。
+- Task 2: complete — 核心31/31、旧菜单9/9、NPC10/10；自己的工作由真实物品和动作结算，借物未归还时受阻，归还后恢复。
+- Task 3 RED: 加入6个新菜单情境及新报价余额，旧UI得到8/15，拒绝/反提议/自主活动缺失均由真实状态断言复现。
+- Task 3: 菜单已接当前报价、自定条件、实际反提议确认及可见自主活动，待 GREEN。
+- Task 3: 核心31/31、菜单15/15、NPC10/10 GREEN，共56项；默认三次选择仍可借炉，实际默认押金12、付后余额6；归还退款后仍为18。
+- Final review: 独立只读审阅无 Critical/Minor，发现一项 Important：提议过期解除工作阻塞的时刻未纳入外层推进边界，大步等待导致晚启动。
+- Final regression RED: `expired_offer_unblocks_work_independently_of_step_size` 在旧驱动10/11失败；反例未答复提议第122秒过期，大步推进本应与逐秒推进同在122秒开始工作。
+- Final fix: 将 Open offer 的 expires_at+1 纳入外层下一事件边界；核心31/31、菜单15/15、NPC11/11 GREEN。自动S01及默认游玩、自定条件拒绝、等待NPC工作、v1中途恢复的进程记录均保存在 prototype/interaction_core/build/m2a-*。
+- Scope correction: 用户指出规则版推进过细、延误真实模型验证；立即停止扩充规则，将现有资产/执行/保存底座用于本地模型接入。
+- Model RED: 新增4项模型接口/实际菜单用例，规则替身0/4，未使用模型选择、非法结果未拒绝、来源未显示均观察失败。
+- Model GREEN: 接入受限 LoanView -> 候选 -> 本机 llama.cpp /v1/chat/completions -> candidate_id校验 -> Core命令，保留可见规则回退。四组共61/61通过。
+- Real model: 默认 -Play 通过真实 Qwen3-4B 完成S01；662ms，输入222/输出7token，返回candidate_id=1，对应提高押金；实际付20->6，归还退款6->18，研习进度0->10。请求及原始响应位于 build/model_sessions/642d2706a04a46138fb4db6c88bb07a4/。
+- Environment: 受限工具沙盒拒绝127.0.0.1套接字，真实验证改用允许回环连接的执行权限，未修改推理程序或下载模型。
+- Real cases: 另4次真实调用分别选择counter/accept/counter/decline，耗时611/501/499/489ms；实际接受后20->4，退款4->18，拒绝不交付。退出后仅本次服务停止，关闭端点的另一次菜单测试明确回退且不转移资产。
+- Boundary: 候选条件和后台自主工作仍为规则；当前仅借用协商由模型选择。完整效用评分、关系与消息传播、其他NPC规划、UE仍未实现。

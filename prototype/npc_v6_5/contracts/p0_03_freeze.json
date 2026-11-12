@@ -1,0 +1,43 @@
+{
+  "stage": "P0-03",
+  "status": "frozen",
+  "domain_schema": "npc-domain/7",
+  "world_schema": "urn:npc-v65:world:7",
+  "feature_version": "npc-features/4",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "previous_freeze": {
+    "archive": "history/p0_05_v8_verification/frozen_contract.zip",
+    "archive_sha256": "a0838a9823a7e855f810c869c822da266a67391ac4eb6f0cbae732bb82f36a07",
+    "manifest": "history/p0_03_v7_verification/manifest.json",
+    "freeze_sha256": "50c87d1698352e288616657f2cc832d18f0cf225cd123de9cae35bf55f21ff59"
+  },
+  "git_revision": "e4816d86cc37bbdd86fb07fe523a246abadfbec6",
+  "verification": {
+    "tests_passed": 154,
+    "skipped": 0,
+    "test_scope": "R10 P0 full regression",
+    "run_manifest": "history/p0_05_v9_verification/manifest.json"
+  },
+  "p1_responsibilities": [
+    "advance_authoritative_clock_and_dispatch_due_events",
+    "atomically_persist_reservations_ledger_and_receipts",
+    "recheck_permissions_and_disclosure_at_event_time",
+    "enforce_one_terminal_effect_and_deduplicate_experience",
+    "restore_and_replay_world_under_contention"
+  ],
+  "fingerprint": {
+    "sha256": "f35ca64b926f9a64a415e6b2a6c8f5a11a641eac71a3654d33bbe6044fe8c43c",
+    "files": {
+      "WORLD_CONTRACT.md": "e48a7beb08d5477f5a97554ebfd5638cf7c5a90d38d34328ff9d7258f986252b",
+      "contracts/p0_02_freeze.json": "bed5a09a6d5b970f0b4bcd912ea414b6b893ec5f54260e04e89d0225f8e58840",
+      "contracts/world_contract.json": "0702ee886ea006645d4c67e7f49b8bb01b0faa3ca741cfa33ca48945387d22d1",
+      "contracts/world_schema.json": "3e859534806f88078f297060dd6ecf670ca565982d06b2f1a0b047d8c6970521",
+      "npc_training/domain.py": "78b7e1597cecc64d49cadcfc90cce5e5efc642340906cf625fd3b2c86b61c439",
+      "npc_training/verify_p0_03.py": "988d52baafc1603f18a482c6f4be7531eb0e6acb91eaa523e1477513724f3ecc",
+      "npc_training/world_semantics.py": "e5afe80fb9c2e5cf890de444618ff3ec8ba36265dd9eed4c5fd1215c204c6ef7",
+      "tests/test_domain.py": "c9e6318428d9548b99da4b743f911a2a248e097aba391d1ec1da8184c3d13bd3",
+      "tests/test_world_semantics.py": "d63d1917ca44f9d228cc0199e54229eac322675c6461501a131092d93d32900b"
+    }
+  },
+  "revision": "R10"
+}

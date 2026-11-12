@@ -1,0 +1,1552 @@
+{
+  "export_ok": true,
+  "samples": {
+    "(0, 0)": {
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_raw": 33080,
+      "expected_m": 14.625
+    },
+    "(1008, 1008)": {
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_raw": 36146,
+      "expected_m": 158.34375
+    },
+    "(983, 1078)": {
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_raw": 36075,
+      "expected_m": 155.015625
+    },
+    "(728, 1443)": {
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_raw": 38315,
+      "expected_m": 260.015625
+    },
+    "(1008, 1800)": {
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_raw": 42261,
+      "expected_m": 444.984375
+    }
+  },
+  "landscapes": [
+    {
+      "name": "Landscape_UAID_A85E45CFE404FBD100_1221515703",
+      "location": [
+        -201600.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_extent": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_2_0",
+      "location": [
+        -50400.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        -75600.0,
+        6072.65625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        12667.96875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_3_0",
+      "location": [
+        -50400.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        -25200.0,
+        14901.5625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        8001.5625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_3_0",
+      "location": [
+        0.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        -25200.0,
+        11864.0625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        12403.125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_5_0",
+      "location": [
+        -50400.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        75600.0,
+        19364.0625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        10176.5625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_4_0",
+      "location": [
+        -50400.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        25200.0,
+        18942.1875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        10532.8125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_5_0",
+      "location": [
+        0.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        75600.0,
+        19457.8125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        8090.625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_4_0",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        25200.0,
+        16957.03125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        10614.84375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_0_0",
+      "location": [
+        -201600.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        -176400.0,
+        7732.03125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        8646.09375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_1_0",
+      "location": [
+        -201600.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        -126000.0,
+        13155.46875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        8866.40625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_0_0",
+      "location": [
+        -151200.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        -176400.0,
+        13357.03125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        10924.21875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_1_0",
+      "location": [
+        -151200.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        -126000.0,
+        16785.9375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        11634.375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_2_0",
+      "location": [
+        -201600.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        -75600.0,
+        14852.34375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        8313.28125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_3_0",
+      "location": [
+        -201600.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        -25200.0,
+        19012.5
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        10045.3125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_2_0",
+      "location": [
+        -151200.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        -75600.0,
+        17041.40625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        16146.09375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_3_0",
+      "location": [
+        -151200.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        -25200.0,
+        19666.40625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        18855.46875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_0_0",
+      "location": [
+        -100800.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        -176400.0,
+        2695.3125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        3684.375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_1_0",
+      "location": [
+        -100800.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        -126000.0,
+        2545.3125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        7068.75
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_0_0",
+      "location": [
+        -50400.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        -176400.0,
+        2854.6875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        3525.0
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_1_0",
+      "location": [
+        -50400.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        -126000.0,
+        1579.6875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        6389.0625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_2_0",
+      "location": [
+        -100800.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        -75600.0,
+        349.21875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        9330.46875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_3_0",
+      "location": [
+        -100800.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        -25200.0,
+        11465.625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        11310.9375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_0_0",
+      "location": [
+        50400.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        -176400.0,
+        2571.09375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        3452.34375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_0_0",
+      "location": [
+        0.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        -176400.0,
+        3199.21875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        3438.28125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_1_0",
+      "location": [
+        0.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        -126000.0,
+        5191.40625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        4019.53125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_1_0",
+      "location": [
+        50400.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        -126000.0,
+        5282.8125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        4167.1875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_0_0",
+      "location": [
+        100800.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        -176400.0,
+        13406.25
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        12848.4375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_1_0",
+      "location": [
+        100800.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        -126000.0,
+        17456.25
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        13546.875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_2_0",
+      "location": [
+        50400.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        -75600.0,
+        -3028.125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        13373.4375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_2_0",
+      "location": [
+        0.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        -75600.0,
+        5831.25
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        12628.125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_3_0",
+      "location": [
+        50400.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        -25200.0,
+        -4546.875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        11789.0625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_2_0",
+      "location": [
+        100800.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        -75600.0,
+        13633.59375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        22825.78125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_3_0",
+      "location": [
+        100800.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        -25200.0,
+        17029.6875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        26390.625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_0_0",
+      "location": [
+        151200.0,
+        -201600.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        -176400.0,
+        11941.40625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        10258.59375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_1_0",
+      "location": [
+        151200.0,
+        -151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        -126000.0,
+        13682.8125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        11128.125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_2_0",
+      "location": [
+        151200.0,
+        -100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        -75600.0,
+        18466.40625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        11346.09375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_3_0",
+      "location": [
+        151200.0,
+        -50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        -25200.0,
+        23826.5625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        12581.25
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_5_0",
+      "location": [
+        -201600.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        75600.0,
+        30607.03125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        13582.03125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_4_0",
+      "location": [
+        -201600.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        25200.0,
+        26341.40625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        11402.34375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_6_0",
+      "location": [
+        -201600.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        126000.0,
+        43347.65625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        16535.15625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_5_0",
+      "location": [
+        -151200.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        75600.0,
+        37195.3125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        18187.5
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_4_0",
+      "location": [
+        -151200.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        25200.0,
+        29674.21875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        15433.59375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_6_0",
+      "location": [
+        -151200.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        126000.0,
+        50955.46875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        22197.65625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_0_7_0",
+      "location": [
+        -201600.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -176400.0,
+        176400.0,
+        68608.59375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        26510.15625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_1_7_0",
+      "location": [
+        -151200.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -126000.0,
+        176400.0,
+        78986.71875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        35355.46875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_4_0",
+      "location": [
+        -100800.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        25200.0,
+        14156.25
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        7378.125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_5_0",
+      "location": [
+        -100800.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        75600.0,
+        18585.9375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        10171.875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_6_0",
+      "location": [
+        -100800.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        126000.0,
+        31600.78125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        12344.53125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_6_0",
+      "location": [
+        -50400.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        126000.0,
+        29934.375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        14564.0625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_2_7_0",
+      "location": [
+        -100800.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -75600.0,
+        176400.0,
+        64237.5
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        23498.4375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_3_7_0",
+      "location": [
+        -50400.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        -25200.0,
+        176400.0,
+        64429.6875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        23404.6875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_5_0",
+      "location": [
+        50400.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        75600.0,
+        12832.03125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        16099.21875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_4_0",
+      "location": [
+        50400.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        25200.0,
+        6799.21875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        15560.15625
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_6_0",
+      "location": [
+        0.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        126000.0,
+        31762.5
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        12735.9375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_6_0",
+      "location": [
+        50400.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        126000.0,
+        30611.71875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        14411.71875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_4_0",
+      "location": [
+        100800.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        25200.0,
+        20917.96875
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        28900.78125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_5_0",
+      "location": [
+        100800.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        75600.0,
+        33426.5625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        26892.1875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_6_0",
+      "location": [
+        100800.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        126000.0,
+        53259.375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        24632.8125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_4_7_0",
+      "location": [
+        0.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        25200.0,
+        176400.0,
+        64218.75
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        23329.6875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_5_7_0",
+      "location": [
+        50400.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        75600.0,
+        176400.0,
+        62228.90625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        27171.09375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_6_7_0",
+      "location": [
+        100800.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        126000.0,
+        176400.0,
+        80531.25
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        35507.8125
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_4_0",
+      "location": [
+        151200.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        25200.0,
+        25907.8125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        13546.875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_5_0",
+      "location": [
+        151200.0,
+        50400.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        75600.0,
+        35547.65625
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        15152.34375
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_6_0",
+      "location": [
+        151200.0,
+        100800.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        126000.0,
+        47121.09375
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        20992.96875
+      ]
+    },
+    {
+      "name": "LandscapeStreamingProxy_D7T4VF4LBP34PHV9XOEVM5TIG_1_7_7_0",
+      "location": [
+        151200.0,
+        151200.0,
+        0.0
+      ],
+      "scale": [
+        200.0,
+        200.0,
+        600.0
+      ],
+      "bounds_center": [
+        176400.0,
+        176400.0,
+        76757.8125
+      ],
+      "bounds_extent": [
+        25200.0,
+        25200.0,
+        35615.625
+      ]
+    }
+  ]
+}

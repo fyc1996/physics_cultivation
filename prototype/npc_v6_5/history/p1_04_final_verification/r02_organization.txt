@@ -1,0 +1,15 @@
+test_actor_command_cannot_mutate_registry_and_same_second_rule_revision_is_auditable (p1_tests.test_organization.OrganizationContextTest.test_actor_command_cannot_mutate_registry_and_same_second_rule_revision_is_auditable) ... ok
+test_affiliation_appointment_and_label_are_independent (p1_tests.test_organization.OrganizationContextTest.test_affiliation_appointment_and_label_are_independent) ... ok
+test_failed_journal_append_rolls_back_authority_and_retry_is_idempotent (p1_tests.test_organization.OrganizationContextTest.test_failed_journal_append_rolls_back_authority_and_retry_is_idempotent) ... ok
+test_forged_terms_and_historical_witness_are_rejected (p1_tests.test_organization.OrganizationContextTest.test_forged_terms_and_historical_witness_are_rejected) ... ok
+test_leaving_ends_effective_grants_and_rejoining_requires_a_new_grant (p1_tests.test_organization.OrganizationContextTest.test_leaving_ends_effective_grants_and_rejoining_requires_a_new_grant) ... ok
+test_membership_history_and_multiple_organizations (p1_tests.test_organization.OrganizationContextTest.test_membership_history_and_multiple_organizations) ... ok
+test_permission_grant_revoke_scope_and_expiry_control_authority (p1_tests.test_organization.OrganizationContextTest.test_permission_grant_revoke_scope_and_expiry_control_authority) ... ok
+test_reputation_is_independent_per_group_and_private_without_disclosure (p1_tests.test_organization.OrganizationContextTest.test_reputation_is_independent_per_group_and_private_without_disclosure) ... ok
+test_rule_revision_remains_private_until_directed_disclosure (p1_tests.test_organization.OrganizationContextTest.test_rule_revision_remains_private_until_directed_disclosure) ... ok
+test_tradition_awareness_learning_and_mastery_are_distinct (p1_tests.test_organization.OrganizationContextTest.test_tradition_awareness_learning_and_mastery_are_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.178s
+
+OK

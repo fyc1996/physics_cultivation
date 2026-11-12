@@ -13,7 +13,7 @@
 | 个人认识、失败记忆、在途约定与计划 | 本人K、批次声明与读取、报价失败避让、邮箱/游标、学习/控制/筹费目标 | 已实际执行的字段可候选化。未知身体／私有物资不由候选合法性筛掉；失效机会允许尝试后得到真实拒绝。关系／谣言等未绑定的字段不补零或虚构真值 |
 | 旧15种策略与原SP1网络 | 冻结旧网络保留；D6网络只负责其已验证的G1段，新接续目标为规则 | 不把动作名称相同当协议兼容，不拼旧输入向量冒充统一模型。D7.3另定版本、候选引用和计划输出；规则轨迹先审多方案依据，再考虑GPU训练 |
 
-原SP1范围依据[旧配置](../../../prototype/shared_world/profile.json)、[旧候选器](../../../prototype/npc_policy/candidates.py)与[D7.1映射](CONTINUATION_CONTRACT.md)；当前实践见[契约](FOUNDATION_PRACTICE_CONTRACT.md)。本表不改旧文件和内容采用hash。
+原SP1范围依据[旧配置](../../../prototype/npc_runtime_411_to_v6_4/prototype/shared_world/profile.json)、[旧候选器](../../../prototype/npc_runtime_411_to_v6_4/prototype/npc_policy/candidates.py)与[D7.1映射](CONTINUATION_CONTRACT.md)；当前实践见[契约](FOUNDATION_PRACTICE_CONTRACT.md)。本表不改旧文件和内容采用hash。
 
 D7.3的首批可执行课程限定为当前已接的“真实G1筹备/信息/风险反馈→有限理论来源/资金→实践与控制→实际积累”，并保留拒绝、等待、改计划和原缺源受阻结果。先审核个人输入、动态对象候选及跨目标计划，再采用真实后果和多个合理方案制备数据，优先GPU增量并回归旧能力。待接的教学/委托/组织职责不能被枚举出来就算模型已会；也不要求先完成全部高境和3D才做这一有界课程。
 

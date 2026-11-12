@@ -1,0 +1,3944 @@
+{
+  "schema": "mind-experiment-summary/0.5.2",
+  "date": "2026-11-20",
+  "artifacts": {
+    "registration": {
+      "path": "prototype\\npc_policy\\checkpoints\\mind-v52-20261120\\registration.json",
+      "sha256": "91c022dfc571b9ed915c3bfe6f507bf23c22f651c45a83d1d1ca52325c15f012"
+    },
+    "behavior": {
+      "path": "logs\\mind-v52-20261120-behavior-r1\\report.json",
+      "sha256": "7c447c5131459148fb1e1684eebe112a6df64c8f1431eb78501ee043c6f08cd1"
+    },
+    "audit": {
+      "path": "logs\\mind-v52-20261120-r4-course-audit.json",
+      "sha256": "a9829fbbf64329eb3888f37395d2ea13c5a74aca25badec64be5a5b07cfef0e4"
+    },
+    "browser": {
+      "path": "logs\\mind-v52-20261120-browser-r2.json",
+      "sha256": "a06f9230bc2a77dec9d0261e34b87d3db6a88a9b3a07a68d874766af1ecc56df"
+    },
+    "controls": {
+      "path": "logs\\mind-v52-20261120-neural-controls\\report.json",
+      "sha256": "4aac910b10df49100b12ad7406e63e08ef6ee370e6e27792f553b49c7350b4ff"
+    }
+  },
+  "selected_manifest": {
+    "path": "prototype\\npc_policy\\checkpoints\\mind-v52-20261120\\256x128-seed613.manifest.json",
+    "sha256": "28561ab7cf0be65cee75eafb4dd650f146ecc4b18df19a383e35251af1630e08"
+  },
+  "dataset": {
+    "path": "prototype/npc_policy/datasets/mind-v52-20261120-r4",
+    "sha256": "c8b223a1b83944cbbb56d6bc909f97872b1dac03172c70c4ef5cd7f42fb1b80e",
+    "splits": {
+      "train": {
+        "rows": 37578,
+        "inherited": 27321,
+        "new": 10257,
+        "worlds": [
+          82000,
+          82001,
+          82002,
+          82003,
+          82004,
+          82005,
+          82006,
+          82007,
+          82008,
+          82009,
+          82010,
+          82011,
+          82012,
+          82013,
+          82014,
+          82015,
+          82016,
+          82017,
+          82018,
+          82019,
+          82020,
+          82021,
+          82022,
+          82023
+        ],
+        "variants": 3,
+        "executions": 5610,
+        "observed_targets": {
+          "cash": 5575,
+          "materials": 5575,
+          "theory": 5610,
+          "growth": 5610,
+          "resolution": 5610,
+          "delay": 5610,
+          "progress": 5575,
+          "failure": 5575
+        },
+        "actions": {
+          "buy_respond": 56,
+          "say": 640,
+          "propose": 67,
+          "wait": 4457,
+          "buy_request": 38,
+          "respond": 37,
+          "start_with_lots": 94,
+          "self_study": 90,
+          "grant_access": 12,
+          "use_access": 70,
+          "sell": 6,
+          "publish_practice": 6,
+          "post_reading": 15,
+          "recover": 16,
+          "tend": 3,
+          "accept_reading": 3
+        },
+        "coverage": {
+          "object:wait": 1008,
+          "object:legacy": 630,
+          "object:ask": 864,
+          "object:respond": 126,
+          "terms:wait": 2898,
+          "terms:legacy": 540,
+          "terms:ask": 576,
+          "terms:respond": 360,
+          "final:legacy": 18367,
+          "final:wait": 98028,
+          "final:ask": 22440,
+          "final:respond": 969,
+          "object:start": 57,
+          "object:answer": 105,
+          "terms:start": 111,
+          "terms:answer": 210,
+          "final:start": 506,
+          "final:answer": 10060,
+          "final:sell": 3768,
+          "final:buy": 40608,
+          "final:abandon": 15669,
+          "final:defer": 38571,
+          "final:negotiate": 879,
+          "object:buy": 144,
+          "terms:buy": 1152,
+          "object:sell": 144,
+          "terms:sell": 768
+        }
+      },
+      "validation": {
+        "rows": 17458,
+        "inherited": 12314,
+        "new": 5144,
+        "worlds": [
+          83000,
+          83001,
+          83002,
+          83003,
+          83004,
+          83005,
+          83006,
+          83007,
+          83008,
+          83009,
+          83010,
+          83011
+        ],
+        "variants": 3,
+        "executions": 2843,
+        "observed_targets": {
+          "cash": 2843,
+          "materials": 2843,
+          "theory": 2843,
+          "growth": 2843,
+          "resolution": 2843,
+          "delay": 2843,
+          "progress": 2843,
+          "failure": 2843
+        },
+        "actions": {
+          "start_with_lots": 48,
+          "say": 269,
+          "wait": 2325,
+          "self_study": 70,
+          "sell": 6,
+          "buy_respond": 22,
+          "post_reading": 16,
+          "accept_reading": 7,
+          "propose": 10,
+          "buy_request": 10,
+          "respond": 7,
+          "recover": 2,
+          "grant_access": 8,
+          "use_access": 43
+        },
+        "coverage": {
+          "object:wait": 504,
+          "object:legacy": 327,
+          "object:start": 24,
+          "object:ask": 432,
+          "terms:wait": 1470,
+          "terms:legacy": 288,
+          "terms:start": 36,
+          "terms:ask": 288,
+          "final:legacy": 9308,
+          "final:start": 144,
+          "final:wait": 49273,
+          "final:ask": 11372,
+          "object:answer": 60,
+          "terms:answer": 120,
+          "final:answer": 3780,
+          "final:abandon": 7329,
+          "final:defer": 18325,
+          "final:buy": 17904,
+          "object:respond": 54,
+          "terms:respond": 144,
+          "final:respond": 372,
+          "object:buy": 81,
+          "terms:buy": 648,
+          "final:sell": 5058,
+          "final:negotiate": 81,
+          "object:sell": 36,
+          "terms:sell": 216
+        }
+      }
+    }
+  },
+  "experiments": [
+    {
+      "manifest": "prototype\\npc_policy\\checkpoints\\mind-v52-20261120\\192x96-seed613.manifest.json",
+      "schema": "mind-checkpoint/0.5.2",
+      "feature_sha256": "ba8820b185e2113d93af8a1fd8c312208b496f9abed0ffe71359bafff4e78581",
+      "width": 263,
+      "hidden": [
+        192,
+        96
+      ],
+      "checkpoint": "192x96-seed613.pt",
+      "checkpoint_sha256": "01a03e92c040b2ae0595832d87de3aae35dc63bf84dca8ff83bfe2add2624ed8",
+      "dataset_sha256": "c8b223a1b83944cbbb56d6bc909f97872b1dac03172c70c4ef5cd7f42fb1b80e",
+      "sources": {
+        "prototype/npc_policy/mind_v5.py": "0b4ac8edaf8baf1a1dda49e6f8fff7513ed227a2b1348fb2437a29621f0810c0",
+        "prototype/npc_policy/policy_v5.py": "e7b4e63e62e2bbce0222770bb9f40fbc5c1aea31078715da0133c3deefbf5110",
+        "prototype/npc_policy/model_v5.py": "983f6d0b39ac06896bde06135e854365ec9a84d87225935e0271d24812d67700",
+        "prototype/npc_policy/dataset_v5.py": "31d94a613495d8608d656591fbcb9cf961c087f0f77566e25ce52179fabc8afd",
+        "prototype/npc_policy/train_v5.py": "21f3b0aeb85ccc00fc90275d951a920d788713d06bfb36826bf197975312b1e8",
+        "prototype/shared_world/mind_runtime.py": "3e316b183fd0c4a482188cc4eab20a0d5b8aaf11368f10e28b157c1c29761f59",
+        "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+        "prototype/policy_learning/round2/gpu/optimizer.py": "801a87826a805bbe280744799e375b67eaf56a5bbb0d0af4fa0f897f7d75da70",
+        "prototype/npc_policy/mind_v51.py": "9726613b2321747fbbe934d7508a7a27e91ba3fbd40c429753ff05e41ec4fa15",
+        "prototype/npc_policy/policy_v51.py": "d0b7c264b2c0a0c208154bdb242f7cc3750b8b9d3aa43451f79fc8733d44520a",
+        "prototype/npc_policy/model_v51.py": "91b1256d8d7fb28b1bc6292af024dfed420a8fe4ee459b9fa353964a13074ec2",
+        "prototype/npc_policy/course_v51.py": "51d9a0d0656dd8f0600efc00822a57620184c6cb0e6cd8d98a919fea4027978b",
+        "prototype/npc_policy/train_v51.py": "f3bba9696886594ea1c1ae867802748bbe664fdaa0a9a83eebcad9348b6e943b",
+        "prototype/shared_world/mind_runtime_v51.py": "a8451ed0fd64f7f04d8d7d18bde2de76aa9ddbd931f74ec0dd1040504bd04355",
+        "prototype/npc_policy/mind_v52.py": "5abe15044898c329f30f446e41e2d969d6efb0181a0240516f7e9f869b00ced1",
+        "prototype/npc_policy/policy_v52.py": "7d142d1a21944bda88eee257b81dbcb4137ab3414cdcbeba1ace0aa8a1e9f629",
+        "prototype/npc_policy/outcomes_v52.py": "90734f5835c80ca9c1f276b1a65ad12d5564e6aaf69528726f1b5ee3433e626c",
+        "prototype/npc_policy/model_v52.py": "182f45e2dffb81c08f4cd72759abd45312f4dd5b108d4a94b009cf083938bcea",
+        "prototype/npc_policy/course_v52.py": "285d43c656019590519235f34942ea84f4c28aab0c0f64200e66a3de444d2f9f",
+        "prototype/npc_policy/train_v52.py": "09abd5dae92049f3a5fc0aecfe36d1e45e4fe0dfdf76e8e1c93cb1b97b0a8146",
+        "prototype/shared_world/mind_runtime_v52.py": "5ba406017bb8b5ac1300d33414c08bac1d0f993b950efe79576775f25dc1c70c",
+        "prototype/shared_world/mind_initial_v52.py": "874bfea823866e4c6d101d5095a5af84d8efb5d0f5017c2a1f3964142a6d5b2d"
+      },
+      "parent_manifest": "prototype\\npc_policy\\checkpoints\\mind-v51-20261120\\192x96-seed612.manifest.json",
+      "parent_manifest_sha256": "670f83b2a0cfcbdeb60d25a75c99c48eb0b9d1e16ee9156e9f73d51af25e96ae",
+      "parent_checkpoint_sha256": "1279d1b9cec83dcee4f1b05e69234ca52a4b6c6dd5725ce9a0f70457c4c422ce",
+      "initialization_seed": 613,
+      "minibatch_seed": 1075,
+      "updates": 4000,
+      "batch": 128,
+      "learning_rate": 0.0007,
+      "rehearsal_batch": 51,
+      "outcome_rich_batch": 32,
+      "outcome_importance_corrected": true,
+      "device": "privateuseone:0",
+      "device_name": "AMD Radeon RX 6750 GRE 12GB",
+      "parameter_devices": [
+        "privateuseone:0"
+      ],
+      "gradient_devices": [
+        "privateuseone:0"
+      ],
+      "optimizer_devices": [
+        "privateuseone:0"
+      ],
+      "baseline_hit": 0.9983758323859022,
+      "old_metrics": {
+        "acceptable_hit": 0.9981322072437876,
+        "teacher_top1": 0.9412863407503654,
+        "rows": 12314,
+        "outcome_mse": {
+          "cash": 0.0,
+          "materials": 0.0,
+          "theory": 0.0,
+          "growth": 0.0,
+          "resolution": 0.0,
+          "delay": 0.0,
+          "progress": 0.0,
+          "failure": 0.0
+        },
+        "outcome_zero_mse": {
+          "cash": 0.0,
+          "materials": 0.0,
+          "theory": 0.0,
+          "growth": 0.0,
+          "resolution": 0.0,
+          "delay": 0.0,
+          "progress": 0.0,
+          "failure": 0.0
+        },
+        "observed": {
+          "cash": 0,
+          "materials": 0,
+          "theory": 0,
+          "growth": 0,
+          "resolution": 0,
+          "delay": 0,
+          "progress": 0,
+          "failure": 0
+        },
+        "outcome_mean_mse": 0.0
+      },
+      "new_metrics": {
+        "acceptable_hit": 0.9828926905132193,
+        "teacher_top1": 0.8744167962674961,
+        "rows": 5144,
+        "outcome_mse": {
+          "cash": 0.001635079132212831,
+          "materials": 0.017381220584262898,
+          "theory": 0.07173850270649244,
+          "growth": 0.008400617367180141,
+          "resolution": 0.0035737352547272803,
+          "delay": 0.09822991244020572,
+          "progress": 0.030773519964530316,
+          "failure": 0.006716745219943895
+        },
+        "outcome_zero_mse": {
+          "cash": 0.001289131278643857,
+          "materials": 0.03284382694336968,
+          "theory": 0.14919830970348205,
+          "growth": 0.011955681274967047,
+          "resolution": 0.05979599015124868,
+          "delay": 0.33713847551805387,
+          "progress": 0.08635114367646396,
+          "failure": 0.008441786844882167
+        },
+        "observed": {
+          "cash": 2843,
+          "materials": 2843,
+          "theory": 2843,
+          "growth": 2843,
+          "resolution": 2843,
+          "delay": 2843,
+          "progress": 2843,
+          "failure": 2843
+        },
+        "outcome_mean_mse": 0.029806166583694442
+      },
+      "parameters": 70088,
+      "wall_seconds": 26.580018600041512,
+      "inference_parity_error": 2.86102294921875e-06,
+      "offline_gate_pass": true
+    },
+    {
+      "manifest": "prototype\\npc_policy\\checkpoints\\mind-v52-20261120\\256x128-seed613.manifest.json",
+      "schema": "mind-checkpoint/0.5.2",
+      "feature_sha256": "ba8820b185e2113d93af8a1fd8c312208b496f9abed0ffe71359bafff4e78581",
+      "width": 263,
+      "hidden": [
+        256,
+        128
+      ],
+      "checkpoint": "256x128-seed613.pt",
+      "checkpoint_sha256": "dfb8f33813ca3eadf6bd221084d2824ff6426c7f41eedb8ffc79a1ff1ff1d779",
+      "dataset_sha256": "c8b223a1b83944cbbb56d6bc909f97872b1dac03172c70c4ef5cd7f42fb1b80e",
+      "sources": {
+        "prototype/npc_policy/mind_v5.py": "0b4ac8edaf8baf1a1dda49e6f8fff7513ed227a2b1348fb2437a29621f0810c0",
+        "prototype/npc_policy/policy_v5.py": "e7b4e63e62e2bbce0222770bb9f40fbc5c1aea31078715da0133c3deefbf5110",
+        "prototype/npc_policy/model_v5.py": "983f6d0b39ac06896bde06135e854365ec9a84d87225935e0271d24812d67700",
+        "prototype/npc_policy/dataset_v5.py": "31d94a613495d8608d656591fbcb9cf961c087f0f77566e25ce52179fabc8afd",
+        "prototype/npc_policy/train_v5.py": "21f3b0aeb85ccc00fc90275d951a920d788713d06bfb36826bf197975312b1e8",
+        "prototype/shared_world/mind_runtime.py": "3e316b183fd0c4a482188cc4eab20a0d5b8aaf11368f10e28b157c1c29761f59",
+        "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+        "prototype/policy_learning/round2/gpu/optimizer.py": "801a87826a805bbe280744799e375b67eaf56a5bbb0d0af4fa0f897f7d75da70",
+        "prototype/npc_policy/mind_v51.py": "9726613b2321747fbbe934d7508a7a27e91ba3fbd40c429753ff05e41ec4fa15",
+        "prototype/npc_policy/policy_v51.py": "d0b7c264b2c0a0c208154bdb242f7cc3750b8b9d3aa43451f79fc8733d44520a",
+        "prototype/npc_policy/model_v51.py": "91b1256d8d7fb28b1bc6292af024dfed420a8fe4ee459b9fa353964a13074ec2",
+        "prototype/npc_policy/course_v51.py": "51d9a0d0656dd8f0600efc00822a57620184c6cb0e6cd8d98a919fea4027978b",
+        "prototype/npc_policy/train_v51.py": "f3bba9696886594ea1c1ae867802748bbe664fdaa0a9a83eebcad9348b6e943b",
+        "prototype/shared_world/mind_runtime_v51.py": "a8451ed0fd64f7f04d8d7d18bde2de76aa9ddbd931f74ec0dd1040504bd04355",
+        "prototype/npc_policy/mind_v52.py": "5abe15044898c329f30f446e41e2d969d6efb0181a0240516f7e9f869b00ced1",
+        "prototype/npc_policy/policy_v52.py": "7d142d1a21944bda88eee257b81dbcb4137ab3414cdcbeba1ace0aa8a1e9f629",
+        "prototype/npc_policy/outcomes_v52.py": "90734f5835c80ca9c1f276b1a65ad12d5564e6aaf69528726f1b5ee3433e626c",
+        "prototype/npc_policy/model_v52.py": "182f45e2dffb81c08f4cd72759abd45312f4dd5b108d4a94b009cf083938bcea",
+        "prototype/npc_policy/course_v52.py": "285d43c656019590519235f34942ea84f4c28aab0c0f64200e66a3de444d2f9f",
+        "prototype/npc_policy/train_v52.py": "09abd5dae92049f3a5fc0aecfe36d1e45e4fe0dfdf76e8e1c93cb1b97b0a8146",
+        "prototype/shared_world/mind_runtime_v52.py": "5ba406017bb8b5ac1300d33414c08bac1d0f993b950efe79576775f25dc1c70c",
+        "prototype/shared_world/mind_initial_v52.py": "874bfea823866e4c6d101d5095a5af84d8efb5d0f5017c2a1f3964142a6d5b2d"
+      },
+      "parent_manifest": "prototype\\npc_policy\\checkpoints\\mind-v51-20261120\\192x96-seed612.manifest.json",
+      "parent_manifest_sha256": "670f83b2a0cfcbdeb60d25a75c99c48eb0b9d1e16ee9156e9f73d51af25e96ae",
+      "parent_checkpoint_sha256": "1279d1b9cec83dcee4f1b05e69234ca52a4b6c6dd5725ce9a0f70457c4c422ce",
+      "initialization_seed": 613,
+      "minibatch_seed": 1075,
+      "updates": 4000,
+      "batch": 128,
+      "learning_rate": 0.0007,
+      "rehearsal_batch": 51,
+      "outcome_rich_batch": 32,
+      "outcome_importance_corrected": true,
+      "device": "privateuseone:0",
+      "device_name": "AMD Radeon RX 6750 GRE 12GB",
+      "parameter_devices": [
+        "privateuseone:0"
+      ],
+      "gradient_devices": [
+        "privateuseone:0"
+      ],
+      "optimizer_devices": [
+        "privateuseone:0"
+      ],
+      "baseline_hit": 0.9983758323859022,
+      "old_metrics": {
+        "acceptable_hit": 0.9980509988630827,
+        "teacher_top1": 0.9457528016891343,
+        "rows": 12314,
+        "outcome_mse": {
+          "cash": 0.0,
+          "materials": 0.0,
+          "theory": 0.0,
+          "growth": 0.0,
+          "resolution": 0.0,
+          "delay": 0.0,
+          "progress": 0.0,
+          "failure": 0.0
+        },
+        "outcome_zero_mse": {
+          "cash": 0.0,
+          "materials": 0.0,
+          "theory": 0.0,
+          "growth": 0.0,
+          "resolution": 0.0,
+          "delay": 0.0,
+          "progress": 0.0,
+          "failure": 0.0
+        },
+        "observed": {
+          "cash": 0,
+          "materials": 0,
+          "theory": 0,
+          "growth": 0,
+          "resolution": 0,
+          "delay": 0,
+          "progress": 0,
+          "failure": 0
+        },
+        "outcome_mean_mse": 0.0
+      },
+      "new_metrics": {
+        "acceptable_hit": 0.9875583203732504,
+        "teacher_top1": 0.9029937791601866,
+        "rows": 5144,
+        "outcome_mse": {
+          "cash": 0.0015925067605341335,
+          "materials": 0.023391795075703915,
+          "theory": 0.07341064142952325,
+          "growth": 0.008129929860964067,
+          "resolution": 0.0036133678280789376,
+          "delay": 0.10238322799070763,
+          "progress": 0.03039093720299171,
+          "failure": 0.007151284948583644
+        },
+        "outcome_zero_mse": {
+          "cash": 0.001289131278643857,
+          "materials": 0.03284382694336968,
+          "theory": 0.14919830970348205,
+          "growth": 0.011955681274967047,
+          "resolution": 0.05979599015124868,
+          "delay": 0.33713847551805387,
+          "progress": 0.08635114367646396,
+          "failure": 0.008441786844882167
+        },
+        "observed": {
+          "cash": 2843,
+          "materials": 2843,
+          "theory": 2843,
+          "growth": 2843,
+          "resolution": 2843,
+          "delay": 2843,
+          "progress": 2843,
+          "failure": 2843
+        },
+        "outcome_mean_mse": 0.03125796138713591
+      },
+      "parameters": 101640,
+      "wall_seconds": 26.299780100001954,
+      "inference_parity_error": 1.9073486328125e-06,
+      "offline_gate_pass": true
+    }
+  ],
+  "audit": {
+    "schema": "mind-course-audit/0.5.2",
+    "dataset_sha256": "c8b223a1b83944cbbb56d6bc909f97872b1dac03172c70c4ef5cd7f42fb1b80e",
+    "splits": {
+      "train": {
+        "worlds": 24,
+        "branches": 72,
+        "replayed_decisions": 5610,
+        "rehearsal_exact": 27321,
+        "new_groups_exact": 10257,
+        "fast_reference_options_exact": 259558,
+        "observed": {
+          "cash": 5575,
+          "materials": 5575,
+          "theory": 5610,
+          "growth": 5610,
+          "resolution": 5610,
+          "delay": 5610,
+          "progress": 5575,
+          "failure": 5575
+        }
+      },
+      "validation": {
+        "worlds": 12,
+        "branches": 36,
+        "replayed_decisions": 2843,
+        "rehearsal_exact": 12314,
+        "new_groups_exact": 5144,
+        "fast_reference_options_exact": 127674,
+        "observed": {
+          "cash": 2843,
+          "materials": 2843,
+          "theory": 2843,
+          "growth": 2843,
+          "resolution": 2843,
+          "delay": 2843,
+          "progress": 2843,
+          "failure": 2843
+        }
+      }
+    }
+  },
+  "behavior": {
+    "schema": "mind-behavior/0.5.2",
+    "model": "prototype/npc_policy/checkpoints/mind-v52-20261120/256x128-seed613.manifest.json",
+    "model_manifest_sha256": "28561ab7cf0be65cee75eafb4dd650f146ecc4b18df19a383e35251af1630e08",
+    "baseline_manifest_sha256": "670f83b2a0cfcbdeb60d25a75c99c48eb0b9d1e16ee9156e9f73d51af25e96ae",
+    "natural": [
+      {
+        "seed": 84000,
+        "profile": "scarce",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10802883,
+            "stop": "decision_cap",
+            "actions": {
+              "start_with_lots": 2,
+              "say": 930,
+              "wait": 1112,
+              "buy_request": 3,
+              "self_study": 1
+            },
+            "objectives": {
+              "growth": 207,
+              "resources": 1266,
+              "relationships": 571,
+              "learning": 4
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 3
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "OpenMessage": 930,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 2,
+              "OpenBuyRequest": 3,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 183,
+            "completed_goal_ids": 183,
+            "goals_observed": 191,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 14.980949999999998,
+            "segment_seconds": {
+              "choice_ms": 23.206648000000015,
+              "inference_ms": 1.2270953999999998,
+              "observe_ms": 5.3480524000000065,
+              "mind_context_ms": 8.523775399999993,
+              "submit_ms": 6.096942199999965,
+              "finish_ms": 5.522715899999996,
+              "decision_ms": 50.68755629999998
+            }
+          },
+          "v52": {
+            "decisions": 247,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 2,
+              "say": 8,
+              "buy_request": 3,
+              "wait": 233,
+              "self_study": 1
+            },
+            "objectives": {
+              "growth.advance": 72,
+              "resources.materials": 46,
+              "relationships.exchange": 128,
+              "learning.theory": 1
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 3
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "OpenMessage": 8,
+              "OpenBuyRequest": 3,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 7,
+            "completed_goal_ids": 6,
+            "goals_observed": 11,
+            "forecast_decisions": 247,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 4.6774,
+            "segment_seconds": {
+              "choice_ms": 0.7630812999999999,
+              "inference_ms": 0.17235030000000004,
+              "observe_ms": 0.0824056,
+              "mind_context_ms": 0.25797509999999996,
+              "submit_ms": 0.024367799999999728,
+              "finish_ms": 0.11545469999999995,
+              "decision_ms": 1.3141398
+            }
+          }
+        },
+        "common_seconds": 10802883,
+        "matched": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10802883,
+            "stop": "matched_window",
+            "actions": {
+              "start_with_lots": 2,
+              "say": 930,
+              "wait": 1112,
+              "buy_request": 3,
+              "self_study": 1
+            },
+            "objectives": {
+              "growth": 207,
+              "resources": 1266,
+              "relationships": 571,
+              "learning": 4
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 3
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "OpenMessage": 930,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 2,
+              "OpenBuyRequest": 3,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 183,
+            "completed_goal_ids": 183,
+            "goals_observed": 191,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 14.980949999999998,
+            "segment_seconds": {
+              "choice_ms": 23.206648000000015,
+              "inference_ms": 1.2270953999999998,
+              "observe_ms": 5.3480524000000065,
+              "mind_context_ms": 8.523775399999993,
+              "submit_ms": 6.096942199999965,
+              "finish_ms": 5.522715899999996,
+              "decision_ms": 50.68755629999998
+            }
+          },
+          "v52": {
+            "decisions": 244,
+            "elapsed": 10802883,
+            "stop": "matched_window",
+            "actions": {
+              "start_with_lots": 2,
+              "say": 8,
+              "buy_request": 3,
+              "wait": 230,
+              "self_study": 1
+            },
+            "objectives": {
+              "growth.advance": 72,
+              "resources.materials": 44,
+              "relationships.exchange": 127,
+              "learning.theory": 1
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 3
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "OpenMessage": 8,
+              "OpenBuyRequest": 3,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 6,
+            "completed_goal_ids": 6,
+            "goals_observed": 11,
+            "forecast_decisions": 244,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 4.735399999999999,
+            "segment_seconds": {
+              "choice_ms": 0.7918022000000006,
+              "inference_ms": 0.17431740000000004,
+              "observe_ms": 0.08258389999999997,
+              "mind_context_ms": 0.2612732,
+              "submit_ms": 0.024252999999999744,
+              "finish_ms": 0.11702469999999995,
+              "decision_ms": 1.3493492
+            }
+          }
+        }
+      },
+      {
+        "seed": 84001,
+        "profile": "mixed",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 1548,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "post_reading": 1,
+              "start_with_lots": 2,
+              "wait": 889,
+              "say": 648,
+              "recover": 8
+            },
+            "objectives": {
+              "relationships": 584,
+              "growth": 410,
+              "resources": 506,
+              "recovery": 48
+            },
+            "buy_terms": {},
+            "rejected": {
+              "recovery_environment_full": 6
+            },
+            "events": {
+              "ReadingOffered": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "OpenMessage": 648,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 2,
+              "RecoveryCompleted": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 4,
+            "completed_goal_ids": 0,
+            "goals_observed": 10,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 15.220899999999993,
+            "segment_seconds": {
+              "choice_ms": 17.135410200000003,
+              "inference_ms": 0.9319890000000013,
+              "observe_ms": 2.6914563000000005,
+              "mind_context_ms": 4.781356799999996,
+              "submit_ms": 3.6025863000000005,
+              "finish_ms": 3.3795381999999985,
+              "decision_ms": 32.73638880000002
+            }
+          },
+          "v52": {
+            "decisions": 79,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "grant_access": 1,
+              "start_with_lots": 2,
+              "wait": 76
+            },
+            "objectives": {
+              "relationships.exchange": 20,
+              "growth.advance": 40,
+              "recovery.restore": 19
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "AccessGranted": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 21,
+            "completed_goal_ids": 18,
+            "goals_observed": 22,
+            "forecast_decisions": 79,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 4.3541,
+            "segment_seconds": {
+              "choice_ms": 0.27283659999999993,
+              "inference_ms": 0.05621740000000001,
+              "observe_ms": 0.021738399999999995,
+              "mind_context_ms": 0.0386204,
+              "submit_ms": 0.005105299999999988,
+              "finish_ms": 0.0175831,
+              "decision_ms": 0.36960409999999994
+            }
+          }
+        },
+        "common_seconds": 11232000,
+        "matched": {
+          "v51": {
+            "decisions": 1548,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "post_reading": 1,
+              "start_with_lots": 2,
+              "wait": 889,
+              "say": 648,
+              "recover": 8
+            },
+            "objectives": {
+              "relationships": 584,
+              "growth": 410,
+              "resources": 506,
+              "recovery": 48
+            },
+            "buy_terms": {},
+            "rejected": {
+              "recovery_environment_full": 6
+            },
+            "events": {
+              "ReadingOffered": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "OpenMessage": 648,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 2,
+              "RecoveryCompleted": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 4,
+            "completed_goal_ids": 0,
+            "goals_observed": 10,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 15.220899999999993,
+            "segment_seconds": {
+              "choice_ms": 17.135410200000003,
+              "inference_ms": 0.9319890000000013,
+              "observe_ms": 2.6914563000000005,
+              "mind_context_ms": 4.781356799999996,
+              "submit_ms": 3.6025863000000005,
+              "finish_ms": 3.3795381999999985,
+              "decision_ms": 32.73638880000002
+            }
+          },
+          "v52": {
+            "decisions": 79,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "grant_access": 1,
+              "start_with_lots": 2,
+              "wait": 76
+            },
+            "objectives": {
+              "relationships.exchange": 20,
+              "growth.advance": 40,
+              "recovery.restore": 19
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "AccessGranted": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 21,
+            "completed_goal_ids": 18,
+            "goals_observed": 22,
+            "forecast_decisions": 79,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 4.3541,
+            "segment_seconds": {
+              "choice_ms": 0.27283659999999993,
+              "inference_ms": 0.05621740000000001,
+              "observe_ms": 0.021738399999999995,
+              "mind_context_ms": 0.0386204,
+              "submit_ms": 0.005105299999999988,
+              "finish_ms": 0.0175831,
+              "decision_ms": 0.36960409999999994
+            }
+          }
+        }
+      },
+      {
+        "seed": 84002,
+        "profile": "ready",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 1328,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 830,
+              "post_reading": 1,
+              "recover": 1,
+              "say": 410,
+              "buy_request": 76,
+              "use_access": 5
+            },
+            "objectives": {
+              "growth": 236,
+              "relationships": 581,
+              "recovery": 178,
+              "resources": 319,
+              "learning": 14
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 76
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "OpenMessage": 410,
+              "OpenBuyRequest": 76,
+              "FoundationStable": 1,
+              "ReadingStarted": 5,
+              "ReadingEnded": 5
+            },
+            "theory_seconds": 139019,
+            "goals_with_progress": 7,
+            "completed_goal_ids": 3,
+            "goals_observed": 12,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 13.92415,
+            "segment_seconds": {
+              "choice_ms": 13.020080600000004,
+              "inference_ms": 0.7594855000000015,
+              "observe_ms": 2.2063993000000055,
+              "mind_context_ms": 3.878473699999995,
+              "submit_ms": 2.5163801000000108,
+              "finish_ms": 2.254742499999999,
+              "decision_ms": 24.838056399999985
+            }
+          },
+          "v52": {
+            "decisions": 241,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "post_reading": 1,
+              "wait": 236
+            },
+            "objectives": {
+              "growth.advance": 91,
+              "relationships.exchange": 131,
+              "learning.practice": 19
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 3,
+            "completed_goal_ids": 2,
+            "goals_observed": 7,
+            "forecast_decisions": 241,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 4.22,
+            "segment_seconds": {
+              "choice_ms": 0.6634890999999997,
+              "inference_ms": 0.16181670000000006,
+              "observe_ms": 0.07147869999999995,
+              "mind_context_ms": 0.20323360000000004,
+              "submit_ms": 0.009155099999999965,
+              "finish_ms": 0.09127099999999998,
+              "decision_ms": 1.0944862000000004
+            }
+          }
+        },
+        "common_seconds": 11232000,
+        "matched": {
+          "v51": {
+            "decisions": 1328,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 830,
+              "post_reading": 1,
+              "recover": 1,
+              "say": 410,
+              "buy_request": 76,
+              "use_access": 5
+            },
+            "objectives": {
+              "growth": 236,
+              "relationships": 581,
+              "recovery": 178,
+              "resources": 319,
+              "learning": 14
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 76
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "OpenMessage": 410,
+              "OpenBuyRequest": 76,
+              "FoundationStable": 1,
+              "ReadingStarted": 5,
+              "ReadingEnded": 5
+            },
+            "theory_seconds": 139019,
+            "goals_with_progress": 7,
+            "completed_goal_ids": 3,
+            "goals_observed": 12,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 13.92415,
+            "segment_seconds": {
+              "choice_ms": 13.020080600000004,
+              "inference_ms": 0.7594855000000015,
+              "observe_ms": 2.2063993000000055,
+              "mind_context_ms": 3.878473699999995,
+              "submit_ms": 2.5163801000000108,
+              "finish_ms": 2.254742499999999,
+              "decision_ms": 24.838056399999985
+            }
+          },
+          "v52": {
+            "decisions": 241,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "post_reading": 1,
+              "wait": 236
+            },
+            "objectives": {
+              "growth.advance": 91,
+              "relationships.exchange": 131,
+              "learning.practice": 19
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 3,
+            "completed_goal_ids": 2,
+            "goals_observed": 7,
+            "forecast_decisions": 241,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 4.22,
+            "segment_seconds": {
+              "choice_ms": 0.6634890999999997,
+              "inference_ms": 0.16181670000000006,
+              "observe_ms": 0.07147869999999995,
+              "mind_context_ms": 0.20323360000000004,
+              "submit_ms": 0.009155099999999965,
+              "finish_ms": 0.09127099999999998,
+              "decision_ms": 1.0944862000000004
+            }
+          }
+        }
+      },
+      {
+        "seed": 84003,
+        "profile": "mature",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 879,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 638,
+              "post_reading": 1,
+              "recover": 3,
+              "say": 228,
+              "use_access": 4
+            },
+            "objectives": {
+              "growth": 355,
+              "relationships": 202,
+              "resources": 166,
+              "recovery": 152,
+              "learning": 4
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 4,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 3,
+              "AttemptEnded": 4,
+              "RecoveryStarted": 3,
+              "RecoveryCompleted": 3,
+              "OpenMessage": 228,
+              "FoundationStable": 1,
+              "ReadingStarted": 4,
+              "ReadingEnded": 4
+            },
+            "theory_seconds": 113159,
+            "goals_with_progress": 10,
+            "completed_goal_ids": 3,
+            "goals_observed": 14,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 1,
+              "realm.qi.layer_13": 3
+            },
+            "p95_choice_ms": 16.468099999999993,
+            "segment_seconds": {
+              "choice_ms": 9.250329100000004,
+              "inference_ms": 0.5560639000000009,
+              "observe_ms": 0.6686031999999992,
+              "mind_context_ms": 1.5473646000000008,
+              "submit_ms": 0.8178812000000016,
+              "finish_ms": 0.8275800999999988,
+              "decision_ms": 13.488505599999995
+            }
+          },
+          "v52": {
+            "decisions": 206,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 3,
+              "grant_access": 1,
+              "wait": 199,
+              "post_reading": 1,
+              "recover": 1,
+              "use_access": 1
+            },
+            "objectives": {
+              "growth.advance": 107,
+              "relationships.exchange": 85,
+              "recovery.restore": 13,
+              "learning.theory": 1
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 3,
+              "MaterialSelected": 3,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 2,
+              "AttemptEnded": 3,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 5,
+            "completed_goal_ids": 1,
+            "goals_observed": 7,
+            "forecast_decisions": 206,
+            "final_stages": {
+              "realm.foundation.early": 1,
+              "realm.qi.layer_13": 3
+            },
+            "p95_choice_ms": 4.5585,
+            "segment_seconds": {
+              "choice_ms": 0.5958453,
+              "inference_ms": 0.13966200000000004,
+              "observe_ms": 0.07004590000000001,
+              "mind_context_ms": 0.17448289999999997,
+              "submit_ms": 0.013117700000000055,
+              "finish_ms": 0.07704040000000001,
+              "decision_ms": 0.9789346000000005
+            }
+          }
+        },
+        "common_seconds": 11232000,
+        "matched": {
+          "v51": {
+            "decisions": 879,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 638,
+              "post_reading": 1,
+              "recover": 3,
+              "say": 228,
+              "use_access": 4
+            },
+            "objectives": {
+              "growth": 355,
+              "relationships": 202,
+              "resources": 166,
+              "recovery": 152,
+              "learning": 4
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 4,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 3,
+              "AttemptEnded": 4,
+              "RecoveryStarted": 3,
+              "RecoveryCompleted": 3,
+              "OpenMessage": 228,
+              "FoundationStable": 1,
+              "ReadingStarted": 4,
+              "ReadingEnded": 4
+            },
+            "theory_seconds": 113159,
+            "goals_with_progress": 10,
+            "completed_goal_ids": 3,
+            "goals_observed": 14,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 1,
+              "realm.qi.layer_13": 3
+            },
+            "p95_choice_ms": 16.468099999999993,
+            "segment_seconds": {
+              "choice_ms": 9.250329100000004,
+              "inference_ms": 0.5560639000000009,
+              "observe_ms": 0.6686031999999992,
+              "mind_context_ms": 1.5473646000000008,
+              "submit_ms": 0.8178812000000016,
+              "finish_ms": 0.8275800999999988,
+              "decision_ms": 13.488505599999995
+            }
+          },
+          "v52": {
+            "decisions": 206,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 3,
+              "grant_access": 1,
+              "wait": 199,
+              "post_reading": 1,
+              "recover": 1,
+              "use_access": 1
+            },
+            "objectives": {
+              "growth.advance": 107,
+              "relationships.exchange": 85,
+              "recovery.restore": 13,
+              "learning.theory": 1
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 3,
+              "MaterialSelected": 3,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 2,
+              "AttemptEnded": 3,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 5,
+            "completed_goal_ids": 1,
+            "goals_observed": 7,
+            "forecast_decisions": 206,
+            "final_stages": {
+              "realm.foundation.early": 1,
+              "realm.qi.layer_13": 3
+            },
+            "p95_choice_ms": 4.5585,
+            "segment_seconds": {
+              "choice_ms": 0.5958453,
+              "inference_ms": 0.13966200000000004,
+              "observe_ms": 0.07004590000000001,
+              "mind_context_ms": 0.17448289999999997,
+              "submit_ms": 0.013117700000000055,
+              "finish_ms": 0.07704040000000001,
+              "decision_ms": 0.9789346000000005
+            }
+          }
+        }
+      },
+      {
+        "seed": 84004,
+        "profile": "surplus",
+        "physical_prepared": true,
+        "full": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10114126,
+            "stop": "decision_cap",
+            "actions": {
+              "self_study": 21,
+              "say": 804,
+              "buy_request": 3,
+              "wait": 1015,
+              "buy_respond": 2,
+              "start_with_lots": 2,
+              "publish_practice": 1,
+              "grant_access": 1,
+              "post_reading": 5,
+              "use_access": 58,
+              "practice_foundation": 122,
+              "accept_reading": 3,
+              "train_control": 8,
+              "recover": 1,
+              "breathe": 2
+            },
+            "objectives": {
+              "learning": 620,
+              "resources": 204,
+              "relationships": 835,
+              "growth": 158,
+              "recovery": 231
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 3
+            },
+            "rejected": {
+              "copy_unavailable": 40
+            },
+            "events": {
+              "ReadingStarted": 42,
+              "OpenMessage": 804,
+              "OpenBuyRequest": 3,
+              "SalePosted": 2,
+              "Traded": 2,
+              "OpenBuyResponse": 2,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PracticePublished": 1,
+              "ReadingEnded": 42,
+              "AccessGranted": 1,
+              "ReadingOffered": 5,
+              "ReadingWithdrawn": 1,
+              "PracticeStarted": 122,
+              "PracticeEnded": 122,
+              "CondensingStarted": 2,
+              "PreparationStarted": 10,
+              "ControlPointAssessed": 8,
+              "PreparationEnded": 10,
+              "BacklashReceived": 1,
+              "AttemptEnded": 1,
+              "RecoveryStarted": 1,
+              "ProvisionalFoundation": 1,
+              "RecoveryCompleted": 1
+            },
+            "theory_seconds": 1152000,
+            "goals_with_progress": 17,
+            "completed_goal_ids": 13,
+            "goals_observed": 21,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 3,
+              "realm.qi.layer_13": 1
+            },
+            "p95_choice_ms": 14.896949999999999,
+            "segment_seconds": {
+              "choice_ms": 20.774559599999982,
+              "inference_ms": 1.1868321000000015,
+              "observe_ms": 7.872318299999994,
+              "mind_context_ms": 9.336093999999997,
+              "submit_ms": 12.307088599999968,
+              "finish_ms": 7.037801399999992,
+              "decision_ms": 59.563855400000016
+            }
+          },
+          "v52": {
+            "decisions": 170,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "self_study": 14,
+              "propose": 1,
+              "say": 20,
+              "wait": 128,
+              "buy_request": 2,
+              "buy_respond": 2,
+              "start_with_lots": 2,
+              "respond": 1
+            },
+            "objectives": {
+              "learning.theory": 52,
+              "resources.money": 17,
+              "resources.materials": 14,
+              "growth.advance": 21,
+              "relationships.exchange": 66
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 2
+            },
+            "rejected": {
+              "not_owner": 1
+            },
+            "events": {
+              "ReadingStarted": 14,
+              "OpenProposal": 1,
+              "OpenMessage": 20,
+              "OpenBuyRequest": 2,
+              "SalePosted": 2,
+              "Traded": 2,
+              "OpenBuyResponse": 2,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "ReadingEnded": 14,
+              "CondensingStarted": 2,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 1,
+              "FoundationStable": 1
+            },
+            "theory_seconds": 403077,
+            "goals_with_progress": 12,
+            "completed_goal_ids": 8,
+            "goals_observed": 14,
+            "forecast_decisions": 170,
+            "final_stages": {
+              "realm.foundation.early": 3,
+              "realm.qi.layer_13": 1
+            },
+            "p95_choice_ms": 4.8755999999999995,
+            "segment_seconds": {
+              "choice_ms": 0.6590157999999998,
+              "inference_ms": 0.12409530000000006,
+              "observe_ms": 0.0853039,
+              "mind_context_ms": 0.1821813,
+              "submit_ms": 0.10346500000000035,
+              "finish_ms": 0.09367650000000001,
+              "decision_ms": 1.1789915
+            }
+          }
+        },
+        "common_seconds": 10114126,
+        "matched": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10114126,
+            "stop": "matched_window",
+            "actions": {
+              "self_study": 21,
+              "say": 804,
+              "buy_request": 3,
+              "wait": 1015,
+              "buy_respond": 2,
+              "start_with_lots": 2,
+              "publish_practice": 1,
+              "grant_access": 1,
+              "post_reading": 5,
+              "use_access": 58,
+              "practice_foundation": 122,
+              "accept_reading": 3,
+              "train_control": 8,
+              "recover": 1,
+              "breathe": 2
+            },
+            "objectives": {
+              "learning": 620,
+              "resources": 204,
+              "relationships": 835,
+              "growth": 158,
+              "recovery": 231
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 3
+            },
+            "rejected": {
+              "copy_unavailable": 40
+            },
+            "events": {
+              "ReadingStarted": 42,
+              "OpenMessage": 804,
+              "OpenBuyRequest": 3,
+              "SalePosted": 2,
+              "Traded": 2,
+              "OpenBuyResponse": 2,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PracticePublished": 1,
+              "ReadingEnded": 42,
+              "AccessGranted": 1,
+              "ReadingOffered": 5,
+              "ReadingWithdrawn": 1,
+              "PracticeStarted": 122,
+              "PracticeEnded": 122,
+              "CondensingStarted": 2,
+              "PreparationStarted": 10,
+              "ControlPointAssessed": 8,
+              "PreparationEnded": 10,
+              "BacklashReceived": 1,
+              "AttemptEnded": 1,
+              "RecoveryStarted": 1,
+              "ProvisionalFoundation": 1,
+              "RecoveryCompleted": 1
+            },
+            "theory_seconds": 1152000,
+            "goals_with_progress": 17,
+            "completed_goal_ids": 13,
+            "goals_observed": 21,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 3,
+              "realm.qi.layer_13": 1
+            },
+            "p95_choice_ms": 14.896949999999999,
+            "segment_seconds": {
+              "choice_ms": 20.774559599999982,
+              "inference_ms": 1.1868321000000015,
+              "observe_ms": 7.872318299999994,
+              "mind_context_ms": 9.336093999999997,
+              "submit_ms": 12.307088599999968,
+              "finish_ms": 7.037801399999992,
+              "decision_ms": 59.563855400000016
+            }
+          },
+          "v52": {
+            "decisions": 155,
+            "elapsed": 10114126,
+            "stop": "matched_window",
+            "actions": {
+              "self_study": 13,
+              "propose": 1,
+              "say": 20,
+              "wait": 114,
+              "buy_request": 2,
+              "buy_respond": 2,
+              "start_with_lots": 2,
+              "respond": 1
+            },
+            "objectives": {
+              "learning.theory": 49,
+              "resources.money": 16,
+              "resources.materials": 14,
+              "growth.advance": 19,
+              "relationships.exchange": 57
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 2
+            },
+            "rejected": {
+              "not_owner": 1
+            },
+            "events": {
+              "ReadingStarted": 13,
+              "OpenProposal": 1,
+              "OpenMessage": 20,
+              "OpenBuyRequest": 2,
+              "SalePosted": 2,
+              "Traded": 2,
+              "OpenBuyResponse": 2,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "ReadingEnded": 13,
+              "CondensingStarted": 2,
+              "BacklashReceived": 1,
+              "AttemptEnded": 1,
+              "ProvisionalFoundation": 1
+            },
+            "theory_seconds": 374277,
+            "goals_with_progress": 12,
+            "completed_goal_ids": 8,
+            "goals_observed": 14,
+            "forecast_decisions": 155,
+            "final_stages": {
+              "realm.foundation.early": 3,
+              "realm.qi.layer_13": 1
+            },
+            "p95_choice_ms": 4.886599999999998,
+            "segment_seconds": {
+              "choice_ms": 0.5619334000000001,
+              "inference_ms": 0.1124842,
+              "observe_ms": 0.07704309999999998,
+              "mind_context_ms": 0.15834479999999992,
+              "submit_ms": 0.10257470000000037,
+              "finish_ms": 0.08263240000000002,
+              "decision_ms": 1.0315001999999998
+            }
+          }
+        }
+      },
+      {
+        "seed": 84005,
+        "profile": "no_supply",
+        "physical_prepared": true,
+        "full": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 7556819,
+            "stop": "decision_cap",
+            "actions": {
+              "say": 874,
+              "self_study": 21,
+              "publish_practice": 1,
+              "wait": 936,
+              "grant_access": 1,
+              "use_access": 127,
+              "post_reading": 9,
+              "accept_reading": 15,
+              "practice_foundation": 61,
+              "train_control": 2,
+              "breathe": 1
+            },
+            "objectives": {
+              "resources": 285,
+              "learning": 799,
+              "relationships": 931,
+              "growth": 2,
+              "recovery": 31
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 102
+            },
+            "events": {
+              "OpenMessage": 874,
+              "ReadingStarted": 61,
+              "PracticePublished": 1,
+              "ReadingEnded": 61,
+              "AccessGranted": 1,
+              "ReadingOffered": 9,
+              "ReadingWithdrawn": 1,
+              "PracticeStarted": 61,
+              "PracticeEnded": 61,
+              "PreparationStarted": 3,
+              "ControlPointAssessed": 2,
+              "PreparationEnded": 3
+            },
+            "theory_seconds": 1715986,
+            "goals_with_progress": 6,
+            "completed_goal_ids": 3,
+            "goals_observed": 11,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 1,
+              "realm.foundation.early": 3
+            },
+            "p95_choice_ms": 13.1793,
+            "segment_seconds": {
+              "choice_ms": 19.940841400000046,
+              "inference_ms": 1.1382802000000025,
+              "observe_ms": 7.332446899999996,
+              "mind_context_ms": 9.429562499999998,
+              "submit_ms": 12.446964699999961,
+              "finish_ms": 6.711063999999996,
+              "decision_ms": 58.08383959999999
+            }
+          },
+          "v52": {
+            "decisions": 341,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "say": 30,
+              "self_study": 19,
+              "wait": 249,
+              "post_reading": 2,
+              "accept_reading": 2,
+              "grant_access": 1,
+              "use_access": 38
+            },
+            "objectives": {
+              "resources.materials": 65,
+              "learning.theory": 170,
+              "relationships.exchange": 9,
+              "learning.practice": 97
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 16
+            },
+            "events": {
+              "OpenMessage": 30,
+              "ReadingStarted": 43,
+              "ReadingEnded": 43,
+              "ReadingOffered": 2,
+              "AccessGranted": 1
+            },
+            "theory_seconds": 1228740,
+            "goals_with_progress": 8,
+            "completed_goal_ids": 5,
+            "goals_observed": 12,
+            "forecast_decisions": 341,
+            "final_stages": {
+              "realm.qi.layer_13": 1,
+              "realm.foundation.early": 3
+            },
+            "p95_choice_ms": 4.893,
+            "segment_seconds": {
+              "choice_ms": 1.3767521000000007,
+              "inference_ms": 0.2562012,
+              "observe_ms": 0.2873698,
+              "mind_context_ms": 0.5306620999999998,
+              "submit_ms": 0.30210459999999895,
+              "finish_ms": 0.2456520999999999,
+              "decision_ms": 2.887863299999998
+            }
+          }
+        },
+        "common_seconds": 7556819,
+        "matched": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 7556819,
+            "stop": "matched_window",
+            "actions": {
+              "say": 874,
+              "self_study": 21,
+              "publish_practice": 1,
+              "wait": 936,
+              "grant_access": 1,
+              "use_access": 127,
+              "post_reading": 9,
+              "accept_reading": 15,
+              "practice_foundation": 61,
+              "train_control": 2,
+              "breathe": 1
+            },
+            "objectives": {
+              "resources": 285,
+              "learning": 799,
+              "relationships": 931,
+              "growth": 2,
+              "recovery": 31
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 102
+            },
+            "events": {
+              "OpenMessage": 874,
+              "ReadingStarted": 61,
+              "PracticePublished": 1,
+              "ReadingEnded": 61,
+              "AccessGranted": 1,
+              "ReadingOffered": 9,
+              "ReadingWithdrawn": 1,
+              "PracticeStarted": 61,
+              "PracticeEnded": 61,
+              "PreparationStarted": 3,
+              "ControlPointAssessed": 2,
+              "PreparationEnded": 3
+            },
+            "theory_seconds": 1715986,
+            "goals_with_progress": 6,
+            "completed_goal_ids": 3,
+            "goals_observed": 11,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 1,
+              "realm.foundation.early": 3
+            },
+            "p95_choice_ms": 13.1793,
+            "segment_seconds": {
+              "choice_ms": 19.940841400000046,
+              "inference_ms": 1.1382802000000025,
+              "observe_ms": 7.332446899999996,
+              "mind_context_ms": 9.429562499999998,
+              "submit_ms": 12.446964699999961,
+              "finish_ms": 6.711063999999996,
+              "decision_ms": 58.08383959999999
+            }
+          },
+          "v52": {
+            "decisions": 255,
+            "elapsed": 7556819,
+            "stop": "matched_window",
+            "actions": {
+              "say": 30,
+              "self_study": 11,
+              "wait": 180,
+              "post_reading": 2,
+              "accept_reading": 2,
+              "grant_access": 1,
+              "use_access": 29
+            },
+            "objectives": {
+              "resources.materials": 48,
+              "learning.theory": 126,
+              "relationships.exchange": 9,
+              "learning.practice": 72
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 10
+            },
+            "events": {
+              "OpenMessage": 30,
+              "ReadingStarted": 32,
+              "ReadingEnded": 31,
+              "ReadingOffered": 2,
+              "AccessGranted": 1
+            },
+            "theory_seconds": 886140,
+            "goals_with_progress": 8,
+            "completed_goal_ids": 5,
+            "goals_observed": 12,
+            "forecast_decisions": 255,
+            "final_stages": {
+              "realm.qi.layer_13": 1,
+              "realm.foundation.early": 3
+            },
+            "p95_choice_ms": 4.7935,
+            "segment_seconds": {
+              "choice_ms": 0.9963835000000001,
+              "inference_ms": 0.18796940000000012,
+              "observe_ms": 0.18267329999999996,
+              "mind_context_ms": 0.34032040000000024,
+              "submit_ms": 0.21513569999999926,
+              "finish_ms": 0.16143110000000002,
+              "decision_ms": 1.9940062000000016
+            }
+          }
+        }
+      },
+      {
+        "seed": 84006,
+        "profile": "scarce",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10829223,
+            "stop": "decision_cap",
+            "actions": {
+              "say": 962,
+              "start_with_lots": 2,
+              "wait": 1076,
+              "tend": 1,
+              "buy_request": 5,
+              "recover": 1,
+              "self_study": 1
+            },
+            "objectives": {
+              "resources": 957,
+              "growth": 188,
+              "relationships": 363,
+              "recovery": 265,
+              "learning": 275
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 5
+            },
+            "rejected": {},
+            "events": {
+              "OpenMessage": 962,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "SupplyWorkStarted": 1,
+              "CareInputsCommitted": 31,
+              "OpenBuyRequest": 5,
+              "CondensingStarted": 2,
+              "SupplyWorkEnded": 1,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 1,
+              "RecoveryStarted": 1,
+              "PlantDied": 8,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 4,
+            "completed_goal_ids": 1,
+            "goals_observed": 9,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 3,
+              "realm.foundation.early": 1
+            },
+            "p95_choice_ms": 13.4896,
+            "segment_seconds": {
+              "choice_ms": 22.048920300000052,
+              "inference_ms": 1.1883599000000034,
+              "observe_ms": 5.9620852,
+              "mind_context_ms": 8.927389000000007,
+              "submit_ms": 7.177384099999951,
+              "finish_ms": 6.2005099999999995,
+              "decision_ms": 52.41288629999995
+            }
+          },
+          "v52": {
+            "decisions": 286,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "say": 38,
+              "start_with_lots": 2,
+              "buy_request": 5,
+              "wait": 218,
+              "buy_respond": 2,
+              "self_study": 5,
+              "propose": 7,
+              "respond": 4,
+              "post_reading": 3,
+              "sow": 1,
+              "tend": 1
+            },
+            "objectives": {
+              "resources.materials": 73,
+              "growth.advance": 66,
+              "relationships.exchange": 16,
+              "learning.theory": 112,
+              "resources.money": 19
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 4,
+              "(3, 4, 86400)": 1
+            },
+            "rejected": {},
+            "events": {
+              "OpenMessage": 38,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "OpenBuyRequest": 5,
+              "OpenBuyResponse": 2,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 5,
+              "ReadingEnded": 5,
+              "OpenProposal": 7,
+              "SalePosted": 4,
+              "Traded": 4,
+              "OpenResponse": 4,
+              "ReadingOffered": 3,
+              "ReadingWithdrawn": 3,
+              "SupplyWorkStarted": 2,
+              "SupplyWorkEnded": 1,
+              "CareInputsCommitted": 3
+            },
+            "theory_seconds": 143095,
+            "goals_with_progress": 24,
+            "completed_goal_ids": 20,
+            "goals_observed": 27,
+            "forecast_decisions": 286,
+            "final_stages": {
+              "realm.qi.layer_13": 3,
+              "realm.foundation.early": 1
+            },
+            "p95_choice_ms": 5.21875,
+            "segment_seconds": {
+              "choice_ms": 1.050109399999999,
+              "inference_ms": 0.20800460000000015,
+              "observe_ms": 0.12743989999999997,
+              "mind_context_ms": 0.4018074,
+              "submit_ms": 0.16585280000000005,
+              "finish_ms": 0.18949390000000008,
+              "decision_ms": 2.0378942000000015
+            }
+          }
+        },
+        "common_seconds": 10829223,
+        "matched": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10829223,
+            "stop": "matched_window",
+            "actions": {
+              "say": 962,
+              "start_with_lots": 2,
+              "wait": 1076,
+              "tend": 1,
+              "buy_request": 5,
+              "recover": 1,
+              "self_study": 1
+            },
+            "objectives": {
+              "resources": 957,
+              "growth": 188,
+              "relationships": 363,
+              "recovery": 265,
+              "learning": 275
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 5
+            },
+            "rejected": {},
+            "events": {
+              "OpenMessage": 962,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "SupplyWorkStarted": 1,
+              "CareInputsCommitted": 31,
+              "OpenBuyRequest": 5,
+              "CondensingStarted": 2,
+              "SupplyWorkEnded": 1,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 1,
+              "RecoveryStarted": 1,
+              "PlantDied": 8,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 4,
+            "completed_goal_ids": 1,
+            "goals_observed": 9,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 3,
+              "realm.foundation.early": 1
+            },
+            "p95_choice_ms": 13.4896,
+            "segment_seconds": {
+              "choice_ms": 22.048920300000052,
+              "inference_ms": 1.1883599000000034,
+              "observe_ms": 5.9620852,
+              "mind_context_ms": 8.927389000000007,
+              "submit_ms": 7.177384099999951,
+              "finish_ms": 6.2005099999999995,
+              "decision_ms": 52.41288629999995
+            }
+          },
+          "v52": {
+            "decisions": 224,
+            "elapsed": 10829223,
+            "stop": "matched_window",
+            "actions": {
+              "say": 22,
+              "start_with_lots": 2,
+              "buy_request": 4,
+              "wait": 185,
+              "buy_respond": 1,
+              "self_study": 1,
+              "propose": 5,
+              "respond": 3,
+              "post_reading": 1
+            },
+            "objectives": {
+              "resources.materials": 55,
+              "growth.advance": 57,
+              "relationships.exchange": 9,
+              "learning.theory": 94,
+              "resources.money": 9
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 4
+            },
+            "rejected": {},
+            "events": {
+              "OpenMessage": 22,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "OpenBuyRequest": 4,
+              "OpenBuyResponse": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1,
+              "OpenProposal": 5,
+              "SalePosted": 3,
+              "Traded": 3,
+              "OpenResponse": 3,
+              "ReadingOffered": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 17,
+            "completed_goal_ids": 13,
+            "goals_observed": 20,
+            "forecast_decisions": 224,
+            "final_stages": {
+              "realm.qi.layer_13": 3,
+              "realm.foundation.early": 1
+            },
+            "p95_choice_ms": 5.06735,
+            "segment_seconds": {
+              "choice_ms": 0.7762724000000002,
+              "inference_ms": 0.15897820000000001,
+              "observe_ms": 0.07990040000000002,
+              "mind_context_ms": 0.24614739999999993,
+              "submit_ms": 0.07974380000000023,
+              "finish_ms": 0.11877529999999999,
+              "decision_ms": 1.3703041999999994
+            }
+          }
+        }
+      },
+      {
+        "seed": 84007,
+        "profile": "mixed",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10899308,
+            "stop": "decision_cap",
+            "actions": {
+              "post_reading": 1,
+              "publish_practice": 1,
+              "start_with_lots": 2,
+              "wait": 945,
+              "grant_access": 1,
+              "recover": 9,
+              "say": 779,
+              "buy_request": 310
+            },
+            "objectives": {
+              "relationships": 982,
+              "growth": 110,
+              "recovery": 34,
+              "resources": 922
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 310
+            },
+            "rejected": {
+              "recovery_environment_full": 7
+            },
+            "events": {
+              "ReadingOffered": 1,
+              "PracticePublished": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 2,
+              "OpenMessage": 779,
+              "OpenBuyRequest": 310,
+              "RecoveryCompleted": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 4,
+            "completed_goal_ids": 0,
+            "goals_observed": 8,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 16.779899999999998,
+            "segment_seconds": {
+              "choice_ms": 23.37161519999999,
+              "inference_ms": 1.1753967999999988,
+              "observe_ms": 6.063609500000006,
+              "mind_context_ms": 9.541710100000001,
+              "submit_ms": 8.931745099999965,
+              "finish_ms": 6.208908100000009,
+              "decision_ms": 56.46645360000007
+            }
+          },
+          "v52": {
+            "decisions": 142,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "post_reading": 1,
+              "wait": 139,
+              "start_with_lots": 2
+            },
+            "objectives": {
+              "relationships.exchange": 22,
+              "growth.advance": 120
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "ReadingOffered": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 2,
+            "completed_goal_ids": 0,
+            "goals_observed": 4,
+            "forecast_decisions": 142,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 4.839999999999998,
+            "segment_seconds": {
+              "choice_ms": 0.47556420000000016,
+              "inference_ms": 0.1058569,
+              "observe_ms": 0.03859510000000002,
+              "mind_context_ms": 0.0893421,
+              "submit_ms": 0.006032899999999987,
+              "finish_ms": 0.04021499999999999,
+              "decision_ms": 0.6780451999999997
+            }
+          }
+        },
+        "common_seconds": 10899308,
+        "matched": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10899308,
+            "stop": "matched_window",
+            "actions": {
+              "post_reading": 1,
+              "publish_practice": 1,
+              "start_with_lots": 2,
+              "wait": 945,
+              "grant_access": 1,
+              "recover": 9,
+              "say": 779,
+              "buy_request": 310
+            },
+            "objectives": {
+              "relationships": 982,
+              "growth": 110,
+              "recovery": 34,
+              "resources": 922
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 310
+            },
+            "rejected": {
+              "recovery_environment_full": 7
+            },
+            "events": {
+              "ReadingOffered": 1,
+              "PracticePublished": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 2,
+              "OpenMessage": 779,
+              "OpenBuyRequest": 310,
+              "RecoveryCompleted": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 4,
+            "completed_goal_ids": 0,
+            "goals_observed": 8,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 16.779899999999998,
+            "segment_seconds": {
+              "choice_ms": 23.37161519999999,
+              "inference_ms": 1.1753967999999988,
+              "observe_ms": 6.063609500000006,
+              "mind_context_ms": 9.541710100000001,
+              "submit_ms": 8.931745099999965,
+              "finish_ms": 6.208908100000009,
+              "decision_ms": 56.46645360000007
+            }
+          },
+          "v52": {
+            "decisions": 141,
+            "elapsed": 10899308,
+            "stop": "matched_window",
+            "actions": {
+              "post_reading": 1,
+              "wait": 138,
+              "start_with_lots": 2
+            },
+            "objectives": {
+              "relationships.exchange": 21,
+              "growth.advance": 120
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "ReadingOffered": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "BacklashReceived": 2,
+              "AttemptEnded": 2
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 2,
+            "completed_goal_ids": 0,
+            "goals_observed": 4,
+            "forecast_decisions": 141,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 4.427,
+            "segment_seconds": {
+              "choice_ms": 0.45966499999999977,
+              "inference_ms": 0.10063780000000001,
+              "observe_ms": 0.0364686,
+              "mind_context_ms": 0.08566640000000002,
+              "submit_ms": 0.005240399999999988,
+              "finish_ms": 0.040089000000000014,
+              "decision_ms": 0.6549752000000004
+            }
+          }
+        }
+      },
+      {
+        "seed": 84008,
+        "profile": "ready",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 1707,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 866,
+              "recover": 1,
+              "say": 752,
+              "post_reading": 2,
+              "buy_request": 76,
+              "accept_reading": 1,
+              "use_access": 4
+            },
+            "objectives": {
+              "growth": 321,
+              "relationships": 752,
+              "recovery": 11,
+              "learning": 305,
+              "resources": 318
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 76
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "RecoveryStarted": 1,
+              "OpenMessage": 752,
+              "ReadingOffered": 2,
+              "RecoveryCompleted": 1,
+              "OpenBuyRequest": 76,
+              "FoundationStable": 1,
+              "ReadingStarted": 5,
+              "ReadingEnded": 5
+            },
+            "theory_seconds": 138598,
+            "goals_with_progress": 6,
+            "completed_goal_ids": 2,
+            "goals_observed": 11,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 14.8254,
+            "segment_seconds": {
+              "choice_ms": 17.26928380000001,
+              "inference_ms": 0.9607080999999971,
+              "observe_ms": 4.1830519000000015,
+              "mind_context_ms": 6.890604199999999,
+              "submit_ms": 5.505843299999968,
+              "finish_ms": 4.494853700000007,
+              "decision_ms": 39.98220260000005
+            }
+          },
+          "v52": {
+            "decisions": 164,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 152,
+              "recover": 1,
+              "use_access": 1,
+              "say": 5
+            },
+            "objectives": {
+              "growth.advance": 63,
+              "relationships.exchange": 87,
+              "recovery.restore": 1,
+              "learning.theory": 11,
+              "resources.materials": 1,
+              "learning.practice": 1
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1,
+              "OpenMessage": 5
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 10,
+            "completed_goal_ids": 6,
+            "goals_observed": 14,
+            "forecast_decisions": 164,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 4.63995,
+            "segment_seconds": {
+              "choice_ms": 0.4829338000000002,
+              "inference_ms": 0.11232579999999999,
+              "observe_ms": 0.04805759999999998,
+              "mind_context_ms": 0.11999540000000004,
+              "submit_ms": 0.023592000000000033,
+              "finish_ms": 0.056464999999999994,
+              "decision_ms": 0.7660143999999995
+            }
+          }
+        },
+        "common_seconds": 11232000,
+        "matched": {
+          "v51": {
+            "decisions": 1707,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 866,
+              "recover": 1,
+              "say": 752,
+              "post_reading": 2,
+              "buy_request": 76,
+              "accept_reading": 1,
+              "use_access": 4
+            },
+            "objectives": {
+              "growth": 321,
+              "relationships": 752,
+              "recovery": 11,
+              "learning": 305,
+              "resources": 318
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 76
+            },
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "RecoveryStarted": 1,
+              "OpenMessage": 752,
+              "ReadingOffered": 2,
+              "RecoveryCompleted": 1,
+              "OpenBuyRequest": 76,
+              "FoundationStable": 1,
+              "ReadingStarted": 5,
+              "ReadingEnded": 5
+            },
+            "theory_seconds": 138598,
+            "goals_with_progress": 6,
+            "completed_goal_ids": 2,
+            "goals_observed": 11,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 14.8254,
+            "segment_seconds": {
+              "choice_ms": 17.26928380000001,
+              "inference_ms": 0.9607080999999971,
+              "observe_ms": 4.1830519000000015,
+              "mind_context_ms": 6.890604199999999,
+              "submit_ms": 5.505843299999968,
+              "finish_ms": 4.494853700000007,
+              "decision_ms": 39.98220260000005
+            }
+          },
+          "v52": {
+            "decisions": 164,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 152,
+              "recover": 1,
+              "use_access": 1,
+              "say": 5
+            },
+            "objectives": {
+              "growth.advance": 63,
+              "relationships.exchange": 87,
+              "recovery.restore": 1,
+              "learning.theory": 11,
+              "resources.materials": 1,
+              "learning.practice": 1
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 3,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "ProvisionalFoundation": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1,
+              "OpenMessage": 5
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 10,
+            "completed_goal_ids": 6,
+            "goals_observed": 14,
+            "forecast_decisions": 164,
+            "final_stages": {
+              "realm.qi.layer_13": 2,
+              "realm.foundation.early": 2
+            },
+            "p95_choice_ms": 4.63995,
+            "segment_seconds": {
+              "choice_ms": 0.4829338000000002,
+              "inference_ms": 0.11232579999999999,
+              "observe_ms": 0.04805759999999998,
+              "mind_context_ms": 0.11999540000000004,
+              "submit_ms": 0.023592000000000033,
+              "finish_ms": 0.056464999999999994,
+              "decision_ms": 0.7660143999999995
+            }
+          }
+        }
+      },
+      {
+        "seed": 84009,
+        "profile": "mature",
+        "physical_prepared": false,
+        "full": {
+          "v51": {
+            "decisions": 527,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 468,
+              "post_reading": 1,
+              "say": 45,
+              "use_access": 8
+            },
+            "objectives": {
+              "growth": 203,
+              "relationships": 178,
+              "resources": 3,
+              "learning": 143
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 2
+            },
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "OpenMessage": 45,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 6,
+              "ReadingEnded": 6
+            },
+            "theory_seconds": 171779,
+            "goals_with_progress": 7,
+            "completed_goal_ids": 3,
+            "goals_observed": 11,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 8.7679,
+            "segment_seconds": {
+              "choice_ms": 3.4769954,
+              "inference_ms": 0.26462240000000004,
+              "observe_ms": 0.18770059999999994,
+              "mind_context_ms": 0.5419508999999993,
+              "submit_ms": 0.14492079999999963,
+              "finish_ms": 0.2694104999999999,
+              "decision_ms": 4.761359399999999
+            }
+          },
+          "v52": {
+            "decisions": 195,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 188,
+              "use_access": 2
+            },
+            "objectives": {
+              "growth.advance": 30,
+              "relationships.exchange": 82,
+              "learning.practice": 18,
+              "learning.theory": 65
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 1
+            },
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 3,
+            "completed_goal_ids": 2,
+            "goals_observed": 9,
+            "forecast_decisions": 195,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 3.4772999999999983,
+            "segment_seconds": {
+              "choice_ms": 0.5445799000000001,
+              "inference_ms": 0.13313750000000005,
+              "observe_ms": 0.06265609999999999,
+              "mind_context_ms": 0.16043830000000003,
+              "submit_ms": 0.012990799999999988,
+              "finish_ms": 0.0728043,
+              "decision_ms": 0.8989827
+            }
+          }
+        },
+        "common_seconds": 11232000,
+        "matched": {
+          "v51": {
+            "decisions": 527,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 468,
+              "post_reading": 1,
+              "say": 45,
+              "use_access": 8
+            },
+            "objectives": {
+              "growth": 203,
+              "relationships": 178,
+              "resources": 3,
+              "learning": 143
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 2
+            },
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "ReadingOffered": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "OpenMessage": 45,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 6,
+              "ReadingEnded": 6
+            },
+            "theory_seconds": 171779,
+            "goals_with_progress": 7,
+            "completed_goal_ids": 3,
+            "goals_observed": 11,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 8.7679,
+            "segment_seconds": {
+              "choice_ms": 3.4769954,
+              "inference_ms": 0.26462240000000004,
+              "observe_ms": 0.18770059999999994,
+              "mind_context_ms": 0.5419508999999993,
+              "submit_ms": 0.14492079999999963,
+              "finish_ms": 0.2694104999999999,
+              "decision_ms": 4.761359399999999
+            }
+          },
+          "v52": {
+            "decisions": 195,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "start_with_lots": 4,
+              "grant_access": 1,
+              "wait": 188,
+              "use_access": 2
+            },
+            "objectives": {
+              "growth.advance": 30,
+              "relationships.exchange": 82,
+              "learning.practice": 18,
+              "learning.theory": 65
+            },
+            "buy_terms": {},
+            "rejected": {
+              "copy_unavailable": 1
+            },
+            "events": {
+              "SettlingStarted": 4,
+              "MaterialSelected": 4,
+              "AccessGranted": 1,
+              "PlantDied": 8,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 2,
+              "FoundationStable": 2,
+              "AttemptEnded": 2,
+              "ReadingStarted": 1,
+              "ReadingEnded": 1
+            },
+            "theory_seconds": 28800,
+            "goals_with_progress": 3,
+            "completed_goal_ids": 2,
+            "goals_observed": 9,
+            "forecast_decisions": 195,
+            "final_stages": {
+              "realm.foundation.early": 2,
+              "realm.qi.layer_13": 2
+            },
+            "p95_choice_ms": 3.4772999999999983,
+            "segment_seconds": {
+              "choice_ms": 0.5445799000000001,
+              "inference_ms": 0.13313750000000005,
+              "observe_ms": 0.06265609999999999,
+              "mind_context_ms": 0.16043830000000003,
+              "submit_ms": 0.012990799999999988,
+              "finish_ms": 0.0728043,
+              "decision_ms": 0.8989827
+            }
+          }
+        }
+      },
+      {
+        "seed": 84010,
+        "profile": "surplus",
+        "physical_prepared": true,
+        "full": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10833005,
+            "stop": "decision_cap",
+            "actions": {
+              "say": 762,
+              "self_study": 21,
+              "buy_request": 4,
+              "wait": 1061,
+              "buy_respond": 2,
+              "start_with_lots": 2,
+              "respond": 1,
+              "post_reading": 3,
+              "accept_reading": 2,
+              "grant_access": 1,
+              "use_access": 56,
+              "publish_practice": 1,
+              "practice_foundation": 122,
+              "train_control": 8,
+              "recover": 1,
+              "breathe": 1
+            },
+            "objectives": {
+              "resources": 256,
+              "learning": 490,
+              "relationships": 887,
+              "growth": 174,
+              "recovery": 241
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 4
+            },
+            "rejected": {
+              "copy_unavailable": 36
+            },
+            "events": {
+              "OpenMessage": 762,
+              "ReadingStarted": 43,
+              "OpenBuyRequest": 4,
+              "SalePosted": 2,
+              "Traded": 2,
+              "OpenBuyResponse": 2,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "ReadingEnded": 43,
+              "OpenProposal": 1,
+              "OpenResponse": 1,
+              "ReadingOffered": 3,
+              "AccessGranted": 1,
+              "PracticePublished": 1,
+              "PracticeStarted": 122,
+              "PracticeEnded": 122,
+              "PreparationStarted": 9,
+              "ControlPointAssessed": 7,
+              "PreparationEnded": 9,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1
+            },
+            "theory_seconds": 1180800,
+            "goals_with_progress": 17,
+            "completed_goal_ids": 13,
+            "goals_observed": 22,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 1,
+              "realm.foundation.early": 3
+            },
+            "p95_choice_ms": 15.233849999999999,
+            "segment_seconds": {
+              "choice_ms": 20.71788169999997,
+              "inference_ms": 1.2010070999999989,
+              "observe_ms": 7.445526999999996,
+              "mind_context_ms": 9.116383700000002,
+              "submit_ms": 11.412509299999998,
+              "finish_ms": 6.326561700000004,
+              "decision_ms": 57.157819200000006
+            }
+          },
+          "v52": {
+            "decisions": 244,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "say": 18,
+              "self_study": 14,
+              "buy_request": 1,
+              "buy_respond": 1,
+              "start_with_lots": 2,
+              "wait": 197,
+              "propose": 4,
+              "respond": 3,
+              "post_reading": 1,
+              "accept_reading": 1,
+              "publish_practice": 1,
+              "recover": 1
+            },
+            "objectives": {
+              "resources.materials": 38,
+              "learning.theory": 53,
+              "resources.money": 17,
+              "growth.advance": 83,
+              "relationships.exchange": 26,
+              "learning.practice": 26,
+              "recovery.restore": 1
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 1
+            },
+            "rejected": {
+              "seller_stock_changed": 1
+            },
+            "events": {
+              "OpenMessage": 18,
+              "ReadingStarted": 15,
+              "OpenBuyRequest": 1,
+              "SalePosted": 4,
+              "Traded": 4,
+              "OpenBuyResponse": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "ReadingEnded": 15,
+              "OpenProposal": 3,
+              "OpenResponse": 3,
+              "ReadingOffered": 1,
+              "PracticePublished": 1,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1
+            },
+            "theory_seconds": 429120,
+            "goals_with_progress": 19,
+            "completed_goal_ids": 14,
+            "goals_observed": 23,
+            "forecast_decisions": 244,
+            "final_stages": {
+              "realm.foundation.early": 3,
+              "realm.qi.layer_13": 1
+            },
+            "p95_choice_ms": 4.822550000000001,
+            "segment_seconds": {
+              "choice_ms": 0.8858836000000003,
+              "inference_ms": 0.17658210000000005,
+              "observe_ms": 0.1622409999999999,
+              "mind_context_ms": 0.3425752000000001,
+              "submit_ms": 0.12129440000000052,
+              "finish_ms": 0.14155639999999994,
+              "decision_ms": 1.7452231000000011
+            }
+          }
+        },
+        "common_seconds": 10833005,
+        "matched": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 10833005,
+            "stop": "matched_window",
+            "actions": {
+              "say": 762,
+              "self_study": 21,
+              "buy_request": 4,
+              "wait": 1061,
+              "buy_respond": 2,
+              "start_with_lots": 2,
+              "respond": 1,
+              "post_reading": 3,
+              "accept_reading": 2,
+              "grant_access": 1,
+              "use_access": 56,
+              "publish_practice": 1,
+              "practice_foundation": 122,
+              "train_control": 8,
+              "recover": 1,
+              "breathe": 1
+            },
+            "objectives": {
+              "resources": 256,
+              "learning": 490,
+              "relationships": 887,
+              "growth": 174,
+              "recovery": 241
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 4
+            },
+            "rejected": {
+              "copy_unavailable": 36
+            },
+            "events": {
+              "OpenMessage": 762,
+              "ReadingStarted": 43,
+              "OpenBuyRequest": 4,
+              "SalePosted": 2,
+              "Traded": 2,
+              "OpenBuyResponse": 2,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "ReadingEnded": 43,
+              "OpenProposal": 1,
+              "OpenResponse": 1,
+              "ReadingOffered": 3,
+              "AccessGranted": 1,
+              "PracticePublished": 1,
+              "PracticeStarted": 122,
+              "PracticeEnded": 122,
+              "PreparationStarted": 9,
+              "ControlPointAssessed": 7,
+              "PreparationEnded": 9,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1
+            },
+            "theory_seconds": 1180800,
+            "goals_with_progress": 17,
+            "completed_goal_ids": 13,
+            "goals_observed": 22,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 1,
+              "realm.foundation.early": 3
+            },
+            "p95_choice_ms": 15.233849999999999,
+            "segment_seconds": {
+              "choice_ms": 20.71788169999997,
+              "inference_ms": 1.2010070999999989,
+              "observe_ms": 7.445526999999996,
+              "mind_context_ms": 9.116383700000002,
+              "submit_ms": 11.412509299999998,
+              "finish_ms": 6.326561700000004,
+              "decision_ms": 57.157819200000006
+            }
+          },
+          "v52": {
+            "decisions": 244,
+            "elapsed": 10833005,
+            "stop": "matched_window",
+            "actions": {
+              "say": 18,
+              "self_study": 14,
+              "buy_request": 1,
+              "buy_respond": 1,
+              "start_with_lots": 2,
+              "wait": 197,
+              "propose": 4,
+              "respond": 3,
+              "post_reading": 1,
+              "accept_reading": 1,
+              "publish_practice": 1,
+              "recover": 1
+            },
+            "objectives": {
+              "resources.materials": 38,
+              "learning.theory": 53,
+              "resources.money": 17,
+              "growth.advance": 83,
+              "relationships.exchange": 26,
+              "learning.practice": 26,
+              "recovery.restore": 1
+            },
+            "buy_terms": {
+              "(4, 4, 86400)": 1
+            },
+            "rejected": {
+              "seller_stock_changed": 1
+            },
+            "events": {
+              "OpenMessage": 18,
+              "ReadingStarted": 15,
+              "OpenBuyRequest": 1,
+              "SalePosted": 4,
+              "Traded": 4,
+              "OpenBuyResponse": 1,
+              "SettlingStarted": 2,
+              "MaterialSelected": 2,
+              "ReadingEnded": 15,
+              "OpenProposal": 3,
+              "OpenResponse": 3,
+              "ReadingOffered": 1,
+              "PracticePublished": 1,
+              "CondensingStarted": 2,
+              "ProvisionalFoundation": 1,
+              "BacklashReceived": 1,
+              "AttemptEnded": 2,
+              "RecoveryStarted": 1,
+              "RecoveryCompleted": 1,
+              "FoundationStable": 1
+            },
+            "theory_seconds": 429120,
+            "goals_with_progress": 19,
+            "completed_goal_ids": 14,
+            "goals_observed": 23,
+            "forecast_decisions": 244,
+            "final_stages": {
+              "realm.foundation.early": 3,
+              "realm.qi.layer_13": 1
+            },
+            "p95_choice_ms": 4.936649999999999,
+            "segment_seconds": {
+              "choice_ms": 0.9030244,
+              "inference_ms": 0.17986549999999998,
+              "observe_ms": 0.16499539999999996,
+              "mind_context_ms": 0.3197956999999999,
+              "submit_ms": 0.12473510000000065,
+              "finish_ms": 0.14404709999999984,
+              "decision_ms": 1.7498803
+            }
+          }
+        }
+      },
+      {
+        "seed": 84011,
+        "profile": "no_supply",
+        "physical_prepared": true,
+        "full": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 7005349,
+            "stop": "decision_cap",
+            "actions": {
+              "say": 1532,
+              "post_reading": 1,
+              "wait": 514,
+              "grant_access": 1
+            },
+            "objectives": {
+              "resources": 951,
+              "relationships": 1097
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "OpenMessage": 1532,
+              "ReadingOffered": 1,
+              "AccessGranted": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 0,
+            "completed_goal_ids": 0,
+            "goals_observed": 8,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 14.736149999999999,
+            "segment_seconds": {
+              "choice_ms": 25.85077329999998,
+              "inference_ms": 1.2351830000000001,
+              "observe_ms": 8.223807899999985,
+              "mind_context_ms": 11.815798099999997,
+              "submit_ms": 13.89404739999997,
+              "finish_ms": 9.684119299999995,
+              "decision_ms": 72.2682328999999
+            }
+          },
+          "v52": {
+            "decisions": 99,
+            "elapsed": 11232000,
+            "stop": "time_window",
+            "actions": {
+              "say": 18,
+              "grant_access": 1,
+              "wait": 80
+            },
+            "objectives": {
+              "resources.materials": 95,
+              "relationships.exchange": 4
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "OpenMessage": 18,
+              "AccessGranted": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 3,
+            "completed_goal_ids": 3,
+            "goals_observed": 7,
+            "forecast_decisions": 99,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 5.242699999999999,
+            "segment_seconds": {
+              "choice_ms": 0.46652480000000013,
+              "inference_ms": 0.07626559999999996,
+              "observe_ms": 0.0400272,
+              "mind_context_ms": 0.06534709999999999,
+              "submit_ms": 0.04092330000000008,
+              "finish_ms": 0.03160209999999999,
+              "decision_ms": 0.6685262000000001
+            }
+          }
+        },
+        "common_seconds": 7005349,
+        "matched": {
+          "v51": {
+            "decisions": 2048,
+            "elapsed": 7005349,
+            "stop": "matched_window",
+            "actions": {
+              "say": 1532,
+              "post_reading": 1,
+              "wait": 514,
+              "grant_access": 1
+            },
+            "objectives": {
+              "resources": 951,
+              "relationships": 1097
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "OpenMessage": 1532,
+              "ReadingOffered": 1,
+              "AccessGranted": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 0,
+            "completed_goal_ids": 0,
+            "goals_observed": 8,
+            "forecast_decisions": 0,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 14.736149999999999,
+            "segment_seconds": {
+              "choice_ms": 25.85077329999998,
+              "inference_ms": 1.2351830000000001,
+              "observe_ms": 8.223807899999985,
+              "mind_context_ms": 11.815798099999997,
+              "submit_ms": 13.89404739999997,
+              "finish_ms": 9.684119299999995,
+              "decision_ms": 72.2682328999999
+            }
+          },
+          "v52": {
+            "decisions": 71,
+            "elapsed": 7005349,
+            "stop": "matched_window",
+            "actions": {
+              "say": 18,
+              "grant_access": 1,
+              "wait": 52
+            },
+            "objectives": {
+              "resources.materials": 67,
+              "relationships.exchange": 4
+            },
+            "buy_terms": {},
+            "rejected": {},
+            "events": {
+              "OpenMessage": 18,
+              "AccessGranted": 1
+            },
+            "theory_seconds": 0,
+            "goals_with_progress": 3,
+            "completed_goal_ids": 3,
+            "goals_observed": 7,
+            "forecast_decisions": 71,
+            "final_stages": {
+              "realm.qi.layer_13": 4
+            },
+            "p95_choice_ms": 5.335000000000001,
+            "segment_seconds": {
+              "choice_ms": 0.33705519999999994,
+              "inference_ms": 0.0550644,
+              "observe_ms": 0.028398999999999997,
+              "mind_context_ms": 0.0430103,
+              "submit_ms": 0.040749500000000084,
+              "finish_ms": 0.0227277,
+              "decision_ms": 0.4883751
+            }
+          }
+        }
+      }
+    ],
+    "controls": {
+      "personality": [
+        {
+          "dimension": "caution",
+          "probes": 70,
+          "intent_changed": 4,
+          "action_changed": 3
+        },
+        {
+          "dimension": "sociability",
+          "probes": 70,
+          "intent_changed": 4,
+          "action_changed": 2
+        },
+        {
+          "dimension": "patience",
+          "probes": 70,
+          "intent_changed": 10,
+          "action_changed": 8
+        },
+        {
+          "dimension": "assertiveness",
+          "probes": 70,
+          "intent_changed": 5,
+          "action_changed": 4
+        },
+        {
+          "dimension": "suspicion",
+          "probes": 70,
+          "intent_changed": 8,
+          "action_changed": 5
+        },
+        {
+          "dimension": "resentment",
+          "probes": 70,
+          "intent_changed": 1,
+          "action_changed": 1
+        },
+        {
+          "dimension": "wealth",
+          "probes": 70,
+          "intent_changed": 10,
+          "action_changed": 5
+        },
+        {
+          "dimension": "cultivation",
+          "probes": 70,
+          "intent_changed": 3,
+          "action_changed": 0
+        },
+        {
+          "dimension": "integrity",
+          "probes": 70,
+          "intent_changed": 5,
+          "action_changed": 4
+        },
+        {
+          "dimension": "reciprocity",
+          "probes": 70,
+          "intent_changed": 6,
+          "action_changed": 3
+        },
+        {
+          "dimension": "autonomy",
+          "probes": 70,
+          "intent_changed": 3,
+          "action_changed": 3
+        },
+        {
+          "dimension": "reputation",
+          "probes": 70,
+          "intent_changed": 3,
+          "action_changed": 3
+        },
+        {
+          "dimension": "survival",
+          "probes": 70,
+          "intent_changed": 4,
+          "action_changed": 2
+        },
+        {
+          "dimension": "affiliation",
+          "probes": 70,
+          "intent_changed": 3,
+          "action_changed": 2
+        }
+      ],
+      "exact_resume": true,
+      "hidden_stock_invariance": true,
+      "expired_experience_controls": {
+        "probes": 70,
+        "changed": 2,
+        "controlled_not_natural": true
+      },
+      "forecast_ablation": {
+        "probes": 70,
+        "changed": 8,
+        "not_used_for_selection": true
+      },
+      "busy_message": {
+        "controlled_not_natural": true,
+        "action": {
+          "verb": "say",
+          "terms": {
+            "to": "actor.1",
+            "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":2,\"busy_until\":31104000060}"
+          }
+        },
+        "preserved": true,
+        "job_finished": true
+      }
+    },
+    "population500": {
+      "reference": {
+        "decisions": 500,
+        "distinct_actors": 500,
+        "wall_seconds": 3.583926799998153,
+        "segment_seconds": {
+          "observe_ms": 0.292417,
+          "mind_context_ms": 0.18839789999999998,
+          "choice_ms": 2.5311448,
+          "inference_ms": 0.3864661,
+          "submit_ms": 0.3836659,
+          "finish_ms": 0.057798999999999996,
+          "decision_ms": 3.5266984000000003
+        },
+        "generation_encoding_seconds": 2.1446787,
+        "scheduler_other_seconds": 0.05722839999815266,
+        "choice_budget_seconds": 1,
+        "choice_budget_pass": false,
+        "total_budget_pass": false
+      },
+      "fast": {
+        "decisions": 500,
+        "distinct_actors": 500,
+        "wall_seconds": 3.395673400023952,
+        "segment_seconds": {
+          "observe_ms": 0.3008073,
+          "mind_context_ms": 0.1896811,
+          "choice_ms": 2.3438591,
+          "inference_ms": 0.3923596,
+          "submit_ms": 0.3166787,
+          "finish_ms": 0.0581011,
+          "decision_ms": 3.2889908
+        },
+        "generation_encoding_seconds": 1.9514995,
+        "scheduler_other_seconds": 0.10668260002395202,
+        "choice_budget_seconds": 1,
+        "choice_budget_pass": false,
+        "total_budget_pass": false
+      },
+      "exact_decisions_and_state": true,
+      "wall_speedup": 1.0554391950571198,
+      "generation_speedup": 1.0989901355342393,
+      "inference_is_subset_of_choice": true,
+      "cold_first_decision_per_actor": true
+    },
+    "blind_used_for_selection": false,
+    "full_product_acceptance": false
+  },
+  "browser": {
+    "schema": "mind-browser/0.5.2",
+    "url": "http://127.0.0.1:6315/",
+    "model_manifest_sha256": "28561ab7cf0be65cee75eafb4dd650f146ecc4b18df19a383e35251af1630e08",
+    "source": "NEURAL_INDIVIDUAL_MIND_V52",
+    "initialCount": 5,
+    "new_neural_decisions": 4,
+    "structured_inquiry_delivered": true,
+    "exact_save_load": true,
+    "sources": {
+      "index.html": "fe0b0b4da5405d7aa4d537068c13c2988969aaeb81d515ff66ba2fd878b0c6b1",
+      "events.js": "c5783c3e4faa33a3f382c9827b9b5e302008d600ebc44d224e2b48bbc11c0f98",
+      "view.js": "152b22c422a0b89e133c7887b5017d4831f102234728386a0ac7b3393702739f",
+      "play.js": "8179fda524dbba861bbdb3169f2b99ef67b948f4e764a501760bbc2938ee6a3f",
+      "smoke.cjs": "709f777b8e273c8828568995ad3273c719d4df1523fca3a97a193d1fcf3e56e0"
+    },
+    "screenshot": "D:\\AI\\physics_cultivation\\logs\\mind-v52-20261120-browser-r2.png",
+    "screenshot_sha256": "1a78c80412363e35669e2e98c988814b575d5d9038e644dde3ab6263660d03f4"
+  },
+  "controls": {
+    "schema": "mind-neural-controlled/0.5.2",
+    "model_manifest_sha256": "28561ab7cf0be65cee75eafb4dd650f146ecc4b18df19a383e35251af1630e08",
+    "dataset_sha256": "c8b223a1b83944cbbb56d6bc909f97872b1dac03172c70c4ef5cd7f42fb1b80e",
+    "selected_before_controls": true,
+    "not_used_for_selection": true,
+    "outcome_validation": {
+      "cash": {
+        "observed": 2843,
+        "nonzero": 229,
+        "mse": 0.0015925067709758878,
+        "zero_predictor_mse": 0.0012891313526779413,
+        "nonzero_mse": 0.010931482538580894,
+        "nonzero_zero_predictor_mse": 0.016004368662834167
+      },
+      "materials": {
+        "observed": 2843,
+        "nonzero": 90,
+        "mse": 0.02339179627597332,
+        "zero_predictor_mse": 0.032843828201293945,
+        "nonzero_mse": 0.31693294644355774,
+        "nonzero_zero_predictor_mse": 1.037500023841858
+      },
+      "theory": {
+        "observed": 2843,
+        "nonzero": 212,
+        "mse": 0.07341064512729645,
+        "zero_predictor_mse": 0.14919830858707428,
+        "nonzero_mse": 0.7545931339263916,
+        "nonzero_zero_predictor_mse": 2.000805616378784
+      },
+      "growth": {
+        "observed": 2843,
+        "nonzero": 159,
+        "mse": 0.00812993012368679,
+        "zero_predictor_mse": 0.011955681256949902,
+        "nonzero_mse": 0.09275532513856888,
+        "nonzero_zero_predictor_mse": 0.21377357840538025
+      },
+      "resolution": {
+        "observed": 2843,
+        "nonzero": 170,
+        "mse": 0.0036133676767349243,
+        "zero_predictor_mse": 0.05979599058628082,
+        "nonzero_mse": 0.019764065742492676,
+        "nonzero_zero_predictor_mse": 1.0
+      },
+      "delay": {
+        "observed": 2843,
+        "nonzero": 2094,
+        "mse": 0.10238323360681534,
+        "zero_predictor_mse": 0.33713841438293457,
+        "nonzero_mse": 0.1071486845612526,
+        "nonzero_zero_predictor_mse": 0.4577289819717407
+      },
+      "progress": {
+        "observed": 2843,
+        "nonzero": 322,
+        "mse": 0.030390936881303787,
+        "zero_predictor_mse": 0.08635114878416061,
+        "nonzero_mse": 0.17866669595241547,
+        "nonzero_zero_predictor_mse": 0.7624108791351318
+      },
+      "failure": {
+        "observed": 2843,
+        "nonzero": 24,
+        "mse": 0.00715128518640995,
+        "zero_predictor_mse": 0.008441787213087082,
+        "nonzero_mse": 0.6643072962760925,
+        "nonzero_zero_predictor_mse": 1.0
+      }
+    },
+    "outcomes_are_personal_on_policy_windows_not_causal_effects": true,
+    "negotiations": [
+      {
+        "price": 4,
+        "quantity": 1,
+        "ttl_days": 1,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 4,
+        "quantity": 1,
+        "ttl_days": 7,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 4,
+        "quantity": 4,
+        "ttl_days": 1,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 4,
+        "quantity": 4,
+        "ttl_days": 7,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 12,
+        "quantity": 1,
+        "ttl_days": 1,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 12,
+        "quantity": 1,
+        "ttl_days": 7,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 12,
+        "quantity": 4,
+        "ttl_days": 1,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 12,
+        "quantity": 4,
+        "ttl_days": 7,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 20,
+        "quantity": 1,
+        "ttl_days": 1,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 20,
+        "quantity": 1,
+        "ttl_days": 7,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 20,
+        "quantity": 4,
+        "ttl_days": 1,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      },
+      {
+        "price": 20,
+        "quantity": 4,
+        "ttl_days": 7,
+        "action": {
+          "verb": "buy_respond",
+          "terms": {
+            "request": "open-buy.1",
+            "decision": "accept",
+            "lot": "medium.1"
+          }
+        },
+        "objective": "resources.money",
+        "receipt": {
+          "accepted": true,
+          "reason": "",
+          "reference": "open-buy.1",
+          "command_id": "open-decision.1"
+        },
+        "traded": 1
+      }
+    ],
+    "action_counts": {
+      "buy_respond": 12
+    },
+    "controlled_fixtures_not_natural": true
+  },
+  "tests": {
+    "policy": {
+      "count": 362,
+      "path": "logs\\mind-v52-policy-tests.txt",
+      "sha256": "3250fd1f89e8586e88373a6f7c937c41720597cf59d51c0405cacb3dee41e917"
+    },
+    "world": {
+      "count": 312,
+      "path": "logs\\mind-v52-world-tests.txt",
+      "sha256": "c95e5acf45a107b9d6633e705babffb290b1faa5d9b407aea11e404452e2b0a9"
+    },
+    "js": {
+      "count": 15,
+      "path": "logs\\mind-v52-js-tests.txt",
+      "sha256": "7e07e087991a42846405b5547b3b4c0aab379ac9889cda8bd4e09e0ebf63cc4e"
+    }
+  },
+  "default_replaced": false,
+  "full_product_acceptance": false
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "D:\\anaconda3\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "from zipfile import ZipFile\nfrom importlib import import_module\nwith ZipFile('history/p1_04_autonomy_verification/source.zip') as archive:\n    for name in ('npc_training.actor_mind','npc_training.autonomy','npc_training.world_events',\n                 'npc_training.world_state','npc_training.world_runtime','p1_tests.test_autonomy'):\n        module=import_module(name)\n        path=name.replace('.','/')+'.py'\n        exec(compile(archive.read(path),'prior-source.zip/'+path,'exec'),module.__dict__)\nfrom p1_tests.test_autonomy import scenario, fact, goal, options\nsim=scenario(goals=[goal('cultivation')])\nsim.publish_mind_notice(['a'],fact('known','furnace','borrow_lender','b'))\nbatch=sim.plan_actions('a')\nchoice=next(c for c in batch['candidates'] if c['template']=='borrow.offer')\nassert sim.submit_candidate('a',batch['observation_ref'],choice['candidate_id'],'offer')['decision']=='accepted'\nsim.transfer_resources([dict(resource_ref='furnace',owner_ref='b',recipient_ref='c',quantity=1)],command_id='away')\nbatch=sim.plan_actions('b')\nchoice=next(c for c in batch['candidates'] if c['template']=='transaction.accept')\nassert choice['can_execute']\nreceipt=sim.submit_candidate('b',batch['observation_ref'],choice['candidate_id'],'accept')\nassert receipt['decision']=='rejected'\nprint('Missing-furnace baseline: can_execute=True; authority:',receipt['reason'])\nworld=module.WorldRuntime(actors=[dict(actor_ref='a',site_ref='hall',age_s=20,remaining_lifespan_s=30)],\n    sites=['hall'],resources=[],research_sites={'hidden':'hall'},actor_minds={'a':{'goals':[goal('knowledge')]}})\nassert options(world,template='knowledge.research')[0]['terms']['subject_ref']=='hidden'\nprint('Hidden-topic baseline: unannounced local hidden topic became a candidate.')\n"
+  ],
+  "exit_code": 0,
+  "log": "prior_defects.txt",
+  "log_sha256": "323110b4babc5ce53b2363eba2033761e3400e0d547c288c4f528199ebee10e9",
+  "baseline_source_archive_sha256": "4e0fa095d230440388c4ec47755769794cdbb37568c5348a8ef97a3fb025bda4"
+}

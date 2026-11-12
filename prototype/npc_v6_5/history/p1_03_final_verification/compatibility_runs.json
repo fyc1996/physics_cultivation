@@ -1,0 +1,56 @@
+[
+  {
+    "name": "p1_01",
+    "command": [
+      "D:\\anaconda3\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "p1_tests",
+      "-p",
+      "test_world*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "tests": 36,
+    "expected_tests": 36,
+    "passed": 36,
+    "failures": 0,
+    "errors": 0,
+    "status": "passed",
+    "log": "p1_01_discovery.txt",
+    "log_sha256": "a696d20d539d019d8690dab6cf09031c71eb6ab39bf3ae079e11cc80e904f3e6"
+  },
+  {
+    "name": "p1_02",
+    "command": [
+      "D:\\anaconda3\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "p1_tests",
+      "-p",
+      "test_transaction*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "tests": 65,
+    "expected_tests": 65,
+    "passed": 65,
+    "failures": 0,
+    "errors": 0,
+    "status": "passed",
+    "log": "p1_02_discovery.txt",
+    "log_sha256": "ede99b9d63093d7b67c56d6442ffbf56375b79c52e1ee359b2386ab2371988aa"
+  }
+]

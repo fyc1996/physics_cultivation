@@ -1,0 +1,16 @@
+.checks {padding:0 20px 0 38px; margin:12px 0;}
+.checks li {margin:0 0 9px; overflow-wrap:anywhere;}
+.checks details {margin-top:5px;}
+.checks button {padding:1px 7px;}
+.player-controls {padding:0 18px 12px;}
+#player-form {display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;}
+#player-form[hidden] {display:none;}
+#player-fields {display:flex; align-items:center; flex-wrap:wrap; gap:10px;}
+#player-fields input {color:inherit; background:#203836; border:1px solid #506861; border-radius:5px; padding:7px; max-width:180px;}
+#player-status {color:var(--gold); overflow-wrap:anywhere;}
+.comparison-content {padding:0 18px 12px;}
+.comparison-scroll {overflow:auto;}
+#comparison-panel table {border-collapse:collapse; width:100%; margin-top:10px; text-align:left;}
+#comparison-panel th,#comparison-panel td {padding:5px 12px; border-bottom:1px solid #36524a;}
+#comparison-panel button[aria-pressed="true"] {border-color:var(--gold); color:var(--gold);}
+#decision-plan,#world-results,#next-review,#inputs,#situation {overflow-wrap:anywhere; white-space:pre-line;}

@@ -1,0 +1,384 @@
+{
+  "connections": {
+    "M_LC_Landscape": [
+      {
+        "class": "MaterialExpressionOneMinus",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionDivide",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionComponentMask",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionLinearInterpolate",
+        "inputs": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionComponentMask",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      },
+      {
+        "class": "MaterialExpressionVertexNormalWS",
+        "inputs": [],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionOneMinus",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionClamp",
+        "inputs": [
+          "None",
+          "Min",
+          "Max"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionWorldPosition",
+        "inputs": [],
+        "outputs": [
+          "XYZ",
+          "XY",
+          "Z"
+        ]
+      },
+      {
+        "class": "MaterialExpressionComponentMask",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionDivide",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      },
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      },
+      {
+        "class": "MaterialExpressionVertexNormalWS",
+        "inputs": [],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionComponentMask",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionOneMinus",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionMultiply",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionClamp",
+        "inputs": [
+          "None",
+          "Min",
+          "Max"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionLinearInterpolate",
+        "inputs": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionConstant",
+        "inputs": [],
+        "outputs": [
+          ""
+        ]
+      }
+    ],
+    "M_LC_World_stone": [
+      {
+        "class": "MaterialExpressionWorldPosition",
+        "inputs": [],
+        "outputs": [
+          "XYZ",
+          "XY",
+          "Z"
+        ]
+      },
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      },
+      {
+        "class": "MaterialExpressionComponentMask",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      },
+      {
+        "class": "MaterialExpressionWorldPosition",
+        "inputs": [],
+        "outputs": [
+          "XYZ",
+          "XY",
+          "Z"
+        ]
+      },
+      {
+        "class": "MaterialExpressionComponentMask",
+        "inputs": [
+          "None"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionDivide",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "outputs": [
+          ""
+        ]
+      },
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      },
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      },
+      {
+        "class": "MaterialExpressionConstant",
+        "inputs": [],
+        "outputs": [
+          ""
+        ]
+      }
+    ],
+    "M_LC_HeightImport": [
+      {
+        "class": "MaterialExpressionTextureSample",
+        "inputs": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "outputs": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ]
+      }
+    ]
+  },
+  "height_pixels": {
+    "(0, 0)": [
+      129.0,
+      56.0,
+      0.0,
+      0.0
+    ],
+    "(1008, 1008)": [
+      141.0,
+      50.0,
+      0.0,
+      0.0
+    ],
+    "(983, 1078)": [
+      140.0,
+      235.0,
+      0.0,
+      0.0
+    ],
+    "(728, 1443)": [
+      149.0,
+      171.0,
+      0.0,
+      0.0
+    ]
+  }
+}

@@ -1,0 +1,3038 @@
+{
+  "stage": "P2",
+  "gate": "G1",
+  "status": "passed",
+  "elapsed_seconds": 294.67,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch_version": "2.13.0+rocm10.1.0",
+  "device": "cpu",
+  "parameter_counts": {
+    "M0": 153217,
+    "M1": 153542
+  },
+  "hparams": {
+    "seed_list": [
+      17,
+      42,
+      113
+    ],
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "max_epochs": 25,
+    "early_stopping_patience": 6,
+    "grad_clip_norm": 1.0,
+    "tau": 0.05,
+    "cf_margin": 0.02,
+    "residual_limit": 0.15,
+    "w_list": 1.0,
+    "w_pair": 0.5,
+    "w_cf": 0.5,
+    "w_residual": 0.05
+  },
+  "dataset_audit": {
+    "total_decisions": 5000,
+    "challenge_decisions": 250,
+    "split_counts": {
+      "train": 4000,
+      "validation": 500,
+      "test": 500
+    },
+    "cluster_counts": {
+      "deal": 1290,
+      "social": 750,
+      "growth": 996,
+      "duty": 742,
+      "ethics": 734,
+      "emergency": 488
+    },
+    "source_counts": {
+      "counterfactual": 1500,
+      "invariance": 200,
+      "regular_multistep": 3300
+    },
+    "proactive_ratio": 0.6926,
+    "npc_to_npc_ratio": 0.648,
+    "covered_25_dimensions": 25,
+    "covered_25_per_split": {
+      "train": 25,
+      "validation": 25,
+      "test": 25
+    },
+    "cross_split_world_group_leaks": 0,
+    "cross_split_template_family_leaks": 0,
+    "cross_split_cf_group_leaks": 0,
+    "hidden_truth_feature_leaks": 0,
+    "audit_passed": true
+  },
+  "summary": {
+    "m1_improved_heads": {
+      "mean": 5.3333,
+      "min": 5,
+      "max": 6
+    },
+    "e0_rule_test": {
+      "top1_acceptable_rate": 0.778,
+      "pairwise_agreement": 0.8755,
+      "cf_direction_rate": 1.0
+    },
+    "e0_rule_challenge": {
+      "top1_acceptable_rate": 0.824,
+      "pairwise_agreement": 0.8816
+    },
+    "e1_pure_test": {
+      "top1_acceptable_rate": {
+        "mean": 0.9267,
+        "min": 0.92,
+        "max": 0.934
+      },
+      "pairwise_agreement": {
+        "mean": 0.9539,
+        "min": 0.9515,
+        "max": 0.9553
+      },
+      "cf_direction_rate": {
+        "mean": 0.6044,
+        "min": 0.4533,
+        "max": 0.68
+      }
+    },
+    "e4_residual_test": {
+      "top1_acceptable_rate": {
+        "mean": 0.9573,
+        "min": 0.954,
+        "max": 0.96
+      },
+      "pairwise_agreement": {
+        "mean": 0.9702,
+        "min": 0.9692,
+        "max": 0.9712
+      },
+      "cf_direction_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e4_residual_challenge": {
+      "top1_acceptable_rate": {
+        "mean": 0.9813,
+        "min": 0.98,
+        "max": 0.984
+      },
+      "pairwise_agreement": {
+        "mean": 0.9778,
+        "min": 0.9775,
+        "max": 0.9784
+      }
+    }
+  },
+  "e0_rule_test": {
+    "top1_acceptable_rate": 0.778,
+    "top1_hits": 389,
+    "top1_total": 500,
+    "pairwise_agreement": 0.8755,
+    "pairwise_hits": 1822,
+    "pairwise_total": 2081,
+    "cf_direction_rate": 1.0,
+    "cf_hits": 75,
+    "cf_total": 75,
+    "cf_per_dim": {
+      "achievement": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "aesthetic_sensitivity": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "anxiety": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "assertiveness": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "benevolence": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "compassion": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "conformity": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "creative_imagination": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "depression": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "emotional_volatility": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "energy_level": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "hedonism": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "intellectual_curiosity": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "organization": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "power": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "productiveness": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "respectfulness": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "responsibility": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "security": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "self_direction": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "sociability": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "stimulation": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "tradition": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "trust": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "universalism": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      }
+    }
+  },
+  "e0_rule_challenge": {
+    "top1_acceptable_rate": 0.824,
+    "top1_hits": 206,
+    "top1_total": 250,
+    "pairwise_agreement": 0.8816,
+    "pairwise_hits": 1020,
+    "pairwise_total": 1157,
+    "cf_direction_rate": 0.0,
+    "cf_hits": 0,
+    "cf_total": 0,
+    "cf_per_dim": {}
+  },
+  "seeds": [
+    {
+      "seed": 17,
+      "m1": {
+        "train": {
+          "seed": 17,
+          "best_val_loss": 0.24950264394283295,
+          "epochs_run": 8,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 0.2669242135589085,
+              "val_loss": 0.25209420919418335
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.26540271157310125,
+              "val_loss": 0.24950264394283295
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.2657068416712776,
+              "val_loss": 0.2517838478088379
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.2652534466414225,
+              "val_loss": 0.25286924839019775
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.26508800283310907,
+              "val_loss": 0.24998176097869873
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.26583597040365614,
+              "val_loss": 0.2506050765514374
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.2651168349243346,
+              "val_loss": 0.2510403096675873
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.26401761765517884,
+              "val_loss": 0.24972127377986908
+            }
+          ]
+        },
+        "test": {
+          "per_head": {
+            "accept_probability": {
+              "observed_count": 437,
+              "metric": "brier",
+              "m1_score": 0.2313,
+              "rule_prior_score": 0.23099,
+              "improved": false
+            },
+            "fulfillment_given_acceptance": {
+              "observed_count": 482,
+              "metric": "brier",
+              "m1_score": 0.2033,
+              "rule_prior_score": 0.20384,
+              "improved": true
+            },
+            "progress_delta": {
+              "observed_count": 1109,
+              "metric": "mae",
+              "m1_score": 0.06924,
+              "rule_prior_score": 0.07127,
+              "improved": true
+            },
+            "net_loss": {
+              "observed_count": 1322,
+              "metric": "mae",
+              "m1_score": 0.03045,
+              "rule_prior_score": 0.0418,
+              "improved": true
+            },
+            "elapsed_seconds": {
+              "observed_count": 1944,
+              "metric": "mae",
+              "m1_score": 0.00056,
+              "rule_prior_score": 0.00062,
+              "improved": true
+            },
+            "severe_harm_probability": {
+              "observed_count": 1322,
+              "metric": "brier",
+              "m1_score": 0.09102,
+              "rule_prior_score": 0.09156,
+              "improved": true
+            }
+          },
+          "improved_heads": 5,
+          "total_heads": 6
+        },
+        "challenge": {
+          "per_head": {
+            "accept_probability": {
+              "observed_count": 200,
+              "metric": "brier",
+              "m1_score": 0.21564,
+              "rule_prior_score": 0.21561,
+              "improved": false
+            },
+            "fulfillment_given_acceptance": {
+              "observed_count": 158,
+              "metric": "brier",
+              "m1_score": 0.19152,
+              "rule_prior_score": 0.19194,
+              "improved": true
+            },
+            "progress_delta": {
+              "observed_count": 658,
+              "metric": "mae",
+              "m1_score": 0.04893,
+              "rule_prior_score": 0.05343,
+              "improved": true
+            },
+            "net_loss": {
+              "observed_count": 750,
+              "metric": "mae",
+              "m1_score": 0.02751,
+              "rule_prior_score": 0.04186,
+              "improved": true
+            },
+            "elapsed_seconds": {
+              "observed_count": 1000,
+              "metric": "mae",
+              "m1_score": 0.00052,
+              "rule_prior_score": 0.00057,
+              "improved": true
+            },
+            "severe_harm_probability": {
+              "observed_count": 750,
+              "metric": "brier",
+              "m1_score": 0.08744,
+              "rule_prior_score": 0.08816,
+              "improved": true
+            }
+          },
+          "improved_heads": 5,
+          "total_heads": 6
+        }
+      },
+      "e1_pure": {
+        "train": {
+          "seed": 17,
+          "mode": "pure",
+          "best_val_loss": 1.0658808946609497,
+          "epochs_run": 25,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.3635379624745203,
+              "val_loss": 1.2593179941177368,
+              "val_parts": {
+                "list": 1.0737553834915161,
+                "pair": 0.35114067792892456,
+                "cf": 0.01998446136713028,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.2105257454372587,
+              "val_loss": 1.2327851057052612,
+              "val_parts": {
+                "list": 1.0685527324676514,
+                "pair": 0.3084942102432251,
+                "cf": 0.019970707595348358,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.1836368394276453,
+              "val_loss": 1.1700968742370605,
+              "val_parts": {
+                "list": 1.027132511138916,
+                "pair": 0.2659696042537689,
+                "cf": 0.01995912939310074,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 1.1441921809362987,
+              "val_loss": 1.132000207901001,
+              "val_parts": {
+                "list": 1.0026699304580688,
+                "pair": 0.23871758580207825,
+                "cf": 0.019942905753850937,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 1.1125283960312131,
+              "val_loss": 1.130460262298584,
+              "val_parts": {
+                "list": 1.0116652250289917,
+                "pair": 0.2177058756351471,
+                "cf": 0.01988409273326397,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 1.1059947449063499,
+              "val_loss": 1.1509605646133423,
+              "val_parts": {
+                "list": 1.032037377357483,
+                "pair": 0.2182231992483139,
+                "cf": 0.01962326094508171,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 1.1008157777407812,
+              "val_loss": 1.0979939699172974,
+              "val_parts": {
+                "list": 0.9878422021865845,
+                "pair": 0.20107252895832062,
+                "cf": 0.019231151789426804,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 1.0946181038069347,
+              "val_loss": 1.1159693002700806,
+              "val_parts": {
+                "list": 0.9999511241912842,
+                "pair": 0.2128715217113495,
+                "cf": 0.0191647931933403,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 9,
+              "train_loss": 1.0972242847321525,
+              "val_loss": 1.096394658088684,
+              "val_parts": {
+                "list": 0.983424186706543,
+                "pair": 0.20660491287708282,
+                "cf": 0.01933588646352291,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 10,
+              "train_loss": 1.0871112715630304,
+              "val_loss": 1.0926263332366943,
+              "val_parts": {
+                "list": 0.9807643890380859,
+                "pair": 0.20462685823440552,
+                "cf": 0.019097106531262398,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 11,
+              "train_loss": 1.0850849501670352,
+              "val_loss": 1.1011732816696167,
+              "val_parts": {
+                "list": 0.9795511960983276,
+                "pair": 0.22409024834632874,
+                "cf": 0.019153853878378868,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 12,
+              "train_loss": 1.0798512091712347,
+              "val_loss": 1.09894597530365,
+              "val_parts": {
+                "list": 0.9770305156707764,
+                "pair": 0.2249758541584015,
+                "cf": 0.01885516382753849,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 13,
+              "train_loss": 1.078309592746553,
+              "val_loss": 1.0917284488677979,
+              "val_parts": {
+                "list": 0.9826704263687134,
+                "pair": 0.1990097016096115,
+                "cf": 0.019106309860944748,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 14,
+              "train_loss": 1.073716552484603,
+              "val_loss": 1.1161127090454102,
+              "val_parts": {
+                "list": 1.010791540145874,
+                "pair": 0.19119340181350708,
+                "cf": 0.01944911479949951,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 15,
+              "train_loss": 1.071048811314598,
+              "val_loss": 1.0760670900344849,
+              "val_parts": {
+                "list": 0.9661616086959839,
+                "pair": 0.20055244863033295,
+                "cf": 0.019258536398410797,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 16,
+              "train_loss": 1.0730681608593653,
+              "val_loss": 1.0938340425491333,
+              "val_parts": {
+                "list": 0.9878280758857727,
+                "pair": 0.19281595945358276,
+                "cf": 0.019196132197976112,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 17,
+              "train_loss": 1.0649513242736695,
+              "val_loss": 1.087414026260376,
+              "val_parts": {
+                "list": 0.9882752895355225,
+                "pair": 0.17964935302734375,
+                "cf": 0.018628012388944626,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 18,
+              "train_loss": 1.0641658277738661,
+              "val_loss": 1.105586051940918,
+              "val_parts": {
+                "list": 1.0036145448684692,
+                "pair": 0.18514643609523773,
+                "cf": 0.018796760588884354,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 19,
+              "train_loss": 1.0625128651422167,
+              "val_loss": 1.0833460092544556,
+              "val_parts": {
+                "list": 0.9828881025314331,
+                "pair": 0.18180575966835022,
+                "cf": 0.01911005936563015,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 20,
+              "train_loss": 1.0580349697007074,
+              "val_loss": 1.0716012716293335,
+              "val_parts": {
+                "list": 0.9590311050415039,
+                "pair": 0.20603199303150177,
+                "cf": 0.019108202308416367,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 21,
+              "train_loss": 1.0617194137875996,
+              "val_loss": 1.0819675922393799,
+              "val_parts": {
+                "list": 0.964666485786438,
+                "pair": 0.21596793830394745,
+                "cf": 0.018634241074323654,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 22,
+              "train_loss": 1.0563757911561027,
+              "val_loss": 1.0880697965621948,
+              "val_parts": {
+                "list": 0.9880439639091492,
+                "pair": 0.1818976104259491,
+                "cf": 0.01815418340265751,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 23,
+              "train_loss": 1.0510164981796628,
+              "val_loss": 1.073203682899475,
+              "val_parts": {
+                "list": 0.9767158031463623,
+                "pair": 0.17502868175506592,
+                "cf": 0.017946911975741386,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 24,
+              "train_loss": 1.0555223453612554,
+              "val_loss": 1.1120326519012451,
+              "val_parts": {
+                "list": 1.0054792165756226,
+                "pair": 0.19553768634796143,
+                "cf": 0.017569148913025856,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 25,
+              "train_loss": 1.0504114400772822,
+              "val_loss": 1.0658808946609497,
+              "val_parts": {
+                "list": 0.9635972380638123,
+                "pair": 0.18713787198066711,
+                "cf": 0.017429403960704803,
+                "reg": 0.0
+              }
+            }
+          ]
+        },
+        "test": {
+          "top1_acceptable_rate": 0.934,
+          "top1_hits": 467,
+          "top1_total": 500,
+          "pairwise_agreement": 0.9553,
+          "pairwise_hits": 1988,
+          "pairwise_total": 2081,
+          "cf_direction_rate": 0.68,
+          "cf_hits": 51,
+          "cf_total": 75,
+          "cf_per_dim": {
+            "achievement": {
+              "hits": 0,
+              "total": 3,
+              "rate": 0.0
+            },
+            "aesthetic_sensitivity": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "anxiety": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "assertiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "benevolence": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "compassion": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "conformity": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "creative_imagination": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "depression": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "emotional_volatility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "energy_level": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "hedonism": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "intellectual_curiosity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "organization": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "power": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "productiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "respectfulness": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "responsibility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "security": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "self_direction": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "sociability": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "stimulation": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "tradition": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "trust": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "universalism": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            }
+          }
+        },
+        "challenge": {
+          "top1_acceptable_rate": 0.956,
+          "top1_hits": 239,
+          "top1_total": 250,
+          "pairwise_agreement": 0.9628,
+          "pairwise_hits": 1114,
+          "pairwise_total": 1157,
+          "cf_direction_rate": 0.0,
+          "cf_hits": 0,
+          "cf_total": 0,
+          "cf_per_dim": {}
+        }
+      },
+      "e4_residual": {
+        "train": {
+          "seed": 17,
+          "mode": "residual",
+          "best_val_loss": 1.0140372514724731,
+          "epochs_run": 20,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.1638123553896706,
+              "val_loss": 1.0402641296386719,
+              "val_parts": {
+                "list": 0.9373605251312256,
+                "pair": 0.1875777691602707,
+                "cf": 0.0,
+                "reg": 0.1822960078716278
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.0240065445975652,
+              "val_loss": 1.017346978187561,
+              "val_parts": {
+                "list": 0.9249260425567627,
+                "pair": 0.17359405755996704,
+                "cf": 0.0,
+                "reg": 0.11247775703668594
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.0200493827698722,
+              "val_loss": 1.0224353075027466,
+              "val_parts": {
+                "list": 0.934204638004303,
+                "pair": 0.1644178032875061,
+                "cf": 0.0,
+                "reg": 0.12043411284685135
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 1.0184098974106803,
+              "val_loss": 1.0185563564300537,
+              "val_parts": {
+                "list": 0.9278952479362488,
+                "pair": 0.16879042983055115,
+                "cf": 0.0,
+                "reg": 0.125318244099617
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 1.0172116188775926,
+              "val_loss": 1.0157496929168701,
+              "val_parts": {
+                "list": 0.9274681806564331,
+                "pair": 0.16499091684818268,
+                "cf": 0.0,
+                "reg": 0.11572030931711197
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 1.020682035930573,
+              "val_loss": 1.0162965059280396,
+              "val_parts": {
+                "list": 0.9262447357177734,
+                "pair": 0.16859403252601624,
+                "cf": 0.0,
+                "reg": 0.11509476602077484
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 1.0176117675645011,
+              "val_loss": 1.0151368379592896,
+              "val_parts": {
+                "list": 0.926249086856842,
+                "pair": 0.1663312315940857,
+                "cf": 0.0,
+                "reg": 0.11444414407014847
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 1.017313281695048,
+              "val_loss": 1.0149333477020264,
+              "val_parts": {
+                "list": 0.9239410161972046,
+                "pair": 0.1695462167263031,
+                "cf": 0.0,
+                "reg": 0.12438651919364929
+              }
+            },
+            {
+              "epoch": 9,
+              "train_loss": 1.0164454077917433,
+              "val_loss": 1.0159132480621338,
+              "val_parts": {
+                "list": 0.925523042678833,
+                "pair": 0.16658368706703186,
+                "cf": 0.0,
+                "reg": 0.14196650683879852
+              }
+            },
+            {
+              "epoch": 10,
+              "train_loss": 1.0164165383293515,
+              "val_loss": 1.015077829360962,
+              "val_parts": {
+                "list": 0.9267920255661011,
+                "pair": 0.1646195948123932,
+                "cf": 0.0,
+                "reg": 0.11951933056116104
+              }
+            },
+            {
+              "epoch": 11,
+              "train_loss": 1.0157393425229997,
+              "val_loss": 1.0206265449523926,
+              "val_parts": {
+                "list": 0.9336576461791992,
+                "pair": 0.15875886380672455,
+                "cf": 0.0,
+                "reg": 0.15178817510604858
+              }
+            },
+            {
+              "epoch": 12,
+              "train_loss": 1.01738555090768,
+              "val_loss": 1.0154255628585815,
+              "val_parts": {
+                "list": 0.9254650473594666,
+                "pair": 0.1657806783914566,
+                "cf": 0.0,
+                "reg": 0.14140388369560242
+              }
+            },
+            {
+              "epoch": 13,
+              "train_loss": 1.0158828496932983,
+              "val_loss": 1.0192149877548218,
+              "val_parts": {
+                "list": 0.93222975730896,
+                "pair": 0.160037100315094,
+                "cf": 0.0,
+                "reg": 0.13933323323726654
+              }
+            },
+            {
+              "epoch": 14,
+              "train_loss": 1.0158456630176969,
+              "val_loss": 1.0140372514724731,
+              "val_parts": {
+                "list": 0.9235485792160034,
+                "pair": 0.17040836811065674,
+                "cf": 0.0,
+                "reg": 0.10568809509277344
+              }
+            },
+            {
+              "epoch": 15,
+              "train_loss": 1.0159883868126642,
+              "val_loss": 1.0149948596954346,
+              "val_parts": {
+                "list": 0.9271489381790161,
+                "pair": 0.16330809891223907,
+                "cf": 0.0,
+                "reg": 0.12383700162172318
+              }
+            },
+            {
+              "epoch": 16,
+              "train_loss": 1.0169132437024797,
+              "val_loss": 1.0151463747024536,
+              "val_parts": {
+                "list": 0.9274280667304993,
+                "pair": 0.16327139735221863,
+                "cf": 0.0,
+                "reg": 0.12165336310863495
+              }
+            },
+            {
+              "epoch": 17,
+              "train_loss": 1.015268411901262,
+              "val_loss": 1.0150811672210693,
+              "val_parts": {
+                "list": 0.9275248050689697,
+                "pair": 0.16469664871692657,
+                "cf": 0.0,
+                "reg": 0.10416051000356674
+              }
+            },
+            {
+              "epoch": 18,
+              "train_loss": 1.01425096818379,
+              "val_loss": 1.0188989639282227,
+              "val_parts": {
+                "list": 0.9331122040748596,
+                "pair": 0.1590101271867752,
+                "cf": 0.0,
+                "reg": 0.12563519179821014
+              }
+            },
+            {
+              "epoch": 19,
+              "train_loss": 1.0145209507336692,
+              "val_loss": 1.0156687498092651,
+              "val_parts": {
+                "list": 0.9254129528999329,
+                "pair": 0.16552245616912842,
+                "cf": 0.0,
+                "reg": 0.14989182353019714
+              }
+            },
+            {
+              "epoch": 20,
+              "train_loss": 1.0149166290722196,
+              "val_loss": 1.0149390697479248,
+              "val_parts": {
+                "list": 0.9250017404556274,
+                "pair": 0.16660834848880768,
+                "cf": 0.0,
+                "reg": 0.13266368210315704
+              }
+            }
+          ]
+        },
+        "test": {
+          "top1_acceptable_rate": 0.958,
+          "top1_hits": 479,
+          "top1_total": 500,
+          "pairwise_agreement": 0.9702,
+          "pairwise_hits": 2019,
+          "pairwise_total": 2081,
+          "cf_direction_rate": 1.0,
+          "cf_hits": 75,
+          "cf_total": 75,
+          "cf_per_dim": {
+            "achievement": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "aesthetic_sensitivity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "anxiety": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "assertiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "benevolence": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "compassion": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "conformity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "creative_imagination": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "depression": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "emotional_volatility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "energy_level": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "hedonism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "intellectual_curiosity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "organization": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "power": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "productiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "respectfulness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "responsibility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "security": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "self_direction": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "sociability": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "stimulation": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "tradition": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "trust": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "universalism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            }
+          }
+        },
+        "challenge": {
+          "top1_acceptable_rate": 0.984,
+          "top1_hits": 246,
+          "top1_total": 250,
+          "pairwise_agreement": 0.9784,
+          "pairwise_hits": 1132,
+          "pairwise_total": 1157,
+          "cf_direction_rate": 0.0,
+          "cf_hits": 0,
+          "cf_total": 0,
+          "cf_per_dim": {}
+        }
+      },
+      "safety": {
+        "candidate_order_max_diff": 0.0,
+        "invariance_label_and_hidden_max_diff": 7.450580596923828e-09,
+        "zero_and_padding_all_finite": true,
+        "checkpoint_reload_max_diff": 0.0,
+        "all_passed": true
+      }
+    },
+    {
+      "seed": 42,
+      "m1": {
+        "train": {
+          "seed": 42,
+          "best_val_loss": 0.2486690729856491,
+          "epochs_run": 14,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 0.2667551201487344,
+              "val_loss": 0.2529767155647278
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.2657181291826188,
+              "val_loss": 0.25140318274497986
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.2658437102560013,
+              "val_loss": 0.2519323527812958
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.26565683857789113,
+              "val_loss": 0.2507270276546478
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.26503743988180917,
+              "val_loss": 0.25137782096862793
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.26503127103760127,
+              "val_loss": 0.25043848156929016
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.2647181687847016,
+              "val_loss": 0.25046247243881226
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.2643832852916112,
+              "val_loss": 0.2486690729856491
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.26310549297976116,
+              "val_loss": 0.24984991550445557
+            },
+            {
+              "epoch": 10,
+              "train_loss": 0.26380220528632875,
+              "val_loss": 0.2503683269023895
+            },
+            {
+              "epoch": 11,
+              "train_loss": 0.2610309225699258,
+              "val_loss": 0.25290438532829285
+            },
+            {
+              "epoch": 12,
+              "train_loss": 0.2603609573746484,
+              "val_loss": 0.2530532777309418
+            },
+            {
+              "epoch": 13,
+              "train_loss": 0.2599741643856442,
+              "val_loss": 0.2541223168373108
+            },
+            {
+              "epoch": 14,
+              "train_loss": 0.2578824886253902,
+              "val_loss": 0.2500551640987396
+            }
+          ]
+        },
+        "test": {
+          "per_head": {
+            "accept_probability": {
+              "observed_count": 437,
+              "metric": "brier",
+              "m1_score": 0.22671,
+              "rule_prior_score": 0.23099,
+              "improved": true
+            },
+            "fulfillment_given_acceptance": {
+              "observed_count": 482,
+              "metric": "brier",
+              "m1_score": 0.20151,
+              "rule_prior_score": 0.20384,
+              "improved": true
+            },
+            "progress_delta": {
+              "observed_count": 1109,
+              "metric": "mae",
+              "m1_score": 0.06927,
+              "rule_prior_score": 0.07127,
+              "improved": true
+            },
+            "net_loss": {
+              "observed_count": 1322,
+              "metric": "mae",
+              "m1_score": 0.02849,
+              "rule_prior_score": 0.0418,
+              "improved": true
+            },
+            "elapsed_seconds": {
+              "observed_count": 1944,
+              "metric": "mae",
+              "m1_score": 0.00056,
+              "rule_prior_score": 0.00062,
+              "improved": true
+            },
+            "severe_harm_probability": {
+              "observed_count": 1322,
+              "metric": "brier",
+              "m1_score": 0.09167,
+              "rule_prior_score": 0.09156,
+              "improved": false
+            }
+          },
+          "improved_heads": 5,
+          "total_heads": 6
+        },
+        "challenge": {
+          "per_head": {
+            "accept_probability": {
+              "observed_count": 200,
+              "metric": "brier",
+              "m1_score": 0.21227,
+              "rule_prior_score": 0.21561,
+              "improved": true
+            },
+            "fulfillment_given_acceptance": {
+              "observed_count": 158,
+              "metric": "brier",
+              "m1_score": 0.1903,
+              "rule_prior_score": 0.19194,
+              "improved": true
+            },
+            "progress_delta": {
+              "observed_count": 658,
+              "metric": "mae",
+              "m1_score": 0.04875,
+              "rule_prior_score": 0.05343,
+              "improved": true
+            },
+            "net_loss": {
+              "observed_count": 750,
+              "metric": "mae",
+              "m1_score": 0.02703,
+              "rule_prior_score": 0.04186,
+              "improved": true
+            },
+            "elapsed_seconds": {
+              "observed_count": 1000,
+              "metric": "mae",
+              "m1_score": 0.00052,
+              "rule_prior_score": 0.00057,
+              "improved": true
+            },
+            "severe_harm_probability": {
+              "observed_count": 750,
+              "metric": "brier",
+              "m1_score": 0.08775,
+              "rule_prior_score": 0.08816,
+              "improved": true
+            }
+          },
+          "improved_heads": 6,
+          "total_heads": 6
+        }
+      },
+      "e1_pure": {
+        "train": {
+          "seed": 42,
+          "mode": "pure",
+          "best_val_loss": 1.0749566555023193,
+          "epochs_run": 18,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.3922411468293932,
+              "val_loss": 1.2867891788482666,
+              "val_parts": {
+                "list": 1.080443263053894,
+                "pair": 0.3927002549171448,
+                "cf": 0.019991518929600716,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.211475478278266,
+              "val_loss": 1.234870433807373,
+              "val_parts": {
+                "list": 1.0558854341506958,
+                "pair": 0.33799147605895996,
+                "cf": 0.019978640601038933,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.1745227177937825,
+              "val_loss": 1.1777760982513428,
+              "val_parts": {
+                "list": 1.0370427370071411,
+                "pair": 0.2615217864513397,
+                "cf": 0.01994493417441845,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 1.1354609462949965,
+              "val_loss": 1.1453309059143066,
+              "val_parts": {
+                "list": 1.019865870475769,
+                "pair": 0.23098993301391602,
+                "cf": 0.01994001865386963,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 1.1116034861594912,
+              "val_loss": 1.1321132183074951,
+              "val_parts": {
+                "list": 1.0039979219436646,
+                "pair": 0.23634178936481476,
+                "cf": 0.01988888531923294,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 1.103317824621049,
+              "val_loss": 1.1095277070999146,
+              "val_parts": {
+                "list": 0.9860151410102844,
+                "pair": 0.22734282910823822,
+                "cf": 0.019682323560118675,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 1.0997800107986209,
+              "val_loss": 1.1214829683303833,
+              "val_parts": {
+                "list": 1.007333517074585,
+                "pair": 0.20886100828647614,
+                "cf": 0.019437843933701515,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 1.0946040626556155,
+              "val_loss": 1.097435474395752,
+              "val_parts": {
+                "list": 0.9757170081138611,
+                "pair": 0.22404655814170837,
+                "cf": 0.019390230998396873,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 9,
+              "train_loss": 1.0850297732958718,
+              "val_loss": 1.1028879880905151,
+              "val_parts": {
+                "list": 0.9888259172439575,
+                "pair": 0.2089528739452362,
+                "cf": 0.01917134039103985,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 10,
+              "train_loss": 1.0816919671164618,
+              "val_loss": 1.0814287662506104,
+              "val_parts": {
+                "list": 0.9680267572402954,
+                "pair": 0.20728811621665955,
+                "cf": 0.019515909254550934,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 11,
+              "train_loss": 1.0827101743410503,
+              "val_loss": 1.112658143043518,
+              "val_parts": {
+                "list": 1.000501275062561,
+                "pair": 0.20507992804050446,
+                "cf": 0.01923377625644207,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 12,
+              "train_loss": 1.0735116071171231,
+              "val_loss": 1.0749566555023193,
+              "val_parts": {
+                "list": 0.9610521197319031,
+                "pair": 0.20839697122573853,
+                "cf": 0.019412126392126083,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 13,
+              "train_loss": 1.0730618219526986,
+              "val_loss": 1.100577473640442,
+              "val_parts": {
+                "list": 0.9771011471748352,
+                "pair": 0.2274055927991867,
+                "cf": 0.019547080621123314,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 14,
+              "train_loss": 1.0768526745220972,
+              "val_loss": 1.0827014446258545,
+              "val_parts": {
+                "list": 0.9726837277412415,
+                "pair": 0.20066726207733154,
+                "cf": 0.019368112087249756,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 15,
+              "train_loss": 1.071721417563302,
+              "val_loss": 1.0856119394302368,
+              "val_parts": {
+                "list": 0.9719438552856445,
+                "pair": 0.20802412927150726,
+                "cf": 0.019312137737870216,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 16,
+              "train_loss": 1.068726692880903,
+              "val_loss": 1.09064519405365,
+              "val_parts": {
+                "list": 0.9784510135650635,
+                "pair": 0.2050168216228485,
+                "cf": 0.019371623173356056,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 17,
+              "train_loss": 1.0619194167000907,
+              "val_loss": 1.094327688217163,
+              "val_parts": {
+                "list": 0.992991030216217,
+                "pair": 0.18288582563400269,
+                "cf": 0.019787514582276344,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 18,
+              "train_loss": 1.0634343822797139,
+              "val_loss": 1.076302170753479,
+              "val_parts": {
+                "list": 0.9682186841964722,
+                "pair": 0.19730155169963837,
+                "cf": 0.018865404650568962,
+                "reg": 0.0
+              }
+            }
+          ]
+        },
+        "test": {
+          "top1_acceptable_rate": 0.92,
+          "top1_hits": 460,
+          "top1_total": 500,
+          "pairwise_agreement": 0.9515,
+          "pairwise_hits": 1980,
+          "pairwise_total": 2081,
+          "cf_direction_rate": 0.4533,
+          "cf_hits": 34,
+          "cf_total": 75,
+          "cf_per_dim": {
+            "achievement": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "aesthetic_sensitivity": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "anxiety": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "assertiveness": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "benevolence": {
+              "hits": 0,
+              "total": 3,
+              "rate": 0.0
+            },
+            "compassion": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "conformity": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "creative_imagination": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "depression": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "emotional_volatility": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "energy_level": {
+              "hits": 0,
+              "total": 3,
+              "rate": 0.0
+            },
+            "hedonism": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "intellectual_curiosity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "organization": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "power": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "productiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "respectfulness": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "responsibility": {
+              "hits": 0,
+              "total": 3,
+              "rate": 0.0
+            },
+            "security": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "self_direction": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "sociability": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "stimulation": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "tradition": {
+              "hits": 0,
+              "total": 3,
+              "rate": 0.0
+            },
+            "trust": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "universalism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            }
+          }
+        },
+        "challenge": {
+          "top1_acceptable_rate": 0.94,
+          "top1_hits": 235,
+          "top1_total": 250,
+          "pairwise_agreement": 0.9594,
+          "pairwise_hits": 1110,
+          "pairwise_total": 1157,
+          "cf_direction_rate": 0.0,
+          "cf_hits": 0,
+          "cf_total": 0,
+          "cf_per_dim": {}
+        }
+      },
+      "e4_residual": {
+        "train": {
+          "seed": 42,
+          "mode": "residual",
+          "best_val_loss": 1.0126327276229858,
+          "epochs_run": 13,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.1767258019674391,
+              "val_loss": 1.040611743927002,
+              "val_parts": {
+                "list": 0.9372888207435608,
+                "pair": 0.19633765518665314,
+                "cf": 0.0,
+                "reg": 0.10308370739221573
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.025495211283366,
+              "val_loss": 1.0176036357879639,
+              "val_parts": {
+                "list": 0.9239835143089294,
+                "pair": 0.17115722596645355,
+                "cf": 0.0,
+                "reg": 0.16083085536956787
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.0224685016132535,
+              "val_loss": 1.0206648111343384,
+              "val_parts": {
+                "list": 0.9222740530967712,
+                "pair": 0.1765562891960144,
+                "cf": 0.0,
+                "reg": 0.20225316286087036
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 1.021146465861608,
+              "val_loss": 1.0178298950195312,
+              "val_parts": {
+                "list": 0.9237871170043945,
+                "pair": 0.17603731155395508,
+                "cf": 0.0,
+                "reg": 0.120481476187706
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 1.0194561453092665,
+              "val_loss": 1.0165287256240845,
+              "val_parts": {
+                "list": 0.9281997084617615,
+                "pair": 0.16351290047168732,
+                "cf": 0.0,
+                "reg": 0.1314513385295868
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 1.0176857312520344,
+              "val_loss": 1.017702579498291,
+              "val_parts": {
+                "list": 0.9275974035263062,
+                "pair": 0.16416722536087036,
+                "cf": 0.0,
+                "reg": 0.16043254733085632
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 1.018791429580204,
+              "val_loss": 1.0126327276229858,
+              "val_parts": {
+                "list": 0.9238849878311157,
+                "pair": 0.16714152693748474,
+                "cf": 0.0,
+                "reg": 0.10354001820087433
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 1.0161584786006383,
+              "val_loss": 1.0159776210784912,
+              "val_parts": {
+                "list": 0.9229016304016113,
+                "pair": 0.17045482993125916,
+                "cf": 0.0,
+                "reg": 0.15697170794010162
+              }
+            },
+            {
+              "epoch": 9,
+              "train_loss": 1.0167734670260595,
+              "val_loss": 1.0166493654251099,
+              "val_parts": {
+                "list": 0.9299031496047974,
+                "pair": 0.16117693483829498,
+                "cf": 0.0,
+                "reg": 0.12315419316291809
+              }
+            },
+            {
+              "epoch": 10,
+              "train_loss": 1.0161340482651242,
+              "val_loss": 1.0158313512802124,
+              "val_parts": {
+                "list": 0.9264069199562073,
+                "pair": 0.16602759063243866,
+                "cf": 0.0,
+                "reg": 0.12821193039417267
+              }
+            },
+            {
+              "epoch": 11,
+              "train_loss": 1.0161059271721613,
+              "val_loss": 1.020801067352295,
+              "val_parts": {
+                "list": 0.9289315342903137,
+                "pair": 0.16359665989875793,
+                "cf": 0.0,
+                "reg": 0.20142322778701782
+              }
+            },
+            {
+              "epoch": 12,
+              "train_loss": 1.015569671751961,
+              "val_loss": 1.0160633325576782,
+              "val_parts": {
+                "list": 0.9292476773262024,
+                "pair": 0.16205039620399475,
+                "cf": 0.0,
+                "reg": 0.11581021547317505
+              }
+            },
+            {
+              "epoch": 13,
+              "train_loss": 1.016396511168707,
+              "val_loss": 1.0248963832855225,
+              "val_parts": {
+                "list": 0.9237972497940063,
+                "pair": 0.1717206984758377,
+                "cf": 0.0,
+                "reg": 0.30477622151374817
+              }
+            }
+          ]
+        },
+        "test": {
+          "top1_acceptable_rate": 0.954,
+          "top1_hits": 477,
+          "top1_total": 500,
+          "pairwise_agreement": 0.9692,
+          "pairwise_hits": 2017,
+          "pairwise_total": 2081,
+          "cf_direction_rate": 1.0,
+          "cf_hits": 75,
+          "cf_total": 75,
+          "cf_per_dim": {
+            "achievement": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "aesthetic_sensitivity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "anxiety": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "assertiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "benevolence": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "compassion": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "conformity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "creative_imagination": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "depression": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "emotional_volatility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "energy_level": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "hedonism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "intellectual_curiosity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "organization": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "power": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "productiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "respectfulness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "responsibility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "security": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "self_direction": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "sociability": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "stimulation": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "tradition": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "trust": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "universalism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            }
+          }
+        },
+        "challenge": {
+          "top1_acceptable_rate": 0.98,
+          "top1_hits": 245,
+          "top1_total": 250,
+          "pairwise_agreement": 0.9775,
+          "pairwise_hits": 1131,
+          "pairwise_total": 1157,
+          "cf_direction_rate": 0.0,
+          "cf_hits": 0,
+          "cf_total": 0,
+          "cf_per_dim": {}
+        }
+      },
+      "safety": {
+        "candidate_order_max_diff": 0.0,
+        "invariance_label_and_hidden_max_diff": 0.0,
+        "zero_and_padding_all_finite": true,
+        "checkpoint_reload_max_diff": 0.0,
+        "all_passed": true
+      }
+    },
+    {
+      "seed": 113,
+      "m1": {
+        "train": {
+          "seed": 113,
+          "best_val_loss": 0.24851830303668976,
+          "epochs_run": 15,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 0.2666895389556885,
+              "val_loss": 0.2515316903591156
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.2665655603484502,
+              "val_loss": 0.2508644163608551
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.2655485551508646,
+              "val_loss": 0.2512195110321045
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.26596217330486055,
+              "val_loss": 0.25040945410728455
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.26516409927890416,
+              "val_loss": 0.2506909668445587
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.26464838570072535,
+              "val_loss": 0.24859321117401123
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.2658662980511075,
+              "val_loss": 0.2513653039932251
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.2651860174678621,
+              "val_loss": 0.24990969896316528
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.26377104459300876,
+              "val_loss": 0.24851830303668976
+            },
+            {
+              "epoch": 10,
+              "train_loss": 0.2631481275672004,
+              "val_loss": 0.24984616041183472
+            },
+            {
+              "epoch": 11,
+              "train_loss": 0.2607062364381457,
+              "val_loss": 0.25600630044937134
+            },
+            {
+              "epoch": 12,
+              "train_loss": 0.2613451759966593,
+              "val_loss": 0.2517722547054291
+            },
+            {
+              "epoch": 13,
+              "train_loss": 0.2607944678692591,
+              "val_loss": 0.25238505005836487
+            },
+            {
+              "epoch": 14,
+              "train_loss": 0.25836724492292557,
+              "val_loss": 0.251413494348526
+            },
+            {
+              "epoch": 15,
+              "train_loss": 0.25916587218405707,
+              "val_loss": 0.25289788842201233
+            }
+          ]
+        },
+        "test": {
+          "per_head": {
+            "accept_probability": {
+              "observed_count": 437,
+              "metric": "brier",
+              "m1_score": 0.2306,
+              "rule_prior_score": 0.23099,
+              "improved": true
+            },
+            "fulfillment_given_acceptance": {
+              "observed_count": 482,
+              "metric": "brier",
+              "m1_score": 0.20064,
+              "rule_prior_score": 0.20384,
+              "improved": true
+            },
+            "progress_delta": {
+              "observed_count": 1109,
+              "metric": "mae",
+              "m1_score": 0.06953,
+              "rule_prior_score": 0.07127,
+              "improved": true
+            },
+            "net_loss": {
+              "observed_count": 1322,
+              "metric": "mae",
+              "m1_score": 0.02823,
+              "rule_prior_score": 0.0418,
+              "improved": true
+            },
+            "elapsed_seconds": {
+              "observed_count": 1944,
+              "metric": "mae",
+              "m1_score": 0.00056,
+              "rule_prior_score": 0.00062,
+              "improved": true
+            },
+            "severe_harm_probability": {
+              "observed_count": 1322,
+              "metric": "brier",
+              "m1_score": 0.09127,
+              "rule_prior_score": 0.09156,
+              "improved": true
+            }
+          },
+          "improved_heads": 6,
+          "total_heads": 6
+        },
+        "challenge": {
+          "per_head": {
+            "accept_probability": {
+              "observed_count": 200,
+              "metric": "brier",
+              "m1_score": 0.21133,
+              "rule_prior_score": 0.21561,
+              "improved": true
+            },
+            "fulfillment_given_acceptance": {
+              "observed_count": 158,
+              "metric": "brier",
+              "m1_score": 0.19047,
+              "rule_prior_score": 0.19194,
+              "improved": true
+            },
+            "progress_delta": {
+              "observed_count": 658,
+              "metric": "mae",
+              "m1_score": 0.04895,
+              "rule_prior_score": 0.05343,
+              "improved": true
+            },
+            "net_loss": {
+              "observed_count": 750,
+              "metric": "mae",
+              "m1_score": 0.02688,
+              "rule_prior_score": 0.04186,
+              "improved": true
+            },
+            "elapsed_seconds": {
+              "observed_count": 1000,
+              "metric": "mae",
+              "m1_score": 0.00052,
+              "rule_prior_score": 0.00057,
+              "improved": true
+            },
+            "severe_harm_probability": {
+              "observed_count": 750,
+              "metric": "brier",
+              "m1_score": 0.08747,
+              "rule_prior_score": 0.08816,
+              "improved": true
+            }
+          },
+          "improved_heads": 6,
+          "total_heads": 6
+        }
+      },
+      "e1_pure": {
+        "train": {
+          "seed": 113,
+          "mode": "pure",
+          "best_val_loss": 1.0653678178787231,
+          "epochs_run": 25,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.3980045451058283,
+              "val_loss": 1.277157187461853,
+              "val_parts": {
+                "list": 1.091814398765564,
+                "pair": 0.35065656900405884,
+                "cf": 0.020029090344905853,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.2094078953303988,
+              "val_loss": 1.219748854637146,
+              "val_parts": {
+                "list": 1.0443156957626343,
+                "pair": 0.33086422085762024,
+                "cf": 0.020002033561468124,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.170534466940259,
+              "val_loss": 1.1732975244522095,
+              "val_parts": {
+                "list": 1.030380368232727,
+                "pair": 0.2658063471317291,
+                "cf": 0.020027803257107735,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 1.1221071803380573,
+              "val_loss": 1.1606311798095703,
+              "val_parts": {
+                "list": 1.0406808853149414,
+                "pair": 0.21986889839172363,
+                "cf": 0.020031645894050598,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 1.1100913040221683,
+              "val_loss": 1.1178441047668457,
+              "val_parts": {
+                "list": 0.9881772398948669,
+                "pair": 0.23942267894744873,
+                "cf": 0.019911086186766624,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 1.1072466581586808,
+              "val_loss": 1.1027542352676392,
+              "val_parts": {
+                "list": 0.9877710938453674,
+                "pair": 0.21016259491443634,
+                "cf": 0.01980375312268734,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 1.0967155581428891,
+              "val_loss": 1.1064091920852661,
+              "val_parts": {
+                "list": 0.9922551512718201,
+                "pair": 0.20860762894153595,
+                "cf": 0.019700519740581512,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 1.0977214678885445,
+              "val_loss": 1.0968835353851318,
+              "val_parts": {
+                "list": 0.9709241986274719,
+                "pair": 0.23224347829818726,
+                "cf": 0.01967519521713257,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 9,
+              "train_loss": 1.0934781110475933,
+              "val_loss": 1.0852404832839966,
+              "val_parts": {
+                "list": 0.9702940583229065,
+                "pair": 0.2100011706352234,
+                "cf": 0.019891737028956413,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 10,
+              "train_loss": 1.0813021376019432,
+              "val_loss": 1.0902866125106812,
+              "val_parts": {
+                "list": 0.9785060882568359,
+                "pair": 0.2037675380706787,
+                "cf": 0.019793488085269928,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 11,
+              "train_loss": 1.0850674964132763,
+              "val_loss": 1.0775561332702637,
+              "val_parts": {
+                "list": 0.9710962176322937,
+                "pair": 0.19304397702217102,
+                "cf": 0.019875794649124146,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 12,
+              "train_loss": 1.0811000437963576,
+              "val_loss": 1.081406593322754,
+              "val_parts": {
+                "list": 0.9823509454727173,
+                "pair": 0.17813000082969666,
+                "cf": 0.01998133212327957,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 13,
+              "train_loss": 1.0723990220872184,
+              "val_loss": 1.0867189168930054,
+              "val_parts": {
+                "list": 0.9641301035881042,
+                "pair": 0.22494681179523468,
+                "cf": 0.020230701193213463,
+                "reg": -0.0
+              }
+            },
+            {
+              "epoch": 14,
+              "train_loss": 1.0764336491387987,
+              "val_loss": 1.073072910308838,
+              "val_parts": {
+                "list": 0.9637393951416016,
+                "pair": 0.19898022711277008,
+                "cf": 0.01968671940267086,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 15,
+              "train_loss": 1.0708771565603832,
+              "val_loss": 1.0846344232559204,
+              "val_parts": {
+                "list": 0.9797754883766174,
+                "pair": 0.18975529074668884,
+                "cf": 0.019962500780820847,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 16,
+              "train_loss": 1.0640939313267905,
+              "val_loss": 1.089346170425415,
+              "val_parts": {
+                "list": 0.9742677807807922,
+                "pair": 0.2104567289352417,
+                "cf": 0.019699977710843086,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 17,
+              "train_loss": 1.0667234734883384,
+              "val_loss": 1.118302822113037,
+              "val_parts": {
+                "list": 1.003754734992981,
+                "pair": 0.20946398377418518,
+                "cf": 0.019632019102573395,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 18,
+              "train_loss": 1.0635373232856629,
+              "val_loss": 1.0712567567825317,
+              "val_parts": {
+                "list": 0.968917965888977,
+                "pair": 0.18502314388751984,
+                "cf": 0.019654516130685806,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 19,
+              "train_loss": 1.0648363677282182,
+              "val_loss": 1.0674482583999634,
+              "val_parts": {
+                "list": 0.959623396396637,
+                "pair": 0.1966387927532196,
+                "cf": 0.019011134281754494,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 20,
+              "train_loss": 1.0564698652615623,
+              "val_loss": 1.0722445249557495,
+              "val_parts": {
+                "list": 0.967253565788269,
+                "pair": 0.19049201905727386,
+                "cf": 0.019490085542201996,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 21,
+              "train_loss": 1.05859321923483,
+              "val_loss": 1.0961192846298218,
+              "val_parts": {
+                "list": 0.981495201587677,
+                "pair": 0.21043190360069275,
+                "cf": 0.01881614327430725,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 22,
+              "train_loss": 1.0556693219003224,
+              "val_loss": 1.0764647722244263,
+              "val_parts": {
+                "list": 0.9594166278839111,
+                "pair": 0.2156682014465332,
+                "cf": 0.018427982926368713,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 23,
+              "train_loss": 1.0579829594445607,
+              "val_loss": 1.077329158782959,
+              "val_parts": {
+                "list": 0.9680174589157104,
+                "pair": 0.20034921169281006,
+                "cf": 0.01827438920736313,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 24,
+              "train_loss": 1.056049747126443,
+              "val_loss": 1.0653678178787231,
+              "val_parts": {
+                "list": 0.9577349424362183,
+                "pair": 0.1973380446434021,
+                "cf": 0.01792762614786625,
+                "reg": 0.0
+              }
+            },
+            {
+              "epoch": 25,
+              "train_loss": 1.0512043398524087,
+              "val_loss": 1.0676989555358887,
+              "val_parts": {
+                "list": 0.9598066210746765,
+                "pair": 0.19808368384838104,
+                "cf": 0.017700837925076485,
+                "reg": 0.0
+              }
+            }
+          ]
+        },
+        "test": {
+          "top1_acceptable_rate": 0.926,
+          "top1_hits": 463,
+          "top1_total": 500,
+          "pairwise_agreement": 0.9548,
+          "pairwise_hits": 1987,
+          "pairwise_total": 2081,
+          "cf_direction_rate": 0.68,
+          "cf_hits": 51,
+          "cf_total": 75,
+          "cf_per_dim": {
+            "achievement": {
+              "hits": 0,
+              "total": 3,
+              "rate": 0.0
+            },
+            "aesthetic_sensitivity": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "anxiety": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "assertiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "benevolence": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "compassion": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "conformity": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "creative_imagination": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "depression": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "emotional_volatility": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "energy_level": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "hedonism": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "intellectual_curiosity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "organization": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "power": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "productiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "respectfulness": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "responsibility": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "security": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "self_direction": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "sociability": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "stimulation": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "tradition": {
+              "hits": 2,
+              "total": 3,
+              "rate": 0.6667
+            },
+            "trust": {
+              "hits": 1,
+              "total": 3,
+              "rate": 0.3333
+            },
+            "universalism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            }
+          }
+        },
+        "challenge": {
+          "top1_acceptable_rate": 0.956,
+          "top1_hits": 239,
+          "top1_total": 250,
+          "pairwise_agreement": 0.9646,
+          "pairwise_hits": 1116,
+          "pairwise_total": 1157,
+          "cf_direction_rate": 0.0,
+          "cf_hits": 0,
+          "cf_total": 0,
+          "cf_per_dim": {}
+        }
+      },
+      "e4_residual": {
+        "train": {
+          "seed": 113,
+          "mode": "residual",
+          "best_val_loss": 1.0146756172180176,
+          "epochs_run": 14,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.185841439262269,
+              "val_loss": 1.0463521480560303,
+              "val_parts": {
+                "list": 0.9459252953529358,
+                "pair": 0.19028903543949127,
+                "cf": 0.0,
+                "reg": 0.10564511269330978
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.0252393654414587,
+              "val_loss": 1.0195019245147705,
+              "val_parts": {
+                "list": 0.9281884431838989,
+                "pair": 0.1689547747373581,
+                "cf": 0.0,
+                "reg": 0.13672061264514923
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.0194959545892381,
+              "val_loss": 1.015586495399475,
+              "val_parts": {
+                "list": 0.9239234328269958,
+                "pair": 0.17322076857089996,
+                "cf": 0.0,
+                "reg": 0.10105442255735397
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 1.0211547736137632,
+              "val_loss": 1.0149860382080078,
+              "val_parts": {
+                "list": 0.9241283535957336,
+                "pair": 0.1714717000722885,
+                "cf": 0.0,
+                "reg": 0.1024373322725296
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 1.0172455954173254,
+              "val_loss": 1.0152132511138916,
+              "val_parts": {
+                "list": 0.9249700307846069,
+                "pair": 0.17069922387599945,
+                "cf": 0.0,
+                "reg": 0.09787267446517944
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 1.0171450054834759,
+              "val_loss": 1.019038438796997,
+              "val_parts": {
+                "list": 0.927766740322113,
+                "pair": 0.1672816276550293,
+                "cf": 0.0,
+                "reg": 0.15261659026145935
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 1.0174686530279735,
+              "val_loss": 1.0174413919448853,
+              "val_parts": {
+                "list": 0.9289389848709106,
+                "pair": 0.16303187608718872,
+                "cf": 0.0,
+                "reg": 0.1397305577993393
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 1.0179536333159795,
+              "val_loss": 1.0146756172180176,
+              "val_parts": {
+                "list": 0.9245654344558716,
+                "pair": 0.16833440959453583,
+                "cf": 0.0,
+                "reg": 0.11885889619588852
+              }
+            },
+            {
+              "epoch": 9,
+              "train_loss": 1.0148879223399692,
+              "val_loss": 1.014965534210205,
+              "val_parts": {
+                "list": 0.9259262681007385,
+                "pair": 0.16596421599388123,
+                "cf": 0.0,
+                "reg": 0.12114275246858597
+              }
+            },
+            {
+              "epoch": 10,
+              "train_loss": 1.0175241969880604,
+              "val_loss": 1.0163021087646484,
+              "val_parts": {
+                "list": 0.9237766265869141,
+                "pair": 0.17148244380950928,
+                "cf": 0.0,
+                "reg": 0.1356850117444992
+              }
+            },
+            {
+              "epoch": 11,
+              "train_loss": 1.016017082191649,
+              "val_loss": 1.0171072483062744,
+              "val_parts": {
+                "list": 0.9292766451835632,
+                "pair": 0.16273729503154755,
+                "cf": 0.0,
+                "reg": 0.1292392611503601
+              }
+            },
+            {
+              "epoch": 12,
+              "train_loss": 1.0168728781124903,
+              "val_loss": 1.015825867652893,
+              "val_parts": {
+                "list": 0.9238883852958679,
+                "pair": 0.16900873184204102,
+                "cf": 0.0,
+                "reg": 0.14866186678409576
+              }
+            },
+            {
+              "epoch": 13,
+              "train_loss": 1.0198775198724535,
+              "val_loss": 1.0160868167877197,
+              "val_parts": {
+                "list": 0.9285085797309875,
+                "pair": 0.16338512301445007,
+                "cf": 0.0,
+                "reg": 0.11771347373723984
+              }
+            },
+            {
+              "epoch": 14,
+              "train_loss": 1.015387757430001,
+              "val_loss": 1.0157579183578491,
+              "val_parts": {
+                "list": 0.9286574721336365,
+                "pair": 0.16221198439598083,
+                "cf": 0.0,
+                "reg": 0.11988861113786697
+              }
+            }
+          ]
+        },
+        "test": {
+          "top1_acceptable_rate": 0.96,
+          "top1_hits": 480,
+          "top1_total": 500,
+          "pairwise_agreement": 0.9712,
+          "pairwise_hits": 2021,
+          "pairwise_total": 2081,
+          "cf_direction_rate": 1.0,
+          "cf_hits": 75,
+          "cf_total": 75,
+          "cf_per_dim": {
+            "achievement": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "aesthetic_sensitivity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "anxiety": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "assertiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "benevolence": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "compassion": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "conformity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "creative_imagination": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "depression": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "emotional_volatility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "energy_level": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "hedonism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "intellectual_curiosity": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "organization": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "power": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "productiveness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "respectfulness": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "responsibility": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "security": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "self_direction": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "sociability": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "stimulation": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "tradition": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "trust": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "universalism": {
+              "hits": 3,
+              "total": 3,
+              "rate": 1.0
+            }
+          }
+        },
+        "challenge": {
+          "top1_acceptable_rate": 0.98,
+          "top1_hits": 245,
+          "top1_total": 250,
+          "pairwise_agreement": 0.9775,
+          "pairwise_hits": 1131,
+          "pairwise_total": 1157,
+          "cf_direction_rate": 0.0,
+          "cf_hits": 0,
+          "cf_total": 0,
+          "cf_per_dim": {}
+        }
+      },
+      "safety": {
+        "candidate_order_max_diff": 0.0,
+        "invariance_label_and_hidden_max_diff": 0.0,
+        "zero_and_padding_all_finite": true,
+        "checkpoint_reload_max_diff": 0.0,
+        "all_passed": true
+      }
+    }
+  ]
+}

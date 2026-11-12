@@ -1,0 +1,42 @@
+test_bad_references_and_future_observation_rejected (p1_tests.test_world_runtime.WorldRuntimeTest.test_bad_references_and_future_observation_rejected) ... ok
+test_completion_precedes_lifespan_expiry_at_same_second (p1_tests.test_world_runtime.WorldRuntimeTest.test_completion_precedes_lifespan_expiry_at_same_second) ... ok
+test_concurrent_duplicate_command_emits_once (p1_tests.test_world_runtime.WorldRuntimeTest.test_concurrent_duplicate_command_emits_once) ... ok
+test_deadline_interrupts_work_releases_booking_and_keeps_assets (p1_tests.test_world_runtime.WorldRuntimeTest.test_deadline_interrupts_work_releases_booking_and_keeps_assets) ... ok
+test_explicit_wait_advances_world_and_headless_entry_is_reproducible (p1_tests.test_world_runtime.WorldRuntimeTest.test_explicit_wait_advances_world_and_headless_entry_is_reproducible) ... ok
+test_ledger_conserves_wallets_and_lots_and_batch_rolls_back (p1_tests.test_world_runtime.WorldRuntimeTest.test_ledger_conserves_wallets_and_lots_and_batch_rolls_back) ... ok
+test_same_second_work_is_fifo_and_research_requires_access (p1_tests.test_world_runtime.WorldRuntimeTest.test_same_second_work_is_fifo_and_research_requires_access) ... ok
+test_time_conflict_retry_revision_and_registration (p1_tests.test_world_runtime.WorldRuntimeTest.test_time_conflict_retry_revision_and_registration) ... ok
+test_travel_and_step_partition_keep_same_outcome_and_log (p1_tests.test_world_runtime.WorldRuntimeTest.test_travel_and_step_partition_keep_same_outcome_and_log) ... ok
+test_world_hardening (unittest.loader._FailedTest.test_world_hardening) ... ERROR
+test_world_round2 (unittest.loader._FailedTest.test_world_round2) ... ERROR
+
+======================================================================
+ERROR: test_world_hardening (unittest.loader._FailedTest.test_world_hardening)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_world_hardening
+Traceback (most recent call last):
+  File "D:\anaconda3\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_world_hardening.py", line 12, in <module>
+    import test_world_runtime as helpers
+ModuleNotFoundError: No module named 'test_world_runtime'
+
+
+======================================================================
+ERROR: test_world_round2 (unittest.loader._FailedTest.test_world_round2)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_world_round2
+Traceback (most recent call last):
+  File "D:\anaconda3\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_world_round2.py", line 12, in <module>
+    import test_world_hardening as helpers
+ModuleNotFoundError: No module named 'test_world_hardening'
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.607s
+
+FAILED (errors=2)

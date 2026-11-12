@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共享世界 · v5.5 交互观察</title>
+  <link rel="stylesheet" href="/mind55.css">
+  <script defer src="/mind55.js"></script>
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">PHYSICS CULTIVATION / LOCAL OBSERVER</p><h1>共享世界 <span>v5.5</span></h1></div>
+    <div class="clock"><strong id="clock">连接中…</strong><span id="counts"></span></div>
+  </header>
+  <p id="provenance" class="provenance">等待检查点来源</p>
+  <nav aria-label="世界控制">
+    <button id="step" type="button">推进决策</button>
+    <label>每次 <select id="steps"><option value="1">1 次</option><option value="4">4 次</option><option value="8">8 次</option></select></label>
+    <label>模拟窗口 <select id="seconds"><option value="60">1 分钟</option><option value="3600" selected>1 小时</option><option value="86400">1 日</option></select></label>
+    <button id="auto" type="button" aria-pressed="false">自动推进</button>
+    <button id="refresh" type="button">刷新</button>
+    <span class="nav-spacer"></span>
+    <button id="save" type="button">下载存档</button>
+    <label class="file-button">读取存档<input id="load" type="file" accept=".json,application/json"></label>
+  </nav>
+  <p id="status" role="status" aria-live="polite">正在读取世界…</p>
+  <main>
+    <section class="map-panel panel" aria-labelledby="map-heading">
+      <div class="section-title"><h2 id="map-heading">人物与场所</h2><span>箭头为最近交互记录 · 点击人物查看本人状态</span></div>
+      <div id="map"></div>
+      <div id="roster" class="roster" aria-label="人物选择"></div>
+      <p class="legend"><i></i>NPC <i class="player-dot"></i>玩家 <i class="selected-dot"></i>当前选择</p>
+    </section>
+    <aside class="panel inspector" aria-labelledby="detail-heading">
+      <p class="private-label">开发者私有观察 · 非 NPC 共享信息</p>
+      <h2 id="detail-heading">选择人物</h2>
+      <p class="muted" id="goal-explanation">目标 → 已知依据 → 实际方案评分 → 回应 → 结果。只显示运行记录。</p>
+      <div id="detail"></div>
+    </aside>
+    <section class="panel player-panel" aria-labelledby="player-heading">
+      <h2 id="player-heading">玩家介入</h2>
+      <p id="player-name" class="muted"></p>
+      <form id="action-form">
+        <label for="choice">当前可选行动</label>
+        <select id="choice" name="choice"></select>
+        <div id="choice-detail" class="choice-detail"></div>
+        <button id="act" type="submit">执行所选行动</button>
+      </form>
+      <p id="receipt" role="status">选择由玩家本人的观察与策略候选生成。</p>
+    </section>
+    <section class="panel timeline-panel" aria-labelledby="timeline-heading">
+      <div class="section-title"><h2 id="timeline-heading">交互与决策时间线</h2><span>最新在前 · 最近 200 条决策 / 事件</span></div>
+      <p class="muted">提议、回应、进行中、完成、拒绝以真实事件区分；提交或接受命令本身不表示履约完成。</p>
+      <p class="private-label">开发者记录 · 包括个人决策来源</p>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+  </main>
+  <footer>本地 v5.5 观察器 · 存档保留世界、心智与模型绑定 · 决策摘要最多 2000 条 / 4 MiB，保留实际选择及前 8 项评分 · 完整轨迹另存于离线验收 · 请求 / 存档上限 16 MiB</footer>
+</body>
+</html>

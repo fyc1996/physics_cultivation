@@ -1,0 +1,17 @@
+test_r01_already_processed_cannot_reschedule_and_canceled_id_stays_reserved (test_world_round2.WorldRoundTwoTest.test_r01_already_processed_cannot_reschedule_and_canceled_id_stays_reserved) ... ok
+test_r01_reservation_cannot_execute_early_or_change_payload (test_world_round2.WorldRoundTwoTest.test_r01_reservation_cannot_execute_early_or_change_payload) ... ok
+test_r01_scheduled_domain_rejection_keeps_its_actual_due_time (test_world_round2.WorldRoundTwoTest.test_r01_scheduled_domain_rejection_keeps_its_actual_due_time) ... ok
+test_r02_settled_retry_and_conflict_never_invoke_other_failed_scheduler (test_world_round2.WorldRoundTwoTest.test_r02_settled_retry_and_conflict_never_invoke_other_failed_scheduler) ... ok
+test_r03_history_rejects_wrong_object_event_type_time_and_orphan_jobs (test_world_round2.WorldRoundTwoTest.test_r03_history_rejects_wrong_object_event_type_time_and_orphan_jobs) ... ok
+test_r03_terminal_matrix_requires_exact_activity_job_states (test_world_round2.WorldRoundTwoTest.test_r03_terminal_matrix_requires_exact_activity_job_states) ... ok
+test_r04_generate_transfer_process_and_consume_in_one_batch (test_world_round2.WorldRoundTwoTest.test_r04_generate_transfer_process_and_consume_in_one_batch) ... ok
+test_r04_invalid_intermediate_stock_rolls_back_whole_batch (test_world_round2.WorldRoundTwoTest.test_r04_invalid_intermediate_stock_rolls_back_whole_batch) ... ok
+test_r04_split_then_destroy_and_ordered_forgery_rejected (test_world_round2.WorldRoundTwoTest.test_r04_split_then_destroy_and_ordered_forgery_rejected) ... ok
+test_r05_external_command_closes_same_second_after_due_work (test_world_round2.WorldRoundTwoTest.test_r05_external_command_closes_same_second_after_due_work) ... ok
+test_r05_failed_tick_remains_closed_and_retry_keeps_job_order (test_world_round2.WorldRoundTwoTest.test_r05_failed_tick_remains_closed_and_retry_keeps_job_order) ... ok
+test_r05_history_rejects_same_priority_inversion_even_with_matching_refs (test_world_round2.WorldRoundTwoTest.test_r05_history_rejects_same_priority_inversion_even_with_matching_refs) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.055s
+
+OK

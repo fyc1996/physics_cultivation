@@ -1,0 +1,10 @@
+test_negative_g3_raw_world_observation_cannot_be_omitted_or_replaced (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_g3_raw_world_observation_cannot_be_omitted_or_replaced) ... ok
+test_negative_missing_or_forged_original_evidence (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_missing_or_forged_original_evidence) ... ok
+test_negative_run_model_seed_window_or_initial_state (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_run_model_seed_window_or_initial_state) ... ok
+test_negative_synthetic_origin_cannot_enter_formal_gate (test_acceptance_runtime.RuntimeEvidenceTest.test_negative_synthetic_origin_cannot_enter_formal_gate) ... ok
+test_score_based_adapter_recreates_receipt (test_acceptance_runtime.RuntimeEvidenceTest.test_score_based_adapter_recreates_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.268s
+
+OK

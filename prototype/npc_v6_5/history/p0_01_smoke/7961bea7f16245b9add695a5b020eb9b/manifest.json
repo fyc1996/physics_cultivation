@@ -1,0 +1,63 @@
+{
+  "run_id": "7961bea7f16245b9add695a5b020eb9b",
+  "command": "smoke",
+  "configuration": {
+    "project_version": "6.5",
+    "stage": "P0-01",
+    "seed": 17,
+    "reference_seeds": [
+      17,
+      42,
+      113
+    ]
+  },
+  "python": "3.12.4",
+  "platform": "win-amd64",
+  "version": {
+    "source": {
+      "sha256": "bd90957b1a14f561c691b0fc1b0e6b55dc79f2b05e4bcc2128f850e49d806075",
+      "files": {
+        "npc_training/__init__.py": "f24e5a341469a061d2f13942a630d4eb8f93e129aeab25d14d89f65abfca1092",
+        "npc_training/__main__.py": "2752dd8e94deb169ff0762cf37a07b8a01995b80d5a52e302b41fdc3c5c1bb2b",
+        "npc_training/contract.py": "9553fc1ba182eb305c722203a838cc663cc1d8f8a5e4ef5482add7689d9da984",
+        "npc_training/domain.py": "0457107843822f24c52e59838d3ecd91055a95000b68cea173476ab51d2917e2",
+        "npc_training/projection.py": "72c5e978d4b03a3d881222b80d3addb2f162cd898351ca7b2f43d41d7a5531c6",
+        "npc_training/schema_rules.py": "751ed7f132233ce2daa2cae790def118310d1d4f73e8193d538717aa3e42169b",
+        "npc_training/versioning.py": "3ca4e0bad7922ce261def4e54f54bdeda8b53fc264afaa7c2990f1d3c84aa700"
+      }
+    },
+    "contracts": {
+      "sha256": "a0adaf7396ba70c8275559579bb9eac87ba9756bfe5624c922ffe8d96f7af19e",
+      "files": {
+        "contracts/feature_manifest.json": "3c632289ca9248de2ab4bb57b1c6752c4c973146c01e71318e84c40c6216a1e6",
+        "contracts/mind_schema.json": "d205f043bf6786703ab07e955fea27fbc2210bbf81dfcd053ba1ae56b0ca128c",
+        "contracts/p0_02_freeze.json": "6c061bd1dc8ac9fa24f4215163a81f2c6ed75ca44926690f7e0e959e0228bebd",
+        "contracts/world_contract.json": "01641fc48e873af7e77ad064fb3e09ce1d749c3c884062462fe643ef5fcf8cd9",
+        "contracts/world_schema.json": "fee3335768da9dc089e6f121cc92e7a9185596b237cb996997bbdcd04d1573b7"
+      }
+    },
+    "config_files": {
+      "sha256": "21ea6f2015335b9659fb75d3434e05eb5d3d4684008c6e03e5a10c97af88e2e6",
+      "files": {
+        "configs/p0.json": "aebf9f724ead0200dc1b83392279ac882097c5c2850fdfb64019c204592b798a"
+      }
+    },
+    "dependency_locks": {
+      "sha256": "d97b38578ccffdd84cbccbd9dce94e9fddf2f46a9cb36a345e8626b611f380af",
+      "files": {
+        ".python-version": "d853e4be82f98e52a4b77a27ef2fd05f11ee20b1de642b6234ae00c07d5ef08d",
+        "requirements-cpu.lock": "6ffea855a587c35772905f64f03dc73be86deb421a10cfbdf4dbfe6516f1af41",
+        "requirements-directml.lock": "0cb1ae49ddeec2d3893991887dc99706514186eef3a78a4693c118451f4cc0ba"
+      }
+    },
+    "effective_configuration_sha256": "4e459490caba9429831ea9a94a6d80ede4b1f3746d3bff2179705d5ecaebc178",
+    "git_revision": "e4816d86cc37bbdd86fb07fe523a246abadfbec6",
+    "content_sha256": "9c7fc0f49def500ca0a1e03d18f9951824d9af5e8d72245cf1e93769126cac61"
+  },
+  "probe": [
+    2241903809,
+    1778837931,
+    3464710496,
+    1303193990
+  ]
+}

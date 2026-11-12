@@ -1,0 +1,20 @@
+{
+  "paths": [
+    "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_axis_calibration.SM_axis_calibration"
+  ],
+  "min": [
+    0.0,
+    -1.748455542838201e-05,
+    0.0
+  ],
+  "max": [
+    200.0,
+    100.0,
+    150.0
+  ],
+  "fbx_size_cm": [
+    200.0,
+    100.00001748455543,
+    150.0
+  ]
+}

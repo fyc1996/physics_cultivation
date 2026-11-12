@@ -1,6 +1,6 @@
 # 148维策略网络实际GPU训练与真实执行
 
-2026-11-05，按[实施计划](../../superpowers/plans/2026-11-05-access-training.md)及[设计](../../superpowers/specs/2026-11-05-access-training-design.md)完成实际新版模型训练。**三次正式GPU训练，固定采用511；验证多解接受率99.79%，明确占用组100.00%。8个真实旧/新配对情境中，明知忙书仍申请而受拒6→0，释放后的实际成功阅读均6次。**这是新模型实际选择的结果，已超过上一包只改标签的阶段。
+2026-11-05，按[实施计划](../../development/plans/training/2026-11-05-access-training.md)及[设计](../../development/specs/2026-11-05-access-training-design.md)完成实际新版模型训练。**三次正式GPU训练，固定采用511；验证多解接受率99.79%，明确占用组100.00%。8个真实旧/新配对情境中，明知忙书仍申请而受拒6→0，释放后的实际成功阅读均6次。**这是新模型实际选择的结果，已超过上一包只改标签的阶段。
 
 当前模型：[511 manifest字节副本](data/access_training_model.json)，本机权重prototype/npc_policy/checkpoints/unified-access-v1/64x32-seed511.pt，SHA256 `c12b8ba81a6639b4a13c377321c44f418eef6fe76d13195a4623d983a5abc7cf`。148输入、64/32隐藏层、11648参数、约49KB权重；新0.4协议独立存放，原411和旧默认不改。
 

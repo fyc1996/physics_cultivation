@@ -1,0 +1,112 @@
+{
+  "regression": {
+    "R01": {
+      "status": "passed",
+      "evidence": "p0.txt / test_reg_01_cooperation_cannot_reserve_unrelated_furnace"
+    },
+    "R02": {
+      "status": "passed",
+      "evidence": "p0.txt / test_reg_02_escrow_cannot_first_bind_at_start"
+    },
+    "R03": {
+      "status": "passed",
+      "evidence": "p0.txt / test_reserved_furnace_only_becomes_usable_during_actual_execution"
+    },
+    "R04": {
+      "status": "passed",
+      "world_seed": 40004,
+      "evidence": "g0_gate.json / regressions.R04"
+    },
+    "R05": {
+      "status": "passed",
+      "world_seed": 40005,
+      "evidence": "g0_gate.json / regressions.R05"
+    },
+    "R06": {
+      "status": "passed",
+      "world_seed": 40006,
+      "evidence": "g0_gate.json / regressions.R06"
+    },
+    "R07": {
+      "status": "passed",
+      "world_seed": 40007,
+      "evidence": "g0_gate.json / regressions.R07"
+    },
+    "R08": {
+      "status": "passed",
+      "world_seed": 40008,
+      "evidence": "g0_gate.json / regressions.R08"
+    },
+    "R09": {
+      "status": "passed",
+      "world_seed": 40009,
+      "evidence": "g0_gate.json / regressions.R09"
+    },
+    "R10": {
+      "status": "passed",
+      "world_seed": 40010,
+      "evidence": "g0_gate.json / regressions.R10"
+    },
+    "R11": {
+      "status": "passed",
+      "world_seed": 40011,
+      "evidence": "g0_gate.json / regressions.R11"
+    },
+    "R12": {
+      "status": "passed",
+      "world_seed": 40012,
+      "evidence": "g0_gate.json / regressions.R12"
+    },
+    "R13": {
+      "status": "passed",
+      "world_seed": 40013,
+      "evidence": "g0_gate.json / regressions.R13"
+    },
+    "R14": {
+      "status": "passed",
+      "world_seed": 40014,
+      "evidence": "g0_gate.json / regressions.R14"
+    },
+    "R15": {
+      "status": "passed",
+      "world_seed": 40015,
+      "evidence": "g0_gate.json / regressions.R15"
+    },
+    "R16": {
+      "status": "passed",
+      "world_seed": 40016,
+      "evidence": "g0_gate.json / regressions.R16"
+    },
+    "R17": {
+      "status": "passed",
+      "world_seed": 40017,
+      "evidence": "g0_gate.json / regressions.R17"
+    }
+  },
+  "pending": {
+    "F24": {
+      "status": "passed",
+      "evidence": "g0_gate.json / f24"
+    },
+    "F27-means": {
+      "status": "passed",
+      "evidence": "g0_gate.json / f27.F27-means"
+    },
+    "F27-rule": {
+      "status": "passed",
+      "evidence": "g0_gate.json / f27.F27-rule"
+    },
+    "F27-label": {
+      "status": "passed",
+      "evidence": "g0_gate.json / f27.F27-label"
+    },
+    "F28": {
+      "status": "passed",
+      "evidence": "g0_gate.json / f28"
+    },
+    "F29": {
+      "status": "passed",
+      "evidence": "g0_gate.json / f29"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+test_r08_commission_cancel_and_repeated_refund_command (test_transaction_hardening.TerminationRefundTest.test_r08_commission_cancel_and_repeated_refund_command) ... ok
+test_r08_commission_fulfillment_expired (test_transaction_hardening.TerminationRefundTest.test_r08_commission_fulfillment_expired) ... ok
+test_r08_commission_lifespan_interrupt (test_transaction_hardening.TerminationRefundTest.test_r08_commission_lifespan_interrupt) ... ok
+test_r08_commission_start_missed (test_transaction_hardening.TerminationRefundTest.test_r08_commission_start_missed) ... ok
+test_r08_trade_cancel_and_repeated_refund_command (test_transaction_hardening.TerminationRefundTest.test_r08_trade_cancel_and_repeated_refund_command) ... ok
+test_r08_trade_fulfillment_expired (test_transaction_hardening.TerminationRefundTest.test_r08_trade_fulfillment_expired) ... ok
+test_r08_trade_lifespan_interrupt (test_transaction_hardening.TerminationRefundTest.test_r08_trade_lifespan_interrupt) ... ok
+test_r08_trade_start_missed (test_transaction_hardening.TerminationRefundTest.test_r08_trade_start_missed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.416s
+
+OK

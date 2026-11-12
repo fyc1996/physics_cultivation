@@ -1,0 +1,7 @@
+test_r01_missing_losses_hazards_and_confidence_have_logged_fallbacks (p1_tests.test_utility.UtilityEvidenceTest.test_r01_missing_losses_hazards_and_confidence_have_logged_fallbacks) ... ok
+test_r01_resource_and_time_known_unknown_and_inapplicable (p1_tests.test_utility.UtilityEvidenceTest.test_r01_resource_and_time_known_unknown_and_inapplicable) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.018s
+
+OK

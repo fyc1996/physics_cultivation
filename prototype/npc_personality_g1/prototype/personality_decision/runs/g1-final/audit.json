@@ -1,0 +1,146 @@
+{
+  "train": {
+    "decisions": 4000,
+    "active": 2640,
+    "families": {
+      "loan_terms": 720,
+      "market_supply": 720,
+      "shared_research": 640,
+      "evidence": 640,
+      "duty_and_lifespan": 640,
+      "autonomous_route": 640
+    },
+    "family_stages": {
+      "loan_terms:response": 720,
+      "market_supply:active": 400,
+      "shared_research:active": 320,
+      "evidence:active": 640,
+      "duty_and_lifespan:active": 640,
+      "autonomous_route:active": 640,
+      "market_supply:response": 320,
+      "shared_research:response": 320
+    },
+    "sources": {
+      "utility_anchor": 880,
+      "personal-route-1": 3120
+    },
+    "action_candidates": {
+      "counter": 1760,
+      "investigate": 4000,
+      "research": 1934,
+      "pressure": 1411,
+      "travel": 8000,
+      "decline": 1360,
+      "wait": 4000,
+      "cultivate": 3304,
+      "accept": 1293,
+      "cooperate": 2640,
+      "trade": 2640,
+      "loan": 3364
+    },
+    "outcome_labels": {
+      "accepted": 10352,
+      "fulfilled_given_accepted": 4451,
+      "progress": 35706,
+      "loss": 35706,
+      "duration": 35706,
+      "severe_harm": 0
+    }
+  },
+  "validation": {
+    "decisions": 500,
+    "active": 330,
+    "families": {
+      "loan_terms": 90,
+      "market_supply": 90,
+      "shared_research": 80,
+      "evidence": 80,
+      "duty_and_lifespan": 80,
+      "autonomous_route": 80
+    },
+    "family_stages": {
+      "loan_terms:response": 90,
+      "market_supply:active": 50,
+      "shared_research:active": 40,
+      "evidence:active": 80,
+      "duty_and_lifespan:active": 80,
+      "autonomous_route:active": 80,
+      "market_supply:response": 40,
+      "shared_research:response": 40
+    },
+    "sources": {
+      "utility_anchor": 110,
+      "personal-route-1": 390
+    },
+    "action_candidates": {
+      "decline": 170,
+      "counter": 220,
+      "accept": 155,
+      "investigate": 500,
+      "wait": 500,
+      "cultivate": 400,
+      "travel": 1000,
+      "research": 260,
+      "trade": 330,
+      "cooperate": 330,
+      "pressure": 179,
+      "loan": 387
+    },
+    "outcome_labels": {
+      "accepted": 1255,
+      "fulfilled_given_accepted": 529,
+      "progress": 4431,
+      "loss": 4431,
+      "duration": 4431,
+      "severe_harm": 0
+    }
+  },
+  "test": {
+    "decisions": 500,
+    "active": 330,
+    "families": {
+      "loan_terms": 90,
+      "market_supply": 90,
+      "shared_research": 80,
+      "evidence": 80,
+      "duty_and_lifespan": 80,
+      "autonomous_route": 80
+    },
+    "family_stages": {
+      "loan_terms:response": 90,
+      "market_supply:active": 50,
+      "shared_research:active": 40,
+      "evidence:active": 80,
+      "duty_and_lifespan:active": 80,
+      "autonomous_route:active": 80,
+      "market_supply:response": 40,
+      "shared_research:response": 40
+    },
+    "sources": {
+      "utility_anchor": 110,
+      "personal-route-1": 390
+    },
+    "action_candidates": {
+      "counter": 220,
+      "wait": 500,
+      "decline": 170,
+      "research": 249,
+      "investigate": 500,
+      "travel": 1000,
+      "cultivate": 420,
+      "accept": 161,
+      "pressure": 160,
+      "trade": 330,
+      "loan": 400,
+      "cooperate": 330
+    },
+    "outcome_labels": {
+      "accepted": 1274,
+      "fulfilled_given_accepted": 525,
+      "progress": 4440,
+      "loss": 4440,
+      "duration": 4440,
+      "severe_harm": 0
+    }
+  }
+}

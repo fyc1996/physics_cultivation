@@ -1,0 +1,12 @@
+{
+  "decisions": 8,
+  "golden": 3,
+  "example": {
+    "candidate_id": "241d4bddc255762af06bd3c4d38f34af42403862dd2eded0c4c3b90a0f1acc40",
+    "template": "cultivation.practice",
+    "effective_severe_harm_probability": "0.459600",
+    "K": "0.21490000",
+    "C": "0.1109600000"
+  },
+  "candidate_rows": 22
+}

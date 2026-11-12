@@ -1,0 +1,241 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "_meta": {
+      "title": "SDXL Base"
+    }
+  },
+  "2": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "sdxl_vae_fp16fix.safetensors"
+    },
+    "_meta": {
+      "title": "SDXL fp16 fix"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "physics_cultivation/lanchuan_a660da830902634d.png"
+    },
+    "_meta": {
+      "title": "Actual Blender geometry reference"
+    }
+  },
+  "4": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 1.4,
+      "resolution_steps": 8,
+      "image": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "1.4MP refinement"
+    }
+  },
+  "5": {
+    "class_type": "GetImageSize",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Automatic conditioning size"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncodeSDXL",
+    "inputs": {
+      "width": [
+        "5",
+        0
+      ],
+      "height": [
+        "5",
+        1
+      ],
+      "crop_w": 0,
+      "crop_h": 0,
+      "target_width": [
+        "5",
+        0
+      ],
+      "target_height": [
+        "5",
+        1
+      ],
+      "text_g": "A single three-storey Chinese scripture library, isolated full building exterior, same precise building silhouette and five structural bays as the input. Three inhabited floors, three charcoal grey clay tiled hip roofs with thick eaves, visible timber brackets and square columns, recessed lattice windows and a central double door, shallow stone plinth and broad entrance steps. Semi-realistic Chinese cultivation game asset, weathered dark brown timber, muted grey lime plaster, blue grey cut stone, subtle authentic wear, soft bright morning daylight, readable architectural structure, quiet dignified academy, complete unobstructed silhouette, neutral muted background.",
+      "text_l": "A single three-storey Chinese scripture library, isolated full building exterior, same precise building silhouette and five structural bays as the input. Three inhabited floors, three charcoal grey clay tiled hip roofs with thick eaves, visible timber brackets and square columns, recessed lattice windows and a central double door, shallow stone plinth and broad entrance steps. Semi-realistic Chinese cultivation game asset, weathered dark brown timber, muted grey lime plaster, blue grey cut stone, subtle authentic wear, soft bright morning daylight, readable architectural structure, quiet dignified academy, complete unobstructed silhouette, neutral muted background.",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Architectural style"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncodeSDXL",
+    "inputs": {
+      "width": [
+        "5",
+        0
+      ],
+      "height": [
+        "5",
+        1
+      ],
+      "crop_w": 0,
+      "crop_h": 0,
+      "target_width": [
+        "5",
+        0
+      ],
+      "target_height": [
+        "5",
+        1
+      ],
+      "text_g": "extra floors, extra towers, pagoda spire, floating architecture, castle, gold palace, red palace, trees obscuring the facade, fog, people, text, watermark, cartoon, anime, flat illustration, plastic wood, melted beams, warped windows, neon, excessive bloom, blur",
+      "text_l": "extra floors, extra towers, pagoda spire, floating architecture, castle, gold palace, red palace, trees obscuring the facade, fog, people, text, watermark, cartoon, anime, flat illustration, plastic wood, melted beams, warped windows, neon, excessive bloom, blur",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Excluded defects"
+    }
+  },
+  "8": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8,
+      "pixels": [
+        "4",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Geometry encoding"
+    }
+  },
+  "9": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 2026111617,
+      "steps": 24,
+      "cfg": 4.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.2,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Low-denoise exterior refinement"
+    }
+  },
+  "10": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8,
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "PhysicsCultivation/library_exterior_v1/refined",
+      "images": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Retain diffusion output"
+    }
+  },
+  "12": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "RealESRGAN_x2.pth"
+    },
+    "_meta": {
+      "title": "RealESRGAN x2"
+    }
+  },
+  "13": {
+    "class_type": "ImageUpscaleWithModel",
+    "inputs": {
+      "upscale_model": [
+        "12",
+        0
+      ],
+      "image": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Super resolution"
+    }
+  },
+  "14": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "PhysicsCultivation/library_exterior_v1/exterior_hd",
+      "images": [
+        "13",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Final high-resolution PNG"
+    }
+  }
+}

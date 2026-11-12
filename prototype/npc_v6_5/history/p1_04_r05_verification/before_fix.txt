@@ -1,0 +1,106 @@
+test_r05_01_reliable_firsthand_placement_has_no_hearsay_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_01_reliable_firsthand_placement_has_no_hearsay_risk) ... ok
+test_r05_02_high_confidence_unconfirmed_report_still_risky (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_02_high_confidence_unconfirmed_report_still_risky) ... FAIL
+test_r05_03_unspecified_confidence_is_visible_as_uncertainty (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_03_unspecified_confidence_is_visible_as_uncertainty) ... FAIL
+test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone) ... 
+  test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone) (provenance='direct_message') ... FAIL
+  test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone) (provenance='relay') ... FAIL
+test_r05_05_refuted_report_supersedes_prior_report_from_same_source (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_05_refuted_report_supersedes_prior_report_from_same_source) ... ok
+test_r05_06_conflicting_locations_are_preserved_independent_of_arrival_order (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_06_conflicting_locations_are_preserved_independent_of_arrival_order) ... ERROR
+test_r05_07_real_independent_corroboration_removes_only_unverified_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_07_real_independent_corroboration_removes_only_unverified_risk) ... FAIL
+test_r05_08_identical_beliefs_and_different_hidden_world_truth_yield_same_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_08_identical_beliefs_and_different_hidden_world_truth_yield_same_risk) ... FAIL
+test_r05_09_wrong_report_is_attemptable_and_rejected_by_world (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_09_wrong_report_is_attemptable_and_rejected_by_world) ... FAIL
+test_r05_10_correct_uncertain_report_executes_and_completes_in_world (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_10_correct_uncertain_report_executes_and_completes_in_world) ... FAIL
+
+======================================================================
+ERROR: test_r05_06_conflicting_locations_are_preserved_independent_of_arrival_order (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_06_conflicting_locations_are_preserved_independent_of_arrival_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 419, in test_r05_06_conflicting_locations_are_preserved_independent_of_arrival_order
+    first, = self.with_beliefs([local, remote])
+    ^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+FAIL: test_r05_02_high_confidence_unconfirmed_report_still_risky (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_02_high_confidence_unconfirmed_report_still_risky)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 395, in test_r05_02_high_confidence_unconfirmed_report_still_risky
+    self.assert_risky(candidate, "research_location_unverified")
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_r05_03_unspecified_confidence_is_visible_as_uncertainty (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_03_unspecified_confidence_is_visible_as_uncertainty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 401, in test_r05_03_unspecified_confidence_is_visible_as_uncertainty
+    self.assert_risky(candidate, "research_location_unverified", "research_location_confidence_unknown")
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone) (provenance='direct_message')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 409, in test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone
+    self.assert_risky(candidate, "research_location_unverified", risk)
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone) (provenance='relay')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 409, in test_r05_04_unresolved_or_relayed_claim_never_becomes_fact_from_confidence_alone
+    self.assert_risky(candidate, "research_location_unverified", risk)
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_r05_07_real_independent_corroboration_removes_only_unverified_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_07_real_independent_corroboration_removes_only_unverified_risk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 434, in test_r05_07_real_independent_corroboration_removes_only_unverified_risk
+    self.assert_risky(candidate, "research_location_unverified")
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_r05_08_identical_beliefs_and_different_hidden_world_truth_yield_same_risk (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_08_identical_beliefs_and_different_hidden_world_truth_yield_same_risk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 451, in test_r05_08_identical_beliefs_and_different_hidden_world_truth_yield_same_risk
+    self.assert_risky(candidate, "research_location_unverified")
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_r05_09_wrong_report_is_attemptable_and_rejected_by_world (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_09_wrong_report_is_attemptable_and_rejected_by_world)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 457, in test_r05_09_wrong_report_is_attemptable_and_rejected_by_world
+    self.assert_risky(candidate, "research_location_unverified")
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_r05_10_correct_uncertain_report_executes_and_completes_in_world (p1_tests.test_autonomy.ResearchLocationRiskTest.test_r05_10_correct_uncertain_report_executes_and_completes_in_world)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 468, in test_r05_10_correct_uncertain_report_executes_and_completes_in_world
+    self.assert_risky(candidate, "research_location_unverified")
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\p1_tests\test_autonomy.py", line 382, in assert_risky
+    self.assertTrue(row["may_fail"])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.031s
+
+FAILED (failures=8, errors=1)

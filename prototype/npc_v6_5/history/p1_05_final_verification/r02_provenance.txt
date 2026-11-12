@@ -1,0 +1,7 @@
+test_r02_config_version_coverage_and_aggregation (p1_tests.test_utility.UtilityEvidenceTest.test_r02_config_version_coverage_and_aggregation) ... ok
+test_r02_unknown_accept_and_fulfillment_keep_separate_fallbacks (p1_tests.test_utility.UtilityEvidenceTest.test_r02_unknown_accept_and_fulfillment_keep_separate_fallbacks) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.036s
+
+OK

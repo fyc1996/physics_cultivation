@@ -1,0 +1,11 @@
+{
+  "verdict": "passed",
+  "size": [
+    768,
+    768
+  ],
+  "edge_energy": 5.41279364600751,
+  "laplacian_variance": 121.08542355497771,
+  "issues": [],
+  "scope": "technical_checks_only; object/background/style judged visually"
+}

@@ -1,0 +1,6 @@
+test_negative_independent_root_blocks_three_versioning_mutations_before_execution (test_versioning.VersioningTest.test_negative_independent_root_blocks_three_versioning_mutations_before_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.141s
+
+OK

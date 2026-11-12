@@ -1,0 +1,23 @@
+{
+  "schema": "mind55-delivery-check/1",
+  "date": "2026-11-23",
+  "passed": true,
+  "execution_complete": true,
+  "product_acceptance": false,
+  "default_replaced": false,
+  "selected_model": "30ea4573a092c210085a3b58a7fbaa90dbf5e2ff513230250b8dfcdabfa392c7",
+  "current_frozen_sources": 110,
+  "saved_models_verified": 7,
+  "small_report_hashes_verified": 16,
+  "report_links_verified": 12,
+  "report_sha256": "1e4e52577eb9c2c3612bc890c10f098e037d5ae0e6ce88d2f0dd1261f12f0876",
+  "results_sha256": "219639ab29c69ff62d04639233e311c8e2c6fa438dab0cc589c873bda77377df",
+  "final_review_sha256": "047f5aba974ecab91ac6b2579597138cc883cf3ea4c64b15791691af7bd313a7",
+  "renderer_files": {
+    "mind55.html": "a7a0e2ba8d8e67a6580cf0aae94f2a56d06ac8058ac805b1eaa83657278ae126",
+    "mind55.js": "7562d70dee3537f5464bc505d5a768fb0be75123673d0fb23a0e87a0c624b981",
+    "mind55.css": "ad18941c535d8a16cb659ae251a2f38d52c6f337d60450bb3a0efcfaa1e926e7",
+    "validate_v55_browser.cjs": "83e6d59baa8e09fc86f9ddc79a22270625acff1dc18c67ff42ea3c4c368daf2c"
+  },
+  "scope": "Artifact/source/status readback; no new training, simulations or full test suite rerun."
+}

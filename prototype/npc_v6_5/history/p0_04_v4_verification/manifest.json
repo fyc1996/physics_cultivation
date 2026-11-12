@@ -1,0 +1,150 @@
+{
+  "stage": "P0-04",
+  "status": "passed",
+  "started_at": "2026-12-05T06:06:07.911528+00:00",
+  "finished_at": "2026-12-05T06:06:19.773893+00:00",
+  "environment": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "win-amd64"
+  },
+  "freeze_sha256": "9eff3aa80d9725942669c155005c2d5307979e3938f2537fac748aa3132e7d09",
+  "fingerprint": {
+    "sha256": "8e86b28a2cb1d365651b1fe073f3cbd0474463cb978d1e335a4fb21906b89b96",
+    "files": {
+      "SCENARIOS.md": "1bde94af6b5a7b01f06df01e37728b9e4f43db0a9c75c7b346866121efba781b",
+      "contracts/scenario_catalog.json": "39c771c360847e55a354cbe06c617062e8fffe5a966d9f7021d03fe7bd30a731",
+      "contracts/scenario_split.json": "681046e6f2749c067a360b3f30b0244587a45340ef5de396a6eb5cfbac470ead",
+      "npc_training/__main__.py": "515bfe925ac3f8d41809fe03f07c69bbb10357cf8fb20a5a9a3d890dce52e09f",
+      "npc_training/replays.py": "37b5a6ddb61b2b39ba7302b82ee602d9d1b64c1a30f63381c7355fb49280b45e",
+      "npc_training/scenarios.py": "0b40ddd1c2b93c241f1a2f3528f8ec16c4c715d6e5b238e02d01677705d81c49",
+      "tests/test_scenarios.py": "e2e99e74cffad7355e4f4dc2bbeea129d1e4ad414ec72a66afbd1193aa5b9c26"
+    }
+  },
+  "test_files": {
+    "sha256": "5ab8e20dd7db476570e44fa58893c46c811568a7b1f928d7d1fba65a48c0fb04",
+    "files": {
+      "tests/test_bootstrap.py": "b4fed51763c1d52d4b6aaccc7a75e18472d132ba658b3b27a14c867db66e7ada",
+      "tests/test_contract.py": "4cc36c20c87c57cf6e4aec2d2c5ca882367fc25ea059793bdec9e575679aabae",
+      "tests/test_domain.py": "c9e6318428d9548b99da4b743f911a2a248e097aba391d1ec1da8184c3d13bd3",
+      "tests/test_scenarios.py": "e2e99e74cffad7355e4f4dc2bbeea129d1e4ad414ec72a66afbd1193aa5b9c26",
+      "tests/test_schema_conditions.py": "c20ddba64d870ed4a3c5e9daf5bc46169d45fa51cb93985b15974e4ab860c203",
+      "tests/test_versioning.py": "a15a6e06ff0c3388a896e78b5532ffc95af743b45f33ce8e0bd4a5f016be01ab",
+      "tests/test_world_semantics.py": "d63d1917ca44f9d228cc0199e54229eac322675c6461501a131092d93d32900b"
+    }
+  },
+  "results": {
+    "unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "unittest.txt",
+      "sha256": "646618d73159a54f0844a686a888b2f45df6441bbc8bfe9c976637fd518f33c4",
+      "tests_run": 97,
+      "skipped": 0
+    },
+    "validate_schema": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_schema"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_schema.txt",
+      "sha256": "e8caf6113898a4fd148614d9d9728efa3e7a091cbb9ac7fa9c747032356de7ef"
+    },
+    "validate_world": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_world"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_world.txt",
+      "sha256": "667b20ed0946165b1bdc767835b7385f1c63da02e56466b8bb890c79347eb2e6"
+    },
+    "validate_scenarios": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_scenarios"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_scenarios.txt",
+      "sha256": "dda9ca609e3f20aca34475af12d9df71419d350e76f9637a15a011f3eac349d3"
+    },
+    "materialize_f29": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "materialize_replay",
+        "F29"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "materialize_f29.txt",
+      "sha256": "e0a6ac832af91195cd0769f6fd72bd0f465f83940600254f5b399e5e0adf16b2"
+    },
+    "materialize_f27": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "materialize_replay",
+        "F27-label",
+        "--variant",
+        "\u6b63\u9053"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "materialize_f27.txt",
+      "sha256": "3021ad4faa1947c68b8f04b4d856113ff5b0fe23f60b361cdfb1f31cd1794f56"
+    },
+    "materialize_f28": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "materialize_replay",
+        "F28",
+        "--variant",
+        "independent_review_enabled",
+        "--branch",
+        "favor"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "materialize_f28.txt",
+      "sha256": "6e3d736358d9b832b78a6abbe2e447e8376df0918336177462cae6dc0ca9823c"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+test_r01_lender_checks_owned_furnace_before_accepting_and_after_transfer (p1_tests.test_autonomy.AutonomousPlannerTest.test_r01_lender_checks_owned_furnace_before_accepting_and_after_transfer) ... ok
+test_r01_lender_reservation_matches_half_open_borrow_window (p1_tests.test_autonomy.AutonomousPlannerTest.test_r01_lender_reservation_matches_half_open_borrow_window) ... ok
+test_r01_other_owned_furnace_cannot_fill_a_quote_for_missing_facility (p1_tests.test_autonomy.AutonomousPlannerTest.test_r01_other_owned_furnace_cannot_fill_a_quote_for_missing_facility) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.128s
+
+OK

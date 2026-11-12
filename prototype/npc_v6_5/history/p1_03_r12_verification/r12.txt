@@ -1,0 +1,13 @@
+test_r12_initial_inventory_order_is_host_order_across_worlds (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_initial_inventory_order_is_host_order_across_worlds) ... ok
+test_r12_replay_does_not_append_event_or_allocate_an_alias (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_replay_does_not_append_event_or_allocate_an_alias) ... ok
+test_r12_retransfer_uses_separate_personal_maps_and_keeps_sender_history (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_retransfer_uses_separate_personal_maps_and_keeps_sender_history) ... ok
+test_r12_reversed_global_numbers_keep_location_quantity_and_kind (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_reversed_global_numbers_keep_location_quantity_and_kind) ... ok
+test_r12_reversed_hidden_numbers_do_not_swap_personal_identities (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_reversed_hidden_numbers_do_not_swap_personal_identities) ... ok
+test_r12_same_event_batch_uses_posting_order_across_worlds (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_same_event_batch_uses_posting_order_across_worlds) ... ok
+test_r12_successive_batches_keep_old_aliases_and_number_new_ones (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_successive_batches_keep_old_aliases_and_number_new_ones) ... ok
+test_r12_trade_settlements_keep_owned_postings_and_direct_delivery_local (p1_tests.test_actor_mind.ResourceAcquisitionOrderTest.test_r12_trade_settlements_keep_owned_postings_and_direct_delivery_local) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.667s
+
+OK

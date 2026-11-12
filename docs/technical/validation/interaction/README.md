@@ -1,0 +1,26 @@
+# NPC 交互与行为实测
+
+返回[实测与验收索引](../README.md)。
+
+- [v5.7 修仙交互、经历数据与开放世界验证](CULTIVATION_V57_REPORT.md)
+- [交互规则与运行时验收](INTERACTION_RUNTIME_REPORT.md)
+- [v5.9 修仙交互、训练与开放世界验收](INTERACTION_V59_REPORT.md)
+- [v6.0 自主交涉、共同活动与长期后果](INTERACTION_V60_REPORT.md)
+- [v6.1 个人取舍、通用同行与地方后果](INTERACTION_V61_REPORT.md)
+- [v6.2 个人日程与交互方案](INTERACTION_V62_REPORT.md)
+- [v6.2 产品能力评估与 v6.3 实施记录](INTERACTION_V63_REPORT.md)
+- [v6.4 信息、组织账户和长时验收](INTERACTION_V64_AUTONOMOUS_INFORMATION_AND_CASH.md)
+- [v6.4 材料委托与分批结算](INTERACTION_V64_COMMISSION.md)
+- [v6.4 已接受教学的履约纠偏](INTERACTION_V64_COMMITMENT_RETENTION.md)
+- [v6.4 协助撤离的世界流程](INTERACTION_V64_EVACUATION.md)
+- [v6.4 扩展联调验证](INTERACTION_V64_EXPANSION.md)
+- [v6.4 首轮训练与行为验证](INTERACTION_V64_FIRST_TRAINING.md)
+- [v6.4 对象检索、参数解码与世界集成验证](INTERACTION_V64_INTEGRATED.md)
+- [v6.4 共享交互结果头首轮训练](INTERACTION_V64_JOINT_OUTCOMES.md)
+- [v6.4 会馆金钱援助验证](INTERACTION_V64_ORGANIZATION_AID.md)
+- [v6.4 会馆招揽验证](INTERACTION_V64_ORGANIZATION_MEMBERSHIP.md)
+- [v6.4 地方交易、争端与遗产旧约](INTERACTION_V64_REGIONAL_DISPUTE_ESTATE.md)
+- [v6.4 共同研究首个原生流程](INTERACTION_V64_RESEARCH.md)
+- [v6.4 关系回应与设施安排](INTERACTION_V64_SOCIAL_SCHEDULE.md)
+- [v6.4 地方互助站](INTERACTION_V64_STATIONS.md)
+- [v5.8 个人目标与并行计划验收](PLANNING_V58_REPORT.md)

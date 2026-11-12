@@ -1,0 +1,134 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "_meta": {
+      "title": "01 模型 / 本机 SDXL Base"
+    }
+  },
+  "2": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "sdxl_vae_fp16fix.safetensors"
+    },
+    "_meta": {
+      "title": "02 VAE / SDXL fp16 fix"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncodeSDXL",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "crop_w": 0,
+      "crop_h": 0,
+      "target_width": 1344,
+      "target_height": 768,
+      "text_g": "A sunlit mountain academy courtyard, handcrafted semi-realistic 3D game environment. On the left, a tall three-storey timber scripture pavilion rises above a rocky terrace, three stacked windowed floors under sweeping charcoal tiled eaves. At center-right, an ancient pine bends sideways over winding stone steps. A modest single-storey teaching hall rests farther right. Warm brown timber against cool blue-grey cliffs, clear mountain daylight, quiet scholarly life.",
+      "text_l": "Courtyard-height three-quarter view toward the northwest. The library is a compact rectangular wooden tower, five facade bays with deep lattice windows on each of three floors, exposed square posts and beams, thick grey tiled eaves. Foreground worn stone steps climb between planted rock terraces to the library doorway. A twisted pine trunk carries broad horizontal needle branches, a few small robed scholars establish scale. Soft warm sunlight, green shrubs and sparse flowers, distant pale mountains.",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "03 场景、风格与构造 / 正向"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncodeSDXL",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "crop_w": 0,
+      "crop_h": 0,
+      "target_width": 1344,
+      "target_height": 768,
+      "text_g": "single-storey library, sprawling main building, twin towers, repeated pagodas, distant aerial panorama, tiny main building, cropped roof, giant foreground tree hiding building, dark storm clouds, monochrome, heavy fog, anime, cartoon, flat painting, photography, plastic materials, neon, excessive gold, melted beams, text, signage, watermark, border, collage",
+      "text_l": "single-storey library, sprawling main building, twin towers, repeated pagodas, distant aerial panorama, tiny main building, cropped roof, giant foreground tree hiding building, dark storm clouds, monochrome, heavy fog, anime, cartoon, flat painting, photography, plastic materials, neon, excessive gold, melted beams, text, signage, watermark, border, collage",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "04 排除风格 / 负向"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "05 构图尺寸 / 单张"
+    }
+  },
+  "6": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 2026111602,
+      "steps": 30,
+      "cfg": 5.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "08 采样 / 记录种子与降噪"
+    }
+  },
+  "7": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8,
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "09 分块解码 / 不代表采样分块"
+    }
+  },
+  "8": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "PhysicsCultivation/scenes/library_prompt_study_20261116/prompt_v1",
+      "images": [
+        "7",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "10 保存 PNG / 自带提示词和工作流"
+    }
+  }
+}

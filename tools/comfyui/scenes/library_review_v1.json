@@ -1,0 +1,29 @@
+{
+  "scene_id": "library_review_v1",
+  "preset": "05",
+  "seed": 2026111602,
+  "comfy_reference_name": "physics_cultivation/lanchuan_01ef17eecfe35291.png",
+  "reference_image": "art/validation/sdxl_library_style/20261116_133431/05_guide.png",
+  "render_image": "art/references/lanchuan/sdxl_library_style/20261116_133431/reference.png",
+  "model_preview": "",
+  "assembly_preview": "",
+  "scene": {
+    "name": "藏经阁与教学台地 · 场景与构件评估",
+    "camera": "E 东南侧看向西北，木楼位于左侧，古松位于其东南",
+    "width": 1344,
+    "height": 768,
+    "prompt": "Courtyard level view from a stone footpath. One three-storey Chinese timber scripture hall fills the left half of the frame, its doorway and columns clearly visible. On the right a broad crooked pine shades two robed scholars beside the stone steps. Deep charcoal tile eaves, square wooden columns, recessed lattice windows. Worn flagstones connect an open colonnade and a teaching courtyard. Warm sunlight grazes brown timber against cool blue-grey cliffs, sage green shrubs and a few faded pink flowers. Quiet inhabited Chinese mountain academy, clear foreground structure and gentle distant mountain haze.",
+    "review": [
+      "建筑体量、三层楼面与场地道路是否可信",
+      "木构、瓦层、岩石与植物是否符合半写实国风",
+      "暖木与冷山色彩、前中远景是否接近项目参考",
+      "现有候选的天空接缝、栏杆接头变形需后续修整",
+      "裁取的构件是否值得制作，能否在其他建筑复用"
+    ]
+  },
+  "assets": [
+    {"name": "木构柱廊开间", "box": [0.145, 0.365, 0.373, 0.635], "purpose": "柱、梁、门窗及石台的比例依据，可派生教学廊与民居开间", "method": "Blender 按开间拆建，定义柱中心距和连接面"},
+    {"name": "瓦檐与屋顶转角", "box": [0.14, 0.19, 0.395, 0.39], "purpose": "檐口厚度、瓦层与转角轮廓依据", "method": "Blender 建直段与转角模块，在两段接缝处试拼"},
+    {"name": "石阶与栏杆段", "box": [0.391, 0.663, 0.639, 0.936], "purpose": "山道平台、踏步与护栏的组合依据", "method": "Blender 分开制作石阶与栏杆，先检查人的通行尺度"}
+  ]
+}

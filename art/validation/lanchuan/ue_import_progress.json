@@ -1,0 +1,633 @@
+{
+  "meshes": {
+    "column_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_column_wood.SM_column_wood",
+      "size_cm": [
+        34.0,
+        34.0,
+        360.0
+      ]
+    },
+    "beam_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_beam_wood.SM_beam_wood",
+      "size_cm": [
+        360.0000010490734,
+        24.00003147125244,
+        36.0
+      ]
+    },
+    "sill_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_sill_wood.SM_sill_wood",
+      "size_cm": [
+        360.0000006119595,
+        14.000031471252441,
+        18.0
+      ]
+    },
+    "purlin_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_purlin_wood.SM_purlin_wood",
+      "size_cm": [
+        360.00000078680506,
+        18.00003147125244,
+        20.0
+      ]
+    },
+    "rafter_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_rafter_wood.SM_rafter_wood",
+      "size_cm": [
+        10.000020981151465,
+        240.00001525878906,
+        14.0
+      ]
+    },
+    "brace_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_brace_wood.SM_brace_wood",
+      "size_cm": [
+        111.02270317077637,
+        19.999998092651367,
+        111.02270269393921
+      ]
+    },
+    "bracket_dougong": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_bracket_dougong.SM_bracket_dougong",
+      "size_cm": [
+        88.00000762939453,
+        84.0,
+        66.00000381469727
+      ]
+    },
+    "floor_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_floor_wood.SM_floor_wood",
+      "size_cm": [
+        360.0000304563822,
+        358.6000192165375,
+        20.0
+      ]
+    },
+    "wall_plaster_bay": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_wall_plaster_bay.SM_wall_plaster_bay",
+      "size_cm": [
+        360.0000009616506,
+        22.00003147125244,
+        320.0
+      ]
+    },
+    "window_lattice_bay": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_window_lattice_bay.SM_window_lattice_bay",
+      "size_cm": [
+        360.0000009616506,
+        22.00003147125244,
+        320.0
+      ]
+    },
+    "door_wood_bay": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_door_wood_bay.SM_door_wood_bay",
+      "size_cm": [
+        360.0000009616506,
+        91.50001525878906,
+        320.0
+      ]
+    },
+    "partition_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_partition_wood.SM_partition_wood",
+      "size_cm": [
+        99.00000047683716,
+        12.000008583068848,
+        277.0
+      ]
+    },
+    "wall_corner": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_wall_corner.SM_wall_corner",
+      "size_cm": [
+        24.000001907348633,
+        24.00000209814675,
+        320.0
+      ]
+    },
+    "wall_courtyard": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_wall_courtyard.SM_wall_courtyard",
+      "size_cm": [
+        360.00000240412646,
+        55.00003242492676,
+        216.00001525878906
+      ]
+    },
+    "roof_tile_field": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_tile_field.SM_roof_tile_field",
+      "size_cm": [
+        190.80081176757812,
+        379.0,
+        145.12038803100586
+      ]
+    },
+    "roof_eave": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_eave.SM_roof_eave",
+      "size_cm": [
+        186.49999952316284,
+        49.27477264404297,
+        34.3737735748291
+      ]
+    },
+    "roof_corner_left": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_corner_left.SM_roof_corner_left",
+      "size_cm": [
+        190.80079650878906,
+        199.00001525878906,
+        110.12038803100586
+      ]
+    },
+    "roof_corner_right": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_corner_right.SM_roof_corner_right",
+      "size_cm": [
+        190.80079650878906,
+        199.00001525878906,
+        110.12038803100586
+      ]
+    },
+    "roof_ridge": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_ridge.SM_roof_ridge",
+      "size_cm": [
+        180.0000009179392,
+        21.000015258789062,
+        20.999999523162842
+      ]
+    },
+    "roof_ridge_end": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_ridge_end.SM_roof_ridge_end",
+      "size_cm": [
+        59.54441738128662,
+        24.0,
+        48.63487434387207
+      ]
+    },
+    "roof_gable": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_gable.SM_roof_gable",
+      "size_cm": [
+        360.0,
+        3.1472198315896094e-05,
+        130.0
+      ]
+    },
+    "roof_soffit": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_soffit.SM_roof_soffit",
+      "size_cm": [
+        180.00000349691118,
+        80.00001525878906,
+        11.0
+      ]
+    },
+    "column_stone_base": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_column_stone_base.SM_column_stone_base",
+      "size_cm": [
+        64.0,
+        64.0,
+        34.0
+      ]
+    },
+    "terrace_edge": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_terrace_edge.SM_terrace_edge",
+      "size_cm": [
+        180.000004502273,
+        95.00001525878906,
+        110.0
+      ]
+    },
+    "stair_stone": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_stair_stone.SM_stair_stone",
+      "size_cm": [
+        180.00001525878906,
+        180.00001573609916,
+        90.0
+      ]
+    },
+    "paving_stone_a": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_paving_stone_a.SM_paving_stone_a",
+      "size_cm": [
+        78.91343307495117,
+        59.28569412231445,
+        7.187412604689598
+      ]
+    },
+    "paving_stone_b": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_paving_stone_b.SM_paving_stone_b",
+      "size_cm": [
+        50.92153739929199,
+        37.27008819580078,
+        4.801545694470406
+      ]
+    },
+    "rail_stone_post": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_rail_stone_post.SM_rail_stone_post",
+      "size_cm": [
+        30.000001907348633,
+        30.000001907348633,
+        115.0
+      ]
+    },
+    "rail_stone_span": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_rail_stone_span.SM_rail_stone_span",
+      "size_cm": [
+        180.00000074309366,
+        17.00001621246338,
+        66.5
+      ]
+    },
+    "drain_stone": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_drain_stone.SM_drain_stone",
+      "size_cm": [
+        180.0000026226835,
+        60.00001907348633,
+        40.0
+      ]
+    },
+    "bridge_deck_span": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_bridge_deck_span.SM_bridge_deck_span",
+      "size_cm": [
+        498.50002187490463,
+        500.0000457763672,
+        26.0
+      ]
+    },
+    "bridge_girder": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_bridge_girder.SM_bridge_girder",
+      "size_cm": [
+        514.4059295654297,
+        387.99998474121094,
+        212.00489807128906
+      ]
+    },
+    "bridge_pier": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_bridge_pier.SM_bridge_pier",
+      "size_cm": [
+        350.00006103515625,
+        550.0000610351562,
+        830.0
+      ]
+    },
+    "bridge_rail": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_bridge_rail.SM_bridge_rail",
+      "size_cm": [
+        263.00000047683716,
+        13.000022888183594,
+        110.0
+      ]
+    },
+    "plaque_gate": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_plaque_gate.SM_plaque_gate",
+      "size_cm": [
+        360.0,
+        22.250030517578125,
+        100.0
+      ]
+    },
+    "incense_burner": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_incense_burner.SM_incense_burner",
+      "size_cm": [
+        130.0,
+        130.0,
+        132.69535064697266
+      ]
+    },
+    "furnace_alchemy": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_furnace_alchemy.SM_furnace_alchemy",
+      "size_cm": [
+        200.0,
+        200.0,
+        225.0
+      ]
+    },
+    "chimney_workshop": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_chimney_workshop.SM_chimney_workshop",
+      "size_cm": [
+        85.00000762939453,
+        85.00000762939453,
+        374.0
+      ]
+    },
+    "jar_ceramic": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_jar_ceramic.SM_jar_ceramic",
+      "size_cm": [
+        60.000003814697266,
+        60.000003814697266,
+        65.0
+      ]
+    },
+    "crate_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_crate_wood.SM_crate_wood",
+      "size_cm": [
+        80.00000762939453,
+        65.00000762939453,
+        60.000003814697266
+      ]
+    },
+    "cloth_awning": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_cloth_awning.SM_cloth_awning",
+      "size_cm": [
+        360.00001525878906,
+        240.00004625367728,
+        22.811180114746094
+      ]
+    },
+    "training_rack": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_training_rack.SM_training_rack",
+      "size_cm": [
+        200.0,
+        80.00001525878906,
+        160.0
+      ]
+    },
+    "desk_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_desk_wood.SM_desk_wood",
+      "size_cm": [
+        140.0,
+        65.00000762939453,
+        76.5
+      ]
+    },
+    "lantern_wood": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_lantern_wood.SM_lantern_wood",
+      "size_cm": [
+        50.89442443847656,
+        48.0,
+        60.000003814697266
+      ]
+    },
+    "banner_cloth": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_banner_cloth.SM_banner_cloth",
+      "size_cm": [
+        78.0,
+        9.510565757751465,
+        400.0
+      ]
+    },
+    "cliff_layered_a": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_cliff_layered_a.SM_cliff_layered_a",
+      "size_cm": [
+        3431.4808349609375,
+        2681.227783203125,
+        3168.117420196533
+      ]
+    },
+    "cliff_layered_b": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_cliff_layered_b.SM_cliff_layered_b",
+      "size_cm": [
+        4069.5162353515625,
+        2867.2786865234375,
+        3839.82080078125
+      ]
+    },
+    "boulder_bank_a": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_boulder_bank_a.SM_boulder_bank_a",
+      "size_cm": [
+        373.8550262451172,
+        265.1935729980469,
+        348.54866313934326
+      ]
+    },
+    "boulder_bank_b": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_boulder_bank_b.SM_boulder_bank_b",
+      "size_cm": [
+        159.7616195678711,
+        120.83372497558594,
+        145.28570461273193
+      ]
+    },
+    "pine_trunk_branch": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_pine_trunk_branch.SM_pine_trunk_branch",
+      "size_cm": [
+        290.9892292022705,
+        60.000003814697266,
+        606.2952079772949
+      ]
+    },
+    "pine_needle_cluster": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_pine_needle_cluster.SM_pine_needle_cluster",
+      "size_cm": [
+        129.64725762605667,
+        43.78163528442383,
+        48.819549560546875
+      ]
+    },
+    "pine_tree": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_pine_tree.SM_pine_tree",
+      "size_cm": [
+        688.8380432128906,
+        724.9285583496094,
+        803.5796505212784
+      ]
+    },
+    "pine_ancient": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_pine_ancient.SM_pine_ancient",
+      "size_cm": [
+        1759.9122619628906,
+        1523.7485961914062,
+        1513.9460411071777
+      ]
+    },
+    "bamboo_cluster": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_bamboo_cluster.SM_bamboo_cluster",
+      "size_cm": [
+        294.4840850830078,
+        285.9454879760742,
+        549.1985813602805
+      ]
+    },
+    "understory_cluster": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_understory_cluster.SM_understory_cluster",
+      "size_cm": [
+        143.04525756835938,
+        140.42508697509766,
+        59.99367904663086
+      ]
+    },
+    "cave_portal": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_cave_portal.SM_cave_portal",
+      "size_cm": [
+        390.0000305175781,
+        100.00003051757812,
+        419.9999694824219
+      ]
+    },
+    "terrace_field_wall": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_terrace_field_wall.SM_terrace_field_wall",
+      "size_cm": [
+        360.0000026226835,
+        60.00003433227539,
+        100.0
+      ]
+    },
+    "herb_bed": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_herb_bed.SM_herb_bed",
+      "size_cm": [
+        183.65393733978271,
+        180.00001573609916,
+        37.59597396850586
+      ]
+    },
+    "roof_house": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_house.SM_roof_house",
+      "size_cm": [
+        1307.7781982421875,
+        919.0000610351562,
+        314.2133255004883
+      ]
+    },
+    "roof_hall": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_hall.SM_roof_hall",
+      "size_cm": [
+        2957.7783203125,
+        1919.0003662109375,
+        514.2133560180664
+      ]
+    },
+    "roof_library": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_library.SM_roof_library",
+      "size_cm": [
+        1657.8160400390625,
+        1669.000244140625,
+        344.2133255004883
+      ]
+    },
+    "roof_pavilion": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_pavilion.SM_roof_pavilion",
+      "size_cm": [
+        787.8584594726562,
+        799.0001220703125,
+        234.21332550048828
+      ]
+    },
+    "roof_gate": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_gate.SM_roof_gate",
+      "size_cm": [
+        1707.7781982421875,
+        879.0001220703125,
+        294.2133255004883
+      ]
+    },
+    "roof_workshop": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_workshop.SM_roof_workshop",
+      "size_cm": [
+        1627.7783203125,
+        1219.0001220703125,
+        344.2133255004883
+      ]
+    },
+    "unit_box": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_unit_box.SM_unit_box",
+      "size_cm": [
+        100.00000762939453,
+        100.00000762939453,
+        100.0
+      ]
+    },
+    "axis_calibration": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_axis_calibration.SM_axis_calibration",
+      "size_cm": [
+        200.0,
+        100.00001748455543,
+        150.0
+      ]
+    },
+    "roof_library_lower": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_library_lower.SM_roof_library_lower",
+      "size_cm": [
+        1707.81494140625,
+        1719.000244140625,
+        134.36734771728516
+      ]
+    },
+    "roof_library_middle": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_library_middle.SM_roof_library_middle",
+      "size_cm": [
+        1347.8248291015625,
+        1359.0,
+        132.37763214111328
+      ]
+    },
+    "roof_library_upper": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_library_upper.SM_roof_library_upper",
+      "size_cm": [
+        987.8421020507812,
+        999.0000610351562,
+        264.2133255004883
+      ]
+    },
+    "roof_hall_lower": {
+      "path": "/Game/PhysicsCultivation/Art/Meshes/Lanchuan/SM_roof_hall_lower.SM_roof_hall_lower",
+      "size_cm": [
+        3307.7783203125,
+        2219.000244140625,
+        197.9302749633789
+      ]
+    }
+  },
+  "materials": {
+    "wood": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_wood.M_LC_wood",
+    "wood_light": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_wood_light.M_LC_wood_light",
+    "tile": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_tile.M_LC_tile",
+    "stone": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_stone.M_LC_stone",
+    "wet_stone": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_wet_stone.M_LC_wet_stone",
+    "plaster": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_plaster.M_LC_plaster",
+    "bronze": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_bronze.M_LC_bronze",
+    "ceramic": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_ceramic.M_LC_ceramic",
+    "cloth": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_cloth.M_LC_cloth",
+    "red": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_red.M_LC_red",
+    "foliage": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_foliage.M_LC_foliage",
+    "bamboo": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_bamboo.M_LC_bamboo",
+    "herb": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_herb.M_LC_herb",
+    "soil": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_soil.M_LC_soil",
+    "paper": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_paper.M_LC_paper",
+    "water": "/Game/PhysicsCultivation/Art/Materials/Lanchuan/M_LC_water.M_LC_water"
+  },
+  "textures": {
+    "T_LC_wood_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wood_BaseColor",
+    "T_LC_wood_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wood_Normal",
+    "T_LC_wood_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wood_ARM",
+    "T_LC_wood_light_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wood_light_BaseColor",
+    "T_LC_wood_light_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wood_light_Normal",
+    "T_LC_wood_light_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wood_light_ARM",
+    "T_LC_tile_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_tile_BaseColor",
+    "T_LC_tile_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_tile_Normal",
+    "T_LC_tile_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_tile_ARM",
+    "T_LC_stone_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_stone_BaseColor",
+    "T_LC_stone_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_stone_Normal",
+    "T_LC_stone_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_stone_ARM",
+    "T_LC_wet_stone_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wet_stone_BaseColor",
+    "T_LC_wet_stone_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wet_stone_Normal",
+    "T_LC_wet_stone_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_wet_stone_ARM",
+    "T_LC_plaster_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_plaster_BaseColor",
+    "T_LC_plaster_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_plaster_Normal",
+    "T_LC_plaster_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_plaster_ARM",
+    "T_LC_bronze_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_bronze_BaseColor",
+    "T_LC_bronze_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_bronze_Normal",
+    "T_LC_bronze_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_bronze_ARM",
+    "T_LC_ceramic_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_ceramic_BaseColor",
+    "T_LC_ceramic_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_ceramic_Normal",
+    "T_LC_ceramic_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_ceramic_ARM",
+    "T_LC_cloth_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_cloth_BaseColor",
+    "T_LC_cloth_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_cloth_Normal",
+    "T_LC_cloth_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_cloth_ARM",
+    "T_LC_red_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_red_BaseColor",
+    "T_LC_red_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_red_Normal",
+    "T_LC_red_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_red_ARM",
+    "T_LC_foliage_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_foliage_BaseColor",
+    "T_LC_foliage_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_foliage_Normal",
+    "T_LC_foliage_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_foliage_ARM",
+    "T_LC_bamboo_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_bamboo_BaseColor",
+    "T_LC_bamboo_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_bamboo_Normal",
+    "T_LC_bamboo_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_bamboo_ARM",
+    "T_LC_herb_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_herb_BaseColor",
+    "T_LC_herb_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_herb_Normal",
+    "T_LC_herb_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_herb_ARM",
+    "T_LC_soil_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_soil_BaseColor",
+    "T_LC_soil_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_soil_Normal",
+    "T_LC_soil_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_soil_ARM",
+    "T_LC_paper_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_paper_BaseColor",
+    "T_LC_paper_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_paper_Normal",
+    "T_LC_paper_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_paper_ARM",
+    "T_LC_water_BaseColor": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_water_BaseColor",
+    "T_LC_water_Normal": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_water_Normal",
+    "T_LC_water_ARM": "/Game/PhysicsCultivation/Art/Textures/Lanchuan/T_LC_water_ARM"
+  },
+  "errors": []
+}

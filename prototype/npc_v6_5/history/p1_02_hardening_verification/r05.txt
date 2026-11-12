@@ -1,0 +1,6 @@
+test_r05_share_is_signed_metadata_and_work_only_experiment (test_transaction_hardening.CooperationScopeTest.test_r05_share_is_signed_metadata_and_work_only_experiment) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.135s
+
+OK

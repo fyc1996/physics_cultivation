@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\npc_training\__main__.py", line 79, in <module>
+    main()
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\npc_training\__main__.py", line 69, in main
+    print(json.dumps(audit_groups(catalog, (json.loads(line) for line in stream if line.strip())), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI\physics_cultivation\prototype\npc_v6_5\npc_training\scenarios.py", line 354, in audit_groups
+    raise ValueError("empty provenance: provide at least one decision record before auditing")
+ValueError: empty provenance: provide at least one decision record before auditing

@@ -1,0 +1,6 @@
+interface:
+  display_name: "场景渲染"
+  short_description: "按修仙风格文生场景与最小构件，逐件图生三维并自动审查纠错后组装"
+  default_prompt: "使用 $scene-rendering 从文字生成场景设计，细化最小构件并逐件图生 3D，自动审查纠错，在整体设计和最终组装两个节点让我确认。"
+policy:
+  allow_implicit_invocation: true

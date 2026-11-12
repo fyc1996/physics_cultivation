@@ -1,0 +1,56 @@
+{
+  "system": {
+    "os": "win32",
+    "ram_total": 16878043136,
+    "ram_free": 4728184832,
+    "comfyui_version": "0.45.3",
+    "required_frontend_version": "1.58.5",
+    "installed_templates_version": null,
+    "required_templates_version": "0.11.107",
+    "comfy_package_versions": [
+      {
+        "name": "comfyui-frontend-package",
+        "installed": "1.58.5",
+        "required": "1.58.5"
+      },
+      {
+        "name": "comfyui-workflow-templates",
+        "installed": null,
+        "required": "0.11.107"
+      },
+      {
+        "name": "comfyui-embedded-docs",
+        "installed": "0.5.16",
+        "required": "0.5.16"
+      },
+      {
+        "name": "comfy-aimdo",
+        "installed": "0.6.0",
+        "required": "0.6.0"
+      },
+      {
+        "name": "comfy-kitchen",
+        "installed": "0.2.41",
+        "required": "0.2.41"
+      }
+    ],
+    "python_version": "3.12.10 | packaged by conda-forge | (main, Apr 10 2025, 22:08:16) [MSC v.1943 64 bit (AMD64)]",
+    "pytorch_version": "2.13.0+rocm10.1.0",
+    "embedded_python": false,
+    "deploy_environment": "local-git",
+    "argv": [
+      "main.py"
+    ]
+  },
+  "devices": [
+    {
+      "name": "cuda:0 AMD Radeon RX 6750 GRE 12GB : native",
+      "type": "cuda",
+      "index": 0,
+      "vram_total": 12868124672,
+      "vram_free": 6136470016,
+      "torch_vram_total": 35651584,
+      "torch_vram_free": 596480
+    }
+  ]
+}

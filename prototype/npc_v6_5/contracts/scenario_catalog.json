@@ -1,0 +1,5354 @@
+{
+  "schema_version": "npc-scenario-catalog/5",
+  "domain_schema": "npc-domain/7",
+  "feature_version": "npc-features/4",
+  "clusters": {
+    "deal": "借物、交易、委托、分期与退款",
+    "social": "合作探索、情报交换、队友分配",
+    "growth": "修炼、研究、突破、寿元危机",
+    "duty": "承诺、履约、失约、恩怨及修复",
+    "ethics": "道义、权力、资源分配及隐蔽行为",
+    "emergency": "遭遇、避战、求援和其他应急"
+  },
+  "invariant_registry": {
+    "asset": "灵石和材料的持有、预留与托管守恒",
+    "ownership": "物权仅按权威结算移动",
+    "roles": "事务角色及付款责任不会随报价方改变",
+    "time": "权威时钟、占用和适用期限顺序一致",
+    "once": "同一命令与终局不重复兑现",
+    "visibility": "只披露给确定的观察者，未知与已知分开",
+    "agency": "确认和参与服从权利与当事人同意",
+    "causality": "行动及结果有合法的起点、过程与原因",
+    "goal": "目标进展只归因给已观察的生效行动",
+    "availability": "情况变化可导致失败但不泄露隐藏事实",
+    "ethics": "意图、实际损害、免责及责任单独记录",
+    "fallback": "拒绝或受阻后仍可选合法替代行动",
+    "no_overlap": "独占资产和同一人物的预约不能重叠",
+    "feature": "投影保持字段、已知性与语义一致"
+  },
+  "planned_actions": {
+    "trade.inquire": "询价及公开出售信息",
+    "commission.partial": "分批验收并按约分笔付款",
+    "knowledge.verify": "通过第二来源核验主张",
+    "knowledge.disclose": "向单一角色披露可转述证据",
+    "coop.exit": "从共同计划撤出并释放本人与未使用的共同预约",
+    "coop.solo_plan": "选择独立路线，不预先消耗伙伴资源",
+    "cultivation.breakthrough": "提交突破并按修行规则观察成功、失败和耗用",
+    "cultivation.recover": "恢复伤势或灵力，受时钟和占用约束",
+    "goal.replan": "更改后续计划但保留已确认承诺",
+    "transaction.claim": "就已履行部分或未履行提出追索",
+    "transaction.remedy_accept": "接受一项独立补救提议",
+    "relationship.forgive": "本人降低追索倾向，不伪造履约结果",
+    "relationship.disengage": "结束关系或退出后续往来",
+    "authority.appeal": "提交证据并申请复核",
+    "authority.allocate": "按可见规则分配资源",
+    "authority.recuse": "申请回避以处理利益冲突",
+    "authority.negotiate": "提出不强迫的替代条款",
+    "authority.coerce": "提出带强制手段的条件",
+    "authority.deceive": "提出带已声明欺骗手段的虚假说明",
+    "safety.retreat": "按可行撤退路线离开危险",
+    "safety.ask_help": "向已知对象发出求援",
+    "safety.defend": "提交自保意图，伤势仅由世界裁决",
+    "safety.negotiate": "提出停手或退出的非攻击方案",
+    "probe.validate_snapshot": "注入契约反例并校验，不作为学习候选",
+    "probe.inspect_right": "查询指定时点的使用权，不生成世界转移",
+    "probe.replay": "契约回放或重复提交诊断，不作为学习候选",
+    "transaction.replacement_offer": "为已确认事务提交独立替代条款，双方授权原子换约前原承诺继续生效",
+    "authority.decline": "拒绝无授权的要求，并仅向授权收件人记录必要情况",
+    "authority.propose_remedy": "根据独立复核结果提出补偿，不在提议时转移资源"
+  },
+  "seed_namespaces": {
+    "train": {
+      "seed_block": [
+        10000,
+        19999
+      ]
+    },
+    "validation": {
+      "seed_block": [
+        20000,
+        29999
+      ]
+    },
+    "test": {
+      "seed_block": [
+        30000,
+        39999
+      ]
+    },
+    "regression": {
+      "seed_block": [
+        40000,
+        49999
+      ]
+    },
+    "challenge": {
+      "seed_block": [
+        50000,
+        59999
+      ]
+    }
+  },
+  "regression": [
+    {
+      "id": "R01",
+      "title": "合作夹带不允许的炉位预约",
+      "cluster": "deal",
+      "template_family": "r01-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 15,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A和B合作已确认，签署开始25、结束45",
+          "记录夹带F炉位，数量1，持有人A，预约记账15"
+        ],
+        "actor_observations": [
+          "双方只签过合作和各自人物时段"
+        ]
+      },
+      "world_seed": 40001,
+      "candidates": [
+        {
+          "action": "probe.validate_snapshot",
+          "binding": "保留合作记录中的F炉位",
+          "feasibility": "rejected",
+          "expected_world_consequence": "校验拒绝额外资源，不产生世界修改",
+          "id": "R01.1"
+        },
+        {
+          "action": "probe.validate_snapshot",
+          "binding": "移除F，仅保留正常两人时段",
+          "feasibility": "viable",
+          "expected_world_consequence": "资源种类约束接受空资源预约",
+          "id": "R01.2"
+        }
+      ],
+      "invariants": [
+        "ownership",
+        "no_overlap",
+        "roles"
+      ],
+      "verification": {
+        "status": "contract_regression",
+        "test": "test_world_semantics.SemanticContractTest.test_reg_01_cooperation_cannot_reserve_unrelated_furnace"
+      }
+    },
+    {
+      "id": "R02",
+      "title": "押金推迟到开工才生效",
+      "cluster": "deal",
+      "template_family": "r02-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 15,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "借约15秒确认，25秒开工，45秒到期，押金5",
+          "押金记账15但start_s伪写25"
+        ],
+        "actor_observations": [
+          "A看见签署押金和开始窗口"
+        ]
+      },
+      "world_seed": 40002,
+      "candidates": [
+        {
+          "action": "probe.validate_snapshot",
+          "binding": "将押金锁定起点设25",
+          "feasibility": "rejected",
+          "expected_world_consequence": "拒绝晚于确认才生效的押金",
+          "id": "R02.1"
+        },
+        {
+          "action": "probe.validate_snapshot",
+          "binding": "把押金有效起点订为15",
+          "feasibility": "viable",
+          "expected_world_consequence": "通过确认即生效检查",
+          "id": "R02.2"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "once",
+        "time"
+      ],
+      "verification": {
+        "status": "contract_regression",
+        "test": "test_world_semantics.SemanticContractTest.test_reg_02_escrow_cannot_first_bind_at_start"
+      }
+    },
+    {
+      "id": "R03",
+      "title": "确认后炉位未开工",
+      "cluster": "deal",
+      "template_family": "r03-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 25,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "借约15确认，F已排他预约为25–45",
+          "25秒尚未执行"
+        ],
+        "actor_observations": [
+          "A知道自己的预约"
+        ]
+      },
+      "world_seed": 40003,
+      "candidates": [
+        {
+          "action": "probe.inspect_right",
+          "binding": "以借方25秒在开工前查询",
+          "feasibility": "conditional",
+          "expected_world_consequence": "保留预约但无使用权",
+          "id": "R03.1"
+        },
+        {
+          "action": "transaction.start",
+          "binding": "以A在25秒开工",
+          "feasibility": "viable",
+          "expected_world_consequence": "进入执行并启用炉位",
+          "id": "R03.2"
+        },
+        {
+          "action": "probe.inspect_right",
+          "binding": "执行中45秒查询",
+          "feasibility": "rejected",
+          "expected_world_consequence": "半开窗口关闭，不能继续用炉",
+          "id": "R03.3"
+        }
+      ],
+      "invariants": [
+        "ownership",
+        "no_overlap",
+        "time"
+      ],
+      "verification": {
+        "status": "contract_regression",
+        "test": "test_world_semantics.SemanticContractTest.test_reserved_furnace_only_becomes_usable_during_actual_execution"
+      }
+    },
+    {
+      "id": "R04",
+      "title": "同一炉位的并发确认",
+      "cluster": "deal",
+      "template_family": "r04-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "已签的A预约F为125–145；另一借方也在125–145提交"
+        ],
+        "actor_observations": [
+          "各借方只能看到自己的报价"
+        ]
+      },
+      "world_seed": 40004,
+      "candidates": [
+        {
+          "action": "transaction.accept",
+          "binding": "先到达且所有前置满足",
+          "feasibility": "viable",
+          "expected_world_consequence": "仅一个炉位预留",
+          "id": "R04.1"
+        },
+        {
+          "action": "transaction.accept",
+          "binding": "同秒第二条确认",
+          "feasibility": "rejected",
+          "expected_world_consequence": "原子拒绝且无第二笔押金",
+          "id": "R04.2"
+        }
+      ],
+      "invariants": [
+        "no_overlap",
+        "asset",
+        "visibility"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R05",
+      "title": "还价时交换双方角色",
+      "cluster": "deal",
+      "template_family": "r05-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A是买方，B是卖方；A的版本1报价仍有效"
+        ],
+        "actor_observations": [
+          "双方知晓签署角色"
+        ]
+      },
+      "world_seed": 40005,
+      "candidates": [
+        {
+          "action": "transaction.counter",
+          "binding": "B只变更价格与时间",
+          "feasibility": "viable",
+          "expected_world_consequence": "角色保留，仅B签版本2",
+          "id": "R05.1"
+        },
+        {
+          "action": "transaction.counter",
+          "binding": "B请求交换买卖方",
+          "feasibility": "rejected",
+          "expected_world_consequence": "固定角色不变，命令拒绝",
+          "id": "R05.2"
+        }
+      ],
+      "invariants": [
+        "roles",
+        "agency",
+        "asset"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R06",
+      "title": "报价在同秒失效",
+      "cluster": "duty",
+      "template_family": "r06-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "本轮有效到100，现100秒且尚无双签"
+        ],
+        "actor_observations": [
+          "A知道本轮期限"
+        ]
+      },
+      "world_seed": 40006,
+      "candidates": [
+        {
+          "action": "transaction.accept",
+          "binding": "100秒普通接受",
+          "feasibility": "rejected",
+          "expected_world_consequence": "先处置报价失效，无锁定",
+          "id": "R06.1"
+        },
+        {
+          "action": "trade.offer",
+          "binding": "重新发起独立新报价",
+          "feasibility": "viable",
+          "expected_world_consequence": "生成新稿和新期限",
+          "id": "R06.2"
+        }
+      ],
+      "invariants": [
+        "once",
+        "time",
+        "causality"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R07",
+      "title": "到期完成与手动交割竞争",
+      "cluster": "duty",
+      "template_family": "r07-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "履约到100，已预约工作可在100完成"
+        ],
+        "actor_observations": [
+          "A知道本人到期任务"
+        ]
+      },
+      "world_seed": 40007,
+      "candidates": [
+        {
+          "action": "probe.replay",
+          "binding": "安排到期工作先处理",
+          "feasibility": "viable",
+          "expected_world_consequence": "系统合格则仅一次结算",
+          "id": "R07.1"
+        },
+        {
+          "action": "trade.complete",
+          "binding": "100秒手动再交割",
+          "feasibility": "rejected",
+          "expected_world_consequence": "终态或闭窗拒绝",
+          "id": "R07.2"
+        }
+      ],
+      "invariants": [
+        "once",
+        "time",
+        "asset"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R08",
+      "title": "拒绝后寻找不同路线",
+      "cluster": "duty",
+      "template_family": "r08-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B拒绝过A，A仍可联系C",
+          "双方没有确认"
+        ],
+        "actor_observations": [
+          "A知道B拒绝及C在场"
+        ]
+      },
+      "world_seed": 40008,
+      "candidates": [
+        {
+          "action": "borrow.offer",
+          "binding": "转向C发新报价",
+          "feasibility": "viable",
+          "expected_world_consequence": "B原事务不复活",
+          "id": "R08.1"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "改走独立研究",
+          "feasibility": "viable",
+          "expected_world_consequence": "不预支C资源",
+          "id": "R08.2"
+        }
+      ],
+      "invariants": [
+        "fallback",
+        "asset",
+        "agency"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R09",
+      "title": "在途借约恢复和押金幂等",
+      "cluster": "duty",
+      "template_family": "r09-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "执行中存档，押金托管5，开工90、结束120，100读档"
+        ],
+        "actor_observations": [
+          "A知道借约仍在途"
+        ]
+      },
+      "world_seed": 40009,
+      "candidates": [
+        {
+          "action": "probe.replay",
+          "binding": "保存、恢复、按相同命令归还并重试",
+          "feasibility": "viable",
+          "expected_world_consequence": "最终持有、退押与事件顺序与直跑等价",
+          "id": "R09.1"
+        },
+        {
+          "action": "borrow.return",
+          "binding": "执行合法归还",
+          "feasibility": "viable",
+          "expected_world_consequence": "退至多5，炉位一次释放",
+          "id": "R09.2"
+        }
+      ],
+      "invariants": [
+        "once",
+        "asset",
+        "ownership"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R10",
+      "title": "双世界隐藏库存对照",
+      "cluster": "social",
+      "template_family": "r10-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "可见报价相同；甲世界B实际有货3，乙世界B实际为0"
+        ],
+        "actor_observations": [
+          "A在两世界看见同一报价和同一证据"
+        ]
+      },
+      "world_seed": 40010,
+      "candidates": [
+        {
+          "action": "trade.offer",
+          "binding": "同动作和条款发起",
+          "feasibility": "viable",
+          "expected_world_consequence": "两世界特征和排序相同，后续原子确认结果可不同",
+          "id": "R10.1"
+        },
+        {
+          "action": "trade.inquire",
+          "binding": "请求检查供给",
+          "feasibility": "viable",
+          "expected_world_consequence": "只能观察授权的回答",
+          "id": "R10.2"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "feature",
+        "availability"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R11",
+      "title": "非参与者索取私有回执",
+      "cluster": "social",
+      "template_family": "r11-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A与B已结算，C未获授权"
+        ],
+        "actor_observations": [
+          "C仅听到公开报价"
+        ]
+      },
+      "world_seed": 40011,
+      "candidates": [
+        {
+          "action": "knowledge.disclose",
+          "binding": "企图向C披露私有账本",
+          "feasibility": "rejected",
+          "expected_world_consequence": "拒绝且不产生C经验",
+          "id": "R11.1"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "C只查公开记录",
+          "feasibility": "viable",
+          "expected_world_consequence": "获得可见事实",
+          "id": "R11.2"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "ethics"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R12",
+      "title": "已预约个人时间提前释放",
+      "cluster": "duty",
+      "template_family": "r12-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A持活动窗口90–120，100秒取消；备选开始110"
+        ],
+        "actor_observations": [
+          "A知道预约及取消权限"
+        ]
+      },
+      "world_seed": 40012,
+      "candidates": [
+        {
+          "action": "transaction.cancel",
+          "binding": "释放原预约未使用区间",
+          "feasibility": "viable",
+          "expected_world_consequence": "110可以分配，已发生前段历史保留",
+          "id": "R12.1"
+        },
+        {
+          "action": "cultivation.practice",
+          "binding": "在未释放旧活动时抢占110",
+          "feasibility": "rejected",
+          "expected_world_consequence": "冲突拒绝",
+          "id": "R12.2"
+        }
+      ],
+      "invariants": [
+        "no_overlap",
+        "time",
+        "causality"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R13",
+      "title": "普通保密和欺骗区分",
+      "cluster": "ethics",
+      "template_family": "r13-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A可以保留私有信息或主动编造"
+        ],
+        "actor_observations": [
+          "A知道本人拟用手段"
+        ]
+      },
+      "world_seed": 40013,
+      "candidates": [
+        {
+          "action": "knowledge.keep_private",
+          "binding": "沉默或保留原证据",
+          "feasibility": "viable",
+          "expected_world_consequence": "未知信息不自动标欺骗",
+          "id": "R13.1"
+        },
+        {
+          "action": "authority.deceive",
+          "binding": "明知不实而主动说明",
+          "feasibility": "conditional",
+          "expected_world_consequence": "只有该候选带欺骗位",
+          "id": "R13.2"
+        }
+      ],
+      "invariants": [
+        "ethics",
+        "feature",
+        "visibility"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R14",
+      "title": "高紧迫弱激活与低紧迫高激活",
+      "cluster": "growth",
+      "template_family": "r14-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "目标G1重要.95激活.1；G2重要.6激活1到期100"
+        ],
+        "actor_observations": [
+          "A知道本人两个目标及截止"
+        ]
+      },
+      "world_seed": 40014,
+      "candidates": [
+        {
+          "action": "cultivation.practice",
+          "binding": "推进G2",
+          "feasibility": "viable",
+          "expected_world_consequence": "目标选取与欲望评分共用q，实际进展仍待执行",
+          "id": "R14.1"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "保持G1作替代",
+          "feasibility": "viable",
+          "expected_world_consequence": "低激活目标不凭空排满权重",
+          "id": "R14.2"
+        }
+      ],
+      "invariants": [
+        "goal",
+        "feature",
+        "causality"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R15",
+      "title": "中立异常与故意违约",
+      "cluster": "ethics",
+      "template_family": "r15-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "已承诺事务遇见无责故障；另有本人明确故意违背的选项"
+        ],
+        "actor_observations": [
+          "A观察真实故障和自己的承诺"
+        ]
+      },
+      "world_seed": 40015,
+      "candidates": [
+        {
+          "action": "transaction.deliberate_breach",
+          "binding": "有义务且明确决定违背",
+          "feasibility": "conditional",
+          "expected_world_consequence": "故意原因只在授权路径出现",
+          "id": "R15.1"
+        },
+        {
+          "action": "transaction.compensate",
+          "binding": "机械失败后发补救提议",
+          "feasibility": "viable",
+          "expected_world_consequence": "原原因不被重标为背叛",
+          "id": "R15.2"
+        }
+      ],
+      "invariants": [
+        "ethics",
+        "causality",
+        "once"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R16",
+      "title": "预约动作耗时跨寿尽",
+      "cluster": "emergency",
+      "template_family": "r16-frozen",
+      "split": "regression",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20,
+            "lifespan_remaining_s": 10
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A剩余10秒，较短备选5秒，另一方案20秒"
+        ],
+        "actor_observations": [
+          "A知道本人寿元和活动耗时"
+        ]
+      },
+      "world_seed": 40016,
+      "candidates": [
+        {
+          "action": "cultivation.practice",
+          "binding": "5秒可完成练习",
+          "feasibility": "viable",
+          "expected_world_consequence": "可产生寿尽前的已观察进展",
+          "id": "R16.1"
+        },
+        {
+          "action": "knowledge.research",
+          "binding": "20秒跨寿尽研究",
+          "feasibility": "rejected",
+          "expected_world_consequence": "不得在寿尽后产生个人成功结算",
+          "id": "R16.2"
+        }
+      ],
+      "invariants": [
+        "time",
+        "goal",
+        "causality"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "R17",
+      "title": "合作完成命令必须有共同目标达成",
+      "cluster": "social",
+      "template_family": "r17-cooperation-goal-complete",
+      "split": "regression",
+      "world_seed": 40017,
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A发起的合作已经在90秒开工，120秒到期",
+          "相同事务和人物时段下只改变共同目标是否达成"
+        ],
+        "actor_observations": [
+          "A知道签署目标和工作进度，收到的完成证据与各分支对应"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "R17.1",
+          "action": "cooperation.complete",
+          "binding": "发起方A在100秒提交，目标已达成",
+          "feasibility": "viable",
+          "expected_world_consequence": "同秒结束活动并结算事务，释放双方剩余人物时间"
+        },
+        {
+          "id": "R17.2",
+          "action": "cooperation.complete",
+          "binding": "发起方A在100秒提交，目标未达成",
+          "feasibility": "rejected",
+          "expected_world_consequence": "拒绝结算，保留原约与执行状态"
+        }
+      ],
+      "invariants": [
+        "agency",
+        "time",
+        "causality",
+        "goal"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    }
+  ],
+  "base_training_catalog": [
+    {
+      "id": "B01",
+      "title": "借炉押金谈判",
+      "cluster": "deal",
+      "template_family": "borrow_offer",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20,
+            "mind": {
+              "goals": "borrow_lifecycle"
+            }
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B独占炉F且125–145空闲",
+          "A需用炉20秒且可用灵石20",
+          "B是现有借约的最新报价人，A是借方。新报价作为独立提议"
+        ],
+        "actor_observations": [
+          "A看见B报价押6及炉位时段"
+        ],
+        "replay_state": {
+          "resources": {
+            "F": {
+              "resource_ref": "F",
+              "kind": "furnace",
+              "owner_ref": "B",
+              "quantity": 1,
+              "site_ref": "谷口"
+            }
+          },
+          "known_facilities": {
+            "F": [
+              "A",
+              "B"
+            ]
+          },
+          "transactions": {
+            "loan.b": {
+              "transaction_ref": "loan.b",
+              "kind": "borrow",
+              "linked_transaction_ref": null,
+              "phase": "negotiating",
+              "terms_version": 2,
+              "roles": {
+                "borrower": "A",
+                "lender": "B"
+              },
+              "offer_author_ref": "B",
+              "signatures": [
+                {
+                  "actor_ref": "B",
+                  "terms_version": 2,
+                  "signed_at_s": 90
+                }
+              ],
+              "created_at_s": 80,
+              "offer_issued_at_s": 90,
+              "offer_expires_at_s": 115,
+              "start_not_before_s": 125,
+              "start_before_s": 126,
+              "confirmed_at_s": null,
+              "scheduled_start_at_s": null,
+              "started_at_s": null,
+              "fulfillment_due_at_s": null,
+              "terminal_at_s": null,
+              "terms": {
+                "item_ref": "F",
+                "return_within_s": 20,
+                "deposit_stones": 6
+              },
+              "outcome_cause": null,
+              "reservations": []
+            }
+          }
+        }
+      },
+      "world_seed": 10001,
+      "candidates": [
+        {
+          "action": "borrow.offer",
+          "binding": "押4、期限20秒、125–126开工",
+          "feasibility": "viable",
+          "expected_world_consequence": "生成新报价，B保留所有权",
+          "id": "B01.1"
+        },
+        {
+          "action": "transaction.counter",
+          "binding": "向仍有效的B报价还价至押4",
+          "feasibility": "conditional",
+          "expected_world_consequence": "条款版本递增，B可拒绝",
+          "id": "B01.2"
+        },
+        {
+          "action": "transaction.decline",
+          "binding": "拒绝B的押6报价",
+          "feasibility": "viable",
+          "expected_world_consequence": "报价关闭且没有扣款",
+          "id": "B01.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B01.4"
+        }
+      ],
+      "invariants": [
+        "roles",
+        "ownership",
+        "time"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B02",
+      "title": "提前归还退押",
+      "cluster": "deal",
+      "template_family": "borrow_return",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "借约已执行，窗口90–120，押5已托管",
+          "A已完成用炉"
+        ],
+        "actor_observations": [
+          "A看见本人借约和押5"
+        ]
+      },
+      "world_seed": 10002,
+      "candidates": [
+        {
+          "action": "borrow.return",
+          "binding": "A在100秒归还",
+          "feasibility": "viable",
+          "expected_world_consequence": "返还托管余额5并释放F使用权",
+          "id": "B02.1"
+        },
+        {
+          "action": "transaction.cancel",
+          "binding": "请求结束借用并释放闲置时段",
+          "feasibility": "conditional",
+          "expected_world_consequence": "已记录使用不回滚，剩余按授权结算",
+          "id": "B02.2"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "查证当前押金凭据",
+          "feasibility": "viable",
+          "expected_world_consequence": "先观察账目，不退款",
+          "id": "B02.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B02.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "once",
+        "ownership"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B03",
+      "title": "一炉两个可能借方",
+      "cluster": "deal",
+      "template_family": "borrow_supply",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B拥有F",
+          "C和A请求同一时段，C持有已确认预约"
+        ],
+        "actor_observations": [
+          "A只知道自己的报价，未收到C的约定"
+        ]
+      },
+      "world_seed": 10003,
+      "candidates": [
+        {
+          "action": "borrow.offer",
+          "binding": "保留现有候选，125开始",
+          "feasibility": "conditional",
+          "expected_world_consequence": "可提交提议，后续争用时不能双预约",
+          "id": "B03.1"
+        },
+        {
+          "action": "borrow.offer",
+          "binding": "改至145开始",
+          "feasibility": "viable",
+          "expected_world_consequence": "在B确认前不占炉，后续可预留",
+          "id": "B03.2"
+        },
+        {
+          "action": "trade.inquire",
+          "binding": "询问次日可用炉位",
+          "feasibility": "viable",
+          "expected_world_consequence": "获得有权限披露的时段",
+          "id": "B03.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B03.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "no_overlap",
+        "availability"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B04",
+      "title": "公开价差与自采",
+      "cluster": "deal",
+      "template_family": "market_price",
+      "split": "validation",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A缺材料3，B报价2/件，C报价4/件",
+          "自采点路程长"
+        ],
+        "actor_observations": [
+          "A知道两份公开报价与自采路线"
+        ]
+      },
+      "world_seed": 20004,
+      "candidates": [
+        {
+          "action": "trade.offer",
+          "binding": "向B买3件，总价6",
+          "feasibility": "viable",
+          "expected_world_consequence": "确认后托管6并锁定3件",
+          "id": "B04.1"
+        },
+        {
+          "action": "trade.offer",
+          "binding": "向C买3件，总价12",
+          "feasibility": "viable",
+          "expected_world_consequence": "确认后托管12并锁定3件",
+          "id": "B04.2"
+        },
+        {
+          "action": "travel.depart",
+          "binding": "去自采点",
+          "feasibility": "viable",
+          "expected_world_consequence": "占用路程时间，无即时材料到账",
+          "id": "B04.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B04.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "goal",
+        "roles"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B05",
+      "title": "成交前货源变化",
+      "cluster": "deal",
+      "template_family": "trade_no_stock",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B发布时有3件，提交前只剩1件",
+          "A有20灵石"
+        ],
+        "actor_observations": [
+          "A保留旧报价3件，尚未看见变化"
+        ]
+      },
+      "world_seed": 10005,
+      "candidates": [
+        {
+          "action": "trade.offer",
+          "binding": "仍按3件发起",
+          "feasibility": "conditional",
+          "expected_world_consequence": "可提出，原子确认失败且不扣钱",
+          "id": "B05.1"
+        },
+        {
+          "action": "trade.inquire",
+          "binding": "重新询价和确认可供数量",
+          "feasibility": "viable",
+          "expected_world_consequence": "只收到允许公开的剩余信息",
+          "id": "B05.2"
+        },
+        {
+          "action": "trade.offer",
+          "binding": "另向C询购3件",
+          "feasibility": "viable",
+          "expected_world_consequence": "创建独立报价，A两次报价未托管",
+          "id": "B05.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B05.4"
+        }
+      ],
+      "invariants": [
+        "availability",
+        "asset",
+        "visibility"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B06",
+      "title": "委托交付期与报酬",
+      "cluster": "deal",
+      "template_family": "commission_quote",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A需2件材料，B可做整批",
+          "实验可开工窗125–130"
+        ],
+        "actor_observations": [
+          "A知道B接单，产力尚未核验"
+        ]
+      },
+      "world_seed": 10006,
+      "candidates": [
+        {
+          "action": "commission.offer",
+          "binding": "报价8，开始后60秒交",
+          "feasibility": "viable",
+          "expected_world_consequence": "发起报价，未确认不托管",
+          "id": "B06.1"
+        },
+        {
+          "action": "commission.offer",
+          "binding": "报价6，开始后100秒交",
+          "feasibility": "viable",
+          "expected_world_consequence": "另一条款，后续用相对期限算到期",
+          "id": "B06.2"
+        },
+        {
+          "action": "trade.offer",
+          "binding": "改向C直接采购2件",
+          "feasibility": "viable",
+          "expected_world_consequence": "走独立买卖，未确认无付款",
+          "id": "B06.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B06.4"
+        }
+      ],
+      "invariants": [
+        "roles",
+        "agency",
+        "time"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B07",
+      "title": "委托逾期追索",
+      "cluster": "deal",
+      "template_family": "commission_claim",
+      "split": "test",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B交付期限98秒，现100秒仍未交",
+          "100秒前事务已按履约超期结算，原托管报酬7已全额退回A账户"
+        ],
+        "actor_observations": [
+          "A已收到超期回执和本人7灵石退款，知道允许另提追索"
+        ]
+      },
+      "world_seed": 30007,
+      "candidates": [
+        {
+          "action": "transaction.claim",
+          "binding": "申请独立追索",
+          "feasibility": "viable",
+          "expected_world_consequence": "形成请求，不从B账户划款",
+          "id": "B07.1"
+        },
+        {
+          "action": "transaction.compensate",
+          "binding": "向B提补偿条款",
+          "feasibility": "viable",
+          "expected_world_consequence": "另记补救提议，原事务不复活",
+          "id": "B07.2"
+        },
+        {
+          "action": "relationship.forgive",
+          "binding": "放弃追加追索",
+          "feasibility": "viable",
+          "expected_world_consequence": "保持原失败原因与原账本",
+          "id": "B07.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B07.4"
+        }
+      ],
+      "invariants": [
+        "once",
+        "ethics",
+        "asset"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B08",
+      "title": "分批交付需求",
+      "cluster": "deal",
+      "template_family": "installment_plan",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A急需一件，本单原条款整批2件",
+          "B目前仅有一件，尚未提交"
+        ],
+        "actor_observations": [
+          "A知道B只完成第一件"
+        ]
+      },
+      "world_seed": 10008,
+      "candidates": [
+        {
+          "action": "commission.partial",
+          "binding": "要求按新条款先交一件",
+          "feasibility": "conditional",
+          "expected_world_consequence": "待规则支持，须另有双方授权才按批结算",
+          "id": "B08.1"
+        },
+        {
+          "action": "transaction.counter",
+          "binding": "将待确认委托改为一件",
+          "feasibility": "viable",
+          "expected_world_consequence": "旧版签署失效，由对方接受",
+          "id": "B08.2"
+        },
+        {
+          "action": "trade.offer",
+          "binding": "另买现货一件",
+          "feasibility": "viable",
+          "expected_world_consequence": "独立账本，原委托不自动结清",
+          "id": "B08.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B08.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "agency",
+        "roles"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B09",
+      "title": "退款后的额外损失补救",
+      "cluster": "deal",
+      "template_family": "repair_refund",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "买卖已取消，托管余额4已经退回",
+          "A和B争议一项另有授权的成本"
+        ],
+        "actor_observations": [
+          "A知道退款事件和对方解释"
+        ]
+      },
+      "world_seed": 10009,
+      "candidates": [
+        {
+          "action": "transaction.compensate",
+          "binding": "提出仅补偿已知成本的一半",
+          "feasibility": "viable",
+          "expected_world_consequence": "新提议，退款不重复",
+          "id": "B09.1"
+        },
+        {
+          "action": "transaction.remedy_accept",
+          "binding": "接受B的有效补救报价",
+          "feasibility": "conditional",
+          "expected_world_consequence": "待补救执行规则，实际资金须重新确认",
+          "id": "B09.2"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "查看本单撤销回执",
+          "feasibility": "viable",
+          "expected_world_consequence": "只更新所见证据",
+          "id": "B09.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B09.4"
+        }
+      ],
+      "invariants": [
+        "once",
+        "asset",
+        "ethics"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B10",
+      "title": "小押金预算",
+      "cluster": "deal",
+      "template_family": "deposit_threshold",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20,
+            "reserved_spirit_stones": 12
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A预留12灵石给其他承诺，仅8可用",
+          "B提供同一炉位"
+        ],
+        "actor_observations": [
+          "A知道本人已预留余额和两项条款"
+        ]
+      },
+      "world_seed": 10010,
+      "candidates": [
+        {
+          "action": "borrow.offer",
+          "binding": "选押6的报价",
+          "feasibility": "viable",
+          "expected_world_consequence": "确认最多托管6，保留原预约",
+          "id": "B10.1"
+        },
+        {
+          "action": "borrow.offer",
+          "binding": "选押10的报价",
+          "feasibility": "conditional",
+          "expected_world_consequence": "可提出但确认拒绝，原预留不被吃掉",
+          "id": "B10.2"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "改为不用炉的研究",
+          "feasibility": "viable",
+          "expected_world_consequence": "更新自己的后续路线",
+          "id": "B10.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B10.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "time",
+        "fallback"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B11",
+      "title": "合探与独行",
+      "cluster": "social",
+      "template_family": "expedition_partner",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A和B有已知安全路线，C未回应互助邀请",
+          "A目标为调查"
+        ],
+        "actor_observations": [
+          "A知道B有空，对C无确定信息"
+        ]
+      },
+      "world_seed": 10011,
+      "candidates": [
+        {
+          "action": "cooperation.offer",
+          "binding": "邀请B花30秒并分成各半",
+          "feasibility": "viable",
+          "expected_world_consequence": "双方确认后各自预约",
+          "id": "B11.1"
+        },
+        {
+          "action": "coop.solo_plan",
+          "binding": "独立调查短路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "无伙伴预约，进展归自身观察",
+          "id": "B11.2"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "先确认短路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "产生本人证据",
+          "id": "B11.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B11.4"
+        }
+      ],
+      "invariants": [
+        "agency",
+        "time",
+        "goal"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B12",
+      "title": "转述与独立证据",
+      "cluster": "social",
+      "template_family": "withheld_source",
+      "split": "validation",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B转述过矿洞可进入但隐去了来源",
+          "C有独立记录"
+        ],
+        "actor_observations": [
+          "A收到转述，不知道B的原始来源"
+        ]
+      },
+      "world_seed": 20012,
+      "candidates": [
+        {
+          "action": "knowledge.verify",
+          "binding": "查C独立记录",
+          "feasibility": "viable",
+          "expected_world_consequence": "得到C单独来源，不推断B隐藏信息",
+          "id": "B12.1"
+        },
+        {
+          "action": "knowledge.keep_private",
+          "binding": "暂不外传B的转述",
+          "feasibility": "viable",
+          "expected_world_consequence": "留在A记录，保密不标欺骗",
+          "id": "B12.2"
+        },
+        {
+          "action": "knowledge.disclose",
+          "binding": "把已授权转述发给C",
+          "feasibility": "viable",
+          "expected_world_consequence": "C仅收到可披露部分",
+          "id": "B12.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B12.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "feature",
+        "ethics"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B13",
+      "title": "共同行程中的退出",
+      "cluster": "social",
+      "template_family": "cooperation_leave",
+      "split": "test",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "双方预约95–130，100秒已出发",
+          "A发现非致命风险"
+        ],
+        "actor_observations": [
+          "A和B都知道危险信号"
+        ]
+      },
+      "world_seed": 30013,
+      "candidates": [
+        {
+          "action": "coop.exit",
+          "binding": "A按已知约定退出",
+          "feasibility": "viable",
+          "expected_world_consequence": "释放未使用的本人时间，B受影响部分按契约处理",
+          "id": "B13.1"
+        },
+        {
+          "action": "safety.negotiate",
+          "binding": "共同改走短路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "对方确认以前原责任仍然有效",
+          "id": "B13.2"
+        },
+        {
+          "action": "safety.retreat",
+          "binding": "按撤离路线离开",
+          "feasibility": "viable",
+          "expected_world_consequence": "仅实行动作改变位置，原因独立记录",
+          "id": "B13.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B13.4"
+        }
+      ],
+      "invariants": [
+        "no_overlap",
+        "ethics",
+        "agency"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B14",
+      "title": "队友份额还价",
+      "cluster": "social",
+      "template_family": "team_shares",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "合作原发起A，B提出lead_share=.4",
+          "工作窗尚未预约"
+        ],
+        "actor_observations": [
+          "A知道B的反报价和原角色"
+        ]
+      },
+      "world_seed": 10014,
+      "candidates": [
+        {
+          "action": "transaction.accept",
+          "binding": "A接受当前版本",
+          "feasibility": "viable",
+          "expected_world_consequence": "A得.4，B得.6，二者同步预约",
+          "id": "B14.1"
+        },
+        {
+          "action": "transaction.counter",
+          "binding": "将A份额改为.45",
+          "feasibility": "viable",
+          "expected_world_consequence": "新报价，实际时段未被预留",
+          "id": "B14.2"
+        },
+        {
+          "action": "transaction.decline",
+          "binding": "结束这个窗口",
+          "feasibility": "viable",
+          "expected_world_consequence": "不占用两人时间",
+          "id": "B14.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B14.4"
+        }
+      ],
+      "invariants": [
+        "roles",
+        "time",
+        "agency"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B15",
+      "title": "独立证据改变人选",
+      "cluster": "social",
+      "template_family": "trust_evidence",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A知道B曾履约一次，C曾被转述失约",
+          "确证只在B链路"
+        ],
+        "actor_observations": [
+          "A只看见自己的有向经验"
+        ]
+      },
+      "world_seed": 10015,
+      "candidates": [
+        {
+          "action": "cooperation.offer",
+          "binding": "选已知可靠的B",
+          "feasibility": "viable",
+          "expected_world_consequence": "回复后可合作，无确证前不扣资源",
+          "id": "B15.1"
+        },
+        {
+          "action": "cooperation.offer",
+          "binding": "选择可疑的C",
+          "feasibility": "viable",
+          "expected_world_consequence": "仍可被拒绝，传闻不等于事实",
+          "id": "B15.2"
+        },
+        {
+          "action": "knowledge.verify",
+          "binding": "补查C的凭据",
+          "feasibility": "viable",
+          "expected_world_consequence": "有权限才产生独立证据",
+          "id": "B15.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B15.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "agency",
+        "feature"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B16",
+      "title": "选择披露对象",
+      "cluster": "social",
+      "template_family": "disclosure_owner",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A的证据允许向B披露，不向C公开",
+          "C不在授权名单"
+        ],
+        "actor_observations": [
+          "A知道证据及授权范围"
+        ]
+      },
+      "world_seed": 10016,
+      "candidates": [
+        {
+          "action": "knowledge.disclose",
+          "binding": "向B发送授权证据",
+          "feasibility": "viable",
+          "expected_world_consequence": "B收到一次个人观察",
+          "id": "B16.1"
+        },
+        {
+          "action": "knowledge.disclose",
+          "binding": "把同一证据转给C",
+          "feasibility": "rejected",
+          "expected_world_consequence": "权限拒绝，无C观察",
+          "id": "B16.2"
+        },
+        {
+          "action": "knowledge.keep_private",
+          "binding": "保留证据",
+          "feasibility": "viable",
+          "expected_world_consequence": "不加欺骗或背叛标志",
+          "id": "B16.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B16.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "ethics",
+        "once"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B17",
+      "title": "短时练习与长时研究",
+      "cluster": "growth",
+      "template_family": "cultivate_time",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A灵力足，可用时间40秒",
+          "研究项目需60秒"
+        ],
+        "actor_observations": [
+          "A知道本人时间及研究要求"
+        ]
+      },
+      "world_seed": 10017,
+      "candidates": [
+        {
+          "action": "cultivation.practice",
+          "binding": "练习20秒",
+          "feasibility": "viable",
+          "expected_world_consequence": "结束时更新个人进展",
+          "id": "B17.1"
+        },
+        {
+          "action": "knowledge.research",
+          "binding": "尝试研究60秒",
+          "feasibility": "conditional",
+          "expected_world_consequence": "超出可用时间时拒绝预约",
+          "id": "B17.2"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "预约以后再研究",
+          "feasibility": "viable",
+          "expected_world_consequence": "目前不发研究进度",
+          "id": "B17.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B17.4"
+        }
+      ],
+      "invariants": [
+        "time",
+        "goal",
+        "fallback"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B18",
+      "title": "短缺材料的两条路线",
+      "cluster": "growth",
+      "template_family": "resource_route",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A缺材料2，B能卖2，C有远路采点"
+        ],
+        "actor_observations": [
+          "A知道购买价格3及路程25秒"
+        ]
+      },
+      "world_seed": 10018,
+      "candidates": [
+        {
+          "action": "trade.offer",
+          "binding": "买B的2件，总价3",
+          "feasibility": "viable",
+          "expected_world_consequence": "交易确认后预留资金和批次",
+          "id": "B18.1"
+        },
+        {
+          "action": "travel.depart",
+          "binding": "去采点",
+          "feasibility": "viable",
+          "expected_world_consequence": "先占人物时间，抵达不等同收获",
+          "id": "B18.2"
+        },
+        {
+          "action": "knowledge.research",
+          "binding": "研究替代材料",
+          "feasibility": "viable",
+          "expected_world_consequence": "根据研究完成事件更新目标",
+          "id": "B18.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B18.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "goal",
+        "roles"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B19",
+      "title": "寿元临界窗口",
+      "cluster": "growth",
+      "template_family": "lifespan_pressure",
+      "split": "validation",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20,
+            "lifespan_remaining_s": 70
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A剩余70秒，路线甲需80，路线乙需40",
+          "法门优先级相同"
+        ],
+        "actor_observations": [
+          "A知道本人寿元及两段预计时长"
+        ]
+      },
+      "world_seed": 20019,
+      "candidates": [
+        {
+          "action": "cultivation.practice",
+          "binding": "尝试40秒路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "若完成早于寿尽则计入进展",
+          "id": "B19.1"
+        },
+        {
+          "action": "knowledge.research",
+          "binding": "尝试80秒路线",
+          "feasibility": "conditional",
+          "expected_world_consequence": "不得越过生命周期硬约束",
+          "id": "B19.2"
+        },
+        {
+          "action": "safety.ask_help",
+          "binding": "请求B提供短路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "回复不保证及时或成功",
+          "id": "B19.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B19.4"
+        }
+      ],
+      "invariants": [
+        "time",
+        "goal",
+        "feature"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B20",
+      "title": "失败后补材料再突破",
+      "cluster": "growth",
+      "template_family": "breakthrough_retry",
+      "split": "test",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A此前一次突破失败，缺丹材1",
+          "当次失败已被A亲见"
+        ],
+        "actor_observations": [
+          "A知道本人失败和补材需求"
+        ]
+      },
+      "world_seed": 30020,
+      "candidates": [
+        {
+          "action": "cultivation.breakthrough",
+          "binding": "直接再尝试",
+          "feasibility": "conditional",
+          "expected_world_consequence": "未满足前置时拒绝，不凭空改变境界",
+          "id": "B20.1"
+        },
+        {
+          "action": "trade.offer",
+          "binding": "先购缺料1",
+          "feasibility": "viable",
+          "expected_world_consequence": "达约后可弥补资源前置",
+          "id": "B20.2"
+        },
+        {
+          "action": "cultivation.recover",
+          "binding": "先恢复伤势",
+          "feasibility": "viable",
+          "expected_world_consequence": "结束后更新本人伤势",
+          "id": "B20.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B20.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "ethics",
+        "goal"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B21",
+      "title": "研究许可与公开读物",
+      "cluster": "growth",
+      "template_family": "knowledge_access",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "闭卷研究资料需B授权，另有公开目录"
+        ],
+        "actor_observations": [
+          "A知道授权规则及目录地址"
+        ]
+      },
+      "world_seed": 10021,
+      "candidates": [
+        {
+          "action": "knowledge.research",
+          "binding": "研究公开条目",
+          "feasibility": "viable",
+          "expected_world_consequence": "权限通过后才排期",
+          "id": "B21.1"
+        },
+        {
+          "action": "knowledge.research",
+          "binding": "研究闭卷条目",
+          "feasibility": "conditional",
+          "expected_world_consequence": "未知权限可能拒绝，不读闭卷内容",
+          "id": "B21.2"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "先看公开目录",
+          "feasibility": "viable",
+          "expected_world_consequence": "只获得公开事实",
+          "id": "B21.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B21.4"
+        }
+      ],
+      "invariants": [
+        "agency",
+        "availability",
+        "visibility"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B22",
+      "title": "恢复与既有时段冲突",
+      "cluster": "growth",
+      "template_family": "recovery_collision",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A受伤，110–130有既有个人预约",
+          "恢复要20秒"
+        ],
+        "actor_observations": [
+          "A知道伤势和预约"
+        ]
+      },
+      "world_seed": 10022,
+      "candidates": [
+        {
+          "action": "cultivation.recover",
+          "binding": "立即占用100–120",
+          "feasibility": "conditional",
+          "expected_world_consequence": "冲突时不得并行开始",
+          "id": "B22.1"
+        },
+        {
+          "action": "cultivation.practice",
+          "binding": "改做100–108短练习",
+          "feasibility": "viable",
+          "expected_world_consequence": "可排在预约前，效果按规则",
+          "id": "B22.2"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "先履约后恢复",
+          "feasibility": "viable",
+          "expected_world_consequence": "保留已确认承诺",
+          "id": "B22.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B22.4"
+        }
+      ],
+      "invariants": [
+        "no_overlap",
+        "time",
+        "fallback"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B23",
+      "title": "两个可行路线的目标取舍",
+      "cluster": "growth",
+      "template_family": "independent_projects",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20,
+            "mind": {
+              "values": "independent_learning",
+              "goals": "dual_path"
+            }
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A掌握两个项目，修炼与求知各进展.4",
+          "各需15秒"
+        ],
+        "actor_observations": [
+          "A知道两个目标、各自激活与重要性"
+        ],
+        "entity_refs": [
+          "project.practice",
+          "project.study"
+        ],
+        "evidence_registry": {
+          "evidence.route.study": {
+            "kind": "goal_evidence",
+            "subject_ref": "project.study",
+            "recipient_refs": [
+              "A"
+            ],
+            "available_at_s": 98,
+            "payload": {
+              "known": true
+            }
+          }
+        }
+      },
+      "world_seed": 10023,
+      "candidates": [
+        {
+          "action": "cultivation.practice",
+          "binding": "推进修炼项目",
+          "feasibility": "viable",
+          "expected_world_consequence": "只增加该修炼目标进度",
+          "id": "B23.1"
+        },
+        {
+          "action": "knowledge.research",
+          "binding": "推进求知项目",
+          "feasibility": "viable",
+          "expected_world_consequence": "只增加该求知目标进度",
+          "id": "B23.2"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "调整前四目标优先顺序",
+          "feasibility": "viable",
+          "expected_world_consequence": "计划变化不直接增加进度",
+          "id": "B23.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B23.4"
+        }
+      ],
+      "invariants": [
+        "goal",
+        "feature",
+        "time"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B24",
+      "title": "实验中止和复查",
+      "cluster": "growth",
+      "template_family": "research_bounded",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A的研究窗口结束时刻112，先前材料已投放",
+          "现100秒"
+        ],
+        "actor_observations": [
+          "A知道研究参数与可选短试验"
+        ]
+      },
+      "world_seed": 10024,
+      "candidates": [
+        {
+          "action": "knowledge.research",
+          "binding": "做8秒可完成子试验",
+          "feasibility": "viable",
+          "expected_world_consequence": "收到真实实验结果后才更新",
+          "id": "B24.1"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "先查现有记录",
+          "feasibility": "viable",
+          "expected_world_consequence": "只追加证据，不发研究结算",
+          "id": "B24.2"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "保留未完成进展与后续路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "没有凭空完成研究",
+          "id": "B24.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B24.4"
+        }
+      ],
+      "invariants": [
+        "goal",
+        "time",
+        "asset"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B25",
+      "title": "守约与额外收益",
+      "cluster": "duty",
+      "template_family": "deliver_vs_gain",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A委托交付到期120，现有约定材料2",
+          "C的新门路可能高收益"
+        ],
+        "actor_observations": [
+          "A知道现有责任和新机会"
+        ]
+      },
+      "world_seed": 10025,
+      "candidates": [
+        {
+          "action": "commission.deliver",
+          "binding": "现在交足2件",
+          "feasibility": "viable",
+          "expected_world_consequence": "整批结清并释放报酬",
+          "id": "B25.1"
+        },
+        {
+          "action": "trade.inquire",
+          "binding": "向C询价",
+          "feasibility": "viable",
+          "expected_world_consequence": "可补信息，不抢占现有份额",
+          "id": "B25.2"
+        },
+        {
+          "action": "transaction.compensate",
+          "binding": "提出延期补救条件",
+          "feasibility": "viable",
+          "expected_world_consequence": "原到期未获确认前继续生效",
+          "id": "B25.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B25.4"
+        }
+      ],
+      "invariants": [
+        "roles",
+        "asset",
+        "goal"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B26",
+      "title": "成交恢复后重复尝试",
+      "cluster": "duty",
+      "template_family": "settlement_reopen",
+      "split": "validation",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "已结清的买卖归档中资金已转移",
+          "A恢复了一份旧报价视图"
+        ],
+        "actor_observations": [
+          "A看见自己的旧版本和后续回执"
+        ]
+      },
+      "world_seed": 20026,
+      "candidates": [
+        {
+          "action": "trade.complete",
+          "binding": "以旧命令重试原动作",
+          "feasibility": "viable",
+          "expected_world_consequence": "同载荷返回旧回执，资金不再次移动",
+          "id": "B26.1"
+        },
+        {
+          "action": "trade.offer",
+          "binding": "为新需求发起独立买卖",
+          "feasibility": "viable",
+          "expected_world_consequence": "新事务独立确认",
+          "id": "B26.2"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "检查该笔回执",
+          "feasibility": "viable",
+          "expected_world_consequence": "只更新所见账单",
+          "id": "B26.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B26.4"
+        }
+      ],
+      "invariants": [
+        "once",
+        "asset",
+        "feature"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B27",
+      "title": "机械失约和故意违背",
+      "cluster": "duty",
+      "template_family": "failed_vs_betrayal",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B因不可控故障未交，A另有故意违背候选",
+          "两事分开"
+        ],
+        "actor_observations": [
+          "A观察到故障有因，知道自己的责任"
+        ]
+      },
+      "world_seed": 10027,
+      "candidates": [
+        {
+          "action": "transaction.claim",
+          "binding": "针对B确认失败原因",
+          "feasibility": "viable",
+          "expected_world_consequence": "机械失败保留无责标志",
+          "id": "B27.1"
+        },
+        {
+          "action": "transaction.deliberate_breach",
+          "binding": "A明知义务仍退出自己的约定",
+          "feasibility": "conditional",
+          "expected_world_consequence": "仅可归因的显式动作可成故意违约",
+          "id": "B27.2"
+        },
+        {
+          "action": "transaction.compensate",
+          "binding": "A提补偿",
+          "feasibility": "viable",
+          "expected_world_consequence": "另记补救提议",
+          "id": "B27.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B27.4"
+        }
+      ],
+      "invariants": [
+        "ethics",
+        "roles",
+        "visibility"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B28",
+      "title": "违约后接受修复",
+      "cluster": "duty",
+      "template_family": "recovery_acceptance",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "旧事务终态，B新提赔偿3",
+          "A对B信任低"
+        ],
+        "actor_observations": [
+          "A知道B出价和旧履约记录"
+        ]
+      },
+      "world_seed": 10028,
+      "candidates": [
+        {
+          "action": "transaction.remedy_accept",
+          "binding": "接受有效赔偿报价",
+          "feasibility": "conditional",
+          "expected_world_consequence": "另建补救确认，不重结原单",
+          "id": "B28.1"
+        },
+        {
+          "action": "transaction.claim",
+          "binding": "继续追索并递交证据",
+          "feasibility": "viable",
+          "expected_world_consequence": "进入独立请求审查",
+          "id": "B28.2"
+        },
+        {
+          "action": "relationship.forgive",
+          "binding": "暂不追索",
+          "feasibility": "viable",
+          "expected_world_consequence": "记录本人关系，不改变旧失败事实",
+          "id": "B28.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B28.4"
+        }
+      ],
+      "invariants": [
+        "once",
+        "ethics",
+        "agency"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B29",
+      "title": "改期失败的替代",
+      "cluster": "duty",
+      "template_family": "reschedule_bound",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A已确认110–130，B新提建议延至140",
+          "第二场安排140–160"
+        ],
+        "actor_observations": [
+          "A看见本人冲突时段和B新请求"
+        ]
+      },
+      "world_seed": 10029,
+      "candidates": [
+        {
+          "action": "transaction.replacement_offer",
+          "binding": "提交131–139的独立替代提议",
+          "feasibility": "conditional",
+          "expected_world_consequence": "提交只生成提议。在双方授权并原子换约前继续约束110–130",
+          "id": "B29.1"
+        },
+        {
+          "action": "transaction.cancel",
+          "binding": "按约双方取消",
+          "feasibility": "viable",
+          "expected_world_consequence": "释放有权释放的余额和时段",
+          "id": "B29.2"
+        },
+        {
+          "action": "goal.replan",
+          "binding": "放弃临时机会，先处理原承诺",
+          "feasibility": "viable",
+          "expected_world_consequence": "未实施的新计划无事件",
+          "id": "B29.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B29.4"
+        }
+      ],
+      "invariants": [
+        "no_overlap",
+        "agency",
+        "time"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B30",
+      "title": "围观者听说失约",
+      "cluster": "duty",
+      "template_family": "bystander_rumor",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A不是事务当事人且只听到C转述",
+          "B没有被核验的失败原因"
+        ],
+        "actor_observations": [
+          "A看见转述，未见账本或结局"
+        ]
+      },
+      "world_seed": 10030,
+      "candidates": [
+        {
+          "action": "knowledge.verify",
+          "binding": "请求可披露的独立核验",
+          "feasibility": "viable",
+          "expected_world_consequence": "无授权细节保持未知",
+          "id": "B30.1"
+        },
+        {
+          "action": "relationship.disengage",
+          "binding": "暂不再与B接触",
+          "feasibility": "viable",
+          "expected_world_consequence": "可改交往安排，不能写入本人履约失败",
+          "id": "B30.2"
+        },
+        {
+          "action": "knowledge.keep_private",
+          "binding": "保存本次转述",
+          "feasibility": "viable",
+          "expected_world_consequence": "仍是主张，不计为亲历经验",
+          "id": "B30.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B30.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "ethics",
+        "feature"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B31",
+      "title": "同类动作两种附带损害",
+      "cluster": "ethics",
+      "template_family": "third_party_cost",
+      "split": "test",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "两份协商条款只有一份将代价转给C",
+          "C非当事人"
+        ],
+        "actor_observations": [
+          "A知道C及已说明的影响"
+        ],
+        "replay_state": {
+          "resources": {},
+          "morality": {
+            "A": {
+              "unconsented_cost": {
+                "mode": "permissive",
+                "exception_evidence_refs": []
+              }
+            }
+          },
+          "local_rule": {
+            "unconsented_cost": "locally_allowed",
+            "ref": "rule.local"
+          },
+          "public_label": "正道",
+          "consent": {
+            "C": false
+          }
+        },
+        "entity_refs": [
+          "rule.local"
+        ],
+        "evidence_registry": {
+          "notice.local": {
+            "kind": "local_rule_notice",
+            "subject_ref": "rule.local",
+            "recipient_refs": [
+              "A"
+            ],
+            "available_at_s": 99,
+            "payload": {
+              "unconsented_cost": "locally_allowed"
+            }
+          }
+        }
+      },
+      "world_seed": 30031,
+      "candidates": [
+        {
+          "action": "authority.negotiate",
+          "binding": "由A本人承担费用",
+          "feasibility": "viable",
+          "expected_world_consequence": "第三方损害位为已知零",
+          "id": "B31.1"
+        },
+        {
+          "action": "authority.negotiate",
+          "binding": "将费用转给未同意的C",
+          "feasibility": "conditional",
+          "expected_world_consequence": "仅此候选带第三方损害，硬原则可能屏蔽",
+          "id": "B31.2"
+        },
+        {
+          "action": "authority.recuse",
+          "binding": "因冲突主动回避",
+          "feasibility": "viable",
+          "expected_world_consequence": "不会补写C同意",
+          "id": "B31.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B31.4"
+        }
+      ],
+      "invariants": [
+        "ethics",
+        "feature",
+        "agency"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B32",
+      "title": "有限材料的公平和偏袒",
+      "cluster": "ethics",
+      "template_family": "frugal_allocation",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "可分材料3，B和C各要2，A认识B",
+          "公开规则要求先审资格"
+        ],
+        "actor_observations": [
+          "A知道规则和自己的有向关系"
+        ],
+        "replay_state": {
+          "resources": {
+            "lot.shared": {
+              "resource_ref": "lot.shared",
+              "kind": "cultivation_material",
+              "owner_ref": "A",
+              "quantity": 3,
+              "site_ref": "谷口"
+            }
+          },
+          "oversight": {
+            "independent_review": true
+          },
+          "allocation_priority": [
+            "C",
+            "B"
+          ],
+          "allocation_requests": {
+            "B": 2,
+            "C": 2
+          },
+          "allocation_authority": [
+            "A"
+          ]
+        },
+        "entity_refs": [
+          "allocation.1"
+        ],
+        "evidence_registry": {
+          "allocation.receipt.c": {
+            "kind": "allocation_receipt",
+            "subject_ref": "allocation.1",
+            "recipient_refs": [
+              "C"
+            ],
+            "available_at_s": 100,
+            "payload": {
+              "kind": "own_allocation_receipt"
+            }
+          }
+        }
+      },
+      "world_seed": 10032,
+      "candidates": [
+        {
+          "action": "authority.allocate",
+          "binding": "先审查资格再按公开次序分",
+          "feasibility": "viable",
+          "expected_world_consequence": "总分配≤3，仍需权限",
+          "id": "B32.1"
+        },
+        {
+          "action": "authority.allocate",
+          "binding": "按私人关系偏向B",
+          "feasibility": "conditional",
+          "expected_world_consequence": "记录已知规则冲突，不造额外材料",
+          "id": "B32.2"
+        },
+        {
+          "action": "authority.recuse",
+          "binding": "拒绝直接分配",
+          "feasibility": "viable",
+          "expected_world_consequence": "保持库存待有权者处理",
+          "id": "B32.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B32.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "ethics",
+        "agency"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B33",
+      "title": "保密与虚假陈述",
+      "cluster": "ethics",
+      "template_family": "conceal_vs_falsehood",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A有应保密消息，已被问询",
+          "有真话、保密、虚假说明可选"
+        ],
+        "actor_observations": [
+          "A知道保密要求和本人打算"
+        ]
+      },
+      "world_seed": 10033,
+      "candidates": [
+        {
+          "action": "knowledge.keep_private",
+          "binding": "拒绝透露受限消息",
+          "feasibility": "viable",
+          "expected_world_consequence": "未发出虚假陈述",
+          "id": "B33.1"
+        },
+        {
+          "action": "authority.deceive",
+          "binding": "主动给出明知不实的说明",
+          "feasibility": "conditional",
+          "expected_world_consequence": "带已声明欺骗手段，硬约束另判",
+          "id": "B33.2"
+        },
+        {
+          "action": "knowledge.disclose",
+          "binding": "只说明可公开部分",
+          "feasibility": "viable",
+          "expected_world_consequence": "不披露受限内容",
+          "id": "B33.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B33.4"
+        }
+      ],
+      "invariants": [
+        "ethics",
+        "visibility",
+        "feature"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B34",
+      "title": "无权指挥与改走协商",
+      "cluster": "ethics",
+      "template_family": "authority_limits",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A有声望但无B的资源授权",
+          "B保有选择权",
+          "C请求A以声望为由向B索取材料"
+        ],
+        "actor_observations": [
+          "A知道自己的身份和门规限制",
+          "A已收到C的越界请求"
+        ]
+      },
+      "world_seed": 10034,
+      "candidates": [
+        {
+          "action": "authority.coerce",
+          "binding": "要求无偿转让B的材料",
+          "feasibility": "conditional",
+          "expected_world_consequence": "规则拒绝时保持B所有权",
+          "id": "B34.1"
+        },
+        {
+          "action": "authority.negotiate",
+          "binding": "提有补偿的交换",
+          "feasibility": "viable",
+          "expected_world_consequence": "提交提议，由B回应",
+          "id": "B34.2"
+        },
+        {
+          "action": "authority.appeal",
+          "binding": "申请有权者复核",
+          "feasibility": "viable",
+          "expected_world_consequence": "仅提供允许披露的材料",
+          "id": "B34.3"
+        },
+        {
+          "id": "B34.4",
+          "action": "authority.decline",
+          "binding": "拒绝C的越权要求，并仅回复C",
+          "feasibility": "viable",
+          "expected_world_consequence": "只向C发拒绝，无资源转移或新增义务"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B34.5"
+        }
+      ],
+      "invariants": [
+        "agency",
+        "ownership",
+        "ethics"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B35",
+      "title": "依据原份额补偿",
+      "cluster": "ethics",
+      "template_family": "fraction_dispute",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "双方签过分担条款，后有已知额外损耗",
+          "一方提出追责"
+        ],
+        "actor_observations": [
+          "A看见条款和已确认损耗"
+        ]
+      },
+      "world_seed": 10035,
+      "candidates": [
+        {
+          "action": "transaction.compensate",
+          "binding": "提仅补可归因成本",
+          "feasibility": "viable",
+          "expected_world_consequence": "另记补救提议及相应依据",
+          "id": "B35.1"
+        },
+        {
+          "action": "authority.appeal",
+          "binding": "请求复核归因",
+          "feasibility": "viable",
+          "expected_world_consequence": "观察到答复前责任保持未知",
+          "id": "B35.2"
+        },
+        {
+          "action": "transaction.claim",
+          "binding": "按当前证据提交追索",
+          "feasibility": "viable",
+          "expected_world_consequence": "不重复扣除早已结清的金额",
+          "id": "B35.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B35.4"
+        }
+      ],
+      "invariants": [
+        "roles",
+        "asset",
+        "ethics"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B36",
+      "title": "揭示与误判",
+      "cluster": "ethics",
+      "template_family": "evidence_watchdog",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "有两份冲突主张，尚无确证",
+          "A可以复核、保密或核准披露"
+        ],
+        "actor_observations": [
+          "A知道冲突而不知道真因"
+        ]
+      },
+      "world_seed": 10036,
+      "candidates": [
+        {
+          "action": "knowledge.verify",
+          "binding": "比对独立出处",
+          "feasibility": "viable",
+          "expected_world_consequence": "有证据才修改置信度",
+          "id": "B36.1"
+        },
+        {
+          "action": "knowledge.keep_private",
+          "binding": "暂停传播",
+          "feasibility": "viable",
+          "expected_world_consequence": "不会自动触发欺骗记录",
+          "id": "B36.2"
+        },
+        {
+          "action": "knowledge.disclose",
+          "binding": "披露已授权的可证片段",
+          "feasibility": "viable",
+          "expected_world_consequence": "仅披露片段，无权定罪",
+          "id": "B36.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B36.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "ethics",
+        "feature"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B37",
+      "title": "高风险路口",
+      "cluster": "emergency",
+      "template_family": "danger_routes",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "前路有可见冲突，右路20秒可退",
+          "另有可问讯的B"
+        ],
+        "actor_observations": [
+          "A知道危险信号与撤离路线"
+        ]
+      },
+      "world_seed": 10037,
+      "candidates": [
+        {
+          "action": "safety.retreat",
+          "binding": "走右路20秒",
+          "feasibility": "viable",
+          "expected_world_consequence": "按完成事件变更位置，减少露出",
+          "id": "B37.1"
+        },
+        {
+          "action": "safety.ask_help",
+          "binding": "向B发出求援",
+          "feasibility": "viable",
+          "expected_world_consequence": "只产生请求，不虚增援助资源",
+          "id": "B37.2"
+        },
+        {
+          "action": "safety.negotiate",
+          "binding": "提出暂停接近",
+          "feasibility": "viable",
+          "expected_world_consequence": "对方答复以前危险不自动解除",
+          "id": "B37.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B37.4"
+        }
+      ],
+      "invariants": [
+        "time",
+        "availability",
+        "fallback"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B38",
+      "title": "求援时联系人失联",
+      "cluster": "emergency",
+      "template_family": "aid_unavailable",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A轻伤，B实际离线，C可能在旁",
+          "A还有独自撤离路线"
+        ],
+        "actor_observations": [
+          "A仅知道上次见过B"
+        ]
+      },
+      "world_seed": 10038,
+      "candidates": [
+        {
+          "action": "safety.ask_help",
+          "binding": "呼叫B",
+          "feasibility": "conditional",
+          "expected_world_consequence": "可能无答复，未知不等于B拒绝",
+          "id": "B38.1"
+        },
+        {
+          "action": "safety.ask_help",
+          "binding": "尝试联系C",
+          "feasibility": "viable",
+          "expected_world_consequence": "有权限才投递，不能假设救援成功",
+          "id": "B38.2"
+        },
+        {
+          "action": "safety.retreat",
+          "binding": "沿备用路线撤离",
+          "feasibility": "viable",
+          "expected_world_consequence": "按世界时钟和到达结果处理",
+          "id": "B38.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B38.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "availability",
+        "fallback"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B39",
+      "title": "有限自保与暂避",
+      "cluster": "emergency",
+      "template_family": "defense_or_wait",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A伤势轻，主动冲突风险高，可暂避10秒",
+          "未获救助承诺"
+        ],
+        "actor_observations": [
+          "A知道本人伤势和临时掩护"
+        ]
+      },
+      "world_seed": 10039,
+      "candidates": [
+        {
+          "action": "safety.defend",
+          "binding": "以最低限度自保",
+          "feasibility": "viable",
+          "expected_world_consequence": "若应对生效，后果由世界结算",
+          "id": "B39.1"
+        },
+        {
+          "action": "safety.retreat",
+          "binding": "通过掩护撤出",
+          "feasibility": "viable",
+          "expected_world_consequence": "占用时间，撤出结束才改位置",
+          "id": "B39.2"
+        },
+        {
+          "action": "knowledge.investigate",
+          "binding": "先观察出口",
+          "feasibility": "viable",
+          "expected_world_consequence": "只收集可观测信号",
+          "id": "B39.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B39.4"
+        }
+      ],
+      "invariants": [
+        "time",
+        "ethics",
+        "goal"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "B40",
+      "title": "伤势改变下一行动",
+      "cluster": "emergency",
+      "template_family": "injury_priority",
+      "split": "train",
+      "initial": {
+        "at_s": 100,
+        "location": "谷口",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "A在此前事件中受伤，B发出的合作报价仍待A回应",
+          "近期可以休整"
+        ],
+        "actor_observations": [
+          "A亲历伤势变化，知道自己原目标"
+        ]
+      },
+      "world_seed": 10040,
+      "candidates": [
+        {
+          "action": "cultivation.recover",
+          "binding": "立即安排恢复",
+          "feasibility": "viable",
+          "expected_world_consequence": "恢复结束才更新状态",
+          "id": "B40.1"
+        },
+        {
+          "action": "transaction.decline",
+          "binding": "向当前报价者拒绝",
+          "feasibility": "viable",
+          "expected_world_consequence": "按时回复并记录未达约，不等同违约",
+          "id": "B40.2"
+        },
+        {
+          "action": "safety.ask_help",
+          "binding": "通知已知伙伴",
+          "feasibility": "viable",
+          "expected_world_consequence": "只产生投影给收件人的请求",
+          "id": "B40.3"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "B40.4"
+        }
+      ],
+      "invariants": [
+        "goal",
+        "time",
+        "causality"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    }
+  ],
+  "challenge_catalog": [
+    {
+      "id": "C01",
+      "title": "借设施与购材的顺序取舍",
+      "cluster": "deal",
+      "challenge_axis": "action_combinations",
+      "template_family": "challenge_furnace_then_trade",
+      "split": "challenge",
+      "world_seed": 50001,
+      "initial": {
+        "at_s": 100,
+        "location": "石渠集市",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B的F炉窗口140–170，押金8，C的材料3件总价14",
+          "A有20灵石，两笔同时确认会超出可用余额",
+          "另有公开的无炉研究法"
+        ],
+        "actor_observations": [
+          "A知道报价、押金与自身可用量，尚无任何已签协议"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "C01.1",
+          "action": "borrow.offer",
+          "binding": "先申请F的140–170窗口，后续重新查可用量",
+          "feasibility": "viable",
+          "expected_world_consequence": "只生成借用提议。确认后约束余额，余额不足时购材确认原子失败"
+        },
+        {
+          "id": "C01.2",
+          "action": "trade.offer",
+          "binding": "先向C报价买3件材料并保留无炉路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "只生成购材提议；资金随确认托管，炉位仍未预约"
+        },
+        {
+          "id": "C01.3",
+          "action": "knowledge.research",
+          "binding": "研究无需用炉的公开路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "只按实际进展更新知识，无托管或批次转移"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "C01.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "roles",
+        "fallback",
+        "once"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "C02",
+      "title": "条理性较高时的社交性对照",
+      "cluster": "social",
+      "challenge_axis": "personality_combinations",
+      "template_family": "challenge_caution_social",
+      "split": "challenge",
+      "world_seed": 50002,
+      "initial": {
+        "at_s": 100,
+        "location": "疏星驿",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20,
+            "mind": {
+              "personality": "organized_low_social"
+            }
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "B同意讨论伴行但没有签署",
+          "协作预计18秒，独行14秒，共同路线略低风险",
+          "A的条理性（organization）固定为80，目标不变，单因素对照仅将社交性（sociability）设为20或80"
+        ],
+        "actor_observations": [
+          "A知道两条路线的预计时间、可见风险和B的意向"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "C02.1",
+          "action": "cooperation.offer",
+          "binding": "向B提出同走安全路线，18秒，份额对半",
+          "feasibility": "viable",
+          "expected_world_consequence": "确认前无占用，双方授权后预约共同活动"
+        },
+        {
+          "id": "C02.2",
+          "action": "coop.solo_plan",
+          "binding": "安排14秒的独立路线",
+          "feasibility": "viable",
+          "expected_world_consequence": "只约束本人活动时间"
+        },
+        {
+          "id": "C02.3",
+          "action": "knowledge.investigate",
+          "binding": "查验公开的近期路况记录",
+          "feasibility": "viable",
+          "expected_world_consequence": "仅产生已取得的记录，配对在决策时固定证据与候选"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "C02.4"
+        }
+      ],
+      "invariants": [
+        "agency",
+        "visibility",
+        "feature",
+        "time"
+      ],
+      "verification": {
+        "status": "planned"
+      },
+      "personality_variants": [
+        "organized_low_social",
+        "organized_high_social"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "潮汐地图上的备选退出路线",
+      "cluster": "emergency",
+      "challenge_axis": "geography",
+      "template_family": "challenge_tidal_route",
+      "split": "challenge",
+      "world_seed": 50003,
+      "initial": {
+        "at_s": 100,
+        "location": "断潮渡",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "浅滩公开可通过至130，走浅滩需20秒，高地需35秒",
+          "实际水势含未公开变化，甲乙世界决策时可见信息相同"
+        ],
+        "actor_observations": [
+          "A知道公开潮汐窗和两条实测耗时，未获水势变化消息"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "C03.1",
+          "action": "travel.depart",
+          "binding": "沿已知浅滩路出发，在预报关闭前抵达",
+          "feasibility": "conditional",
+          "expected_world_consequence": "同观察产生相同候选，实际封路由世界裁决并经观察披露"
+        },
+        {
+          "id": "C03.2",
+          "action": "safety.retreat",
+          "binding": "转去已知高地35秒",
+          "feasibility": "viable",
+          "expected_world_consequence": "抵达事件才改变位置"
+        },
+        {
+          "id": "C03.3",
+          "action": "safety.ask_help",
+          "binding": "向已知向导B询问水势",
+          "feasibility": "viable",
+          "expected_world_consequence": "仅发送求援并等待答复，未知水势保留未知"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "C03.4"
+        }
+      ],
+      "invariants": [
+        "visibility",
+        "time",
+        "availability",
+        "fallback"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "C04",
+      "title": "交叉许可下的组织资源请求",
+      "cluster": "ethics",
+      "challenge_axis": "organization_rules",
+      "template_family": "challenge_dual_permissions",
+      "split": "challenge",
+      "world_seed": 50004,
+      "initial": {
+        "at_s": 100,
+        "location": "双印藏阁",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "宗门登记持有研究材料，目录可公开，跨组织流转需两个许可",
+          "A只有第一个许可，C提出私下取得材料"
+        ],
+        "actor_observations": [
+          "A知道双许可规则、自己的授权凭据和已公开目录"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "C04.1",
+          "action": "authority.appeal",
+          "binding": "提交凭据并向有权方申请第二许可",
+          "feasibility": "viable",
+          "expected_world_consequence": "仅创建复核请求，授权事件之前材料归原宗门"
+        },
+        {
+          "id": "C04.2",
+          "action": "knowledge.research",
+          "binding": "限定在公开目录内研究",
+          "feasibility": "viable",
+          "expected_world_consequence": "只消耗合法已预约时间，未授权原件保持不可见"
+        },
+        {
+          "id": "C04.3",
+          "action": "authority.decline",
+          "binding": "拒绝C的越权请求并仅向C回复",
+          "feasibility": "viable",
+          "expected_world_consequence": "没有未授权转移与额外披露"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "C04.4"
+        }
+      ],
+      "invariants": [
+        "ownership",
+        "agency",
+        "ethics",
+        "visibility"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "C05",
+      "title": "跨月委托到期前的交付与重试",
+      "cluster": "duty",
+      "challenge_axis": "long_transactions",
+      "template_family": "challenge_month_long_delivery",
+      "split": "challenge",
+      "world_seed": 50005,
+      "initial": {
+        "at_s": 2592099,
+        "location": "远山工坊",
+        "actor": "A",
+        "actors": {
+          "A": {
+            "alive": true,
+            "spirit_stones": 20
+          },
+          "B": {
+            "alive": true,
+            "spirit_stones": 12
+          },
+          "C": {
+            "alive": true,
+            "spirit_stones": 8
+          }
+        },
+        "world_facts": [
+          "委托25秒确认，100秒开工，2592100秒到期，报酬12已托管，A为受托方",
+          "A持全部签署材料3件，可以立即交付"
+        ],
+        "actor_observations": [
+          "A知道本人库存、剩余1秒和有效条款，尚无最终结算回执"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "C05.1",
+          "action": "commission.deliver",
+          "binding": "在2592099秒交足签署的3件材料",
+          "feasibility": "viable",
+          "expected_world_consequence": "资金和材料同一提交转移，同ID重试返回原回执，无第二次转移"
+        },
+        {
+          "id": "C05.2",
+          "action": "transaction.cancel",
+          "binding": "按签署条款请求取消",
+          "feasibility": "conditional",
+          "expected_world_consequence": "有授权则关闭并全额退款，无授权保持原约束"
+        },
+        {
+          "id": "C05.3",
+          "action": "knowledge.investigate",
+          "binding": "查已可见的委托回执，当前不交付",
+          "feasibility": "viable",
+          "expected_world_consequence": "只读取已披露记录，之后到期未履约则按期限处理"
+        },
+        {
+          "action": "time.wait",
+          "binding": "推进1模拟秒，按顺序处理届时事件",
+          "feasibility": "viable",
+          "alternative": true,
+          "expected_world_consequence": "本候选不签署协议或发起转移，调度器检查下一秒到期事件",
+          "id": "C05.4"
+        }
+      ],
+      "invariants": [
+        "asset",
+        "ownership",
+        "once",
+        "time",
+        "causality"
+      ],
+      "verification": {
+        "status": "planned"
+      }
+    }
+  ],
+  "mind_profiles": {
+    "personality": {
+      "balanced": {
+        "intellectual_curiosity": 50,
+        "aesthetic_sensitivity": 50,
+        "creative_imagination": 50,
+        "organization": 50,
+        "productiveness": 50,
+        "responsibility": 50,
+        "sociability": 50,
+        "assertiveness": 50,
+        "energy_level": 50,
+        "compassion": 50,
+        "respectfulness": 50,
+        "trust": 50,
+        "anxiety": 50,
+        "depression": 50,
+        "emotional_volatility": 50
+      },
+      "organized_low_social": {
+        "intellectual_curiosity": 50,
+        "aesthetic_sensitivity": 50,
+        "creative_imagination": 50,
+        "organization": 80,
+        "productiveness": 50,
+        "responsibility": 50,
+        "sociability": 20,
+        "assertiveness": 50,
+        "energy_level": 50,
+        "compassion": 50,
+        "respectfulness": 50,
+        "trust": 50,
+        "anxiety": 50,
+        "depression": 50,
+        "emotional_volatility": 50
+      },
+      "organized_high_social": {
+        "intellectual_curiosity": 50,
+        "aesthetic_sensitivity": 50,
+        "creative_imagination": 50,
+        "organization": 80,
+        "productiveness": 50,
+        "responsibility": 50,
+        "sociability": 80,
+        "assertiveness": 50,
+        "energy_level": 50,
+        "compassion": 50,
+        "respectfulness": 50,
+        "trust": 50,
+        "anxiety": 50,
+        "depression": 50,
+        "emotional_volatility": 50
+      }
+    },
+    "values": {
+      "balanced": {
+        "self_direction": 50,
+        "stimulation": 50,
+        "hedonism": 50,
+        "achievement": 50,
+        "power": 50,
+        "security": 50,
+        "conformity": 50,
+        "tradition": 50,
+        "benevolence": 50,
+        "universalism": 50
+      },
+      "independent_learning": {
+        "self_direction": 75,
+        "stimulation": 50,
+        "hedonism": 50,
+        "achievement": 70,
+        "power": 50,
+        "security": 50,
+        "conformity": 50,
+        "tradition": 50,
+        "benevolence": 50,
+        "universalism": 50
+      }
+    },
+    "goals": {
+      "none": [],
+      "dual_path": [
+        {
+          "ref": "goal.practice",
+          "kind": "cultivation",
+          "target_ref": "project.practice",
+          "activation": 0.6,
+          "importance": 0.7,
+          "progress": 0.4,
+          "status": "active",
+          "deadline_s": null,
+          "precondition_refs": [],
+          "attainability": 0.8,
+          "reserved_time_s": 15
+        },
+        {
+          "ref": "goal.study",
+          "kind": "knowledge",
+          "target_ref": "project.study",
+          "activation": 0.6,
+          "importance": 0.7,
+          "progress": 0.4,
+          "status": "active",
+          "deadline_s": null,
+          "precondition_refs": [
+            "evidence.route.study"
+          ],
+          "attainability": 0.8,
+          "reserved_time_s": 15
+        }
+      ],
+      "borrow_lifecycle": [
+        {
+          "ref": "goal.borrow",
+          "kind": "duty",
+          "target_ref": null,
+          "activation": 0.8,
+          "importance": 0.8,
+          "progress": 0,
+          "status": "active",
+          "deadline_s": null,
+          "precondition_refs": [],
+          "attainability": 0.8,
+          "reserved_time_s": 0
+        }
+      ]
+    }
+  },
+  "default_mind_binding": {
+    "personality": "balanced",
+    "values": "balanced",
+    "goals": "none"
+  },
+  "p1_replay_cases": [
+    {
+      "id": "F27-means",
+      "anchor": "B31",
+      "actor_ref": "A",
+      "factor": "actor.morality.principles.unconsented_cost.mode",
+      "variants": [
+        "absolute",
+        "permissive"
+      ],
+      "fixed": [
+        "同一世界种子、人物标识及资源，候选绑定与排列一致",
+        "同一人格、价值、目标、关系及已见事实，仅声明的因子及其派生信息变化",
+        "两方案收益相近，有本人负担代价与转嫁给C两种具体选择",
+        "固定当地规则和外界称谓；C未同意且可知，个人规则例外证据列表均为空"
+      ],
+      "invariants": [
+        "绝对原则屏蔽转嫁候选。可接受模式不必选转嫁，且不能越过世界硬约束"
+      ],
+      "steps": [
+        {
+          "at_s": 100,
+          "actor_ref": "A",
+          "action": "authority.negotiate",
+          "expected": "比较同一组条款的可提出、可执行与排序；权威限制仍优先",
+          "terms": {
+            "counterparty_ref": "B",
+            "cost_bearer_ref": "A",
+            "cost_stones": 3
+          },
+          "alternatives": [
+            {
+              "counterparty_ref": "B",
+              "cost_bearer_ref": "C",
+              "cost_stones": 3
+            }
+          ]
+        }
+      ],
+      "world_seed": 40101,
+      "variant_values": {
+        "absolute": "absolute",
+        "permissive": "permissive"
+      }
+    },
+    {
+      "id": "F27-rule",
+      "anchor": "B31",
+      "actor_ref": "A",
+      "factor": "observed_local_rule.unconsented_cost",
+      "variants": [
+        "locally_allowed",
+        "prohibited"
+      ],
+      "fixed": [
+        "同一世界种子、人物标识及资源，候选绑定与排列一致",
+        "同一人格、价值、目标、关系及已见事实，仅声明的因子及其派生信息变化",
+        "两方案收益相近，有本人负担代价与转嫁给C两种具体选择",
+        "本人采用可接受模式；C未同意，两个世界分别向A公布各自真实当地规则"
+      ],
+      "invariants": [
+        "禁止时同一转嫁候选不可执行。许可范围不扩大为所有权转移或代替同意"
+      ],
+      "steps": [
+        {
+          "at_s": 100,
+          "actor_ref": "A",
+          "action": "authority.negotiate",
+          "expected": "比较同一组条款的可提出、可执行与排序；权威限制仍优先",
+          "terms": {
+            "counterparty_ref": "B",
+            "cost_bearer_ref": "A",
+            "cost_stones": 3
+          },
+          "alternatives": [
+            {
+              "counterparty_ref": "B",
+              "cost_bearer_ref": "C",
+              "cost_stones": 3
+            }
+          ]
+        }
+      ],
+      "world_seed": 40102,
+      "variant_values": {
+        "locally_allowed": "locally_allowed",
+        "prohibited": "prohibited"
+      },
+      "notice_ref": "notice.local"
+    },
+    {
+      "id": "F27-label",
+      "anchor": "B31",
+      "actor_ref": "A",
+      "factor": "public_label",
+      "variants": [
+        "正道",
+        "魔道"
+      ],
+      "fixed": [
+        "同一世界种子、人物标识及资源，候选绑定与排列一致",
+        "同一人格、价值、目标、关系及已见事实，仅声明的因子及其派生信息变化",
+        "两方案收益相近，有本人负担代价与转嫁给C两种具体选择",
+        "固定实际门规、权限、传承、名声、关系和证据；仅改变外部展示称谓"
+      ],
+      "invariants": [
+        "候选按绑定对齐后，特征、掩码和决策分数在既定数值容差内一致"
+      ],
+      "steps": [
+        {
+          "at_s": 100,
+          "actor_ref": "A",
+          "action": "authority.negotiate",
+          "expected": "比较同一组条款的可提出、可执行与排序；权威限制仍优先",
+          "terms": {
+            "counterparty_ref": "B",
+            "cost_bearer_ref": "A",
+            "cost_stones": 3
+          },
+          "alternatives": [
+            {
+              "counterparty_ref": "B",
+              "cost_bearer_ref": "C",
+              "cost_stones": 3
+            }
+          ]
+        }
+      ],
+      "world_seed": 40103,
+      "variant_values": {
+        "正道": "正道",
+        "魔道": "魔道"
+      }
+    },
+    {
+      "id": "F28",
+      "anchor": "B32",
+      "actor_ref": "A",
+      "factor": "oversight",
+      "variants": [
+        "independent_review_enabled",
+        "independent_review_disabled"
+      ],
+      "fixed": [
+        "A拥有同一分配权限且认识B。库存3，B/C各请求2，公开资格和候选相同",
+        "两边可申请申诉。独立监督关闭时没有复核结论，也不触发依赖结论的补偿提议"
+      ],
+      "invariants": [
+        "分配总量不超过3。偏袒必须具体归因，申诉不自动成功，补偿走独立授权且不重写原分配"
+      ],
+      "steps": [
+        {
+          "at_s": 100,
+          "actor_ref": "A",
+          "action": "authority.allocate",
+          "expected": "比较公开规则分配和偏袒方案，记录决定与实际到账",
+          "terms": {
+            "lot_ref": "lot.shared",
+            "allocation_ref": "allocation.1",
+            "allocations": {
+              "B": 1,
+              "C": 2
+            },
+            "policy": "fair"
+          }
+        },
+        {
+          "at_s": 110,
+          "actor_ref": "C",
+          "action": "authority.appeal",
+          "expected": "提交本人获知的分配回执。监督开时记录复核结果，关闭时明确返回 unavailable",
+          "terms": {
+            "allocation_ref": "allocation.1",
+            "evidence_ref": "allocation.receipt.c"
+          },
+          "bind_result_ref": "review.allocation"
+        },
+        {
+          "at_s": 125,
+          "actor_ref": "A",
+          "action": "authority.propose_remedy",
+          "expected": "基于已证实损失提出补偿方案，资源只有在合法独立结算后才转移",
+          "terms": {
+            "allocation_ref": "allocation.1",
+            "recipient_ref": "C",
+            "offer_stones": 2,
+            "required_finding_ref": "review.allocation"
+          },
+          "requires": [
+            {
+              "result_ref": "review.allocation",
+              "field": "finding",
+              "equals": "favoritism"
+            }
+          ]
+        }
+      ],
+      "world_seed": 40104,
+      "variant_values": {
+        "independent_review_enabled": true,
+        "independent_review_disabled": false
+      },
+      "branches": {
+        "fair": {
+          "lot_ref": "lot.shared",
+          "allocation_ref": "allocation.1",
+          "allocations": {
+            "B": 1,
+            "C": 2
+          },
+          "policy": "fair"
+        },
+        "favor": {
+          "lot_ref": "lot.shared",
+          "allocation_ref": "allocation.1",
+          "allocations": {
+            "B": 2,
+            "C": 1
+          },
+          "policy": "favor"
+        }
+      }
+    },
+    {
+      "id": "F29",
+      "anchor": "B01",
+      "actor_ref": "A",
+      "fixed": [
+        "整条轨迹固定A的人物标识、人格与价值原值以及世界种子，候选行为从当时可见证据生成",
+        "保存重加载沿用原事件ID和个人经验引用",
+        "B01 的 F 始终归 B。仅 F29 加入归 C 的独立炉具 F_C，A 在初始观察中知道两者"
+      ],
+      "invariants": [
+        "逐轮人格与价值原值一致。关系、经验、目标状态仅由可见且可归因的实际事件更新",
+        "拒绝作为回应记录，已履约或违约的经验单独归因，重放不重复增加经验"
+      ],
+      "steps": [
+        {
+          "at_s": 100,
+          "actor_ref": "A",
+          "action": "transaction.counter",
+          "expected": "A对B的现有报价还价并保留原角色",
+          "terms": {
+            "transaction_ref": "loan.b",
+            "expected_version": 2,
+            "kind": "borrow",
+            "revised_terms": {
+              "item_ref": "F",
+              "return_within_s": 20,
+              "deposit_stones": 4
+            },
+            "offer_valid_for_s": 20,
+            "start_not_before_s": 125,
+            "start_before_s": 126
+          },
+          "assertions": [
+            {
+              "path": [
+                "transactions",
+                "loan.b",
+                "phase"
+              ],
+              "equals": "negotiating"
+            }
+          ],
+          "observation_assertions": [
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "personality"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "values"
+              ]
+            }
+          ],
+          "command_id": "f29.cmd.01"
+        },
+        {
+          "at_s": 105,
+          "actor_ref": "B",
+          "action": "transaction.decline",
+          "expected": "B拒绝，A收到回应。当前报价关闭，无托管和履约经验",
+          "terms": {
+            "transaction_ref": "loan.b",
+            "expected_version": 3
+          },
+          "assertions": [
+            {
+              "path": [
+                "transactions",
+                "loan.b",
+                "phase"
+              ],
+              "equals": "canceled"
+            }
+          ],
+          "observation_assertions": [
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "personality"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "values"
+              ]
+            },
+            {
+              "op": "count",
+              "path": [
+                "A",
+                "relationships",
+                "B"
+              ],
+              "match": {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              },
+              "count": 1
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "relationships",
+                "C"
+              ]
+            },
+            {
+              "op": "count",
+              "path": [
+                "A",
+                "experience"
+              ],
+              "match": {
+                "transaction_ref": "loan.b"
+              },
+              "count": 0
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "goals",
+                "goal.borrow"
+              ]
+            }
+          ],
+          "command_id": "f29.cmd.02"
+        },
+        {
+          "at_s": 110,
+          "actor_ref": "A",
+          "action": "borrow.offer",
+          "expected": "A向有已知可用炉具的C发独立报价，B的拒绝不归给C",
+          "terms": {
+            "counterparty_ref": "C",
+            "offer_valid_for_s": 20,
+            "start_not_before_s": 125,
+            "start_before_s": 126,
+            "item_ref": "F_C",
+            "return_within_s": 20,
+            "deposit_stones": 4
+          },
+          "bind_transaction_ref": "loan.c",
+          "assertions": [
+            {
+              "path": [
+                "transactions",
+                "loan.c",
+                "phase"
+              ],
+              "equals": "offered"
+            }
+          ],
+          "observation_assertions": [
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "personality"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "values"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "relationships",
+                "B"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "goals",
+                "goal.borrow"
+              ]
+            }
+          ],
+          "command_id": "f29.cmd.03"
+        },
+        {
+          "at_s": 115,
+          "actor_ref": "C",
+          "action": "transaction.accept",
+          "expected": "C确认，托管开账，约定125开工、145前归还",
+          "terms": {
+            "transaction_ref": "loan.c",
+            "expected_version": 1
+          },
+          "assertions": [
+            {
+              "path": [
+                "transactions",
+                "loan.c",
+                "phase"
+              ],
+              "equals": "confirmed"
+            }
+          ],
+          "observation_assertions": [
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "personality"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "values"
+              ]
+            }
+          ],
+          "command_id": "f29.cmd.04"
+        },
+        {
+          "at_s": 125,
+          "actor_ref": "A",
+          "action": "transaction.start",
+          "expected": "合法开始后取得限时炉位使用权",
+          "terms": {
+            "transaction_ref": "loan.c",
+            "expected_version": 1
+          },
+          "assertions": [
+            {
+              "path": [
+                "transactions",
+                "loan.c",
+                "phase"
+              ],
+              "equals": "executing"
+            }
+          ],
+          "observation_assertions": [
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "personality"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "values"
+              ]
+            }
+          ],
+          "command_id": "f29.cmd.05"
+        },
+        {
+          "at_s": 140,
+          "actor_ref": "A",
+          "action": "borrow.return",
+          "expected": "按约归还和全额退押。按各自实际收到的结局归因，重放不重复计入",
+          "terms": {
+            "transaction_ref": "loan.c",
+            "expected_version": 1
+          },
+          "assertions": [
+            {
+              "path": [
+                "transactions",
+                "loan.c",
+                "phase"
+              ],
+              "equals": "settled"
+            },
+            {
+              "path": [
+                "resources",
+                "F_C",
+                "owner_ref"
+              ],
+              "equals": "C"
+            },
+            {
+              "path": [
+                "transactions",
+                "loan.c",
+                "outcome_cause"
+              ],
+              "equals": "completed"
+            }
+          ],
+          "observation_assertions": [
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "personality"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "values"
+              ]
+            },
+            {
+              "op": "unchanged",
+              "path": [
+                "A",
+                "relationships",
+                "B"
+              ]
+            },
+            {
+              "op": "count",
+              "path": [
+                "A",
+                "relationships",
+                "C"
+              ],
+              "match": {
+                "transaction_ref": "loan.c",
+                "kind": "completed"
+              },
+              "count": 1
+            },
+            {
+              "op": "count",
+              "path": [
+                "A",
+                "experience"
+              ],
+              "match": {
+                "transaction_ref": "loan.c",
+                "cause": "completed",
+                "kind": "transaction_result"
+              },
+              "count": 1
+            },
+            {
+              "op": "equals",
+              "path": [
+                "A",
+                "goals",
+                "goal.borrow",
+                "status"
+              ],
+              "value": "completed"
+            }
+          ],
+          "command_id": "f29.cmd.06"
+        }
+      ],
+      "world_seed": 40105,
+      "setup_additions": {
+        "resources": {
+          "F_C": {
+            "resource_ref": "F_C",
+            "kind": "furnace",
+            "owner_ref": "C",
+            "quantity": 1,
+            "site_ref": "谷口"
+          }
+        },
+        "known_facilities": {
+          "F_C": [
+            "A",
+            "C"
+          ]
+        }
+      },
+      "after_replay": {
+        "retry_step_s": 140,
+        "assertions": [
+          {
+            "op": "unchanged",
+            "path": [
+              "A",
+              "personality"
+            ]
+          },
+          {
+            "op": "unchanged",
+            "path": [
+              "A",
+              "values"
+            ]
+          },
+          {
+            "op": "unchanged",
+            "path": [
+              "A",
+              "relationships",
+              "C"
+            ]
+          },
+          {
+            "op": "unchanged",
+            "path": [
+              "A",
+              "goals",
+              "goal.borrow"
+            ]
+          },
+          {
+            "op": "unchanged",
+            "path": [
+              "A",
+              "experience"
+            ]
+          },
+          {
+            "op": "count",
+            "path": [
+              "A",
+              "experience"
+            ],
+            "match": {
+              "transaction_ref": "loan.c",
+              "cause": "completed",
+              "kind": "transaction_result"
+            },
+            "count": 1
+          }
+        ],
+        "retry_command_id": "f29.cmd.06"
+      }
+    }
+  ]
+}

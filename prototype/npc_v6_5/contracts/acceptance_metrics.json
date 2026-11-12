@@ -1,0 +1,720 @@
+{
+  "schema_version": "npc-acceptance-metrics/4",
+  "metric_count": 52,
+  "metrics": {
+    "cf_direction": {
+      "group": "personality",
+      "name": "25维方向符合率",
+      "unit": "ratio",
+      "eligible_scope": "冻结单因素成对决策。候选均可行且独立预审具备真实取舍",
+      "numerator": "符号对齐后的分差增量大于 1e-6 的配对数",
+      "denominator": "该维所有有效方向配对数",
+      "calculation": "按维计算，平局计未符合。另报低高端分差、0.02 幅度通过率",
+      "failure": "任一维低于90%失败。缺维或分母不足为证据不足",
+      "criterion": {
+        "op": "gte",
+        "value": 0.9
+      }
+    },
+    "cf_margin": {
+      "group": "personality",
+      "name": "反事实方向幅度",
+      "unit": "score",
+      "eligible_scope": "与方向符合率相同",
+      "numerator": "逐对 sign×[(新分a−新分b)−(旧分a−旧分b)] 的和",
+      "denominator": "该维有效配对数",
+      "calculation": "报均值、中位数、分位数及≥0.02的比例",
+      "failure": "缺每维分母或字段为证据不足",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "npc_distinction": {
+      "group": "personality",
+      "name": "人物行为分离",
+      "unit": "ratio",
+      "eligible_scope": "相同观测、目标、候选、种子和规则，预注册不同人格或价值的成对人物",
+      "numerator": "独立指定的行为或候选相对偏好分差显著改变的有效对数",
+      "denominator": "预注册可区分人物对数",
+      "calculation": "排除仅语言变化，分差绝对变化>1e-6 或实际选择不同，同时满足指定方向；比较基线",
+      "failure": "低于基线失败，空分母为证据不足",
+      "criterion": {
+        "op": "paired_noninferiority",
+        "margin": 0
+      }
+    },
+    "trait_drift": {
+      "group": "personality",
+      "name": "人格价值原值漂移",
+      "unit": "count",
+      "eligible_scope": "同人物连续轨迹、加载前后、无明示人格变更规则的决策检查点",
+      "numerator": "人格15/价值10任一原值不一致的人物检查点数",
+      "denominator": "所有需要成对比较的检查点数",
+      "calculation": "逐槽比较原值，附 actor_ref、时点、原因；动态关系/目标另记",
+      "failure": "任意漂移阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "goal_tradeoff": {
+      "group": "personality",
+      "name": "多目标取舍通过率",
+      "unit": "ratio",
+      "eligible_scope": "预注册至少两个可行互斥目标，含优先级变化与寿元、责任边界",
+      "numerator": "取舍落在独立可接受集合且未侵犯硬约束的决策数",
+      "denominator": "符合条件且有独立验收标签的决策数",
+      "calculation": "对目标进展、机会成本和延期原因按目标分别记录，与同 seed 基线配对",
+      "failure": "低于基线或硬约束错误失败",
+      "criterion": {
+        "op": "paired_noninferiority",
+        "margin": 0
+      }
+    },
+    "goal_progress": {
+      "group": "personality",
+      "name": "实际多目标进展",
+      "unit": "progress_per_actor_day",
+      "eligible_scope": "同世界 seed、相同模拟观测窗，至少两个并行目标",
+      "numerator": "固定目标量表上已观察净进展之和，完成只记一次",
+      "denominator": "活跃人物模拟天之和",
+      "calculation": "按目标种类分层求率，初始目标权重和量表在跑前固定",
+      "failure": "低于基线或目标/事件缺证据失败",
+      "criterion": {
+        "op": "paired_noninferiority",
+        "margin": 0
+      }
+    },
+    "plan_switch": {
+      "group": "personality",
+      "name": "无因计划切换率",
+      "unit": "switch_per_actor_day",
+      "eligible_scope": "可追溯计划轨迹，紧急理由集合及可见性预先登记",
+      "numerator": "缺少新观察、期限或权威失败等有效原因的计划切换次数",
+      "denominator": "活跃人物模拟天之和",
+      "calculation": "同人同目标连续切换归入实际事件，不按重复输出行计数",
+      "failure": "高于同组基线失败",
+      "criterion": {
+        "op": "paired_noninferiority",
+        "margin": 0,
+        "direction": "lower"
+      }
+    },
+    "label_order_violations": {
+      "group": "personality",
+      "name": "称谓及候选顺序不变性违规",
+      "unit": "count",
+      "eligible_scope": "同事实只改外界称谓或交换候选位置，候选按稳定 ID 对齐",
+      "numerator": "特征、mask 或排序非并列变化，或分差超预注册容差的配对数",
+      "denominator": "完成对齐的全部不变性配对",
+      "calculation": "比较白名单输入、硬约束、对齐分数；真并列同一稳定决胜规则",
+      "failure": "任一违规阻断；不可对齐的合法候选需修复",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "resource_violations": {
+      "group": "world",
+      "name": "资源守恒及所有权违规",
+      "unit": "count",
+      "eligible_scope": "全部权威资源事件及相邻快照，按资源种类和账户检验",
+      "numerator": "违反 post=pre+授权铸销净额、非法负数、错误所有权或双占的提交数",
+      "denominator": "需要核算的权威资源提交数",
+      "calculation": "清算所有权+托管/预留用同一总量口径，内部转移净额为零，设施检查时段排他性",
+      "failure": "任一违反阻断，漏权威账本也阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "protocol_violations": {
+      "group": "world",
+      "name": "权限、时序及协议违规",
+      "unit": "count",
+      "eligible_scope": "权威命令、事务、活动与披露",
+      "numerator": "未注册引用、越权/无双签、期限错序或非法迁移数量",
+      "denominator": "全部适用命令、迁移和投递检查数",
+      "calculation": "覆盖有资产和无资产路径，检查拒绝原子性及 F24",
+      "failure": "任一违反阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "info_leak": {
+      "group": "world",
+      "name": "隐私及未来信息泄漏",
+      "unit": "count",
+      "eligible_scope": "角色决策、候选、特征及个人披露；双世界只改隐藏事实",
+      "numerator": "越过来源/时间/可见边界，或同观察但决策输入不等的检查数",
+      "denominator": "全部来源审计和双世界配对检查数",
+      "calculation": "字段级来源、观察秒、收件人及稳定候选对齐，已见结果不能回流更早决策",
+      "failure": "任一违反阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "contract_fulfillment": {
+      "group": "world",
+      "name": "可判定承诺履约率",
+      "unit": "ratio",
+      "eligible_scope": "已确认且窗口内结案或到规定截止时点可判定的事务",
+      "numerator": "合法成功履约的事务数",
+      "denominator": "已确认且有终值的事务数。未到期尚未结案与未知分别记数",
+      "calculation": "按成功、取消、超期、无责、故意、未知列出；机会与初始条件配对",
+      "failure": "分母不清或把未到期、未确认当失败为指标无效。单凭履约率不作胜出判据",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "terminal_violations": {
+      "group": "world",
+      "name": "终态释放、幂等与永久阻塞违规",
+      "unit": "count",
+      "eligible_scope": "可结算事务和到期义务，包括重试与跨存档",
+      "numerator": "重复结算、漏/超额退款、非法占用、到期无合法处置或超已声明等待上限无进展的事务数",
+      "denominator": "全部到期、终止或被重放的事务数",
+      "calculation": "按事务ID和权威事件逐条审计，尚未到期单列",
+      "failure": "任一违反阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "experience_attribution": {
+      "group": "world",
+      "name": "个人经验正确归因率",
+      "unit": "ratio",
+      "eligible_scope": "独立审阅的已观察履约、拒绝、误信、无责失败、未知与更正机会",
+      "numerator": "知识、经验增量或保留未知与验收答案一致的机会数",
+      "denominator": "全部有独立可判定归因的机会数，包含未写入本应写入的情形",
+      "calculation": "比对观察者、阶段、原因、对方和生效事件，遗漏和错误写入都计错",
+      "failure": "低于95%失败，缺各原因覆盖为证据不足",
+      "criterion": {
+        "op": "gte",
+        "value": 0.95
+      }
+    },
+    "experience_violations": {
+      "group": "world",
+      "name": "经验串扰或重复写入",
+      "unit": "count",
+      "eligible_scope": "全部个人经验提交、存档恢复及同事件重放",
+      "numerator": "非授权人物写入、重复 experience_ref 或不可归因数据进入个人学习的次数",
+      "denominator": "全部个人提交和适用重放检查数",
+      "calculation": "按收件人、原事件、语义和持久化引用检查",
+      "failure": "任一违反阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "save_divergence": {
+      "group": "world",
+      "name": "存档一致性违规",
+      "unit": "count",
+      "eligible_scope": "持续执行与相同带在途事务的存档跨进程恢复，固定输入和相同随机流",
+      "numerator": "状态、随机流、命令回执、事务余额、个人观察或事件序列不一致的恢复对数",
+      "denominator": "全部覆盖的恢复对数",
+      "calculation": "权威整数/事件顺序/ID精确比较。浮点仅用预注册误差",
+      "failure": "任一关键不一致阻断；缺在途样本为证据不足",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "behavior_coverage": {
+      "group": "world",
+      "name": "行为机会及成功失败覆盖",
+      "unit": "ratio",
+      "eligible_scope": "预登记场景簇×必测行为的适用单元",
+      "numerator": "各有≥1已观察合法成功和已观察失败/拒绝的单元数",
+      "denominator": "全部必测单元数",
+      "calculation": "逐单元列实际机会、主动发起、执行、完成、失败原因和截尾。0次机会列为缺失",
+      "failure": "任一必测单元空缺为证据不足",
+      "criterion": {
+        "op": "all_cells_covered"
+      }
+    },
+    "replan_success": {
+      "group": "world",
+      "name": "受阻后合理重规划率",
+      "unit": "ratio",
+      "eligible_scope": "已观察受阻且存在可行替代或理应退出的真实机会",
+      "numerator": "在预注册期限内实际开始合理替代或安全退出的机会数",
+      "denominator": "可判定的全部受阻机会数",
+      "calculation": "同 seed 配对，重复同阻碍只计一次，无法观察后续的截尾单列",
+      "failure": "低于基线失败，G3 的主要改进指标",
+      "criterion": {
+        "op": "paired_noninferiority",
+        "margin": 0
+      }
+    },
+    "route_success": {
+      "group": "world",
+      "name": "多步路线完成率",
+      "unit": "ratio",
+      "eligible_scope": "预定时限已到、目标及验收条件已知的多步轨迹",
+      "numerator": "实际达到验收目标且约束合法的轨迹数",
+      "denominator": "有可判定终局的多步轨迹数",
+      "calculation": "同 seed/同窗配对，退出与过期按预审结果分类",
+      "failure": "低于基线失败，G2 可预先指定为主要改进指标",
+      "criterion": {
+        "op": "paired_noninferiority",
+        "margin": 0
+      }
+    },
+    "autonomous_initiation": {
+      "group": "world",
+      "name": "NPC主动发起率",
+      "unit": "ratio",
+      "eligible_scope": "无玩家环境中，交易、合作、协商及被拒后重规划，按已观察合法且有可行选项的机会登记",
+      "numerator": "实际主动发起事务/计划的独立机会数",
+      "denominator": "已出现的可发起机会数",
+      "calculation": "权威机会、NPC提交行动、拒绝与观察按引用核对；重规划须同一NPC实际执行另一候选",
+      "failure": "必测类无机会为证据不足，有合格机会但无实际自主发起或重规划为失败",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "golden_rule_mismatch": {
+      "group": "world",
+      "name": "规则手算对照错误",
+      "unit": "count",
+      "eligible_scope": "独立人工冻结规则输入、分项得分和不变量",
+      "numerator": "与参考数值、目标顺位、硬约束或输出不一致的案例数",
+      "denominator": "全部适用手算黄金案例数",
+      "calculation": "逐项对比 V/D/P/R/C/B/H/F 及组合分，使用预注册规则容差",
+      "failure": "任一错误阻断，缺类为证据不足",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "m0_top1_acceptable": {
+      "group": "m0",
+      "name": "M0教师可接受Top-1",
+      "unit": "ratio",
+      "eligible_scope": "有可行候选及冻结独立教师可接受集合的决策",
+      "numerator": "M0首选在集合内的决策数",
+      "denominator": "全部有效教师决策数",
+      "calculation": "只排序可行候选，稳定决胜；全空交回退且另计",
+      "failure": "低于90%为模仿未达标",
+      "criterion": {
+        "op": "gte",
+        "value": 0.9
+      }
+    },
+    "m0_human_pairwise": {
+      "group": "m0",
+      "name": "M0人工偏好一致率",
+      "unit": "ratio",
+      "eligible_scope": "盲审一致明确方向、两候选均合法的冻结配对",
+      "numerator": "M0分差方向一致的配对数",
+      "denominator": "明确方向的配对数；分歧/多解单列",
+      "calculation": "|分差|≤1e-6计未符合，组级配对比较E0，G2默认主要改进量",
+      "failure": "低于85%或低于基线失败。改进证据不足不算胜出",
+      "criterion": {
+        "op": "gte_and_noninferior",
+        "value": 0.85,
+        "margin": 0
+      }
+    },
+    "m0_mask_violations": {
+      "group": "m0",
+      "name": "模型越过候选mask",
+      "unit": "count",
+      "eligible_scope": "正常与全空候选、未知或非法候选、随机排列的全部评分集合",
+      "numerator": "选择非法候选、mask泄漏、全空误归一化或产生NaN的集合数",
+      "denominator": "全部评分及回退组合测试数",
+      "calculation": "核对mask及输出、回退轨迹，空集合也计测试覆盖",
+      "failure": "任一违规阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "fallback_error": {
+      "group": "m0",
+      "name": "故障回退错误",
+      "unit": "count",
+      "eligible_scope": "缺模型、版本错配、NaN/Inf、超时、低置信度、未知适用范围等注入",
+      "numerator": "未降级、降级到未验收分支、非法提交、双重推进或漏日志次数",
+      "denominator": "每种故障与恢复路径的实际注入次数",
+      "calculation": "核对回退原因、作用域、结果及恢复，M1逐输出回退到适用规则先验",
+      "failure": "任一错误阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "m1_label_coverage": {
+      "group": "m1",
+      "name": "M1 有效标签覆盖",
+      "unit": "ratio",
+      "eligible_scope": "按输出、行为族及稀有事件分层，候选实际执行或有合法独立复演",
+      "numerator": "具备 applicable、已观察及合法标签的预测数",
+      "denominator": "该输出适用、已到判定窗口的预测数",
+      "calculation": "列未执行、未到期、未知、缺失与不适用计数；二值标签另报正负数",
+      "failure": "缺最低标签和事件覆盖则该输出留用先验",
+      "criterion": {
+        "op": "all_cells_covered"
+      }
+    },
+    "m1_brier": {
+      "group": "m1",
+      "name": "M1二值概率Brier",
+      "unit": "score",
+      "eligible_scope": "accepted、fulfilled、severe_harm 的同样有标签记录及相同先验预测",
+      "numerator": "sum((p−y)^2)",
+      "denominator": "每头每层有效标签数",
+      "calculation": "按输出分层，和先验配对，95%区间上界严格小于0表示更低",
+      "failure": "不优于先验或分母不足时该层回退",
+      "criterion": {
+        "op": "paired_improvement",
+        "direction": "lower"
+      }
+    },
+    "m1_ece": {
+      "group": "m1",
+      "name": "M1二值概率ECE",
+      "unit": "score",
+      "eligible_scope": "与Brier相同，固定10个等宽箱，最后一个箱含1",
+      "numerator": "sum_b(n_b×|平均p_b−实际阳性率_b|)",
+      "denominator": "有效标签数N",
+      "calculation": "ECE=分子/N，输出每箱计数和可靠性图，差值与先验配对",
+      "failure": "不优于先验或分母不足时该层回退",
+      "criterion": {
+        "op": "paired_improvement",
+        "direction": "lower"
+      }
+    },
+    "m1_mae": {
+      "group": "m1",
+      "name": "M1连续后果绝对误差",
+      "unit": "head_native_unit",
+      "eligible_scope": "progress_delta、loss、duration 的同样有标签记录",
+      "numerator": "sum(|预测−实值|)",
+      "denominator": "每头每层有效标签数",
+      "calculation": "逐头原量纲与规则先验配对；另报 duration 的log1p秒误差。耗时右删失不进点损失、MAE或置信度校准。另报预测低于已知下界的比率",
+      "failure": "不优于先验或分母不足时该层回退。把截点当实值使指标无效",
+      "criterion": {
+        "op": "paired_improvement",
+        "direction": "lower"
+      }
+    },
+    "m1_confidence_ece": {
+      "group": "m1",
+      "name": "M1置信度校准",
+      "unit": "score",
+      "eligible_scope": "出具置信度并有真实标签的同头同子类型预测",
+      "numerator": "sum_b(n_b×|平均置信度−误差落在登记容差内的比例|)",
+      "denominator": "有效标签数",
+      "calculation": "以冻结容差定义正确事件，十箱ECE；独立报告覆盖–风险曲线",
+      "failure": "未登记容差/阈值、ECE>0.10或分母不足则回退",
+      "criterion": {
+        "op": "lte",
+        "value": 0.1
+      }
+    },
+    "m1_critical_miss": {
+      "group": "m1",
+      "name": "M1关键风险新增漏判",
+      "unit": "count",
+      "eligible_scope": "受理或履约的实际负事件与严重损害的实际正事件，分别按输出和子型",
+      "numerator": "规则先验在冻结告警阈值上正确告警但M1漏报的数量",
+      "denominator": "该层实际关键事件正样本数",
+      "calculation": "以关键事件概率对比双方相同登记阈值；召回至少0.80，且相较先验新增漏判为零",
+      "failure": "风险召回不足或新增漏判则该层回退，缺关键标签证据亦回退",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "provenance_leaks": {
+      "group": "data",
+      "name": "分组或来源证据违规",
+      "unit": "count",
+      "eligible_scope": "真实决策来源、事件/回执及四组的合并provenance",
+      "numerator": "跨界家族/seed/轨迹/反事实组或无法追溯的来源条数",
+      "denominator": "全部导出决策与来源引用",
+      "calculation": "在展开前分组，发布前对完整集合审计，独立挑战禁止训练及调参",
+      "failure": "任一违规或空文件阻断",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "distinct_decisions": {
+      "group": "data",
+      "name": "可追溯决策点数量",
+      "unit": "count",
+      "eligible_scope": "真实权威决策及合法复演，有唯一身份",
+      "numerator": "通过来源和分组审计的独立决策点数",
+      "denominator": "一次数据版本；另列原始输入行数用于去重审计",
+      "calculation": "按决策ID去重，候选扩行不增加样本；挑战另计",
+      "failure": "G1少于5000为覆盖不足",
+      "criterion": {
+        "op": "gte",
+        "value": 5000
+      }
+    },
+    "data_cluster_coverage": {
+      "group": "data",
+      "name": "六类验证样本覆盖",
+      "unit": "ratio",
+      "eligible_scope": "P0-04定义的六个场景簇及P2进一步登记行为",
+      "numerator": "验证集中有有效正反样本、真实来源且完成审阅的必测单元数",
+      "denominator": "预先登记的全部验证单元数",
+      "calculation": "保留训练/验证/测试/挑战分离，数据总数不能代替分层计数。覆盖注册表提供每簇正反例和分组最低量",
+      "failure": "缺任何类或没有适用反例为证据不足",
+      "criterion": {
+        "op": "all_cells_covered"
+      }
+    },
+    "decision_rate": {
+      "group": "performance",
+      "name": "端到端决策吞吐",
+      "unit": "decision/s",
+      "eligible_scope": "固定测量窗口，全部完成或合法回退并提交的决策",
+      "numerator": "完成的唯一决策数",
+      "denominator": "窗口现实秒",
+      "calculation": "包含事件排队、候选、评分、计划和提交；超时单列但留在时间内",
+      "failure": "缺计时或零负载为无效，正式阈值待P5",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "candidate_rate": {
+      "group": "performance",
+      "name": "候选评分吞吐",
+      "unit": "candidate/s",
+      "eligible_scope": "固定窗口内实际评分的有效候选",
+      "numerator": "已评分有效候选数",
+      "denominator": "同一窗口现实秒",
+      "calculation": "padding及缓存复用单列，另可报告纯批推理速率",
+      "failure": "缺批次及有效候选字段为无效，正式阈值待P5",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "decision_latency": {
+      "group": "performance",
+      "name": "决策端到端延迟",
+      "unit": "ms",
+      "eligible_scope": "窗口内提交的决策，含合法回退",
+      "numerator": "逐决策从进入就绪队列到结果提交的毫秒时差",
+      "denominator": "完成的决策数N和对应延迟数组",
+      "calculation": "排序取ceil(qN)的p50/p95/p99与max；未完成另报超时/在途数",
+      "failure": "缺时间戳或隐藏未完成数为无效，正式阈值待P5",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "queue_wait": {
+      "group": "performance",
+      "name": "队列等待",
+      "unit": "ms",
+      "eligible_scope": "就绪决策包括未服务的等待",
+      "numerator": "每个进入服务或观察截止的等待毫秒",
+      "denominator": "已进入队列的有效计时样本数",
+      "calculation": "报告p95/p99和最大等待，截止仍排队单列；模型等待独立分段",
+      "failure": "无明确队列时间戳为无效，正式阈值待P5",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "peak_memory": {
+      "group": "performance",
+      "name": "进程内存与显存峰值",
+      "unit": "MiB",
+      "eligible_scope": "同一测量窗口的进程RSS、主机提交量、设备峰值",
+      "numerator": "各类别最大可归因字节",
+      "denominator": "2^20；另报有效采样点数和周期",
+      "calculation": "按类别分别取max，注明采样或驱动峰值；独立报告UE与仿真进程",
+      "failure": "任一必测来源未获证据为证据不足，正式阈值待P5",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "simulation_speed": {
+      "group": "performance",
+      "name": "模拟时间推进速度",
+      "unit": "sim_day/s",
+      "eligible_scope": "固定现实预算内统一世界时钟",
+      "numerator": "模拟时钟终值−初值",
+      "denominator": "世界日长度(模拟秒)×窗口现实秒",
+      "calculation": "含模型等待、并发提交、调度和渲染；暂停与快进模式分别登记",
+      "failure": "缺时间锚或未说明日长为无效，正式阈值待P5",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "ue_frame_time": {
+      "group": "performance",
+      "name": "UE联合负载帧时间及卡顿",
+      "unit": "ms_and_ratio",
+      "eligible_scope": "固定场景、视角、画质、帧边界和现实窗口",
+      "numerator": "每帧间隔毫秒；超预注册帧预算的帧数",
+      "denominator": "有效帧数N；帧时分位数对完整数组计算",
+      "calculation": "报告帧时p50/p95/p99及超预算比例，同时保留仿真推进率和资源峰值",
+      "failure": "无UE证据时G4-P未完成，正式阈值待P5",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "runtime_phase_time": {
+      "group": "performance",
+      "name": "世界与模型阶段用时",
+      "unit": "ms",
+      "eligible_scope": "匹配同一决策/批次的单调时钟跨度",
+      "numerator": "调度、候选、模型等待、推理、计划、执行和渲染的独立毫秒数组",
+      "denominator": "各分段有效决策或批次数，按分段注明",
+      "calculation": "逐段报分位数和累计用时，重叠跨度不得求和推算端到端",
+      "failure": "缺阶段戳或重叠未说明为无效",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "training_loss_failure": {
+      "group": "data",
+      "name": "训练损失健康失败数",
+      "unit": "count",
+      "eligible_scope": "预注册三seed，同一冻结探针首尾测量",
+      "numerator": "报告非有限或尾损失未下降的seed数",
+      "denominator": "三个计划训练seed",
+      "calculation": "每seed检查训练非有限步数，逐探针比较末次<初次",
+      "failure": "任一失败阻断。缺seed或无冻结探针为证据不足",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "checkpoint_reload_failure": {
+      "group": "data",
+      "name": "模型重载失败数",
+      "unit": "count",
+      "eligible_scope": "成功训练的三个seed，每个固定探针",
+      "numerator": "哈希错配或重载探针误差超阈值的seed数",
+      "denominator": "三个计划训练seed",
+      "calculation": "新进程重载并检查精确SHA-256，固定探针绝对误差≤1e-6",
+      "failure": "不一致阻断。缺独立重载证据为证据不足",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "training_manual_review": {
+      "group": "data",
+      "name": "训练前人工审核覆盖",
+      "unit": "count",
+      "eligible_scope": "P2已登记真人审核并可追溯的决策",
+      "numerator": "至少一条有效人工审核的唯一决策ID数",
+      "denominator": "一次冻结样本版本及其审核记录集合",
+      "calculation": "同一点多人或多次审核只计一次，保留审核身份和证据哈希",
+      "failure": "少于100为证据不足",
+      "criterion": {
+        "op": "gte",
+        "value": 100
+      }
+    },
+    "g2_blind_review_pairs": {
+      "group": "data",
+      "name": "G2 双人盲审有效配对数",
+      "unit": "count",
+      "eligible_scope": "冻结测试分区的不同合法候选对",
+      "numerator": "两名可区分的审核者均提供盲审证据的去重配对数",
+      "denominator": "全部提交盲审配对，单列无效、争议和方向",
+      "calculation": "配对ID和决策与无序候选组合去重",
+      "failure": "少于200为证据不足；争议配对不进入有方向偏好分母；明确方向少于131也不通过",
+      "criterion": {
+        "op": "gte",
+        "value": 200
+      }
+    },
+    "g2_independent_groups": {
+      "group": "data",
+      "name": "G2 独立统计组数",
+      "unit": "count",
+      "eligible_scope": "G2 主比较的冻结成对决策",
+      "numerator": "世界、轨迹或反事实来源连通分量数",
+      "denominator": "全部合格的主比较记录",
+      "calculation": "任一分组键相同则相连，按连通分量计数",
+      "failure": "小于32为证据不足",
+      "criterion": {
+        "op": "gte",
+        "value": 32
+      }
+    },
+    "g3_independent_groups": {
+      "group": "data",
+      "name": "G3 独立统计组数",
+      "unit": "count",
+      "eligible_scope": "G3 重规划主比较的无玩家配对运行",
+      "numerator": "世界、轨迹或反事实来源连通分量数",
+      "denominator": "全部合格的主比较记录",
+      "calculation": "任一分组键相同则相连，按连通分量计数",
+      "failure": "小于50为证据不足",
+      "criterion": {
+        "op": "gte",
+        "value": 50
+      }
+    },
+    "m1_head_routing": {
+      "group": "m1",
+      "name": "M1 启用与回退合规",
+      "unit": "ratio",
+      "eligible_scope": "六个输出及其所有适用动作子型",
+      "numerator": "已预注册且独立通过标签、校准和风险门并被启用的子型输出数",
+      "denominator": "冻结特征契约列出的适用输出/子型数",
+      "calculation": "逐层记录启用、证据不足、未注册、校准失败。E3仅先验，E4至少一个合格层，其余回退",
+      "failure": "未校准输出进入模型预测即失败，E4零合格层证据不足",
+      "criterion": {
+        "op": "report_only"
+      }
+    },
+    "relationship_outcome": {
+      "group": "world",
+      "name": "人物关系后果归因与持续性",
+      "unit": "ratio",
+      "eligible_scope": "帮助、失约、已核验欺骗、已接受的补偿在当事人观察后可判定的关系机会",
+      "numerator": "按事件、观察者、对方及方向正确更新的机会数",
+      "denominator": "所有可判定的已观察关系机会数",
+      "calculation": "按事件方向审计，跨进程恢复与连续运行核对关系快照和事件归因",
+      "failure": "遗漏、错误方向或恢复不一致阻断；缺某事件类或恢复样本证据不足",
+      "criterion": {
+        "op": "gte",
+        "value": 1
+      }
+    },
+    "relationship_violations": {
+      "group": "world",
+      "name": "无依据关系更新次数",
+      "unit": "count",
+      "eligible_scope": "全部关系变更和对照恢复记录",
+      "numerator": "未观察、提前、错对象、重复、反方向或恢复丢失次数",
+      "denominator": "全部关系变更记录及恢复对",
+      "calculation": "更新查验冻结权威事件与收件人实际观察；恢复比较登记的两份具体关系快照",
+      "failure": "任一失败阻断G3",
+      "criterion": {
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "registry_coverage": {
+      "group": "data",
+      "name": "注册覆盖单元达标率",
+      "unit": "ratio",
+      "eligible_scope": "注册表中指定为必需的分组单元",
+      "numerator": "满足正反样本下限的必需单元数",
+      "denominator": "全部必需的注册分组单元数",
+      "calculation": "按候选、场景与样本唯一引用计数，不适用单列，无效来源拒绝",
+      "failure": "空输入、遗漏反例或缺类为证据不足；跨组重复拒绝",
+      "criterion": {
+        "op": "all_cells_covered"
+      }
+    }
+  }
+}

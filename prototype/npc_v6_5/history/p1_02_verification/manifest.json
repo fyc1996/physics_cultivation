@@ -1,0 +1,163 @@
+{
+  "stage": "P1-02",
+  "status": "passed",
+  "started_at": "2026-12-05T15:54:51.940129+00:00",
+  "finished_at": "2026-12-05T15:55:11.127264+00:00",
+  "environment": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "win-amd64",
+    "executable": "D:\\anaconda3\\python.exe"
+  },
+  "source": {
+    "sha256": "6b4281a92cb634d24a8ff2359edffabcdf0e15301021a25ca35434c469bf487e",
+    "files": {
+      "P1_02_TRANSACTIONS.md": "a961266bef4e42a1d7cc3cd97fa4681b2615dc0c20aec8b2fd6283437b89d33d",
+      "contracts/p1_authority_event.schema.json": "208b74abff8ef298256869ba0d7f18cc1278e707c6d91cc5668db1b4bcdf3a46",
+      "contracts/p1_tick_order.json": "a3098d551a7fc24e7fd4142add15dd03bc12827c8206a3e478339406c20f95f2",
+      "npc_training/transaction_ledger.py": "23afb4c48e95b2b877d817943cf670ba8faec3f67f55ec2fb5d3a48d25c53660",
+      "npc_training/transactions.py": "285670543cf552ef0f8bd97c407a657253a21ad493da4165542f317759a15d38",
+      "npc_training/world_events.py": "f93e4219eac188f1f31807ee3ced704cf16872079583948b39d1fbd4309ad2b0",
+      "npc_training/world_ledger.py": "ed1e3559be5bccee547fbb74551160e83b8c0332327ef3431c922cc8fb677340",
+      "npc_training/world_runtime.py": "a8935d39727179047ff229abd6ccd50560d743f0c841e9f63f02964bae504337",
+      "npc_training/world_schedule.py": "10d8e141fe13575ac7dafbb1bd090cf815dfc4b23fdc8b5e06cb73bbfe30ec7e",
+      "npc_training/world_state.py": "2e8e1ac57aa269528bdc048f685e7af037f6879f8cc270c927805b08af5558ab",
+      "p1_tests/test_transactions.py": "1c656e3b90d1e75b78cb6c09923e4ae10de7b6775c6eddfb74e2d13ccbc49b92"
+    }
+  },
+  "previous_manifest": "history/p1_01_round2_verification/manifest.json",
+  "results": {
+    "p1_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "p1_tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "p1_unittest.txt",
+      "sha256": "fc19c3b2eaf3447bbd6b8a17f7e18904ed94c08a9c657461b375cebd8927daaf",
+      "tests_run": 49,
+      "failures": 0,
+      "errors": 0
+    },
+    "p1_02_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "p1_tests",
+        "-p",
+        "test_transactions.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "p1_02_unittest.txt",
+      "sha256": "602e9dc7969d925bfb473c16ba4a27bbb946cc159a5797a6c8416df0f66ff969",
+      "tests_run": 13,
+      "failures": 0,
+      "errors": 0
+    },
+    "p0_unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "p0_unittest.txt",
+      "sha256": "c3f7360bae9b057a25303f87365d03fd58ac71119ceed01268d915b30b02d3c4",
+      "tests_run": 154,
+      "failures": 0,
+      "errors": 0
+    },
+    "validate_schema": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_schema"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_schema.txt",
+      "sha256": "e8caf6113898a4fd148614d9d9728efa3e7a091cbb9ac7fa9c747032356de7ef"
+    },
+    "validate_world": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_world"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_world.txt",
+      "sha256": "667b20ed0946165b1bdc767835b7385f1c63da02e56466b8bb890c79347eb2e6"
+    },
+    "validate_scenarios": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_scenarios"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_scenarios.txt",
+      "sha256": "319ab7eca8f450d4e2024885d2d06da8b310ccd55c956bfe112645596131b169"
+    },
+    "validate_acceptance": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "validate_acceptance.txt",
+      "sha256": "b81b8d5cdfe1127a214690118a312cce099eb997c69548b6e59fe43d57d5cd72"
+    },
+    "transaction_replay": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "import json,sys\nsys.path.insert(0, \"p1_tests\")\nfrom test_transactions import TransactionTest\nruns = {}\nfor kind in (\"trade\", \"borrow\", \"commission\", \"cooperation\"):\n t=TransactionTest()\n t.setUp()\n tx=t.launch(kind)\n if kind==\"trade\":\n  t.action(\"a\",\"trade.complete\",tx)\n elif kind==\"borrow\":\n  t.action(\"a\",\"borrow.return\",tx)\n elif kind==\"commission\":\n  t.action(\"b\",\"commission.deliver\",tx,item_ref=\"herbs\",quantity=4)\n else:\n  t.world.advance(4)\n  t.world.record_cooperation_progress(\"a\",tx,1)\n  t.world.record_cooperation_progress(\"b\",tx,1)\n  t.world.advance(7)\n snapshot=t.world.snapshot()\n events=t.world.events_after()\n t.world.validate_integrity(snapshot,events=events)\n assert t.record(tx)[\"phase\"]==\"settled\"\n assert t.world.resource_totals()=={\"cultivation_material\":10,\"furnace\":1,\"spirit_stones\":60}\n runs[kind]={\"transaction\":t.record(tx),\"snapshot\":snapshot,\"events\":events,\n             \"observations\":{person:t.world.observe(person) for person in (\"a\",\"b\",\"c\")}}\nprint(json.dumps(runs,indent=2))"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "transaction_replay.json",
+      "sha256": "d25b8cc35e568b8238e031403bca33b75a17f9d877e4566166b289d79714b0dc",
+      "repeat_matches": true
+    }
+  },
+  "world_contract_sha256": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+  "acceptance_sha256": "95591d8ffe95eb40988a74e79f287f8aab5d01e2f4d5d0eb714f485124529504"
+}

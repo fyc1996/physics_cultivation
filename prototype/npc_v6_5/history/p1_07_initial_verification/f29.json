@@ -1,0 +1,2744 @@
+{
+  "case_id": "F29",
+  "status": "failed",
+  "setup": [
+    {
+      "actor_ref": "A",
+      "command": {
+        "command_id": "setup.offer",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "setup.offer",
+          "actor_ref": "A",
+          "observation_ref": "45b538ba28d1a12ce2b6503ba78ca217478481b5588b0a376573a42b4e40153f",
+          "observed_at_s": 80,
+          "template": "borrow.offer",
+          "terms": {
+            "item_ref": "F",
+            "return_within_s": 20,
+            "deposit_stones": 6,
+            "start_not_before_s": 125,
+            "start_before_s": 126,
+            "counterparty_ref": "B",
+            "offer_valid_for_s": 11
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "setup.offer",
+        "world_revision": 81,
+        "at_s": 80,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.1"
+        ],
+        "transaction_ref": "tx.1",
+        "transaction_version": 1
+      }
+    },
+    {
+      "actor_ref": "B",
+      "command": {
+        "command_id": "setup.counter",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "setup.counter",
+          "actor_ref": "B",
+          "observation_ref": "afa9ce7180b1c3b90e2935c0cf5d5ef5bffa79ba4447cb6a7bedb854d6ca0b10",
+          "observed_at_s": 90,
+          "template": "transaction.counter",
+          "terms": {
+            "transaction_ref": "tx.1",
+            "expected_version": 1,
+            "start_not_before_s": 125,
+            "start_before_s": 126,
+            "kind": "borrow",
+            "revised_terms": {
+              "item_ref": "F",
+              "return_within_s": 20,
+              "deposit_stones": 6
+            },
+            "offer_valid_for_s": 25
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "setup.counter",
+        "world_revision": 92,
+        "at_s": 90,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.2"
+        ],
+        "transaction_ref": "tx.1",
+        "transaction_version": 2
+      }
+    }
+  ],
+  "replay_steps": [
+    {
+      "at_s": 100,
+      "planner": {
+        "actor_ref": "A",
+        "observation_ref": "30ce226ce65a62054fabd72e9b9b38d15cd2fc15bdf6e78f1ad976650df71462",
+        "observed_at_s": 100,
+        "candidates": [
+          {
+            "candidate_id": "6e1bdb0f4048f264c53ee94bda37c845b849da19f7aeeaf308bae8af65e8008c",
+            "template": "transaction.decline",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 2
+            },
+            "intent": "decline",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 60
+          },
+          {
+            "candidate_id": "4348bb2e2e54b1994ca568adcda458b15d03c6893f988ad18908fe8a460b9e79",
+            "template": "transaction.accept",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 2
+            },
+            "intent": "respond",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "counterparty_commitment_unconfirmed"
+            ],
+            "priority": 25
+          },
+          {
+            "candidate_id": "864276652182d18a3230243d3032dd2ad32cab684f2df27d45fb667fcf78f477",
+            "template": "transaction.counter",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 2,
+              "kind": "borrow",
+              "revised_terms": {
+                "item_ref": "stock:F",
+                "return_within_s": 20,
+                "deposit_stones": 5
+              },
+              "offer_valid_for_s": 8,
+              "start_not_before_s": 125,
+              "start_before_s": 126
+            },
+            "intent": "negotiate",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "counteroffer_may_be_declined"
+            ],
+            "priority": 20
+          },
+          {
+            "candidate_id": "fcd53ea9fb850f88c7f1dfe025ab33197aa9d3e007759ccae1d463e9c35038c3",
+            "template": "time.wait",
+            "terms": {
+              "seconds": 15
+            },
+            "intent": "wait",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 10
+          }
+        ]
+      },
+      "observations": {
+        "A": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {
+            "goal.borrow": {
+              "ref": "goal.borrow",
+              "kind": "duty",
+              "target_ref": null,
+              "activation": 0.8,
+              "importance": 0.8,
+              "progress": 0,
+              "status": "active",
+              "deadline_s": null,
+              "precondition_refs": [],
+              "attainability": 0.8,
+              "reserved_time_s": 0
+            }
+          },
+          "relationships": {
+            "B": [],
+            "C": []
+          },
+          "experience": []
+        },
+        "B": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [],
+            "C": []
+          },
+          "experience": []
+        },
+        "C": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [],
+            "B": []
+          },
+          "experience": []
+        }
+      },
+      "actor_ref": "A",
+      "command": {
+        "command_id": "f29.cmd.01",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "f29.cmd.01",
+          "actor_ref": "A",
+          "observation_ref": "3118ff63e82bd499e899550d8e5182516f4480d2965ef958ac2e4cf2a45d62ef",
+          "observed_at_s": 100,
+          "template": "transaction.counter",
+          "terms": {
+            "transaction_ref": "tx.1",
+            "expected_version": 2,
+            "kind": "borrow",
+            "revised_terms": {
+              "item_ref": "F",
+              "return_within_s": 20,
+              "deposit_stones": 4
+            },
+            "offer_valid_for_s": 20,
+            "start_not_before_s": 125,
+            "start_before_s": 126
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "f29.cmd.01",
+        "world_revision": 103,
+        "at_s": 100,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.3"
+        ],
+        "transaction_ref": "tx.1",
+        "transaction_version": 3
+      }
+    },
+    {
+      "at_s": 105,
+      "planner": {
+        "actor_ref": "B",
+        "observation_ref": "ce486fbbd52309abef0231dc545eabe62c4abe759617d4aed067f4ebb37d5c78",
+        "observed_at_s": 105,
+        "candidates": [
+          {
+            "candidate_id": "407e9ac6186d5e5586c4f80bead4d1947fa568d612da87d3675b326bba4abd74",
+            "template": "transaction.decline",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 3
+            },
+            "intent": "decline",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 60
+          },
+          {
+            "candidate_id": "646f138c1607914035c33640d82f875f7430ab83708ab6f13b3e15658a381764",
+            "template": "transaction.accept",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 3
+            },
+            "intent": "respond",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "counterparty_commitment_unconfirmed"
+            ],
+            "priority": 25
+          },
+          {
+            "candidate_id": "61fd2e6c8c340b7fb0e97b7293505a3b9e170f3e8d858e6a6d67d7a376f517b2",
+            "template": "transaction.counter",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 3,
+              "kind": "borrow",
+              "revised_terms": {
+                "item_ref": "stock:F",
+                "return_within_s": 20,
+                "deposit_stones": 5
+              },
+              "offer_valid_for_s": 8,
+              "start_not_before_s": 125,
+              "start_before_s": 126
+            },
+            "intent": "negotiate",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "counteroffer_may_be_declined"
+            ],
+            "priority": 20
+          },
+          {
+            "candidate_id": "fcd53ea9fb850f88c7f1dfe025ab33197aa9d3e007759ccae1d463e9c35038c3",
+            "template": "time.wait",
+            "terms": {
+              "seconds": 15
+            },
+            "intent": "wait",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 10
+          }
+        ]
+      },
+      "observations": {
+        "A": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {
+            "goal.borrow": {
+              "ref": "goal.borrow",
+              "kind": "duty",
+              "target_ref": null,
+              "activation": 0.8,
+              "importance": 0.8,
+              "progress": 0,
+              "status": "active",
+              "deadline_s": null,
+              "precondition_refs": [],
+              "attainability": 0.8,
+              "reserved_time_s": 0
+            }
+          },
+          "relationships": {
+            "B": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "B": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "C": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [],
+            "B": []
+          },
+          "experience": []
+        }
+      },
+      "actor_ref": "B",
+      "command": {
+        "command_id": "f29.cmd.02",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "f29.cmd.02",
+          "actor_ref": "B",
+          "observation_ref": "7fa19d067ac1f7c71dfc6fc0608e78fe56000f1c784d07e94d8d7c10ea376708",
+          "observed_at_s": 105,
+          "template": "transaction.decline",
+          "terms": {
+            "transaction_ref": "tx.1",
+            "expected_version": 3
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "f29.cmd.02",
+        "world_revision": 109,
+        "at_s": 105,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.4"
+        ],
+        "transaction_ref": "tx.1",
+        "transaction_version": 3
+      }
+    },
+    {
+      "at_s": 110,
+      "planner": {
+        "actor_ref": "A",
+        "observation_ref": "8fd1d978dc503076e3020eeae81bf8c0ce6c196b9974b788184748544f452020",
+        "observed_at_s": 110,
+        "candidates": [
+          {
+            "candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+            "template": "time.wait",
+            "terms": {
+              "seconds": 1
+            },
+            "intent": "wait",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 10
+          }
+        ]
+      },
+      "observations": {
+        "A": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {
+            "goal.borrow": {
+              "ref": "goal.borrow",
+              "kind": "duty",
+              "target_ref": null,
+              "activation": 0.8,
+              "importance": 0.8,
+              "progress": 0,
+              "status": "active",
+              "deadline_s": null,
+              "precondition_refs": [],
+              "attainability": 0.8,
+              "reserved_time_s": 0
+            }
+          },
+          "relationships": {
+            "B": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "B": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "C": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [],
+            "B": []
+          },
+          "experience": []
+        }
+      },
+      "actor_ref": "A",
+      "command": {
+        "command_id": "f29.cmd.03",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "f29.cmd.03",
+          "actor_ref": "A",
+          "observation_ref": "e30609d8380c1b9f9733639b896a052e9011c6afcc058199a96e5acce3692dd4",
+          "observed_at_s": 110,
+          "template": "borrow.offer",
+          "terms": {
+            "counterparty_ref": "C",
+            "offer_valid_for_s": 20,
+            "start_not_before_s": 125,
+            "start_before_s": 126,
+            "item_ref": "F_C",
+            "return_within_s": 20,
+            "deposit_stones": 4
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "f29.cmd.03",
+        "world_revision": 115,
+        "at_s": 110,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.5"
+        ],
+        "transaction_ref": "tx.2",
+        "transaction_version": 1
+      }
+    },
+    {
+      "at_s": 115,
+      "planner": {
+        "actor_ref": "C",
+        "observation_ref": "7ddb8256edb67e5b72cae1bfad34a4ee870ed480211ac34c386df3f50b4a14fc",
+        "observed_at_s": 115,
+        "candidates": [
+          {
+            "candidate_id": "6f2125e7485ea677768565083cb5e8b505ea1429b812975bd837bc37c3c9af33",
+            "template": "transaction.decline",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 1
+            },
+            "intent": "decline",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 60
+          },
+          {
+            "candidate_id": "b2243e32397e741f5dcc6eb35e00e4d3ee6722987183fc244bf8465d64dc894c",
+            "template": "transaction.accept",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 1
+            },
+            "intent": "respond",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "counterparty_commitment_unconfirmed"
+            ],
+            "priority": 25
+          },
+          {
+            "candidate_id": "70062d6bdee9bde543b3e36c25c313eee0cab7f1152695cdc67f8099ecf918a0",
+            "template": "transaction.counter",
+            "terms": {
+              "transaction_ref": "commitment.1",
+              "expected_version": 1,
+              "kind": "borrow",
+              "revised_terms": {
+                "deposit_stones": 5,
+                "item_ref": "stock:F_C",
+                "return_within_s": 20
+              },
+              "offer_valid_for_s": 8,
+              "start_not_before_s": 125,
+              "start_before_s": 126
+            },
+            "intent": "negotiate",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "counteroffer_may_be_declined"
+            ],
+            "priority": 20
+          },
+          {
+            "candidate_id": "fcd53ea9fb850f88c7f1dfe025ab33197aa9d3e007759ccae1d463e9c35038c3",
+            "template": "time.wait",
+            "terms": {
+              "seconds": 15
+            },
+            "intent": "wait",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 10
+          }
+        ]
+      },
+      "observations": {
+        "A": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {
+            "goal.borrow": {
+              "ref": "goal.borrow",
+              "kind": "duty",
+              "target_ref": null,
+              "activation": 0.8,
+              "importance": 0.8,
+              "progress": 0,
+              "status": "active",
+              "deadline_s": null,
+              "precondition_refs": [],
+              "attainability": 0.8,
+              "reserved_time_s": 0
+            }
+          },
+          "relationships": {
+            "B": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "B": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "C": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [],
+            "B": []
+          },
+          "experience": []
+        }
+      },
+      "actor_ref": "C",
+      "command": {
+        "command_id": "f29.cmd.04",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "f29.cmd.04",
+          "actor_ref": "C",
+          "observation_ref": "df3abbaffe022b3d5fd05c42bef7b91c2bff9fb594ec169bedf493644e17d2be",
+          "observed_at_s": 115,
+          "template": "transaction.accept",
+          "terms": {
+            "transaction_ref": "tx.2",
+            "expected_version": 1
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "f29.cmd.04",
+        "world_revision": 121,
+        "at_s": 115,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.6"
+        ],
+        "transaction_ref": "tx.2",
+        "transaction_version": 1
+      }
+    },
+    {
+      "at_s": 125,
+      "planner": {
+        "actor_ref": "A",
+        "observation_ref": "68bfc928c236e476c1f3d6a7060c10303cd55853a33b97e935424f43a4eb3cfc",
+        "observed_at_s": 125,
+        "candidates": [
+          {
+            "candidate_id": "f515d848fea55823e1fa7e7d8d2b41d6d628069df539cd70e644a59ab5c5fac1",
+            "template": "transaction.start",
+            "terms": {
+              "transaction_ref": "commitment.2",
+              "expected_version": 1
+            },
+            "intent": "fulfill",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "execution_requires_world_validation"
+            ],
+            "priority": 100
+          },
+          {
+            "candidate_id": "a62034287ec9f86bc15d2682a90249e29282e80ebedc21f7596da9c35793b212",
+            "template": "transaction.cancel",
+            "terms": {
+              "transaction_ref": "commitment.2",
+              "expected_version": 1
+            },
+            "intent": "withdraw",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 5
+          },
+          {
+            "candidate_id": "c8823a1cf036d1020442667d7608bb1ced75fd9bea4df23238ed1141090efe61",
+            "template": "time.wait",
+            "terms": {
+              "seconds": 1
+            },
+            "intent": "wait",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 10
+          }
+        ]
+      },
+      "observations": {
+        "A": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {
+            "goal.borrow": {
+              "ref": "goal.borrow",
+              "kind": "duty",
+              "target_ref": null,
+              "activation": 0.8,
+              "importance": 0.8,
+              "progress": 0,
+              "status": "active",
+              "deadline_s": null,
+              "precondition_refs": [],
+              "attainability": 0.8,
+              "reserved_time_s": 0
+            }
+          },
+          "relationships": {
+            "B": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "B": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "C": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [],
+            "B": []
+          },
+          "experience": []
+        }
+      },
+      "actor_ref": "A",
+      "command": {
+        "command_id": "f29.cmd.05",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "f29.cmd.05",
+          "actor_ref": "A",
+          "observation_ref": "d6d12f16a2b321372b00ae1fef8f8ecfb116f9ad9609a39246112d43bbf83405",
+          "observed_at_s": 125,
+          "template": "transaction.start",
+          "terms": {
+            "transaction_ref": "tx.2",
+            "expected_version": 1
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "f29.cmd.05",
+        "world_revision": 132,
+        "at_s": 125,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.7"
+        ],
+        "transaction_ref": "tx.2",
+        "transaction_version": 1
+      }
+    },
+    {
+      "at_s": 140,
+      "planner": {
+        "actor_ref": "A",
+        "observation_ref": "0dbf8ab0b80ff6a519f25b87b60dddcc9235a9f70eadc4753bd9ab35194f9396",
+        "observed_at_s": 140,
+        "candidates": [
+          {
+            "candidate_id": "f7cce0519f1fbab31041f0c8a2c531d3baca41803dddefc1c1c5a9d40db891e1",
+            "template": "borrow.return",
+            "terms": {
+              "transaction_ref": "commitment.2",
+              "expected_version": 1
+            },
+            "intent": "fulfill",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": true,
+            "blocked_by": [],
+            "risk_factors": [
+              "settlement_requires_world_validation"
+            ],
+            "priority": 100
+          },
+          {
+            "candidate_id": "a62034287ec9f86bc15d2682a90249e29282e80ebedc21f7596da9c35793b212",
+            "template": "transaction.cancel",
+            "terms": {
+              "transaction_ref": "commitment.2",
+              "expected_version": 1
+            },
+            "intent": "withdraw",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 5
+          },
+          {
+            "candidate_id": "c44433bc6083ead4762be3d3e87e4a6d12c041cdad38abf6768d902c2526dae9",
+            "template": "time.wait",
+            "terms": {
+              "seconds": 5
+            },
+            "intent": "wait",
+            "goal_ref": null,
+            "can_propose": true,
+            "can_execute": true,
+            "may_fail": false,
+            "blocked_by": [],
+            "risk_factors": [],
+            "priority": 10
+          }
+        ]
+      },
+      "observations": {
+        "A": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {
+            "goal.borrow": {
+              "ref": "goal.borrow",
+              "kind": "duty",
+              "target_ref": null,
+              "activation": 0.8,
+              "importance": 0.8,
+              "progress": 0,
+              "status": "active",
+              "deadline_s": null,
+              "precondition_refs": [],
+              "attainability": 0.8,
+              "reserved_time_s": 0
+            }
+          },
+          "relationships": {
+            "B": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": [
+              {
+                "transaction_ref": "loan.c",
+                "kind": "completed"
+              }
+            ]
+          },
+          "experience": [
+            {
+              "transaction_ref": "loan.c",
+              "cause": "completed",
+              "kind": "transaction_result"
+            }
+          ]
+        },
+        "B": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [
+              {
+                "transaction_ref": "loan.b",
+                "kind": "refused"
+              }
+            ],
+            "C": []
+          },
+          "experience": []
+        },
+        "C": {
+          "personality": {
+            "intellectual_curiosity": 50,
+            "aesthetic_sensitivity": 50,
+            "creative_imagination": 50,
+            "organization": 50,
+            "productiveness": 50,
+            "responsibility": 50,
+            "sociability": 50,
+            "assertiveness": 50,
+            "energy_level": 50,
+            "compassion": 50,
+            "respectfulness": 50,
+            "trust": 50,
+            "anxiety": 50,
+            "depression": 50,
+            "emotional_volatility": 50
+          },
+          "values": {
+            "self_direction": 50,
+            "stimulation": 50,
+            "hedonism": 50,
+            "achievement": 50,
+            "power": 50,
+            "security": 50,
+            "conformity": 50,
+            "tradition": 50,
+            "benevolence": 50,
+            "universalism": 50
+          },
+          "goals": {},
+          "relationships": {
+            "A": [
+              {
+                "transaction_ref": "loan.c",
+                "kind": "completed"
+              }
+            ],
+            "B": []
+          },
+          "experience": [
+            {
+              "transaction_ref": "loan.c",
+              "cause": "completed",
+              "kind": "transaction_result"
+            }
+          ]
+        }
+      },
+      "actor_ref": "A",
+      "command": {
+        "command_id": "f29.cmd.06",
+        "expected_world_revision": null,
+        "action": {
+          "action_id": "f29.cmd.06",
+          "actor_ref": "A",
+          "observation_ref": "37e3d187be69ec12f6f3f184ea939b1cd8b3dc040a8e3fd4036bc3a60594ee9d",
+          "observed_at_s": 140,
+          "template": "borrow.return",
+          "terms": {
+            "transaction_ref": "tx.2",
+            "expected_version": 1
+          }
+        }
+      },
+      "receipt": {
+        "command_id": "f29.cmd.06",
+        "world_revision": 148,
+        "at_s": 140,
+        "decision": "accepted",
+        "reason": null,
+        "event_refs": [
+          "event.8"
+        ],
+        "transaction_ref": "tx.2",
+        "transaction_version": 1
+      }
+    }
+  ],
+  "retry": {
+    "identical": true,
+    "receipt": {
+      "command_id": "f29.cmd.06",
+      "world_revision": 148,
+      "at_s": 140,
+      "decision": "accepted",
+      "reason": null,
+      "event_refs": [
+        "event.8"
+      ],
+      "transaction_ref": "tx.2",
+      "transaction_version": 1
+    }
+  },
+  "unmet_assertions": [
+    {
+      "command_id": "f29.cmd.06",
+      "path": [
+        "A",
+        "goals",
+        "goal.borrow",
+        "status"
+      ],
+      "operation": "equals",
+      "error": "observation assertion failed: ['A', 'goals', 'goal.borrow', 'status']",
+      "expected": "completed",
+      "actual": "active"
+    }
+  ],
+  "events": [
+    {
+      "event_ref": "event.1",
+      "sequence": 1,
+      "at_s": 80,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.1",
+          "sequence": 1,
+          "at_s": 80,
+          "effect": "record_offer",
+          "command_id": "setup.offer",
+          "actor_ref": "A",
+          "action_template": "borrow.offer",
+          "transaction_ref": "tx.1",
+          "transaction_event": {
+            "event": "offer",
+            "before_phase": null,
+            "after_phase": "offered",
+            "outcome_cause": null
+          },
+          "activity_ref": null,
+          "resource_deltas": [],
+          "consequences": [],
+          "disclosures": []
+        },
+        "before": null,
+        "transaction": {
+          "transaction_ref": "tx.1",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "offered",
+          "roles": {
+            "borrower": "A",
+            "lender": "B"
+          },
+          "created_at_s": 80,
+          "terms_version": 1,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "deposit_stones": 6,
+            "item_ref": "F",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 80,
+          "offer_expires_at_s": 91,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 80
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [],
+        "resources_after": []
+      },
+      "actor_refs": [
+        "A",
+        "B"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "setup.offer"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.2",
+      "sequence": 2,
+      "at_s": 90,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.2",
+          "sequence": 2,
+          "at_s": 90,
+          "effect": "replace_terms",
+          "command_id": "setup.counter",
+          "actor_ref": "B",
+          "action_template": "transaction.counter",
+          "transaction_ref": "tx.1",
+          "transaction_event": {
+            "event": "counter",
+            "before_phase": "offered",
+            "after_phase": "negotiating",
+            "outcome_cause": null
+          },
+          "activity_ref": null,
+          "resource_deltas": [],
+          "consequences": [],
+          "disclosures": []
+        },
+        "before": {
+          "transaction_ref": "tx.1",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "offered",
+          "roles": {
+            "borrower": "A",
+            "lender": "B"
+          },
+          "created_at_s": 80,
+          "terms_version": 1,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "deposit_stones": 6,
+            "item_ref": "F",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 80,
+          "offer_expires_at_s": 91,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 80
+            }
+          ]
+        },
+        "transaction": {
+          "transaction_ref": "tx.1",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "negotiating",
+          "roles": {
+            "borrower": "A",
+            "lender": "B"
+          },
+          "created_at_s": 80,
+          "terms_version": 2,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "item_ref": "F",
+            "return_within_s": 20,
+            "deposit_stones": 6
+          },
+          "offer_author_ref": "B",
+          "offer_issued_at_s": 90,
+          "offer_expires_at_s": 115,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "B",
+              "terms_version": 2,
+              "signed_at_s": 90
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [],
+        "resources_after": []
+      },
+      "actor_refs": [
+        "A",
+        "B"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "setup.counter"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.3",
+      "sequence": 3,
+      "at_s": 100,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.3",
+          "sequence": 3,
+          "at_s": 100,
+          "effect": "replace_terms",
+          "command_id": "f29.cmd.01",
+          "actor_ref": "A",
+          "action_template": "transaction.counter",
+          "transaction_ref": "tx.1",
+          "transaction_event": {
+            "event": "counter",
+            "before_phase": "negotiating",
+            "after_phase": "negotiating",
+            "outcome_cause": null
+          },
+          "activity_ref": null,
+          "resource_deltas": [],
+          "consequences": [],
+          "disclosures": []
+        },
+        "before": {
+          "transaction_ref": "tx.1",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "negotiating",
+          "roles": {
+            "borrower": "A",
+            "lender": "B"
+          },
+          "created_at_s": 80,
+          "terms_version": 2,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "item_ref": "F",
+            "return_within_s": 20,
+            "deposit_stones": 6
+          },
+          "offer_author_ref": "B",
+          "offer_issued_at_s": 90,
+          "offer_expires_at_s": 115,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "B",
+              "terms_version": 2,
+              "signed_at_s": 90
+            }
+          ]
+        },
+        "transaction": {
+          "transaction_ref": "tx.1",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "negotiating",
+          "roles": {
+            "borrower": "A",
+            "lender": "B"
+          },
+          "created_at_s": 80,
+          "terms_version": 3,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "item_ref": "F",
+            "return_within_s": 20,
+            "deposit_stones": 4
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 100,
+          "offer_expires_at_s": 120,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 3,
+              "signed_at_s": 100
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [],
+        "resources_after": []
+      },
+      "actor_refs": [
+        "A",
+        "B"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "f29.cmd.01"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.4",
+      "sequence": 4,
+      "at_s": 105,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.4",
+          "sequence": 4,
+          "at_s": 105,
+          "effect": "record_refusal",
+          "command_id": "f29.cmd.02",
+          "actor_ref": "B",
+          "action_template": "transaction.decline",
+          "transaction_ref": "tx.1",
+          "transaction_event": {
+            "event": "decline",
+            "before_phase": "negotiating",
+            "after_phase": "canceled",
+            "outcome_cause": "refused"
+          },
+          "activity_ref": null,
+          "resource_deltas": [],
+          "consequences": [],
+          "disclosures": [
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 105,
+              "kind": "transaction_result",
+              "payload": {
+                "subject_ref": "tx.1",
+                "phase": "canceled",
+                "cause": "refused",
+                "firsthand": false
+              }
+            },
+            {
+              "recipient_ref": "B",
+              "observed_at_s": 105,
+              "kind": "transaction_result",
+              "payload": {
+                "subject_ref": "tx.1",
+                "phase": "canceled",
+                "cause": "refused",
+                "firsthand": false
+              }
+            }
+          ]
+        },
+        "before": {
+          "transaction_ref": "tx.1",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "negotiating",
+          "roles": {
+            "borrower": "A",
+            "lender": "B"
+          },
+          "created_at_s": 80,
+          "terms_version": 3,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "item_ref": "F",
+            "return_within_s": 20,
+            "deposit_stones": 4
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 100,
+          "offer_expires_at_s": 120,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 3,
+              "signed_at_s": 100
+            }
+          ]
+        },
+        "transaction": {
+          "transaction_ref": "tx.1",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "canceled",
+          "roles": {
+            "borrower": "A",
+            "lender": "B"
+          },
+          "created_at_s": 80,
+          "terms_version": 3,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": 105,
+          "outcome_cause": "refused",
+          "reservations": [],
+          "terms": {
+            "item_ref": "F",
+            "return_within_s": 20,
+            "deposit_stones": 4
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 100,
+          "offer_expires_at_s": 120,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 3,
+              "signed_at_s": 100
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [],
+        "resources_after": []
+      },
+      "actor_refs": [
+        "A",
+        "B"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "f29.cmd.02"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.5",
+      "sequence": 5,
+      "at_s": 110,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.5",
+          "sequence": 5,
+          "at_s": 110,
+          "effect": "record_offer",
+          "command_id": "f29.cmd.03",
+          "actor_ref": "A",
+          "action_template": "borrow.offer",
+          "transaction_ref": "tx.2",
+          "transaction_event": {
+            "event": "offer",
+            "before_phase": null,
+            "after_phase": "offered",
+            "outcome_cause": null
+          },
+          "activity_ref": null,
+          "resource_deltas": [],
+          "consequences": [],
+          "disclosures": []
+        },
+        "before": null,
+        "transaction": {
+          "transaction_ref": "tx.2",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "offered",
+          "roles": {
+            "borrower": "A",
+            "lender": "C"
+          },
+          "created_at_s": 110,
+          "terms_version": 1,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "deposit_stones": 4,
+            "item_ref": "F_C",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 110,
+          "offer_expires_at_s": 130,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 110
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [],
+        "resources_after": []
+      },
+      "actor_refs": [
+        "A",
+        "C"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "f29.cmd.03"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.6",
+      "sequence": 6,
+      "at_s": 115,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.6",
+          "sequence": 6,
+          "at_s": 115,
+          "effect": "atomic_reserve",
+          "command_id": "f29.cmd.04",
+          "actor_ref": "C",
+          "action_template": "transaction.accept",
+          "transaction_ref": "tx.2",
+          "transaction_event": {
+            "event": "confirm",
+            "before_phase": "offered",
+            "after_phase": "confirmed",
+            "outcome_cause": null
+          },
+          "activity_ref": null,
+          "resource_deltas": [
+            {
+              "resource_ref": "wallet.A",
+              "account_ref": "A",
+              "kind": "spirit_stones",
+              "bucket": "escrow",
+              "quantity_delta": 4
+            },
+            {
+              "resource_ref": "wallet.A",
+              "account_ref": "A",
+              "kind": "spirit_stones",
+              "bucket": "owned",
+              "quantity_delta": -4
+            },
+            {
+              "resource_ref": "F_C",
+              "account_ref": "A",
+              "kind": "furnace",
+              "bucket": "use_right",
+              "quantity_delta": 1
+            }
+          ],
+          "consequences": [],
+          "disclosures": [
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 115,
+              "kind": "own_resource_delta",
+              "payload": {
+                "resource_ref": "wallet.A",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 4
+              }
+            },
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 115,
+              "kind": "own_resource_delta",
+              "payload": {
+                "resource_ref": "wallet.A",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -4
+              }
+            },
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 115,
+              "kind": "own_resource_delta",
+              "payload": {
+                "resource_ref": "F_C",
+                "kind": "furnace",
+                "bucket": "use_right",
+                "quantity_delta": 1
+              }
+            }
+          ]
+        },
+        "before": {
+          "transaction_ref": "tx.2",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "offered",
+          "roles": {
+            "borrower": "A",
+            "lender": "C"
+          },
+          "created_at_s": 110,
+          "terms_version": 1,
+          "confirmed_at_s": null,
+          "scheduled_start_at_s": null,
+          "started_at_s": null,
+          "fulfillment_due_at_s": null,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [],
+          "terms": {
+            "deposit_stones": 4,
+            "item_ref": "F_C",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 110,
+          "offer_expires_at_s": 130,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 110
+            }
+          ]
+        },
+        "transaction": {
+          "transaction_ref": "tx.2",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "confirmed",
+          "roles": {
+            "borrower": "A",
+            "lender": "C"
+          },
+          "created_at_s": 110,
+          "terms_version": 1,
+          "confirmed_at_s": 115,
+          "scheduled_start_at_s": 125,
+          "started_at_s": null,
+          "fulfillment_due_at_s": 145,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [
+            {
+              "reservation_ref": "tx.2.asset.1",
+              "resource_ref": "wallet.A",
+              "controller_ref": "A",
+              "kind": "spirit_stones",
+              "quantity": 4,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 115,
+              "until_s": null
+            },
+            {
+              "reservation_ref": "tx.2.asset.2",
+              "resource_ref": "F_C",
+              "controller_ref": "A",
+              "kind": "furnace",
+              "quantity": 1,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 125,
+              "until_s": 145
+            }
+          ],
+          "terms": {
+            "deposit_stones": 4,
+            "item_ref": "F_C",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 110,
+          "offer_expires_at_s": 130,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 110
+            },
+            {
+              "actor_ref": "C",
+              "terms_version": 1,
+              "signed_at_s": 115
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [
+          {
+            "resource_ref": "F_C",
+            "kind": "furnace",
+            "owner_ref": "C",
+            "quantity": 1,
+            "site_ref": "谷口"
+          },
+          {
+            "resource_ref": "wallet.A",
+            "owner_ref": "A",
+            "kind": "spirit_stones",
+            "quantity": 20,
+            "site_ref": null
+          }
+        ],
+        "resources_after": [
+          {
+            "resource_ref": "F_C",
+            "kind": "furnace",
+            "owner_ref": "C",
+            "quantity": 1,
+            "site_ref": "谷口"
+          },
+          {
+            "resource_ref": "wallet.A",
+            "owner_ref": "A",
+            "kind": "spirit_stones",
+            "quantity": 20,
+            "site_ref": null
+          }
+        ]
+      },
+      "actor_refs": [
+        "A",
+        "C"
+      ],
+      "resource_refs": [
+        "F_C",
+        "wallet.A"
+      ],
+      "source": {
+        "kind": "actor_command",
+        "ref": "f29.cmd.04"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.7",
+      "sequence": 7,
+      "at_s": 125,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.7",
+          "sequence": 7,
+          "at_s": 125,
+          "effect": "begin_execution",
+          "command_id": "f29.cmd.05",
+          "actor_ref": "A",
+          "action_template": "transaction.start",
+          "transaction_ref": "tx.2",
+          "transaction_event": {
+            "event": "start",
+            "before_phase": "confirmed",
+            "after_phase": "executing",
+            "outcome_cause": null
+          },
+          "activity_ref": null,
+          "resource_deltas": [],
+          "consequences": [],
+          "disclosures": []
+        },
+        "before": {
+          "transaction_ref": "tx.2",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "confirmed",
+          "roles": {
+            "borrower": "A",
+            "lender": "C"
+          },
+          "created_at_s": 110,
+          "terms_version": 1,
+          "confirmed_at_s": 115,
+          "scheduled_start_at_s": 125,
+          "started_at_s": null,
+          "fulfillment_due_at_s": 145,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [
+            {
+              "reservation_ref": "tx.2.asset.1",
+              "resource_ref": "wallet.A",
+              "controller_ref": "A",
+              "kind": "spirit_stones",
+              "quantity": 4,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 115,
+              "until_s": null
+            },
+            {
+              "reservation_ref": "tx.2.asset.2",
+              "resource_ref": "F_C",
+              "controller_ref": "A",
+              "kind": "furnace",
+              "quantity": 1,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 125,
+              "until_s": 145
+            }
+          ],
+          "terms": {
+            "deposit_stones": 4,
+            "item_ref": "F_C",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 110,
+          "offer_expires_at_s": 130,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 110
+            },
+            {
+              "actor_ref": "C",
+              "terms_version": 1,
+              "signed_at_s": 115
+            }
+          ]
+        },
+        "transaction": {
+          "transaction_ref": "tx.2",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "executing",
+          "roles": {
+            "borrower": "A",
+            "lender": "C"
+          },
+          "created_at_s": 110,
+          "terms_version": 1,
+          "confirmed_at_s": 115,
+          "scheduled_start_at_s": 125,
+          "started_at_s": 125,
+          "fulfillment_due_at_s": 145,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [
+            {
+              "reservation_ref": "tx.2.asset.1",
+              "resource_ref": "wallet.A",
+              "controller_ref": "A",
+              "kind": "spirit_stones",
+              "quantity": 4,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 115,
+              "until_s": null
+            },
+            {
+              "reservation_ref": "tx.2.asset.2",
+              "resource_ref": "F_C",
+              "controller_ref": "A",
+              "kind": "furnace",
+              "quantity": 1,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 125,
+              "until_s": 145
+            }
+          ],
+          "terms": {
+            "deposit_stones": 4,
+            "item_ref": "F_C",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 110,
+          "offer_expires_at_s": 130,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 110
+            },
+            {
+              "actor_ref": "C",
+              "terms_version": 1,
+              "signed_at_s": 115
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [],
+        "resources_after": []
+      },
+      "actor_refs": [
+        "A",
+        "C"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "f29.cmd.05"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.8",
+      "sequence": 8,
+      "at_s": 140,
+      "schema_version": "npc-authority-event/2",
+      "kind": "transaction_transition",
+      "data": {
+        "event": {
+          "event_ref": "event.8",
+          "sequence": 8,
+          "at_s": 140,
+          "effect": "atomic_settle",
+          "command_id": "f29.cmd.06",
+          "actor_ref": "A",
+          "action_template": "borrow.return",
+          "transaction_ref": "tx.2",
+          "transaction_event": {
+            "event": "settle",
+            "before_phase": "executing",
+            "after_phase": "settled",
+            "outcome_cause": "completed"
+          },
+          "activity_ref": null,
+          "resource_deltas": [
+            {
+              "resource_ref": "wallet.A",
+              "account_ref": "A",
+              "kind": "spirit_stones",
+              "bucket": "escrow",
+              "quantity_delta": -4
+            },
+            {
+              "resource_ref": "wallet.A",
+              "account_ref": "A",
+              "kind": "spirit_stones",
+              "bucket": "owned",
+              "quantity_delta": 4
+            },
+            {
+              "resource_ref": "F_C",
+              "account_ref": "A",
+              "kind": "furnace",
+              "bucket": "use_right",
+              "quantity_delta": -1
+            }
+          ],
+          "consequences": [],
+          "disclosures": [
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 140,
+              "kind": "transaction_result",
+              "payload": {
+                "subject_ref": "tx.2",
+                "phase": "settled",
+                "cause": "completed",
+                "firsthand": true
+              }
+            },
+            {
+              "recipient_ref": "C",
+              "observed_at_s": 140,
+              "kind": "transaction_result",
+              "payload": {
+                "subject_ref": "tx.2",
+                "phase": "settled",
+                "cause": "completed",
+                "firsthand": true
+              }
+            },
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 140,
+              "kind": "own_resource_delta",
+              "payload": {
+                "resource_ref": "wallet.A",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -4
+              }
+            },
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 140,
+              "kind": "own_resource_delta",
+              "payload": {
+                "resource_ref": "wallet.A",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 4
+              }
+            },
+            {
+              "recipient_ref": "A",
+              "observed_at_s": 140,
+              "kind": "own_resource_delta",
+              "payload": {
+                "resource_ref": "F_C",
+                "kind": "furnace",
+                "bucket": "use_right",
+                "quantity_delta": -1
+              }
+            }
+          ]
+        },
+        "before": {
+          "transaction_ref": "tx.2",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "executing",
+          "roles": {
+            "borrower": "A",
+            "lender": "C"
+          },
+          "created_at_s": 110,
+          "terms_version": 1,
+          "confirmed_at_s": 115,
+          "scheduled_start_at_s": 125,
+          "started_at_s": 125,
+          "fulfillment_due_at_s": 145,
+          "terminal_at_s": null,
+          "outcome_cause": null,
+          "reservations": [
+            {
+              "reservation_ref": "tx.2.asset.1",
+              "resource_ref": "wallet.A",
+              "controller_ref": "A",
+              "kind": "spirit_stones",
+              "quantity": 4,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 115,
+              "until_s": null
+            },
+            {
+              "reservation_ref": "tx.2.asset.2",
+              "resource_ref": "F_C",
+              "controller_ref": "A",
+              "kind": "furnace",
+              "quantity": 1,
+              "status": "held",
+              "reserved_at_s": 115,
+              "start_s": 125,
+              "until_s": 145
+            }
+          ],
+          "terms": {
+            "deposit_stones": 4,
+            "item_ref": "F_C",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 110,
+          "offer_expires_at_s": 130,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 110
+            },
+            {
+              "actor_ref": "C",
+              "terms_version": 1,
+              "signed_at_s": 115
+            }
+          ]
+        },
+        "transaction": {
+          "transaction_ref": "tx.2",
+          "kind": "borrow",
+          "linked_transaction_ref": null,
+          "phase": "settled",
+          "roles": {
+            "borrower": "A",
+            "lender": "C"
+          },
+          "created_at_s": 110,
+          "terms_version": 1,
+          "confirmed_at_s": 115,
+          "scheduled_start_at_s": 125,
+          "started_at_s": 125,
+          "fulfillment_due_at_s": 145,
+          "terminal_at_s": 140,
+          "outcome_cause": "completed",
+          "reservations": [
+            {
+              "reservation_ref": "tx.2.asset.1",
+              "resource_ref": "wallet.A",
+              "controller_ref": "A",
+              "kind": "spirit_stones",
+              "quantity": 4,
+              "status": "released",
+              "reserved_at_s": 115,
+              "start_s": 115,
+              "until_s": null
+            },
+            {
+              "reservation_ref": "tx.2.asset.2",
+              "resource_ref": "F_C",
+              "controller_ref": "A",
+              "kind": "furnace",
+              "quantity": 1,
+              "status": "released",
+              "reserved_at_s": 115,
+              "start_s": 125,
+              "until_s": 145
+            }
+          ],
+          "terms": {
+            "deposit_stones": 4,
+            "item_ref": "F_C",
+            "return_within_s": 20
+          },
+          "offer_author_ref": "A",
+          "offer_issued_at_s": 110,
+          "offer_expires_at_s": 130,
+          "start_not_before_s": 125,
+          "start_before_s": 126,
+          "signatures": [
+            {
+              "actor_ref": "A",
+              "terms_version": 1,
+              "signed_at_s": 110
+            },
+            {
+              "actor_ref": "C",
+              "terms_version": 1,
+              "signed_at_s": 115
+            }
+          ]
+        },
+        "activity": null,
+        "bookings": [],
+        "resources_before": [
+          {
+            "resource_ref": "F_C",
+            "kind": "furnace",
+            "owner_ref": "C",
+            "quantity": 1,
+            "site_ref": "谷口"
+          },
+          {
+            "resource_ref": "wallet.A",
+            "owner_ref": "A",
+            "kind": "spirit_stones",
+            "quantity": 20,
+            "site_ref": null
+          }
+        ],
+        "resources_after": [
+          {
+            "resource_ref": "F_C",
+            "kind": "furnace",
+            "owner_ref": "C",
+            "quantity": 1,
+            "site_ref": "谷口"
+          },
+          {
+            "resource_ref": "wallet.A",
+            "owner_ref": "A",
+            "kind": "spirit_stones",
+            "quantity": 20,
+            "site_ref": null
+          }
+        ]
+      },
+      "actor_refs": [
+        "A",
+        "C"
+      ],
+      "resource_refs": [
+        "F_C",
+        "wallet.A"
+      ],
+      "source": {
+        "kind": "actor_command",
+        "ref": "f29.cmd.06"
+      },
+      "result": "applied"
+    }
+  ]
+}

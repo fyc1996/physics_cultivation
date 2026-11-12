@@ -1,0 +1,28 @@
+{
+  "catalog_version": "npc-scenario-catalog/1",
+  "protocol_version": "npc-scenario-split/1",
+  "regression": {
+    "contract_regression": 3,
+    "planned": 13
+  },
+  "base": {
+    "train": 32,
+    "validation": 4,
+    "test": 4
+  },
+  "clusters": {
+    "deal": 10,
+    "social": 6,
+    "growth": 8,
+    "duty": 6,
+    "ethics": 6,
+    "emergency": 4
+  },
+  "fingerprint": {
+    "sha256": "daddcdfdd82dbdd846535a5275ae22f2f063776f462456925e1aed5346f177b5",
+    "files": {
+      "contracts/scenario_catalog.json": "38cbbd7937aba90fafd02a4104f41cdc64b7fcc208787051be66e1a797900ebd",
+      "contracts/scenario_split.json": "d30494628a261565a6f3f23c287a3dba15cfcdf2b4f17db079719b79f8348322"
+    }
+  }
+}

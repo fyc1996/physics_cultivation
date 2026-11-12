@@ -1,0 +1,6 @@
+test_commission_rejects_wrong_delivery_and_settles_once (test_transactions.TransactionTest.test_commission_rejects_wrong_delivery_and_settles_once) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.044s
+
+OK

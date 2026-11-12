@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\anaconda3\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import importlib\nfrom zipfile import ZipFile\nimport unittest\nwith ZipFile('history/p1_03_closeout_verification/source.zip') as archive:\n    for name in ('npc_training.actor_mind', 'npc_training.world_runtime'):\n        module = importlib.import_module(name)\n        path = name.replace('.', '/') + '.py'\n        exec(compile(archive.read(path), 'R11-source.zip/' + path, 'exec'), module.__dict__)\nsuite = unittest.defaultTestLoader.loadTestsFromName('p1_tests.test_actor_mind.ResourceAcquisitionOrderTest')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(not result.wasSuccessful())\n"
+  ],
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "tests": 8,
+  "passed": 1,
+  "failures": 7,
+  "errors": 0,
+  "log": "before_fix.txt",
+  "log_sha256": "f1b39b38ce26e5d15fcd1090ae2e9fcd856d1df1d761a818b79b5ad46f0c2a94",
+  "baseline_source_archive_sha256": "c19a3b9099d234ef6820bb3a238d350b2dabeb07ce30bf92a28bd86a4b20c011"
+}

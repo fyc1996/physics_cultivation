@@ -1,0 +1,40 @@
+{
+  "metric_count": 46,
+  "counterfactual_dimensions": 25,
+  "experiments": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G4-F",
+    "G4-P"
+  ],
+  "pending_tasks": 7,
+  "performance_status": "measurement_only",
+  "fingerprint": {
+    "sha256": "52910d2dac97c3eae3a636cf982753b6543b737b8d6850b09771ae7e5aaf9a44",
+    "files": {
+      "ACCEPTANCE.md": "587c973a7efbf6f98fdad4ae2eb54788e1b216a8e4c617bdfa8356cbc133702b",
+      "configs/p0_05_benchmark_host.json": "ada71aa3843da77dfaf17aaf6a188a7efd9a798c2cbae5001de950da94f446f6",
+      "contracts/acceptance_metrics.json": "0440b3532463a0a6129226498667d238d87597b8e77390f40154b50eb707a55c",
+      "contracts/acceptance_protocol.json": "c57067f31ab888d4aa49923f7b7e30256d1d7647bd2363ce601ea0e723c38409",
+      "npc_training/acceptance.py": "dec397d353becaf42de75e55e663aa641f0a64300a7c2caea6e920b97fd80aa8",
+      "npc_training/acceptance_results.py": "d27a1fb541c0c6f9e466f44c1072ec18b51822075e36764b574d03653edba3ff",
+      "tests/test_acceptance.py": "c663fcdee6de7ad732ee62f15ab021bc6b4d58c28c568a9c86b9e0623b44bc10"
+    }
+  },
+  "dependency_fingerprints": {
+    "feature": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+    "world": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+    "scenario": "2c740faf378ed3838ab23f0ae876bf676ef8cb7b01a597fc03c4892456fb8817"
+  }
+}

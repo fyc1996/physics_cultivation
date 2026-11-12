@@ -1,6 +1,6 @@
 # D6批次认识与明确投入契约
 
-2026-11-03，【游戏工程取舍】。[D5实测](../validation/G1_POLICY_REPORT.md)、[当前主计划§15](../../superpowers/plans/2026-11-01-npc-policy-training-master.md)。
+2026-11-03，【游戏工程取舍】。[D5实测](../validation/cultivation/G1_POLICY_REPORT.md)、[当前主计划§15](../../development/plans/training/2026-11-01-npc-policy-training-master.md)。
 
 ## 评估与范围修订
 

@@ -1,6 +1,6 @@
 # 人族境界、寿元与成长基准
 
-进度定位（2026-10-31整理）：原计划第1项，代表参数已有；本文接续建议保留当时语境。当前任务和完成条件统一见[阶段复盘](../../../product/STAGE_REVIEW.md)，本文历史“下一步”不自动生效。
+进度定位（2026-10-31整理）：原计划第1项，代表参数已有；本文接续建议保留当时语境。当前任务和完成条件统一见[阶段复盘](../../../development/STAGE_REVIEW.md)，本文历史“下一步”不自动生效。
 
 版本：0.5.0 · 2026-10-30。性质：【内容与数值草案】。返回[内容索引](README.md)／[系统索引](../../../product/systems/README.md)。规则骨架见[修行与成长](../../../product/systems/CULTIVATION.md)，[参数数据](../data/realm_lifespan_v0.5.json)与本文同版；[原著证据](../../../literature/fanren/REALM_LIFESPAN_EVIDENCE.md)独立维护。
 

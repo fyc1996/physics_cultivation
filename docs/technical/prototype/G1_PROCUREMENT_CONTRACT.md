@@ -1,6 +1,6 @@
 # G1持续筹备与成套采购契约
 
-2026-11-03，【游戏工程取舍】，不是原著事实。实现范围依据[主计划D4](../../superpowers/plans/2026-11-01-npc-policy-training-master.md)及[D3实测](../validation/G1_SUPPLY_REPORT.md)。
+2026-11-03，【游戏工程取舍】，不是原著事实。实现范围依据[主计划D4](../../development/plans/training/2026-11-01-npc-policy-training-master.md)及[D3实测](../validation/cultivation/G1_SUPPLY_REPORT.md)。
 
 目标是让人物在有限供应下保存并推进自己的筹备计划。继续复用同一SupplyWorld、真实钱物/来源/时间/失败反馈；无玩家、无免费补货、无全知买方。此次是规则对照，不声称神经G1已完成。
 

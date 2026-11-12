@@ -1,0 +1,4114 @@
+{
+  "accepted": {
+    "available_before": 12,
+    "available_after": 12,
+    "dispute": {
+      "opened_by": "b",
+      "status": "resolved",
+      "reason": "delivery",
+      "outcome_event_ref": "event.4",
+      "proposal": {
+        "payer": "a",
+        "stones": 8,
+        "wallet_ref": "wallet.a",
+        "recipient_wallet_ref": "wallet.b",
+        "proposal_version": 1,
+        "status": "paid",
+        "proposed_at_s": 2,
+        "expires_at_s": 32
+      },
+      "escrow_postings": [
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "owned",
+          "quantity_delta": 8
+        },
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "escrow",
+          "quantity_delta": -8
+        }
+      ],
+      "last_event_ref": "event.8",
+      "payment_event_ref": "event.7"
+    },
+    "events": [
+      {
+        "event_ref": "event.1",
+        "sequence": 1,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.1",
+            "sequence": 1,
+            "at_s": 0,
+            "effect": "record_offer",
+            "command_id": "cmd.1",
+            "actor_ref": "a",
+            "action_template": "trade.offer",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "offer",
+              "before_phase": null,
+              "after_phase": "offered",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": null,
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.1"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.2",
+        "sequence": 2,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.2",
+            "sequence": 2,
+            "at_s": 0,
+            "effect": "atomic_reserve",
+            "command_id": "cmd.2",
+            "actor_ref": "b",
+            "action_template": "transaction.accept",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "confirm",
+              "before_phase": "offered",
+              "after_phase": "confirmed",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": 4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": -4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": 4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": -4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.2"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.3",
+        "sequence": 3,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.3",
+            "sequence": 3,
+            "at_s": 2,
+            "effect": "begin_execution",
+            "command_id": "cmd.3",
+            "actor_ref": "a",
+            "action_template": "transaction.start",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "start",
+              "before_phase": "confirmed",
+              "after_phase": "executing",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.3"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.4",
+        "sequence": 4,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.4",
+            "sequence": 4,
+            "at_s": 2,
+            "effect": "release_remaining",
+            "command_id": "cmd.4",
+            "actor_ref": "a",
+            "action_template": "transaction.deliberate_breach",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "breach",
+              "before_phase": "executing",
+              "after_phase": "failed",
+              "outcome_cause": "deliberate_breach"
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": -4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": 4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": -4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": 4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "failed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": 2,
+            "outcome_cause": "deliberate_breach",
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.4"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.5",
+        "sequence": 5,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "b",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "dispute_opened",
+          "command_id": "cmd.5",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": null,
+            "escrow_postings": []
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.5"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.6",
+        "sequence": 6,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "a",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_proposed",
+          "command_id": "cmd.6",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "held",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 8
+              }
+            ]
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.6"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.7",
+        "sequence": 7,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "resource_changed",
+        "data": {
+          "operations": [
+            {
+              "operation": "transfer",
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "recipient_ref": "b",
+              "quantity": 8
+            }
+          ],
+          "postings": [
+            {
+              "resource_ref": "wallet.a",
+              "account_ref": "a",
+              "kind": "spirit_stones",
+              "bucket": "owned",
+              "quantity_delta": -8,
+              "operation": "transfer"
+            },
+            {
+              "resource_ref": "wallet.b",
+              "account_ref": "b",
+              "kind": "spirit_stones",
+              "bucket": "owned",
+              "quantity_delta": 8,
+              "operation": "transfer"
+            }
+          ],
+          "before": {
+            "wallet.a": {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            },
+            "wallet.b": {
+              "resource_ref": "wallet.b",
+              "owner_ref": "b",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          },
+          "after": {
+            "wallet.a": {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 12,
+              "site_ref": null
+            },
+            "wallet.b": {
+              "resource_ref": "wallet.b",
+              "owner_ref": "b",
+              "kind": "spirit_stones",
+              "quantity": 28,
+              "site_ref": null
+            }
+          },
+          "supply_delta": {}
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a",
+          "wallet.b"
+        ],
+        "source": {
+          "kind": "authority_command",
+          "ref": "tx.1:remedy"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.8",
+        "sequence": 8,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "b",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_accepted",
+          "command_id": "cmd.7",
+          "details": {
+            "opened_by": "b",
+            "status": "resolved",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "paid",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -8
+              }
+            ],
+            "payment_event_ref": "event.7"
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.7"
+        },
+        "result": "applied"
+      }
+    ]
+  },
+  "rejected": {
+    "available_before": 12,
+    "available_after": 20,
+    "dispute": {
+      "opened_by": "b",
+      "status": "unresolved",
+      "reason": "delivery",
+      "outcome_event_ref": "event.4",
+      "proposal": {
+        "payer": "a",
+        "stones": 8,
+        "wallet_ref": "wallet.a",
+        "recipient_wallet_ref": "wallet.b",
+        "proposal_version": 1,
+        "status": "rejected",
+        "proposed_at_s": 2,
+        "expires_at_s": 32
+      },
+      "escrow_postings": [
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "owned",
+          "quantity_delta": 8
+        },
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "escrow",
+          "quantity_delta": -8
+        }
+      ],
+      "last_event_ref": "event.7"
+    },
+    "events": [
+      {
+        "event_ref": "event.1",
+        "sequence": 1,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.1",
+            "sequence": 1,
+            "at_s": 0,
+            "effect": "record_offer",
+            "command_id": "cmd.1",
+            "actor_ref": "a",
+            "action_template": "trade.offer",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "offer",
+              "before_phase": null,
+              "after_phase": "offered",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": null,
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.1"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.2",
+        "sequence": 2,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.2",
+            "sequence": 2,
+            "at_s": 0,
+            "effect": "atomic_reserve",
+            "command_id": "cmd.2",
+            "actor_ref": "b",
+            "action_template": "transaction.accept",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "confirm",
+              "before_phase": "offered",
+              "after_phase": "confirmed",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": 4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": -4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": 4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": -4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.2"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.3",
+        "sequence": 3,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.3",
+            "sequence": 3,
+            "at_s": 2,
+            "effect": "begin_execution",
+            "command_id": "cmd.3",
+            "actor_ref": "a",
+            "action_template": "transaction.start",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "start",
+              "before_phase": "confirmed",
+              "after_phase": "executing",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.3"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.4",
+        "sequence": 4,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.4",
+            "sequence": 4,
+            "at_s": 2,
+            "effect": "release_remaining",
+            "command_id": "cmd.4",
+            "actor_ref": "a",
+            "action_template": "transaction.deliberate_breach",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "breach",
+              "before_phase": "executing",
+              "after_phase": "failed",
+              "outcome_cause": "deliberate_breach"
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": -4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": 4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": -4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": 4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "failed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": 2,
+            "outcome_cause": "deliberate_breach",
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.4"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.5",
+        "sequence": 5,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "b",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "dispute_opened",
+          "command_id": "cmd.5",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": null,
+            "escrow_postings": []
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.5"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.6",
+        "sequence": 6,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "a",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_proposed",
+          "command_id": "cmd.6",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "held",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 8
+              }
+            ]
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.6"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.7",
+        "sequence": 7,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "b",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_rejected",
+          "command_id": "cmd.7",
+          "details": {
+            "opened_by": "b",
+            "status": "unresolved",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "rejected",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -8
+              }
+            ]
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.7"
+        },
+        "result": "applied"
+      }
+    ]
+  },
+  "withdrawn": {
+    "available_before": 12,
+    "available_after": 20,
+    "dispute": {
+      "opened_by": "b",
+      "status": "open",
+      "reason": "delivery",
+      "outcome_event_ref": "event.4",
+      "proposal": {
+        "payer": "a",
+        "stones": 8,
+        "wallet_ref": "wallet.a",
+        "recipient_wallet_ref": "wallet.b",
+        "proposal_version": 1,
+        "status": "withdrawn",
+        "proposed_at_s": 2,
+        "expires_at_s": 32
+      },
+      "escrow_postings": [
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "owned",
+          "quantity_delta": 8
+        },
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "escrow",
+          "quantity_delta": -8
+        }
+      ],
+      "last_event_ref": "event.7"
+    },
+    "events": [
+      {
+        "event_ref": "event.1",
+        "sequence": 1,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.1",
+            "sequence": 1,
+            "at_s": 0,
+            "effect": "record_offer",
+            "command_id": "cmd.1",
+            "actor_ref": "a",
+            "action_template": "trade.offer",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "offer",
+              "before_phase": null,
+              "after_phase": "offered",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": null,
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.1"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.2",
+        "sequence": 2,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.2",
+            "sequence": 2,
+            "at_s": 0,
+            "effect": "atomic_reserve",
+            "command_id": "cmd.2",
+            "actor_ref": "b",
+            "action_template": "transaction.accept",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "confirm",
+              "before_phase": "offered",
+              "after_phase": "confirmed",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": 4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": -4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": 4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": -4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.2"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.3",
+        "sequence": 3,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.3",
+            "sequence": 3,
+            "at_s": 2,
+            "effect": "begin_execution",
+            "command_id": "cmd.3",
+            "actor_ref": "a",
+            "action_template": "transaction.start",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "start",
+              "before_phase": "confirmed",
+              "after_phase": "executing",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.3"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.4",
+        "sequence": 4,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.4",
+            "sequence": 4,
+            "at_s": 2,
+            "effect": "release_remaining",
+            "command_id": "cmd.4",
+            "actor_ref": "a",
+            "action_template": "transaction.deliberate_breach",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "breach",
+              "before_phase": "executing",
+              "after_phase": "failed",
+              "outcome_cause": "deliberate_breach"
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": -4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": 4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": -4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": 4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "failed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": 2,
+            "outcome_cause": "deliberate_breach",
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.4"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.5",
+        "sequence": 5,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "b",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "dispute_opened",
+          "command_id": "cmd.5",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": null,
+            "escrow_postings": []
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.5"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.6",
+        "sequence": 6,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "a",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_proposed",
+          "command_id": "cmd.6",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "held",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 8
+              }
+            ]
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.6"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.7",
+        "sequence": 7,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "a",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_withdrawn",
+          "command_id": "cmd.7",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "withdrawn",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -8
+              }
+            ]
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.7"
+        },
+        "result": "applied"
+      }
+    ]
+  },
+  "expired": {
+    "available_before": 12,
+    "available_after": 20,
+    "dispute": {
+      "opened_by": "b",
+      "status": "open",
+      "reason": "delivery",
+      "outcome_event_ref": "event.4",
+      "proposal": {
+        "payer": "a",
+        "stones": 8,
+        "wallet_ref": "wallet.a",
+        "recipient_wallet_ref": "wallet.b",
+        "proposal_version": 1,
+        "status": "expired",
+        "proposed_at_s": 2,
+        "expires_at_s": 32
+      },
+      "escrow_postings": [
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "owned",
+          "quantity_delta": 8
+        },
+        {
+          "resource_ref": "wallet.a",
+          "account_ref": "a",
+          "kind": "spirit_stones",
+          "bucket": "escrow",
+          "quantity_delta": -8
+        }
+      ],
+      "last_event_ref": "event.7"
+    },
+    "events": [
+      {
+        "event_ref": "event.1",
+        "sequence": 1,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.1",
+            "sequence": 1,
+            "at_s": 0,
+            "effect": "record_offer",
+            "command_id": "cmd.1",
+            "actor_ref": "a",
+            "action_template": "trade.offer",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "offer",
+              "before_phase": null,
+              "after_phase": "offered",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": null,
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.1"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.2",
+        "sequence": 2,
+        "at_s": 0,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.2",
+            "sequence": 2,
+            "at_s": 0,
+            "effect": "atomic_reserve",
+            "command_id": "cmd.2",
+            "actor_ref": "b",
+            "action_template": "transaction.accept",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "confirm",
+              "before_phase": "offered",
+              "after_phase": "confirmed",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": 4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": -4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": 4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 0,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": -4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "offered",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": null,
+            "scheduled_start_at_s": null,
+            "started_at_s": null,
+            "fulfillment_due_at_s": null,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.2"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.3",
+        "sequence": 3,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.3",
+            "sequence": 3,
+            "at_s": 2,
+            "effect": "begin_execution",
+            "command_id": "cmd.3",
+            "actor_ref": "a",
+            "action_template": "transaction.start",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "start",
+              "before_phase": "confirmed",
+              "after_phase": "executing",
+              "outcome_cause": null
+            },
+            "activity_ref": null,
+            "resource_deltas": [],
+            "consequences": [],
+            "disclosures": []
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "confirmed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": null,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [],
+          "resources_after": []
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.3"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.4",
+        "sequence": 4,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_transition",
+        "data": {
+          "event": {
+            "event_ref": "event.4",
+            "sequence": 4,
+            "at_s": 2,
+            "effect": "release_remaining",
+            "command_id": "cmd.4",
+            "actor_ref": "a",
+            "action_template": "transaction.deliberate_breach",
+            "transaction_ref": "tx.1",
+            "transaction_event": {
+              "event": "breach",
+              "before_phase": "executing",
+              "after_phase": "failed",
+              "outcome_cause": "deliberate_breach"
+            },
+            "activity_ref": null,
+            "resource_deltas": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -6
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 6
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "reserved",
+                "quantity_delta": -4
+              },
+              {
+                "resource_ref": "herbs",
+                "account_ref": "b",
+                "kind": "cultivation_material",
+                "bucket": "owned",
+                "quantity_delta": 4
+              }
+            ],
+            "consequences": [],
+            "disclosures": [
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "transaction_result",
+                "payload": {
+                  "subject_ref": "tx.1",
+                  "phase": "failed",
+                  "cause": "deliberate_breach",
+                  "firsthand": true
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "escrow",
+                  "quantity_delta": -6
+                }
+              },
+              {
+                "recipient_ref": "a",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "wallet.a",
+                  "kind": "spirit_stones",
+                  "bucket": "owned",
+                  "quantity_delta": 6
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "reserved",
+                  "quantity_delta": -4
+                }
+              },
+              {
+                "recipient_ref": "b",
+                "observed_at_s": 2,
+                "kind": "own_resource_delta",
+                "payload": {
+                  "resource_ref": "herbs",
+                  "kind": "cultivation_material",
+                  "bucket": "owned",
+                  "quantity_delta": 4
+                }
+              }
+            ]
+          },
+          "before": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "executing",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": null,
+            "outcome_cause": null,
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "held",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "transaction": {
+            "transaction_ref": "tx.1",
+            "kind": "trade",
+            "linked_transaction_ref": null,
+            "phase": "failed",
+            "roles": {
+              "buyer": "a",
+              "seller": "b"
+            },
+            "created_at_s": 0,
+            "terms_version": 1,
+            "confirmed_at_s": 0,
+            "scheduled_start_at_s": 2,
+            "started_at_s": 2,
+            "fulfillment_due_at_s": 7,
+            "terminal_at_s": 2,
+            "outcome_cause": "deliberate_breach",
+            "reservations": [
+              {
+                "reservation_ref": "tx.1.asset.1",
+                "resource_ref": "wallet.a",
+                "controller_ref": "a",
+                "kind": "spirit_stones",
+                "quantity": 6,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              },
+              {
+                "reservation_ref": "tx.1.asset.2",
+                "resource_ref": "herbs",
+                "controller_ref": "b",
+                "kind": "cultivation_material",
+                "quantity": 4,
+                "status": "released",
+                "reserved_at_s": 0,
+                "start_s": 0,
+                "until_s": null
+              }
+            ],
+            "terms": {
+              "exchange_within_s": 5,
+              "item_ref": "herbs",
+              "price_stones": 6,
+              "quantity": 4
+            },
+            "offer_author_ref": "a",
+            "offer_issued_at_s": 0,
+            "offer_expires_at_s": 10,
+            "start_not_before_s": 2,
+            "start_before_s": 10,
+            "signatures": [
+              {
+                "actor_ref": "a",
+                "terms_version": 1,
+                "signed_at_s": 0
+              },
+              {
+                "actor_ref": "b",
+                "terms_version": 1,
+                "signed_at_s": 0
+              }
+            ]
+          },
+          "activity": null,
+          "bookings": [],
+          "resources_before": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ],
+          "resources_after": [
+            {
+              "resource_ref": "herbs",
+              "owner_ref": "b",
+              "kind": "cultivation_material",
+              "quantity": 10,
+              "site_ref": "hall"
+            },
+            {
+              "resource_ref": "wallet.a",
+              "owner_ref": "a",
+              "kind": "spirit_stones",
+              "quantity": 20,
+              "site_ref": null
+            }
+          ]
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "herbs",
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.4"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.5",
+        "sequence": 5,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "b",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "dispute_opened",
+          "command_id": "cmd.5",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": null,
+            "escrow_postings": []
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.5"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.6",
+        "sequence": 6,
+        "at_s": 2,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": "a",
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_proposed",
+          "command_id": "cmd.6",
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "held",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": -8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": 8
+              }
+            ]
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "actor_command",
+          "ref": "cmd.6"
+        },
+        "result": "applied"
+      },
+      {
+        "event_ref": "event.7",
+        "sequence": 7,
+        "at_s": 32,
+        "schema_version": "npc-authority-event/2",
+        "kind": "transaction_note",
+        "data": {
+          "transaction_ref": "tx.1",
+          "actor_ref": null,
+          "roles": {
+            "buyer": "a",
+            "seller": "b"
+          },
+          "terms_version": 1,
+          "operation": "remedy_expired",
+          "command_id": null,
+          "details": {
+            "opened_by": "b",
+            "status": "open",
+            "reason": "delivery",
+            "outcome_event_ref": "event.4",
+            "proposal": {
+              "payer": "a",
+              "stones": 8,
+              "wallet_ref": "wallet.a",
+              "recipient_wallet_ref": "wallet.b",
+              "proposal_version": 1,
+              "status": "expired",
+              "proposed_at_s": 2,
+              "expires_at_s": 32
+            },
+            "escrow_postings": [
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "owned",
+                "quantity_delta": 8
+              },
+              {
+                "resource_ref": "wallet.a",
+                "account_ref": "a",
+                "kind": "spirit_stones",
+                "bucket": "escrow",
+                "quantity_delta": -8
+              }
+            ]
+          }
+        },
+        "actor_refs": [
+          "a",
+          "b"
+        ],
+        "resource_refs": [
+          "wallet.a"
+        ],
+        "source": {
+          "kind": "scheduled",
+          "ref": "tx.1:remedy_deadline:1"
+        },
+        "result": "applied"
+      }
+    ]
+  }
+}

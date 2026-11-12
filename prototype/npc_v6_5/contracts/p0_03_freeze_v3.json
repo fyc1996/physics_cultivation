@@ -1,0 +1,47 @@
+{
+  "stage": "P0-03",
+  "status": "frozen",
+  "domain_schema": "npc-domain/3",
+  "world_schema": "urn:npc-v65:world:3",
+  "feature_version": "npc-features/4",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "previous_freeze": {
+    "file": "p0_03_freeze_v2.json",
+    "sha256": "6671c73a815bcbb1a4a8dc99c08417c459d5762a499ed4392ec8bf3615c92aab"
+  },
+  "git_revision": "e4816d86cc37bbdd86fb07fe523a246abadfbec6",
+  "verification": {
+    "tests_passed": 60,
+    "skipped": 0,
+    "test_scope": "npc_v6_5 unittest discovery including P0-04 static checks",
+    "schema_dialect": "Draft 2020-12",
+    "action_templates": 21,
+    "transaction_kinds": 4,
+    "transitions": 21,
+    "reservation_regressions": [
+      "R01",
+      "R02",
+      "R03"
+    ]
+  },
+  "p1_responsibilities": [
+    "advance_authoritative_clock_and_dispatch_due_events",
+    "atomically_persist_reservations_ledger_and_receipts",
+    "recheck_permissions_and_disclosure_at_event_time",
+    "enforce_one_terminal_effect_and_deduplicate_experience",
+    "restore_and_replay_world_under_contention"
+  ],
+  "fingerprint": {
+    "sha256": "1c953b7061647c85017f281ace1a24a52234e63625f80824b035e8ecea8b9a1a",
+    "files": {
+      "WORLD_CONTRACT.md": "8ab087b2b154f7914b331c5a23fffa7e26f215657a0bf7d2a4818c6df1aafbd2",
+      "contracts/p0_02_freeze.json": "bed5a09a6d5b970f0b4bcd912ea414b6b893ec5f54260e04e89d0225f8e58840",
+      "contracts/world_contract.json": "c5aaa37be144488c92d3b873fe758f069a4430a08491f7de34714617b8096e41",
+      "contracts/world_schema.json": "76afa580af53c3e67948a7c9a683bccd2f356ee4a09909976a338c2fb28d9a01",
+      "npc_training/domain.py": "3fa01d7598a0e00a4a7c4e5110e8ecbe30abccf65b2eba0b70c330f8932785f4",
+      "npc_training/world_semantics.py": "681d28d2597c0b08209e011b38d03d58967f7c5b38dc8ea9b7a16921176bde6c",
+      "tests/test_domain.py": "c9e6318428d9548b99da4b743f911a2a248e097aba391d1ec1da8184c3d13bd3",
+      "tests/test_world_semantics.py": "6b6efc25ffa6c4bac6d9fa6fb596c9e29f9aa8d44c14a6951c87b8b3d5aeef51"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "method": "text-to-image; attached reference viewed only, not used as image input",
+  "seed": 2026111602,
+  "global_text": "A sunlit mountain academy courtyard, handcrafted semi-realistic 3D game environment. On the left, a tall three-storey timber scripture pavilion rises above a rocky terrace, three stacked windowed floors under sweeping charcoal tiled eaves. At center-right, an ancient pine bends sideways over winding stone steps. A modest single-storey teaching hall rests farther right. Warm brown timber against cool blue-grey cliffs, clear mountain daylight, quiet scholarly life.",
+  "local_text": "Courtyard-height three-quarter view toward the northwest. The library is a compact rectangular wooden tower, five facade bays with deep lattice windows on each of three floors, exposed square posts and beams, thick grey tiled eaves. Foreground worn stone steps climb between planted rock terraces to the library doorway. A twisted pine trunk carries broad horizontal needle branches, a few small robed scholars establish scale. Soft warm sunlight, green shrubs and sparse flowers, distant pale mountains.",
+  "negative": "single-storey library, sprawling main building, twin towers, repeated pagodas, distant aerial panorama, tiny main building, cropped roof, giant foreground tree hiding building, dark storm clouds, monochrome, heavy fog, anime, cartoon, flat painting, photography, plastic materials, neon, excessive gold, melted beams, text, signage, watermark, border, collage",
+  "baseline": "D:\\AI\\physics_cultivation\\art\\validation\\sdxl_library_style\\20261116_133431\\lanchuan_explore.api.json"
+}

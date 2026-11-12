@@ -2,7 +2,7 @@
 
 更新：2026-10-31。返回[游戏内容](../../README.md)／[系统设计](../../../product/systems/README.md)／[产品导航](../../../product/README.md)。本阶段在共用规则上填充内容与参数；代码升级、训练和运行验证另行开展。
 
-**本阶段已收尾：**[联合校准收尾v0.14](JOINT_CALIBRATION_CLOSURE.md)已完成采用范围、23依赖、成长寿元、场所/服务、资源/工艺与信息责任核对；配套[采用清单](../data/content_adoption_v0.14.json)固定精确版本。原计划仍止于联合校准。后续按[阶段复盘](../../../product/STAGE_REVIEW.md)进入领域原型与验证，不自动继续扩库；基本生活按[边界v0.11.1](../../../product/systems/SIMULATION_SCOPE.md)背景处理。
+**本阶段已收尾：**[联合校准收尾v0.14](JOINT_CALIBRATION_CLOSURE.md)已完成采用范围、23依赖、成长寿元、场所/服务、资源/工艺与信息责任核对；配套[采用清单](../data/content_adoption_v0.14.json)固定精确版本。原计划仍止于联合校准。后续按[阶段复盘](../../../development/STAGE_REVIEW.md)进入领域原型与验证，不自动继续扩库；基本生活按[边界v0.11.1](../../../product/systems/SIMULATION_SCOPE.md)背景处理。
 
 ## 原计划五项
 

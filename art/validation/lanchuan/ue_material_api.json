@@ -1,0 +1,43 @@
+{
+  "editing_methods": [
+    "connect_material_expressions",
+    "create_material_expression",
+    "create_material_expression_in_function",
+    "delete_all_material_expressions",
+    "delete_all_material_expressions_in_function",
+    "delete_material_expression",
+    "delete_material_expression_in_function",
+    "delete_unused_expressions",
+    "disconnect_material_expressions",
+    "duplicate_material_expression",
+    "get_input_node_output_name_for_material_expression",
+    "get_inputs_for_material_expression",
+    "get_inputs_for_material_function_expression",
+    "get_material_expression_input_names",
+    "get_material_expression_input_types",
+    "get_material_expression_node_position",
+    "get_material_expression_output_names",
+    "get_material_expressions",
+    "get_material_function_expressions",
+    "get_material_property_input_node",
+    "get_material_property_input_node_output_name",
+    "get_num_material_expressions",
+    "get_num_material_expressions_in_function",
+    "layout_material_expressions",
+    "layout_material_function_expressions"
+  ],
+  "camera_set_doc": "x.set_level_viewport_camera_info(camera_location, camera_rotation, viewport_config_key) -> None\r\nSets information about the camera position for the given level editor viewport.\r\n\r\nArgs:\r\n    camera_location (Vector): Location the camera will be moved to\r\n    camera_rotation (Rotator): Rotation the camera will be set to\r\n    viewport_config_key (Name): the viewport you wish to target",
+  "MaterialExpressionWorldPosition": [],
+  "MaterialExpressionComponentMask": [
+    "None"
+  ],
+  "MaterialExpressionVertexNormalWS": [],
+  "MaterialExpressionClamp": [
+    "None",
+    "Min",
+    "Max"
+  ],
+  "MaterialExpressionOneMinus": [
+    "None"
+  ]
+}

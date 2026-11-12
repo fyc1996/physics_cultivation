@@ -1,0 +1,6 @@
+test_cross_process_trade_and_rule_decisions_match_uninterrupted_replay (p1_tests.test_savegame.SaveGameTest.test_cross_process_trade_and_rule_decisions_match_uninterrupted_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.368s
+
+OK

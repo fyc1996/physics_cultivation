@@ -1,0 +1,72 @@
+[
+  {
+    "id": "G01",
+    "name": "石台基与入口阶梯",
+    "notes": "石台高约1.18m，正面7级踏步，建筑基座与石阶独立编辑。",
+    "source_image": "art/references/library_exterior_v1/exterior_hd_00001_.png",
+    "normalized_box": [
+      0.11,
+      0.84,
+      0.9,
+      0.98
+    ],
+    "detail_image": "G01_detail.png",
+    "status": "外观初版待用户评估"
+  },
+  {
+    "id": "G02",
+    "name": "柱梁与承檐构件",
+    "notes": "三层木框架与承檐支撑，正面5开间、侧面3开间；开间尺寸为本次估算。",
+    "source_image": "art/references/library_exterior_v1/exterior_hd_00001_.png",
+    "normalized_box": [
+      0.27,
+      0.32,
+      0.54,
+      0.42
+    ],
+    "detail_image": "G02_detail.png",
+    "status": "外观初版待用户评估"
+  },
+  {
+    "id": "G03",
+    "name": "门窗与灰泥墙片",
+    "notes": "窗框、窗棂、内凹暗面和墙片分组，中央双扇门位于南立面。",
+    "source_image": "art/references/library_exterior_v1/exterior_hd_00001_.png",
+    "normalized_box": [
+      0.53,
+      0.57,
+      0.78,
+      0.7
+    ],
+    "detail_image": "G03_detail.png",
+    "status": "外观初版待用户评估"
+  },
+  {
+    "id": "G04",
+    "name": "三层瓦屋顶",
+    "notes": "瓦片曲面、屋面基底、檐边与屋脊分组；几何瓦片保持可编辑。",
+    "source_image": "art/references/library_exterior_v1/exterior_hd_00001_.png",
+    "normalized_box": [
+      0.19,
+      0.14,
+      0.82,
+      0.34
+    ],
+    "detail_image": "G04_detail.png",
+    "status": "外观初版待用户评估"
+  },
+  {
+    "id": "G05",
+    "name": "上层栏杆",
+    "notes": "栏杆与上下层楼板分组，栏杆约1m高，连接位置可在Blender调整。",
+    "source_image": "art/references/library_exterior_v1/exterior_hd_00001_.png",
+    "normalized_box": [
+      0.49,
+      0.45,
+      0.72,
+      0.51
+    ],
+    "detail_image": "G05_detail.png",
+    "status": "外观初版待用户评估"
+  }
+]

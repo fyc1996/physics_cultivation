@@ -1,0 +1,2 @@
+Missing-furnace baseline: can_execute=True; authority: ledger resource must match its authoritative owner, kind and quantity
+Hidden-topic baseline: unannounced local hidden topic became a candidate.

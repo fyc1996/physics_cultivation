@@ -1,0 +1,11 @@
+test_complete_g3_passes_with_all_bound_reports (test_g3_acceptance.G3AcceptanceTest.test_complete_g3_passes_with_all_bound_reports) ... ok
+test_negative_coverage_uses_frozen_test_cells_and_both_polarities (test_g3_acceptance.G3AcceptanceTest.test_negative_coverage_uses_frozen_test_cells_and_both_polarities) ... ok
+test_negative_group_shortage_and_no_improvement_block_joint_gate (test_g3_acceptance.G3AcceptanceTest.test_negative_group_shortage_and_no_improvement_block_joint_gate) ... ok
+test_negative_replan_missing_failures_successes_pending_or_duplicate (test_g3_acceptance.G3AcceptanceTest.test_negative_replan_missing_failures_successes_pending_or_duplicate) ... ok
+test_negative_unsubmitted_authority_relationship_or_trade_opportunity (test_g3_acceptance.G3AcceptanceTest.test_negative_unsubmitted_authority_relationship_or_trade_opportunity) ... ok
+test_negative_untrusted_or_altered_source_is_rejected (test_g3_acceptance.G3AcceptanceTest.test_negative_untrusted_or_altered_source_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.555s
+
+OK

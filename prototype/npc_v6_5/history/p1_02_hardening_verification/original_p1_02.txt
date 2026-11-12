@@ -1,0 +1,18 @@
+test_borrow_exclusive_access_return_and_refund (test_transactions.TransactionTest.test_borrow_exclusive_access_return_and_refund) ... ok
+test_breach_dispute_and_bilateral_compensation (test_transactions.TransactionTest.test_breach_dispute_and_bilateral_compensation) ... ok
+test_commission_rejects_wrong_delivery_and_settles_once (test_transactions.TransactionTest.test_commission_rejects_wrong_delivery_and_settles_once) ... ok
+test_concurrent_confirmation_of_same_lot_cannot_overbook (test_transactions.TransactionTest.test_concurrent_confirmation_of_same_lot_cannot_overbook) ... ok
+test_confirm_event_failure_rolls_back_holds_and_revision (test_transactions.TransactionTest.test_confirm_event_failure_rolls_back_holds_and_revision) ... ok
+test_cooperation_bilateral_work_goal_and_automatic_due_completion (test_transactions.TransactionTest.test_cooperation_bilateral_work_goal_and_automatic_due_completion) ... ok
+test_cooperation_booking_blocks_other_activity_and_consent_is_versioned (test_transactions.TransactionTest.test_cooperation_booking_blocks_other_activity_and_consent_is_versioned) ... ok
+test_cooperation_unfulfilled_duration_releases_both (test_transactions.TransactionTest.test_cooperation_unfulfilled_duration_releases_both) ... ok
+test_decline_withdraw_start_missed_offer_and_fulfillment_expiry (test_transactions.TransactionTest.test_decline_withdraw_start_missed_offer_and_fulfillment_expiry) ... ok
+test_no_fault_interruption_refunds_live_contract_on_death (test_transactions.TransactionTest.test_no_fault_interruption_refunds_live_contract_on_death) ... ok
+test_settlement_and_dispute_observations_are_party_local_and_journal_bound (test_transactions.TransactionTest.test_settlement_and_dispute_observations_are_party_local_and_journal_bound) ... ok
+test_trade_signed_version_and_atomic_settlement (test_transactions.TransactionTest.test_trade_signed_version_and_atomic_settlement) ... ok
+test_unregistered_party_and_item_are_rejected_without_an_offer (test_transactions.TransactionTest.test_unregistered_party_and_item_are_rejected_without_an_offer) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.702s
+
+OK

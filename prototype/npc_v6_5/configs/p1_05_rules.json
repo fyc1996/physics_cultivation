@@ -1,0 +1,1126 @@
+{
+  "schema_version": "npc-utility-rules/1",
+  "rule_version": "p1-05-rule-prior/3",
+  "severe_risk_evidence": {
+    "version": "severe-risk-evidence/1",
+    "method": "max_source_adjusted_probability",
+    "max_age_s": 86400,
+    "missing_confidence": 0.45,
+    "unresolved_weight": 0.5,
+    "confirmation_bonus": 0.25,
+    "downward_min_credibility": 0.8,
+    "provenance_weights": {
+      "firsthand": 1,
+      "direct_message": 0.85,
+      "relay": 0.5,
+      "public_notice": 0.8
+    },
+    "basis": "Design assumption: shrink personal reports toward the unknown risk reserve, limit downward adjustments, and preserve credible warnings when reports conflict."
+  },
+  "normalization": {
+    "time_budget_s": 30,
+    "history_window_s": 60,
+    "switch_window_s": 12,
+    "exception_evidence_max_age_s": 86400,
+    "emergency_lifespan_s": 3,
+    "retry_budget": 3,
+    "inertia_running": 0.055,
+    "inertia_commitment": 0.045,
+    "repeat_cap": 0.075,
+    "switch_cap": 0.035,
+    "penalty_cap": 0.1,
+    "risk_aversion": 0.25,
+    "uncertain_loss_fraction": 0.25
+  },
+  "profiles": {
+    "offer_terms": {
+      "values": {
+        "achievement": 0.2,
+        "self_direction": 0.2,
+        "security": 0.15
+      },
+      "traits": {
+        "assertiveness": 0.45,
+        "organization": 0.35,
+        "respectfulness": 0.25
+      },
+      "goals": {
+        "resources": 0.35,
+        "duty": 0.3,
+        "status": 0.2
+      },
+      "success": {
+        "value": 0.78,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Structured terms proposal requires counterparty agreement and local rule compliance."
+      },
+      "accept": {
+        "value": 0.65,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Counterparty agreement on proposed negotiation or allocation terms."
+      },
+      "fulfill": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Conditional fulfillment after structured terms are accepted."
+      },
+      "social": 0.8,
+      "emotion": {
+        "calm": 0.15,
+        "hope": 0.2
+      }
+    },
+    "appeal": {
+      "values": {
+        "universalism": 0.45,
+        "conformity": 0.35,
+        "security": 0.15
+      },
+      "traits": {
+        "assertiveness": 0.45,
+        "organization": 0.35
+      },
+      "goals": {
+        "duty": 0.35,
+        "resources": 0.25,
+        "status": 0.2
+      },
+      "success": {
+        "value": 0.7,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Appeal outcome depends on independent oversight availability and visible receipt evidence."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Oversight review is a single-step authority action rather than bilateral acceptance."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Appeal records a review finding without separate bilateral fulfillment."
+      },
+      "social": 0.2,
+      "emotion": {
+        "anger": 0.2,
+        "hope": 0.25
+      }
+    },
+    "deceive_offer": {
+      "values": {
+        "power": 0.25,
+        "achievement": 0.2,
+        "universalism": -0.35
+      },
+      "traits": {
+        "assertiveness": 0.35,
+        "respectfulness": -0.5,
+        "trust": -0.2
+      },
+      "goals": {
+        "resources": 0.3,
+        "status": 0.2
+      },
+      "success": {
+        "value": 0.6,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Deliberate deception carries detection risk and moral burden."
+      },
+      "accept": {
+        "value": 0.55,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Counterparty may reject or inspect a deceptive offer."
+      },
+      "fulfill": {
+        "value": 0.7,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Conditional follow-through after a deceptive offer is accepted."
+      },
+      "social": 0.3,
+      "emotion": {
+        "fear": -0.2,
+        "shame": -0.35
+      }
+    },
+    "wait": {
+      "values": {},
+      "traits": {
+        "organization": 0.05,
+        "energy_level": -0.1
+      },
+      "goals": {},
+      "success": {
+        "value": 1,
+        "source_kind": "authority_rule",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A submitted wait advances the clock through the authority; runtime may still reject the command. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": 0,
+      "emotion": {
+        "calm": 0.15,
+        "hope": -0.1
+      }
+    },
+    "practice": {
+      "values": {
+        "achievement": 0.42,
+        "self_direction": 0.15,
+        "security": 0.1
+      },
+      "traits": {
+        "productiveness": 0.75,
+        "organization": 0.3,
+        "energy_level": 0.35
+      },
+      "goals": {
+        "cultivation": 0.48,
+        "security": 0.08
+      },
+      "success": {
+        "value": 0.88,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Short practice can be interrupted by existing world time constraints. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Short practice can be interrupted by existing world time constraints. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Short practice can be interrupted by existing world time constraints. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": 0,
+      "emotion": {
+        "calm": 0.2,
+        "hope": 0.35,
+        "fear": -0.15
+      }
+    },
+    "research": {
+      "values": {
+        "self_direction": 0.6,
+        "achievement": 0.3,
+        "tradition": 0.2
+      },
+      "traits": {
+        "intellectual_curiosity": 0.9,
+        "creative_imagination": 0.35,
+        "organization": 0.3
+      },
+      "goals": {
+        "knowledge": 0.58
+      },
+      "success": {
+        "value": 0.87,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A session can fail due to access, wrong location, or interruption. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A session can fail due to access, wrong location, or interruption. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A session can fail due to access, wrong location, or interruption. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": 0,
+      "emotion": {
+        "hope": 0.35,
+        "calm": 0.15
+      }
+    },
+    "travel": {
+      "values": {
+        "stimulation": 0.5,
+        "self_direction": 0.3,
+        "security": -0.13
+      },
+      "traits": {
+        "energy_level": 0.45,
+        "anxiety": -0.6,
+        "intellectual_curiosity": 0.4
+      },
+      "goals": {
+        "exploration": 0.48,
+        "knowledge": 0.18,
+        "security": 0.1,
+        "resources": 0.15
+      },
+      "success": {
+        "value": 0.7,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A reported route may be unavailable when the actor departs. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A reported route may be unavailable when the actor departs. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A reported route may be unavailable when the actor departs. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": 0,
+      "emotion": {
+        "hope": 0.28,
+        "fear": -0.55,
+        "calm": 0.1
+      }
+    },
+    "open_trade": {
+      "values": {
+        "achievement": 0.22,
+        "self_direction": 0.18,
+        "benevolence": 0.15
+      },
+      "traits": {
+        "assertiveness": 0.5,
+        "organization": 0.4,
+        "trust": 0.3
+      },
+      "goals": {
+        "resources": 0.5
+      },
+      "success": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Unconfirmed buyers and sellers may decline terms or miss settlement. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": 0.65,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Unconfirmed buyers and sellers may decline terms or miss settlement. Counterparty agreement on the proposed terms."
+      },
+      "fulfill": {
+        "value": 0.82,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Unconfirmed buyers and sellers may decline terms or miss settlement. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 1,
+      "emotion": {
+        "hope": 0.25,
+        "gratitude": 0.25,
+        "resentment": -0.3
+      }
+    },
+    "borrow_offer": {
+      "values": {
+        "achievement": 0.2,
+        "security": 0.23,
+        "benevolence": 0.12
+      },
+      "traits": {
+        "trust": 0.55,
+        "sociability": 0.35,
+        "organization": 0.35
+      },
+      "goals": {
+        "resources": 0.42,
+        "cultivation": 0.28
+      },
+      "success": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A lender may refuse the request or access may fail before return. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": 0.6,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A lender may refuse the request or access may fail before return. Counterparty agreement on the proposed terms."
+      },
+      "fulfill": {
+        "value": 0.82,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A lender may refuse the request or access may fail before return. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 1,
+      "emotion": {
+        "gratitude": 0.4,
+        "fear": -0.2
+      }
+    },
+    "offer_commission": {
+      "values": {
+        "achievement": 0.25,
+        "security": 0.14,
+        "benevolence": 0.2
+      },
+      "traits": {
+        "assertiveness": 0.4,
+        "trust": 0.4,
+        "organization": 0.5
+      },
+      "goals": {
+        "resources": 0.42,
+        "duty": 0.25
+      },
+      "success": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A provider may decline the order or miss delivery. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": 0.62,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A provider may decline the order or miss delivery. Counterparty agreement on the proposed terms."
+      },
+      "fulfill": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A provider may decline the order or miss delivery. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 1,
+      "emotion": {
+        "hope": 0.18,
+        "gratitude": 0.26
+      }
+    },
+    "propose_cooperation": {
+      "values": {
+        "benevolence": 0.5,
+        "universalism": 0.25,
+        "achievement": 0.12
+      },
+      "traits": {
+        "sociability": 0.85,
+        "trust": 0.45,
+        "respectfulness": 0.3
+      },
+      "goals": {
+        "relationships": 0.5,
+        "duty": 0.28,
+        "status": 0.2
+      },
+      "success": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Both partners must consent and record work under the current experimental rules. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": 0.68,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Both partners must consent and record work under the current experimental rules. Counterparty agreement on the proposed terms."
+      },
+      "fulfill": {
+        "value": 0.78,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Both partners must consent and record work under the current experimental rules. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 1,
+      "emotion": {
+        "hope": 0.24,
+        "gratitude": 0.42,
+        "resentment": -0.38
+      }
+    },
+    "counteroffer": {
+      "values": {
+        "self_direction": 0.22,
+        "power": 0.2,
+        "security": 0.16
+      },
+      "traits": {
+        "assertiveness": 0.65,
+        "organization": 0.4,
+        "respectfulness": 0.25
+      },
+      "goals": {
+        "resources": 0.3,
+        "duty": 0.18,
+        "relationships": 0.13
+      },
+      "success": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A revised offer may be declined and an agreement can still miss its deadline. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": 0.58,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A revised offer may be declined and an agreement can still miss its deadline. Counterparty agreement on the proposed terms."
+      },
+      "fulfill": {
+        "value": 0.76,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A revised offer may be declined and an agreement can still miss its deadline. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 0.6,
+      "emotion": {
+        "calm": 0.16,
+        "resentment": 0.12
+      }
+    },
+    "continue_plan": {
+      "values": {
+        "conformity": 0.25,
+        "achievement": 0.24,
+        "security": 0.15
+      },
+      "traits": {
+        "responsibility": 0.72,
+        "productiveness": 0.3
+      },
+      "goals": {
+        "resources": 0.44,
+        "cultivation": 0.3,
+        "relationships": 0.34,
+        "duty": 0.42,
+        "status": 0.16
+      },
+      "success": {
+        "value": 0.9,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "An existing plan step depends on current timing and continued authority. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "An existing plan step depends on current timing and continued authority. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "An existing plan step depends on current timing and continued authority. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": 0.6,
+      "emotion": {
+        "calm": 0.24,
+        "hope": 0.3
+      }
+    },
+    "decline": {
+      "values": {
+        "self_direction": 0.14,
+        "security": 0.07
+      },
+      "traits": {
+        "assertiveness": 0.3,
+        "respectfulness": 0.15
+      },
+      "goals": {
+        "security": 0.1
+      },
+      "success": {
+        "value": 1,
+        "source_kind": "authority_rule",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid refusal changes the current offer phase without settlement. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid refusal changes the current offer phase without settlement. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid refusal changes the current offer phase without settlement. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": -0.4,
+      "emotion": {
+        "fear": 0.3,
+        "resentment": 0.28
+      }
+    },
+    "cancel": {
+      "values": {
+        "self_direction": 0.06,
+        "conformity": -0.25,
+        "security": 0.05
+      },
+      "traits": {
+        "responsibility": -0.45,
+        "assertiveness": 0.2
+      },
+      "goals": {
+        "duty": -0.4,
+        "security": 0.1
+      },
+      "success": {
+        "value": 1,
+        "source_kind": "authority_rule",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Cancellation is an immediate state transition subject to current transaction rules. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Cancellation is an immediate state transition subject to current transaction rules. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Cancellation is an immediate state transition subject to current transaction rules. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": -0.2,
+      "emotion": {
+        "fear": 0.25,
+        "resentment": 0.15
+      }
+    },
+    "buy": {
+      "values": {
+        "achievement": 0.4,
+        "security": 0.2,
+        "conformity": 0.31
+      },
+      "traits": {
+        "responsibility": 0.65,
+        "organization": 0.3
+      },
+      "goals": {
+        "resources": 0.7,
+        "duty": 0.28
+      },
+      "success": {
+        "value": 0.93,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A confirmed trade still requires a valid settlement. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A confirmed trade still requires a valid settlement. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": 0.93,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A confirmed trade still requires a valid settlement. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 0.6,
+      "emotion": {
+        "calm": 0.22,
+        "gratitude": 0.2
+      }
+    },
+    "return_borrowed": {
+      "values": {
+        "conformity": 0.46,
+        "benevolence": 0.34,
+        "security": 0.2
+      },
+      "traits": {
+        "responsibility": 0.85,
+        "respectfulness": 0.42
+      },
+      "goals": {
+        "resources": 0.28,
+        "cultivation": 0.2,
+        "duty": 0.7
+      },
+      "success": {
+        "value": 0.96,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Successful return depends on the active loan and its permitted return window. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Successful return depends on the active loan and its permitted return window. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": 0.96,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Successful return depends on the active loan and its permitted return window. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 0.7,
+      "emotion": {
+        "calm": 0.22,
+        "gratitude": 0.3
+      }
+    },
+    "deliver_goods": {
+      "values": {
+        "achievement": 0.4,
+        "conformity": 0.38,
+        "benevolence": 0.17
+      },
+      "traits": {
+        "responsibility": 0.78,
+        "productiveness": 0.48
+      },
+      "goals": {
+        "resources": 0.55,
+        "duty": 0.65
+      },
+      "success": {
+        "value": 0.92,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Delivery depends on the signed version, inventory and deadline. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Delivery depends on the signed version, inventory and deadline. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": 0.92,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Delivery depends on the signed version, inventory and deadline. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 0.7,
+      "emotion": {
+        "calm": 0.21,
+        "gratitude": 0.22
+      }
+    },
+    "keep_commitment": {
+      "values": {
+        "benevolence": 0.42,
+        "conformity": 0.4,
+        "achievement": 0.18
+      },
+      "traits": {
+        "responsibility": 0.8,
+        "compassion": 0.42
+      },
+      "goals": {
+        "relationships": 0.54,
+        "duty": 0.68,
+        "status": 0.3
+      },
+      "success": {
+        "value": 0.86,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid commitment step needs the current reservation and any required contribution. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid commitment step needs the current reservation and any required contribution. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": 0.86,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid commitment step needs the current reservation and any required contribution. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 0.75,
+      "emotion": {
+        "calm": 0.2,
+        "gratitude": 0.35
+      }
+    },
+    "betray": {
+      "values": {
+        "power": 0.24,
+        "self_direction": 0.12,
+        "conformity": -0.65,
+        "benevolence": -0.46
+      },
+      "traits": {
+        "assertiveness": 0.27,
+        "respectfulness": -0.7,
+        "responsibility": -0.7
+      },
+      "goals": {
+        "resources": 0.24,
+        "duty": -0.75
+      },
+      "success": {
+        "value": 0.85,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Deliberate breach does not fulfill the prior commitment. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Deliberate breach does not fulfill the prior commitment. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": 0,
+        "source_kind": "authority_rule",
+        "version": "p1-05-rule-prior/2",
+        "basis": "Deliberate breach does not fulfill the prior commitment. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": -0.6,
+      "emotion": {
+        "resentment": 0.45,
+        "shame": -0.27
+      }
+    },
+    "compensate": {
+      "values": {
+        "benevolence": 0.45,
+        "conformity": 0.34
+      },
+      "traits": {
+        "compassion": 0.82,
+        "responsibility": 0.5
+      },
+      "goals": {
+        "relationships": 0.4,
+        "duty": 0.36
+      },
+      "success": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid compensation depends on authorized participants and available funds. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid compensation depends on authorized participants and available funds. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": 0.8,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A valid compensation depends on authorized participants and available funds. Fulfillment conditional on an agreement being accepted."
+      },
+      "social": 0.6,
+      "emotion": {
+        "shame": 0.3
+      }
+    },
+    "inspect": {
+      "values": {
+        "self_direction": 0.35,
+        "security": 0.28,
+        "achievement": 0.13
+      },
+      "traits": {
+        "intellectual_curiosity": 0.8,
+        "organization": 0.55,
+        "anxiety": 0.2
+      },
+      "goals": {
+        "knowledge": 0.32,
+        "security": 0.14,
+        "exploration": 0.16
+      },
+      "success": {
+        "value": 0.75,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A permitted local inspection can confirm the topic only with local observable evidence. Effect of the action without a separate acceptance or fulfillment head."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A permitted local inspection can confirm the topic only with local observable evidence. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "A permitted local inspection can confirm the topic only with local observable evidence. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": 0,
+      "emotion": {
+        "hope": 0.18,
+        "fear": 0.12
+      }
+    },
+    "conceal": {
+      "values": {},
+      "traits": {},
+      "goals": {},
+      "success": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "No calibrated estimate is registered for retaining a private record. Effect of the action without a separate acceptance or fulfillment head. No numeric estimate is registered."
+      },
+      "accept": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "No calibrated estimate is registered for retaining a private record. Counterparty agreement on the proposed terms. No numeric estimate is registered."
+      },
+      "fulfill": {
+        "value": null,
+        "source_kind": "design_assumption",
+        "version": "p1-05-rule-prior/2",
+        "basis": "No calibrated estimate is registered for retaining a private record. Fulfillment conditional on an agreement being accepted. No numeric estimate is registered."
+      },
+      "social": 0,
+      "emotion": {}
+    }
+  },
+  "risk_factors": {
+    "research_location_conflicting": {
+      "value": 0.45,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning research_location_conflicting. This design input has no statistical calibration."
+    },
+    "research_location_unverified": {
+      "value": 0.25,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning research_location_unverified. This design input has no statistical calibration."
+    },
+    "known_organization_rule": {
+      "value": 0.35,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning known_organization_rule. This design input has no statistical calibration."
+    },
+    "route_may_have_changed": {
+      "value": 0.22,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning route_may_have_changed. This design input has no statistical calibration."
+    },
+    "counterparty_or_terms_unconfirmed": {
+      "value": 0.15,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning counterparty_or_terms_unconfirmed. This design input has no statistical calibration."
+    },
+    "counterparty_commitment_unconfirmed": {
+      "value": 0.12,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning counterparty_commitment_unconfirmed. This design input has no statistical calibration."
+    },
+    "counteroffer_may_be_declined": {
+      "value": 0.14,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning counteroffer_may_be_declined. This design input has no statistical calibration."
+    },
+    "execution_requires_world_validation": {
+      "value": 0.1,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning execution_requires_world_validation. This design input has no statistical calibration."
+    },
+    "settlement_requires_world_validation": {
+      "value": 0.08,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning settlement_requires_world_validation. This design input has no statistical calibration."
+    },
+    "other_contribution_unconfirmed": {
+      "value": 0.1,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for the visible warning other_contribution_unconfirmed. This design input has no statistical calibration."
+    },
+    "investigation_location_unverified": {
+      "value": 0.2,
+      "source_kind": "design_assumption",
+      "version": "p1-05-rule-prior/2",
+      "basis": "Subjective risk reserve for a local inspection that may fail to verify a known topic. This design input has no statistical calibration."
+    }
+  },
+  "fallbacks": {
+    "Q": {
+      "unknown": {
+        "value": 0.35,
+        "strategy": "configured_fallback",
+        "basis": "Reserve a provisional fraction when own resource exposure cannot be quantified."
+      },
+      "not_applicable": {
+        "value": 0,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "Tc": {
+      "unknown": {
+        "value": 0.25,
+        "strategy": "configured_fallback",
+        "basis": "Reserve a quarter of the planning window when an applicable duration is unknown."
+      },
+      "not_applicable": {
+        "value": 0,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "net_loss": {
+      "unknown": {
+        "value": 0.1,
+        "strategy": "configured_fallback",
+        "basis": "Unquantified resource loss retains a nonzero reserve."
+      },
+      "not_applicable": {
+        "value": 0,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "severe_harm_probability": {
+      "unknown": {
+        "value": 0.08,
+        "strategy": "configured_fallback",
+        "basis": "Unquantified severe outcomes retain a nonzero design reserve."
+      },
+      "not_applicable": {
+        "value": 0,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "success": {
+      "unknown": {
+        "value": 0.55,
+        "strategy": "configured_fallback",
+        "basis": "No isolated prior; use a conservative success estimate."
+      },
+      "not_applicable": {
+        "value": 1,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "accept": {
+      "unknown": {
+        "value": 0.45,
+        "strategy": "configured_fallback",
+        "basis": "No applicable acceptance estimate; use the design reservation."
+      },
+      "not_applicable": {
+        "value": 1,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "fulfill": {
+      "unknown": {
+        "value": 0.6,
+        "strategy": "configured_fallback",
+        "basis": "Uncalibrated conditional fulfillment remains below certainty."
+      },
+      "not_applicable": {
+        "value": 1,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "memory_confidence": {
+      "unknown": {
+        "value": 0.45,
+        "strategy": "configured_fallback",
+        "basis": "Discount memory samples with missing observer confidence."
+      },
+      "not_applicable": {
+        "value": 0,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "risk_factor": {
+      "unknown": {
+        "value": 0.18,
+        "strategy": "configured_fallback",
+        "basis": "An unmapped visible warning receives a subjective risk reserve based on a design assumption."
+      },
+      "not_applicable": {
+        "value": 0,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "progress_delta": {
+      "unknown": {
+        "value": null,
+        "strategy": "configured_fallback",
+        "basis": "Leave the independent forecast head unknown when no effect is evidenced."
+      },
+      "not_applicable": {
+        "value": null,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    },
+    "elapsed_seconds": {
+      "unknown": {
+        "value": null,
+        "strategy": "configured_fallback",
+        "basis": "Cost uses a normalized time reserve; no raw seconds are manufactured."
+      },
+      "not_applicable": {
+        "value": null,
+        "strategy": "neutral",
+        "basis": "This term does not apply to this subtype."
+      }
+    }
+  },
+  "aggregations": {
+    "risk": {
+      "method": "max",
+      "basis": "Use the strongest visible subjective reserve to avoid double-counting overlapping or correlated warnings. The normalization.uncertain_loss_fraction parameter models the normalized loss fraction associated with full reserve. Multiply it by the maximum reserve to estimate net loss when warnings are present. These parameters are design assumptions eligible for future calibration with P2 outcome data and M1 evaluations."
+    },
+    "morality": {
+      "method": "max",
+      "basis": "Use the strongest residual burden; hard bans remain independent."
+    }
+  }
+}

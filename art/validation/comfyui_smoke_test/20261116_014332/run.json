@@ -1,0 +1,97 @@
+{
+  "run_id": "20261116_014332",
+  "started_at": "2026-11-16T01:43:32.935492+08:00",
+  "prompt_id": "776bc9c3-abdd-4f8a-990f-d849e1f7d719",
+  "status": "GENERATED",
+  "run_dir": "D:\\AI\\physics_cultivation\\art\\validation\\comfyui_smoke_test\\20261116_014332",
+  "source_workflow": "tools/comfyui/workflows/lanchuan_explore.api.json",
+  "parameters": {
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae_fp16fix.safetensors",
+    "width": 1344,
+    "height": 768,
+    "steps": 30,
+    "cfg": 5.5,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "seed": 2026111602,
+    "denoise": 1.0,
+    "batch_size": 1
+  },
+  "output_prefix": "PhysicsCultivation/validation/20261116_014332/lanchuan_sdxl_smoke",
+  "server_status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "776bc9c3-abdd-4f8a-990f-d849e1f7d719",
+          "timestamp": 1794764612970
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "776bc9c3-abdd-4f8a-990f-d849e1f7d719",
+          "timestamp": 1794764612973
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "776bc9c3-abdd-4f8a-990f-d849e1f7d719",
+          "timestamp": 1794764798229
+        }
+      ]
+    ]
+  },
+  "images": [
+    {
+      "file": "art/references/lanchuan/comfyui_smoke_test/20261116_014332/lanchuan_sdxl_smoke_00001_.png",
+      "size": [
+        1344,
+        768
+      ],
+      "sha256": "5708921ce8748a5b12226728ed46aa6a7d348f259d2f88916321afe1eaa19e04",
+      "format": "PNG",
+      "mean_rgb": [
+        72.57952687096974,
+        74.56444924975199,
+        54.58605666387649
+      ],
+      "stddev_rgb": [
+        63.975012850540274,
+        59.703007503728514,
+        58.55158734232498
+      ],
+      "has_prompt_metadata": true,
+      "has_workflow_metadata": true,
+      "server_image": {
+        "filename": "lanchuan_sdxl_smoke_00001_.png",
+        "subfolder": "PhysicsCultivation\\validation\\20261116_014332",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1344,
+          "height": 768
+        }
+      }
+    }
+  ],
+  "completed_at": "2026-11-16T01:46:38.806112+08:00",
+  "visual_review": {
+    "technical_image_check": "PASSED",
+    "opened_and_inspected": true,
+    "black_or_blank_image": false,
+    "observations": [
+      "Image decodes correctly with visible architectural and landscape detail.",
+      "Result is a close aerial building group, not the intended comprehensive sect masterplan.",
+      "Buildings are too dense; main stream, medicinal terraces and the fixed bridge are not established."
+    ],
+    "art_status": "NOT_APPROVED",
+    "human_approved": false
+  },
+  "server_execution_seconds": 185.259
+}

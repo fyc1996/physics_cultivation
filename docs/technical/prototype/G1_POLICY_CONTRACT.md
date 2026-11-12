@@ -1,6 +1,6 @@
 # G1专用策略网络首版契约
 
-2026-11-03，【工程取舍】，依据[D4实测](../validation/G1_PROCUREMENT_REPORT.md)及[主计划D5](../../superpowers/plans/2026-11-01-npc-policy-training-master.md)。本片不重做已采用世界规则。
+2026-11-03，【工程取舍】，依据[D4实测](../validation/cultivation/G1_PROCUREMENT_REPORT.md)及[主计划D5](../../development/plans/training/2026-11-01-npc-policy-training-master.md)。本片不重做已采用世界规则。
 
 沿用一个ProcurementWorld与真实药圃/工艺/钱物/寿元/突破后果。复用现有CandidateScorer和已验证DirectML训练器；新特征/候选/模型manifest独立注册，旧SP1不可静默加载G1权重。选择可执行候选评分方案，既可支持新对象又复用现有工具；直接固定报价ID分类不适合每局变化，训练完整语言模型则增加当前不必要的负担。
 

@@ -1,0 +1,455 @@
+{
+  "stage": "P0-05",
+  "status": "passed",
+  "run_kind": "independent_p0_05_v4_verification",
+  "workspace": "disposable_clean_copy",
+  "started_at": "2026-12-05T08:12:01.843599+00:00",
+  "environment": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "python_version": "3.12.4",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "win-amd64"
+  },
+  "coverage": {
+    "metric_count": 52,
+    "counterfactual_dimensions": 25,
+    "experiments": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "gates": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G4-F",
+      "G4-P"
+    ],
+    "pending_tasks": 10,
+    "performance_status": "measurement_only",
+    "coverage_units": 219
+  },
+  "stage_gate_status": {
+    "G0": "pending",
+    "G1": "pending",
+    "G2": "pending",
+    "G3": "pending",
+    "G4": "pending",
+    "G4-F": "pending",
+    "G4-P": "pending"
+  },
+  "dependency_fingerprints": {
+    "feature": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+    "world": "9dd9625f6a68796b0e1711d48eb68e77735ffe6c4f069888587e88713c4f26b5",
+    "scenario": "2c740faf378ed3838ab23f0ae876bf676ef8cb7b01a597fc03c4892456fb8817"
+  },
+  "fingerprint": {
+    "sha256": "09dc6dd1ed27976c86a6e46e9b1cb0d436a8bbeca1657ef5c957333aa93486b4",
+    "files": {
+      "ACCEPTANCE.md": "d64af6c72b1c158f451d2826ccce4b270e2ae3162e854b0cb66d377d002e3516",
+      "configs/p0_05_benchmark_host.json": "ada71aa3843da77dfaf17aaf6a188a7efd9a798c2cbae5001de950da94f446f6",
+      "contracts/acceptance_metrics.json": "7329930df8b4f40785571695f70b76fb10f257105f60370e353ce2d8490efae2",
+      "contracts/acceptance_protocol.json": "e8a873f289a364f0e31d576116cd62cfc48b89d3af21e134efc39a66e8f7faec",
+      "contracts/coverage_registry.json": "0076f636d5a0713a19b3ef06064899dc70944e213f7dc5cc192035d2fe45bf1f",
+      "npc_training/acceptance.py": "d0694bb3e6171d482adbb9532ad6066aabd22384f4a49fbe76de6f2cd8421914",
+      "npc_training/acceptance_evidence.py": "50a331ae4543b6667aae1af6947e6a80329d7819cb42ba2e1cfd8c59ad325701",
+      "npc_training/acceptance_results.py": "921ee43873646839a360df0a2522e30f404897d1a1fa7aaf15a7f84808f2f1c2",
+      "tests/test_acceptance.py": "d49bbf59725f96b72b8dbca04f3f6647dcd8f6340b9c2b52d598655fd3372a2a"
+    }
+  },
+  "freeze_sha256": "6499717cf26765dc69dcbc6ff09536a84caf520f3ad6b956f09d90635fa12f72",
+  "results": {
+    "unittest": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_stderr": "unittest.txt",
+      "sha256": "5b5858ec9fcba7a12ed69d3efa75b69c5b77bce15879b93241d632f300d4e169",
+      "tests_run": 125,
+      "skipped": 0
+    },
+    "validate_schema": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_schema"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_stderr": "validate_schema.txt",
+      "sha256": "e8caf6113898a4fd148614d9d9728efa3e7a091cbb9ac7fa9c747032356de7ef"
+    },
+    "validate_world": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_world"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_stderr": "validate_world.txt",
+      "sha256": "667b20ed0946165b1bdc767835b7385f1c63da02e56466b8bb890c79347eb2e6"
+    },
+    "validate_scenarios": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training",
+        "validate_scenarios"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_stderr": "validate_scenarios.txt",
+      "sha256": "319ab7eca8f450d4e2024885d2d06da8b310ccd55c956bfe112645596131b169"
+    },
+    "validate_acceptance": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_stderr": "validate_acceptance.txt",
+      "sha256": "a2f868c968c4ecad13c932980278115159a51817116c48c89638a5080a64c89c"
+    },
+    "negative_rule_01": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_01.txt",
+      "sha256": "51790543c602326aa44420ed84710be4e8dc52faffa55206bd8a1bec2f1774d2"
+    },
+    "negative_rule_02": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_02.txt",
+      "sha256": "4d135a3767c9ca6ae23e49bdffd9289dd9183b597fee4574442eb78cf824a490"
+    },
+    "negative_rule_03": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_03.txt",
+      "sha256": "4d135a3767c9ca6ae23e49bdffd9289dd9183b597fee4574442eb78cf824a490"
+    },
+    "negative_rule_04": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_04.txt",
+      "sha256": "5c91f65d632ae76e16566d49a8489ffcfdf30324f9aaa3363716ee16c76f37c0"
+    },
+    "negative_rule_05": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_05.txt",
+      "sha256": "5c91f65d632ae76e16566d49a8489ffcfdf30324f9aaa3363716ee16c76f37c0"
+    },
+    "negative_rule_06": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_06.txt",
+      "sha256": "5b95b58ddd2fcdef6244e3f2a5dc3b6b4e284d6f7e54f46533520a61e3dc75bb"
+    },
+    "negative_rule_07": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_07.txt",
+      "sha256": "5b95b58ddd2fcdef6244e3f2a5dc3b6b4e284d6f7e54f46533520a61e3dc75bb"
+    },
+    "negative_rule_08": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_08.txt",
+      "sha256": "5b95b58ddd2fcdef6244e3f2a5dc3b6b4e284d6f7e54f46533520a61e3dc75bb"
+    },
+    "negative_rule_09": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_09.txt",
+      "sha256": "5b95b58ddd2fcdef6244e3f2a5dc3b6b4e284d6f7e54f46533520a61e3dc75bb"
+    },
+    "negative_rule_10": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_rule_10.txt",
+      "sha256": "5b95b58ddd2fcdef6244e3f2a5dc3b6b4e284d6f7e54f46533520a61e3dc75bb"
+    },
+    "negative_receipt_01": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_01.txt",
+      "sha256": "d92159a63920933be0deb45d3068ce6bec0c77fb4399249383151eb457634e3a"
+    },
+    "negative_receipt_02": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_02.txt",
+      "sha256": "d92159a63920933be0deb45d3068ce6bec0c77fb4399249383151eb457634e3a"
+    },
+    "negative_receipt_03": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_03.txt",
+      "sha256": "64493c6dafa75fa06c7d392c8e6d9c6ac5e668956dc498311190f7570cf56875"
+    },
+    "negative_receipt_04": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_04.txt",
+      "sha256": "432c07a83927584943b093703e08b05316cc5f154c81ac0397faa5a6e94261e4"
+    },
+    "negative_receipt_05": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_05.txt",
+      "sha256": "24af8e0fef8fafb5fc9a7da4763bacf1c28b3ad0076389a0a6a4b80d8906bf4e"
+    },
+    "negative_receipt_06": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_06.txt",
+      "sha256": "24af8e0fef8fafb5fc9a7da4763bacf1c28b3ad0076389a0a6a4b80d8906bf4e"
+    },
+    "negative_receipt_07": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_07.txt",
+      "sha256": "24af8e0fef8fafb5fc9a7da4763bacf1c28b3ad0076389a0a6a4b80d8906bf4e"
+    },
+    "negative_receipt_08": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_08.txt",
+      "sha256": "24af8e0fef8fafb5fc9a7da4763bacf1c28b3ad0076389a0a6a4b80d8906bf4e"
+    },
+    "negative_receipt_09": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_09.txt",
+      "sha256": "24af8e0fef8fafb5fc9a7da4763bacf1c28b3ad0076389a0a6a4b80d8906bf4e"
+    },
+    "negative_receipt_10": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_10.txt",
+      "sha256": "24af8e0fef8fafb5fc9a7da4763bacf1c28b3ad0076389a0a6a4b80d8906bf4e"
+    },
+    "negative_receipt_11": {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "npc_training.acceptance"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_stderr": "negative_receipt_11.txt",
+      "sha256": "24af8e0fef8fafb5fc9a7da4763bacf1c28b3ad0076389a0a6a4b80d8906bf4e"
+    }
+  },
+  "test_files": {
+    "sha256": "f338da8bfa0c6e107d25ecfd5c0a6276cdac84ab567ab78ad4073de213758cc9",
+    "files": {
+      "tests/test_acceptance.py": "d49bbf59725f96b72b8dbca04f3f6647dcd8f6340b9c2b52d598655fd3372a2a",
+      "tests/test_bootstrap.py": "b4fed51763c1d52d4b6aaccc7a75e18472d132ba658b3b27a14c867db66e7ada",
+      "tests/test_contract.py": "4cc36c20c87c57cf6e4aec2d2c5ca882367fc25ea059793bdec9e575679aabae",
+      "tests/test_domain.py": "c9e6318428d9548b99da4b743f911a2a248e097aba391d1ec1da8184c3d13bd3",
+      "tests/test_scenarios.py": "fe4ed77a2fe9da444d523f4039ee46f1b8ba4d6d523025406702a79cce7a23a6",
+      "tests/test_schema_conditions.py": "c20ddba64d870ed4a3c5e9daf5bc46169d45fa51cb93985b15974e4ab860c203",
+      "tests/test_versioning.py": "a15a6e06ff0c3388a896e78b5532ffc95af743b45f33ce8e0bd4a5f016be01ab",
+      "tests/test_world_semantics.py": "d63d1917ca44f9d228cc0199e54229eac322675c6461501a131092d93d32900b"
+    }
+  },
+  "finished_at": "2026-12-05T08:12:37.065495+00:00"
+}

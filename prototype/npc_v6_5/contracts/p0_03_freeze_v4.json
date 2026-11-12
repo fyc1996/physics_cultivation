@@ -1,0 +1,57 @@
+{
+  "stage": "P0-03",
+  "status": "frozen",
+  "domain_schema": "npc-domain/4",
+  "world_schema": "urn:npc-v65:world:4",
+  "feature_version": "npc-features/4",
+  "feature_contract_sha256": "8055c92e598cf0a64cc309c7769b4589df458503974498c4073e164d53dbda5b",
+  "previous_freeze": {
+    "file": "p0_03_freeze_v3.json",
+    "sha256": "1c953b7061647c85017f281ace1a24a52234e63625f80824b035e8ecea8b9a1a",
+    "archive": "history/p0_03_v3.zip",
+    "archive_sha256": "f544e190feaaad2e141482ec73d181fd87182373229289afebc61ec2035d5f9e"
+  },
+  "git_revision": "e4816d86cc37bbdd86fb07fe523a246abadfbec6",
+  "verification": {
+    "tests_passed": 68,
+    "skipped": 0,
+    "test_scope": "npc_v6_5 unittest discovery including P0-04 static checks",
+    "schema_dialect": "Draft 2020-12",
+    "action_templates": 21,
+    "transaction_kinds": 4,
+    "transitions": 21,
+    "reservation_regressions": [
+      "R01",
+      "R02",
+      "R03"
+    ],
+    "new_reservation_regression_tests": 8,
+    "review_checks": [
+      "P0-03-F09",
+      "P0-03-F10",
+      "P0-03-F11",
+      "P0-03-F12",
+      "P0-03-F13"
+    ]
+  },
+  "p1_responsibilities": [
+    "advance_authoritative_clock_and_dispatch_due_events",
+    "atomically_persist_reservations_ledger_and_receipts",
+    "recheck_permissions_and_disclosure_at_event_time",
+    "enforce_one_terminal_effect_and_deduplicate_experience",
+    "restore_and_replay_world_under_contention"
+  ],
+  "fingerprint": {
+    "sha256": "55e7285d1f58382f5f17831897587d0c1341c574d3d17e15a90666729054a9c5",
+    "files": {
+      "WORLD_CONTRACT.md": "a36631af20e5ea63828e0b7d042f88cc33d860aa5a1a112c2e2220fc143a34a1",
+      "contracts/p0_02_freeze.json": "bed5a09a6d5b970f0b4bcd912ea414b6b893ec5f54260e04e89d0225f8e58840",
+      "contracts/world_contract.json": "0f727f6d7a26658a67b6c001cb72bdbca69d2e5cebd9528894f82f40c2db521d",
+      "contracts/world_schema.json": "0321b11a8fea2d9d73b29d12412c8a69a447a5c66604b257cabd96342338cd66",
+      "npc_training/domain.py": "4f318b002154415501889ce2ee50473ebfae7dcd2ca6e9a96b3c412d31a45c78",
+      "npc_training/world_semantics.py": "a8e7c1f56d3c69a362e9e39456217c8938d77d7c7005370db080417274280177",
+      "tests/test_domain.py": "c9e6318428d9548b99da4b743f911a2a248e097aba391d1ec1da8184c3d13bd3",
+      "tests/test_world_semantics.py": "44d661cf539d8082b32edcaeba50d0df19c58a292a5b43986aeef1ff9ac9b3ba"
+    }
+  }
+}

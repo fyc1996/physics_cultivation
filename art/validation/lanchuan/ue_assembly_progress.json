@@ -1,0 +1,2712 @@
+{
+  "map": "/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect",
+  "groups": {
+    "LC_A_unit_box_stone_0_0": {
+      "region": "A",
+      "asset": "unit_box",
+      "instances": 20
+    },
+    "LC_A_column_stone_base__0_0": {
+      "region": "A",
+      "asset": "column_stone_base",
+      "instances": 160
+    },
+    "LC_A_column_hall__0_0": {
+      "region": "A",
+      "asset": "column_hall",
+      "instances": 8
+    },
+    "LC_A_bracket_dougong__0_0": {
+      "region": "A",
+      "asset": "bracket_dougong",
+      "instances": 160
+    },
+    "LC_A_beam_wood__0_0": {
+      "region": "A",
+      "asset": "beam_wood",
+      "instances": 120
+    },
+    "LC_A_roof_gate__0_0": {
+      "region": "A",
+      "asset": "roof_gate",
+      "instances": 1
+    },
+    "LC_A_plaque_gate__0_0": {
+      "region": "A",
+      "asset": "plaque_gate",
+      "instances": 1
+    },
+    "LC_A_column_wood__0_0": {
+      "region": "A",
+      "asset": "column_wood",
+      "instances": 152
+    },
+    "LC_A_window_lattice_bay__0_0": {
+      "region": "A",
+      "asset": "window_lattice_bay",
+      "instances": 114
+    },
+    "LC_A_wall_plaster_bay__0_0": {
+      "region": "A",
+      "asset": "wall_plaster_bay",
+      "instances": 57
+    },
+    "LC_A_door_wood_bay__0_0": {
+      "region": "A",
+      "asset": "door_wood_bay",
+      "instances": 19
+    },
+    "LC_A_roof_house__0_0": {
+      "region": "A",
+      "asset": "roof_house",
+      "instances": 19
+    },
+    "LC_A_rafter_wood__0_0": {
+      "region": "A",
+      "asset": "rafter_wood",
+      "instances": 247
+    },
+    "LC_A_lantern_wood__0_0": {
+      "region": "A",
+      "asset": "lantern_wood",
+      "instances": 38
+    },
+    "LC_A_jar_ceramic__0_0": {
+      "region": "A",
+      "asset": "jar_ceramic",
+      "instances": 19
+    },
+    "LC_A_crate_wood__0_0": {
+      "region": "A",
+      "asset": "crate_wood",
+      "instances": 55
+    },
+    "LC_A_cloth_awning__0_0": {
+      "region": "A",
+      "asset": "cloth_awning",
+      "instances": 9
+    },
+    "LC_B_unit_box_stone_0_0": {
+      "region": "B",
+      "asset": "unit_box",
+      "instances": 9
+    },
+    "LC_B_column_stone_base__0_0": {
+      "region": "B",
+      "asset": "column_stone_base",
+      "instances": 64
+    },
+    "LC_B_column_hall__0_0": {
+      "region": "B",
+      "asset": "column_hall",
+      "instances": 16
+    },
+    "LC_B_bracket_dougong__0_0": {
+      "region": "B",
+      "asset": "bracket_dougong",
+      "instances": 64
+    },
+    "LC_B_beam_wood__0_0": {
+      "region": "B",
+      "asset": "beam_wood",
+      "instances": 50
+    },
+    "LC_B_partition_wood__0_0": {
+      "region": "B",
+      "asset": "partition_wood",
+      "instances": 6
+    },
+    "LC_B_window_lattice_bay__0_0": {
+      "region": "B",
+      "asset": "window_lattice_bay",
+      "instances": 51
+    },
+    "LC_B_door_wood_bay__0_0": {
+      "region": "B",
+      "asset": "door_wood_bay",
+      "instances": 7
+    },
+    "LC_B_roof_hall_lower__0_0": {
+      "region": "B",
+      "asset": "roof_hall_lower",
+      "instances": 1
+    },
+    "LC_B_roof_hall__0_0": {
+      "region": "B",
+      "asset": "roof_hall",
+      "instances": 1
+    },
+    "LC_B_stair_stone__0_0": {
+      "region": "B",
+      "asset": "stair_stone",
+      "instances": 14
+    },
+    "LC_B_desk_wood__0_0": {
+      "region": "B",
+      "asset": "desk_wood",
+      "instances": 1
+    },
+    "LC_B_incense_burner__0_0": {
+      "region": "B",
+      "asset": "incense_burner",
+      "instances": 2
+    },
+    "LC_B_column_wood__0_0": {
+      "region": "B",
+      "asset": "column_wood",
+      "instances": 48
+    },
+    "LC_B_wall_plaster_bay__0_0": {
+      "region": "B",
+      "asset": "wall_plaster_bay",
+      "instances": 18
+    },
+    "LC_B_roof_house__0_0": {
+      "region": "B",
+      "asset": "roof_house",
+      "instances": 6
+    },
+    "LC_B_rafter_wood__0_0": {
+      "region": "B",
+      "asset": "rafter_wood",
+      "instances": 78
+    },
+    "LC_B_lantern_wood__0_0": {
+      "region": "B",
+      "asset": "lantern_wood",
+      "instances": 12
+    },
+    "LC_B_jar_ceramic__0_0": {
+      "region": "B",
+      "asset": "jar_ceramic",
+      "instances": 6
+    },
+    "LC_B_crate_wood__0_0": {
+      "region": "B",
+      "asset": "crate_wood",
+      "instances": 6
+    },
+    "LC_B_banner_cloth__0_0": {
+      "region": "B",
+      "asset": "banner_cloth",
+      "instances": 12
+    },
+    "LC_C_unit_box_stone_0_0": {
+      "region": "C",
+      "asset": "unit_box",
+      "instances": 64
+    },
+    "LC_C_column_stone_base__0_0": {
+      "region": "C",
+      "asset": "column_stone_base",
+      "instances": 512
+    },
+    "LC_C_column_wood__0_0": {
+      "region": "C",
+      "asset": "column_wood",
+      "instances": 512
+    },
+    "LC_C_bracket_dougong__0_0": {
+      "region": "C",
+      "asset": "bracket_dougong",
+      "instances": 512
+    },
+    "LC_C_beam_wood__0_0": {
+      "region": "C",
+      "asset": "beam_wood",
+      "instances": 384
+    },
+    "LC_C_window_lattice_bay__0_0": {
+      "region": "C",
+      "asset": "window_lattice_bay",
+      "instances": 384
+    },
+    "LC_C_wall_plaster_bay__0_0": {
+      "region": "C",
+      "asset": "wall_plaster_bay",
+      "instances": 192
+    },
+    "LC_C_door_wood_bay__0_0": {
+      "region": "C",
+      "asset": "door_wood_bay",
+      "instances": 64
+    },
+    "LC_C_roof_house__0_0": {
+      "region": "C",
+      "asset": "roof_house",
+      "instances": 64
+    },
+    "LC_C_rafter_wood__0_0": {
+      "region": "C",
+      "asset": "rafter_wood",
+      "instances": 832
+    },
+    "LC_C_lantern_wood__0_0": {
+      "region": "C",
+      "asset": "lantern_wood",
+      "instances": 128
+    },
+    "LC_C_jar_ceramic__0_0": {
+      "region": "C",
+      "asset": "jar_ceramic",
+      "instances": 144
+    },
+    "LC_C_crate_wood__0_0": {
+      "region": "C",
+      "asset": "crate_wood",
+      "instances": 64
+    },
+    "LC_C_bamboo_cluster__0_0": {
+      "region": "C",
+      "asset": "bamboo_cluster",
+      "instances": 54
+    },
+    "LC_E_unit_box_stone_0_0": {
+      "region": "E",
+      "asset": "unit_box",
+      "instances": 6
+    },
+    "LC_E_unit_box_wood_light_0_0": {
+      "region": "E",
+      "asset": "unit_box",
+      "instances": 59
+    },
+    "LC_E_column_wood__0_0": {
+      "region": "E",
+      "asset": "column_wood",
+      "instances": 64
+    },
+    "LC_E_bracket_dougong__0_0": {
+      "region": "E",
+      "asset": "bracket_dougong",
+      "instances": 64
+    },
+    "LC_E_beam_wood__0_0": {
+      "region": "E",
+      "asset": "beam_wood",
+      "instances": 48
+    },
+    "LC_E_window_lattice_bay__0_0": {
+      "region": "E",
+      "asset": "window_lattice_bay",
+      "instances": 65
+    },
+    "LC_E_door_wood_bay__0_0": {
+      "region": "E",
+      "asset": "door_wood_bay",
+      "instances": 6
+    },
+    "LC_E_roof_library_lower__0_0": {
+      "region": "E",
+      "asset": "roof_library_lower",
+      "instances": 1
+    },
+    "LC_E_bookshelf__0_0": {
+      "region": "E",
+      "asset": "bookshelf",
+      "instances": 12
+    },
+    "LC_E_desk_wood__0_0": {
+      "region": "E",
+      "asset": "desk_wood",
+      "instances": 3
+    },
+    "LC_E_unit_box_wood_0_0": {
+      "region": "E",
+      "asset": "unit_box",
+      "instances": 40
+    },
+    "LC_E_roof_library_middle__0_0": {
+      "region": "E",
+      "asset": "roof_library_middle",
+      "instances": 1
+    },
+    "LC_E_roof_library_upper__0_0": {
+      "region": "E",
+      "asset": "roof_library_upper",
+      "instances": 1
+    },
+    "LC_E_stair_stone__0_0": {
+      "region": "E",
+      "asset": "stair_stone",
+      "instances": 6
+    },
+    "LC_E_pine_ancient__0_0": {
+      "region": "E",
+      "asset": "pine_ancient",
+      "instances": 1
+    },
+    "LC_E_column_stone_base__0_0": {
+      "region": "E",
+      "asset": "column_stone_base",
+      "instances": 40
+    },
+    "LC_E_wall_plaster_bay__0_0": {
+      "region": "E",
+      "asset": "wall_plaster_bay",
+      "instances": 15
+    },
+    "LC_E_roof_house__0_0": {
+      "region": "E",
+      "asset": "roof_house",
+      "instances": 5
+    },
+    "LC_E_rafter_wood__0_0": {
+      "region": "E",
+      "asset": "rafter_wood",
+      "instances": 65
+    },
+    "LC_E_lantern_wood__0_0": {
+      "region": "E",
+      "asset": "lantern_wood",
+      "instances": 10
+    },
+    "LC_E_jar_ceramic__0_0": {
+      "region": "E",
+      "asset": "jar_ceramic",
+      "instances": 5
+    },
+    "LC_E_crate_wood__0_0": {
+      "region": "E",
+      "asset": "crate_wood",
+      "instances": 5
+    },
+    "LC_D_herb_bed__0_0": {
+      "region": "D",
+      "asset": "herb_bed",
+      "instances": 336
+    },
+    "LC_D_terrace_field_wall__0_0": {
+      "region": "D",
+      "asset": "terrace_field_wall",
+      "instances": 464
+    },
+    "LC_D_drain_stone__0_0": {
+      "region": "D",
+      "asset": "drain_stone",
+      "instances": 104
+    },
+    "LC_D_unit_box_stone_0_0": {
+      "region": "D",
+      "asset": "unit_box",
+      "instances": 6
+    },
+    "LC_D_column_stone_base__0_0": {
+      "region": "D",
+      "asset": "column_stone_base",
+      "instances": 60
+    },
+    "LC_D_column_wood__0_0": {
+      "region": "D",
+      "asset": "column_wood",
+      "instances": 60
+    },
+    "LC_D_bracket_dougong__0_0": {
+      "region": "D",
+      "asset": "bracket_dougong",
+      "instances": 60
+    },
+    "LC_D_beam_wood__0_0": {
+      "region": "D",
+      "asset": "beam_wood",
+      "instances": 48
+    },
+    "LC_D_window_lattice_bay__0_0": {
+      "region": "D",
+      "asset": "window_lattice_bay",
+      "instances": 54
+    },
+    "LC_D_wall_plaster_bay__0_0": {
+      "region": "D",
+      "asset": "wall_plaster_bay",
+      "instances": 24
+    },
+    "LC_D_door_wood_bay__0_0": {
+      "region": "D",
+      "asset": "door_wood_bay",
+      "instances": 6
+    },
+    "LC_D_roof_workshop__0_0": {
+      "region": "D",
+      "asset": "roof_workshop",
+      "instances": 6
+    },
+    "LC_D_rafter_wood__0_0": {
+      "region": "D",
+      "asset": "rafter_wood",
+      "instances": 102
+    },
+    "LC_D_lantern_wood__0_0": {
+      "region": "D",
+      "asset": "lantern_wood",
+      "instances": 12
+    },
+    "LC_D_jar_ceramic__0_0": {
+      "region": "D",
+      "asset": "jar_ceramic",
+      "instances": 6
+    },
+    "LC_D_crate_wood__0_0": {
+      "region": "D",
+      "asset": "crate_wood",
+      "instances": 6
+    },
+    "LC_D_furnace_alchemy__0_0": {
+      "region": "D",
+      "asset": "furnace_alchemy",
+      "instances": 6
+    },
+    "LC_D_chimney_workshop__0_0": {
+      "region": "D",
+      "asset": "chimney_workshop",
+      "instances": 6
+    },
+    "LC_D_training_rack__0_0": {
+      "region": "D",
+      "asset": "training_rack",
+      "instances": 6
+    },
+    "LC_D_desk_wood__0_0": {
+      "region": "D",
+      "asset": "desk_wood",
+      "instances": 6
+    },
+    "LC_H_unit_box_stone_0_0": {
+      "region": "H",
+      "asset": "unit_box",
+      "instances": 12
+    },
+    "LC_H_column_stone_base__0_0": {
+      "region": "H",
+      "asset": "column_stone_base",
+      "instances": 120
+    },
+    "LC_H_column_wood__0_0": {
+      "region": "H",
+      "asset": "column_wood",
+      "instances": 120
+    },
+    "LC_H_bracket_dougong__0_0": {
+      "region": "H",
+      "asset": "bracket_dougong",
+      "instances": 120
+    },
+    "LC_H_beam_wood__0_0": {
+      "region": "H",
+      "asset": "beam_wood",
+      "instances": 96
+    },
+    "LC_H_window_lattice_bay__0_0": {
+      "region": "H",
+      "asset": "window_lattice_bay",
+      "instances": 108
+    },
+    "LC_H_wall_plaster_bay__0_0": {
+      "region": "H",
+      "asset": "wall_plaster_bay",
+      "instances": 48
+    },
+    "LC_H_door_wood_bay__0_0": {
+      "region": "H",
+      "asset": "door_wood_bay",
+      "instances": 12
+    },
+    "LC_H_roof_workshop__0_0": {
+      "region": "H",
+      "asset": "roof_workshop",
+      "instances": 12
+    },
+    "LC_H_rafter_wood__0_0": {
+      "region": "H",
+      "asset": "rafter_wood",
+      "instances": 204
+    },
+    "LC_H_lantern_wood__0_0": {
+      "region": "H",
+      "asset": "lantern_wood",
+      "instances": 24
+    },
+    "LC_H_jar_ceramic__0_0": {
+      "region": "H",
+      "asset": "jar_ceramic",
+      "instances": 12
+    },
+    "LC_H_crate_wood__0_0": {
+      "region": "H",
+      "asset": "crate_wood",
+      "instances": 12
+    },
+    "LC_H_furnace_alchemy__0_0": {
+      "region": "H",
+      "asset": "furnace_alchemy",
+      "instances": 12
+    },
+    "LC_H_chimney_workshop__0_0": {
+      "region": "H",
+      "asset": "chimney_workshop",
+      "instances": 12
+    },
+    "LC_H_training_rack__0_0": {
+      "region": "H",
+      "asset": "training_rack",
+      "instances": 12
+    },
+    "LC_H_desk_wood__0_0": {
+      "region": "H",
+      "asset": "desk_wood",
+      "instances": 12
+    },
+    "LC_H_boulder_bank_b__0_0": {
+      "region": "H",
+      "asset": "boulder_bank_b",
+      "instances": 96
+    },
+    "LC_I_unit_box_stone_0_0": {
+      "region": "I",
+      "asset": "unit_box",
+      "instances": 4
+    },
+    "LC_I_training_rack__0_0": {
+      "region": "I",
+      "asset": "training_rack",
+      "instances": 22
+    },
+    "LC_I_column_stone_base__0_0": {
+      "region": "I",
+      "asset": "column_stone_base",
+      "instances": 24
+    },
+    "LC_I_column_wood__0_0": {
+      "region": "I",
+      "asset": "column_wood",
+      "instances": 24
+    },
+    "LC_I_bracket_dougong__0_0": {
+      "region": "I",
+      "asset": "bracket_dougong",
+      "instances": 24
+    },
+    "LC_I_beam_wood__0_0": {
+      "region": "I",
+      "asset": "beam_wood",
+      "instances": 18
+    },
+    "LC_I_window_lattice_bay__0_0": {
+      "region": "I",
+      "asset": "window_lattice_bay",
+      "instances": 18
+    },
+    "LC_I_wall_plaster_bay__0_0": {
+      "region": "I",
+      "asset": "wall_plaster_bay",
+      "instances": 9
+    },
+    "LC_I_door_wood_bay__0_0": {
+      "region": "I",
+      "asset": "door_wood_bay",
+      "instances": 3
+    },
+    "LC_I_roof_house__0_0": {
+      "region": "I",
+      "asset": "roof_house",
+      "instances": 3
+    },
+    "LC_I_rafter_wood__0_0": {
+      "region": "I",
+      "asset": "rafter_wood",
+      "instances": 39
+    },
+    "LC_I_lantern_wood__0_0": {
+      "region": "I",
+      "asset": "lantern_wood",
+      "instances": 6
+    },
+    "LC_I_jar_ceramic__0_0": {
+      "region": "I",
+      "asset": "jar_ceramic",
+      "instances": 3
+    },
+    "LC_I_crate_wood__0_0": {
+      "region": "I",
+      "asset": "crate_wood",
+      "instances": 3
+    },
+    "LC_I_banner_cloth__0_0": {
+      "region": "I",
+      "asset": "banner_cloth",
+      "instances": 24
+    },
+    "LC_J_bridge_rail__0_0": {
+      "region": "J",
+      "asset": "bridge_rail",
+      "instances": 160
+    },
+    "LC_J_unit_box_stone_0_0": {
+      "region": "J",
+      "asset": "unit_box",
+      "instances": 2
+    },
+    "LC_J_column_stone_base__0_0": {
+      "region": "J",
+      "asset": "column_stone_base",
+      "instances": 16
+    },
+    "LC_J_column_wood__0_0": {
+      "region": "J",
+      "asset": "column_wood",
+      "instances": 16
+    },
+    "LC_J_bracket_dougong__0_0": {
+      "region": "J",
+      "asset": "bracket_dougong",
+      "instances": 16
+    },
+    "LC_J_beam_wood__0_0": {
+      "region": "J",
+      "asset": "beam_wood",
+      "instances": 12
+    },
+    "LC_J_window_lattice_bay__0_0": {
+      "region": "J",
+      "asset": "window_lattice_bay",
+      "instances": 12
+    },
+    "LC_J_wall_plaster_bay__0_0": {
+      "region": "J",
+      "asset": "wall_plaster_bay",
+      "instances": 6
+    },
+    "LC_J_door_wood_bay__0_0": {
+      "region": "J",
+      "asset": "door_wood_bay",
+      "instances": 2
+    },
+    "LC_J_roof_house__0_0": {
+      "region": "J",
+      "asset": "roof_house",
+      "instances": 2
+    },
+    "LC_J_rafter_wood__0_0": {
+      "region": "J",
+      "asset": "rafter_wood",
+      "instances": 26
+    },
+    "LC_J_lantern_wood__0_0": {
+      "region": "J",
+      "asset": "lantern_wood",
+      "instances": 4
+    },
+    "LC_J_jar_ceramic__0_0": {
+      "region": "J",
+      "asset": "jar_ceramic",
+      "instances": 2
+    },
+    "LC_J_crate_wood__0_0": {
+      "region": "J",
+      "asset": "crate_wood",
+      "instances": 2
+    },
+    "LC_F_unit_box_stone_0_0": {
+      "region": "F",
+      "asset": "unit_box",
+      "instances": 35
+    },
+    "LC_F_cave_portal__0_0": {
+      "region": "F",
+      "asset": "cave_portal",
+      "instances": 7
+    },
+    "LC_F_cliff_layered_a__0_0": {
+      "region": "F",
+      "asset": "cliff_layered_a",
+      "instances": 14
+    },
+    "LC_F_lantern_wood__0_0": {
+      "region": "F",
+      "asset": "lantern_wood",
+      "instances": 7
+    },
+    "LC_G_bridge_deck_span__0_0": {
+      "region": "G",
+      "asset": "bridge_deck_span",
+      "instances": 24
+    },
+    "LC_G_bridge_girder__0_0": {
+      "region": "G",
+      "asset": "bridge_girder",
+      "instances": 24
+    },
+    "LC_G_bridge_rail__0_0": {
+      "region": "G",
+      "asset": "bridge_rail",
+      "instances": 96
+    },
+    "LC_G_bridge_pier__0_0": {
+      "region": "G",
+      "asset": "bridge_pier",
+      "instances": 7
+    },
+    "LC_Roads_unit_box_stone_5_1": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 96
+    },
+    "LC_Roads_unit_box_stone_5_2": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 43
+    },
+    "LC_Roads_unit_box_stone_5_3": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 43
+    },
+    "LC_Roads_unit_box_stone_5_4": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 43
+    },
+    "LC_Roads_unit_box_stone_5_5": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 43
+    },
+    "LC_Roads_unit_box_stone_5_6": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 87
+    },
+    "LC_Roads_unit_box_stone_5_7": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 129
+    },
+    "LC_Roads_unit_box_stone_5_8": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 114
+    },
+    "LC_Roads_unit_box_stone_5_9": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 6
+    },
+    "LC_Roads_unit_box_stone_4_9": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 85
+    },
+    "LC_Roads_unit_box_stone_4_1": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 96
+    },
+    "LC_Roads_unit_box_stone_4_2": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 11
+    },
+    "LC_Roads_unit_box_stone_3_2": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 95
+    },
+    "LC_Roads_unit_box_stone_3_3": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 45
+    },
+    "LC_Roads_unit_box_stone_3_4": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 52
+    },
+    "LC_Roads_unit_box_stone_3_5": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 38
+    },
+    "LC_Roads_unit_box_stone_2_5": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 30
+    },
+    "LC_Roads_unit_box_stone_2_4": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 39
+    },
+    "LC_Roads_unit_box_stone_1_4": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 16
+    },
+    "LC_Roads_unit_box_stone_1_3": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 17
+    },
+    "LC_Roads_unit_box_stone_2_3": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 41
+    },
+    "LC_Roads_unit_box_stone_2_2": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 20
+    },
+    "LC_Roads_unit_box_stone_6_6": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 41
+    },
+    "LC_Roads_unit_box_stone_7_6": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 22
+    },
+    "LC_Roads_unit_box_stone_7_7": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 19
+    },
+    "LC_Roads_unit_box_stone_8_7": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 35
+    },
+    "LC_Roads_unit_box_stone_8_8": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 36
+    },
+    "LC_Roads_unit_box_stone_9_8": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 61
+    },
+    "LC_Roads_unit_box_stone_9_9": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 6
+    },
+    "LC_Roads_unit_box_stone_9_7": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 43
+    },
+    "LC_Roads_unit_box_stone_9_6": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 43
+    },
+    "LC_Roads_unit_box_stone_9_5": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 47
+    },
+    "LC_Roads_unit_box_stone_9_4": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 42
+    },
+    "LC_Roads_unit_box_stone_8_4": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 4
+    },
+    "LC_Roads_unit_box_stone_9_3": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 45
+    },
+    "LC_Roads_unit_box_stone_9_2": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 45
+    },
+    "LC_Roads_unit_box_stone_9_1": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 14
+    },
+    "LC_Roads_unit_box_stone_4_8": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 22
+    },
+    "LC_Roads_unit_box_stone_4_10": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 7
+    },
+    "LC_Roads_unit_box_stone_3_10": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 84
+    },
+    "LC_Roads_unit_box_stone_3_11": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 40
+    },
+    "LC_Roads_unit_box_stone_4_11": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 53
+    },
+    "LC_Roads_unit_box_stone_5_11": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 23
+    },
+    "LC_Roads_unit_box_stone_5_12": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 62
+    },
+    "LC_Roads_unit_box_stone_6_12": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 22
+    },
+    "LC_Roads_unit_box_stone_5_13": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 17
+    },
+    "LC_Roads_unit_box_stone_6_13": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 14
+    },
+    "LC_Roads_unit_box_stone_4_5": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 7
+    },
+    "LC_Roads_unit_box_stone_4_6": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 53
+    },
+    "LC_Roads_unit_box_stone_0_5": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 7
+    },
+    "LC_Roads_unit_box_stone_1_5": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 24
+    },
+    "LC_Roads_unit_box_stone_1_6": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 40
+    },
+    "LC_Roads_unit_box_stone_2_6": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 14
+    },
+    "LC_Roads_unit_box_stone_2_7": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 46
+    },
+    "LC_Roads_unit_box_stone_2_8": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 46
+    },
+    "LC_Roads_unit_box_stone_2_9": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 15
+    },
+    "LC_Roads_unit_box_stone_3_9": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 32
+    },
+    "LC_Roads_unit_box_stone_6_7": {
+      "region": "Roads",
+      "asset": "unit_box",
+      "instances": 4
+    },
+    "LC_A_paving_stone_a__0_0": {
+      "region": "A",
+      "asset": "paving_stone_a",
+      "instances": 603
+    },
+    "LC_A_paving_stone_b__0_0": {
+      "region": "A",
+      "asset": "paving_stone_b",
+      "instances": 597
+    },
+    "LC_B_paving_stone_a__0_0": {
+      "region": "B",
+      "asset": "paving_stone_a",
+      "instances": 590
+    },
+    "LC_B_paving_stone_b__0_0": {
+      "region": "B",
+      "asset": "paving_stone_b",
+      "instances": 610
+    },
+    "LC_C_paving_stone_b__0_0": {
+      "region": "C",
+      "asset": "paving_stone_b",
+      "instances": 237
+    },
+    "LC_C_paving_stone_a__0_0": {
+      "region": "C",
+      "asset": "paving_stone_a",
+      "instances": 263
+    },
+    "LC_E_paving_stone_b__0_0": {
+      "region": "E",
+      "asset": "paving_stone_b",
+      "instances": 253
+    },
+    "LC_E_paving_stone_a__0_0": {
+      "region": "E",
+      "asset": "paving_stone_a",
+      "instances": 247
+    },
+    "LC_I_paving_stone_a__0_0": {
+      "region": "I",
+      "asset": "paving_stone_a",
+      "instances": 255
+    },
+    "LC_I_paving_stone_b__0_0": {
+      "region": "I",
+      "asset": "paving_stone_b",
+      "instances": 245
+    },
+    "LC_Forest_pine_tree__0_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 90
+    },
+    "LC_Forest_pine_tree__0_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 1
+    },
+    "LC_Forest_pine_tree__1_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__1_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__2_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 2
+    },
+    "LC_Forest_pine_tree__2_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__3_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 85
+    },
+    "LC_Forest_pine_tree__3_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__4_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__4_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 82
+    },
+    "LC_Forest_pine_tree__5_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 69
+    },
+    "LC_Forest_pine_tree__5_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 6
+    },
+    "LC_Forest_pine_tree__6_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 86
+    },
+    "LC_Forest_pine_tree__6_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__7_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 5
+    },
+    "LC_Forest_pine_tree__7_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 96
+    },
+    "LC_Forest_pine_tree__8_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 83
+    },
+    "LC_Forest_pine_tree__8_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__9_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 58
+    },
+    "LC_Forest_pine_tree__9_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 2
+    },
+    "LC_Forest_pine_tree__10_-1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 1
+    },
+    "LC_Forest_pine_tree__10_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 71
+    },
+    "LC_Forest_pine_tree__-1_0": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 2
+    },
+    "LC_Forest_pine_tree__0_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 74
+    },
+    "LC_Forest_pine_tree__1_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 81
+    },
+    "LC_Forest_pine_tree__2_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 85
+    },
+    "LC_Forest_pine_tree__3_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 78
+    },
+    "LC_Forest_pine_tree__4_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 53
+    },
+    "LC_Forest_pine_tree__5_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 50
+    },
+    "LC_Forest_pine_tree__6_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 85
+    },
+    "LC_Forest_pine_tree__7_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__8_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 71
+    },
+    "LC_Forest_pine_tree__9_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 46
+    },
+    "LC_Forest_pine_tree__10_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 53
+    },
+    "LC_Forest_pine_tree__-1_1": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 5
+    },
+    "LC_Forest_pine_tree__-1_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 4
+    },
+    "LC_Forest_pine_tree__0_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__1_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 84
+    },
+    "LC_Forest_pine_tree__2_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 83
+    },
+    "LC_Forest_pine_tree__3_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__4_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 96
+    },
+    "LC_Forest_pine_tree__5_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__6_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 94
+    },
+    "LC_Forest_pine_tree__7_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 87
+    },
+    "LC_Forest_pine_tree__8_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 64
+    },
+    "LC_Forest_pine_tree__9_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__10_2": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 67
+    },
+    "LC_Forest_pine_tree__0_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 85
+    },
+    "LC_Forest_pine_tree__1_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 87
+    },
+    "LC_Forest_pine_tree__2_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__3_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 78
+    },
+    "LC_Forest_pine_tree__4_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 78
+    },
+    "LC_Forest_pine_tree__5_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 66
+    },
+    "LC_Forest_pine_tree__6_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 75
+    },
+    "LC_Forest_pine_tree__7_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 86
+    },
+    "LC_Forest_pine_tree__8_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 57
+    },
+    "LC_Forest_pine_tree__9_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 69
+    },
+    "LC_Forest_pine_tree__10_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__-1_3": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__0_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 76
+    },
+    "LC_Forest_pine_tree__2_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 64
+    },
+    "LC_Forest_pine_tree__3_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 33
+    },
+    "LC_Forest_pine_tree__4_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 78
+    },
+    "LC_Forest_pine_tree__5_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 92
+    },
+    "LC_Forest_pine_tree__6_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__7_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 91
+    },
+    "LC_Forest_pine_tree__8_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 47
+    },
+    "LC_Forest_pine_tree__9_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 68
+    },
+    "LC_Forest_pine_tree__10_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 63
+    },
+    "LC_Forest_pine_tree__1_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 72
+    },
+    "LC_Forest_pine_tree__-1_4": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 1
+    },
+    "LC_Forest_pine_tree__0_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 15
+    },
+    "LC_Forest_pine_tree__1_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 39
+    },
+    "LC_Forest_pine_tree__2_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 54
+    },
+    "LC_Forest_pine_tree__4_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 61
+    },
+    "LC_Forest_pine_tree__5_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__6_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__7_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 71
+    },
+    "LC_Forest_pine_tree__9_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 77
+    },
+    "LC_Forest_pine_tree__10_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__8_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 83
+    },
+    "LC_Forest_pine_tree__-1_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 5
+    },
+    "LC_Forest_pine_tree__3_5": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__-1_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 5
+    },
+    "LC_Forest_pine_tree__0_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 57
+    },
+    "LC_Forest_pine_tree__1_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 72
+    },
+    "LC_Forest_pine_tree__2_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__3_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 85
+    },
+    "LC_Forest_pine_tree__4_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__5_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 71
+    },
+    "LC_Forest_pine_tree__6_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__7_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 60
+    },
+    "LC_Forest_pine_tree__8_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 74
+    },
+    "LC_Forest_pine_tree__9_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 86
+    },
+    "LC_Forest_pine_tree__10_6": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 76
+    },
+    "LC_Forest_pine_tree__0_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__1_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 82
+    },
+    "LC_Forest_pine_tree__2_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 81
+    },
+    "LC_Forest_pine_tree__3_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__4_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 77
+    },
+    "LC_Forest_pine_tree__5_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 35
+    },
+    "LC_Forest_pine_tree__6_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 85
+    },
+    "LC_Forest_pine_tree__7_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 71
+    },
+    "LC_Forest_pine_tree__8_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 75
+    },
+    "LC_Forest_pine_tree__9_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 71
+    },
+    "LC_Forest_pine_tree__10_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__-1_7": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 6
+    },
+    "LC_Forest_pine_tree__0_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 83
+    },
+    "LC_Forest_pine_tree__1_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__2_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 78
+    },
+    "LC_Forest_pine_tree__3_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 82
+    },
+    "LC_Forest_pine_tree__4_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 71
+    },
+    "LC_Forest_pine_tree__5_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 72
+    },
+    "LC_Forest_pine_tree__6_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__7_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 68
+    },
+    "LC_Forest_pine_tree__8_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 82
+    },
+    "LC_Forest_pine_tree__9_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 41
+    },
+    "LC_Forest_pine_tree__10_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__-1_8": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__0_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__1_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__3_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__4_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 66
+    },
+    "LC_Forest_pine_tree__6_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__7_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 73
+    },
+    "LC_Forest_pine_tree__8_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 81
+    },
+    "LC_Forest_pine_tree__10_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 82
+    },
+    "LC_Forest_pine_tree__2_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 85
+    },
+    "LC_Forest_pine_tree__5_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 69
+    },
+    "LC_Forest_pine_tree__9_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 29
+    },
+    "LC_Forest_pine_tree__-1_9": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__0_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__1_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__2_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 90
+    },
+    "LC_Forest_pine_tree__3_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 15
+    },
+    "LC_Forest_pine_tree__4_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 81
+    },
+    "LC_Forest_pine_tree__5_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 94
+    },
+    "LC_Forest_pine_tree__6_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 81
+    },
+    "LC_Forest_pine_tree__7_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 66
+    },
+    "LC_Forest_pine_tree__8_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__9_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 82
+    },
+    "LC_Forest_pine_tree__10_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__-1_10": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__0_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__1_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 83
+    },
+    "LC_Forest_pine_tree__2_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 84
+    },
+    "LC_Forest_pine_tree__3_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__4_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 76
+    },
+    "LC_Forest_pine_tree__5_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__6_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 83
+    },
+    "LC_Forest_pine_tree__7_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 58
+    },
+    "LC_Forest_pine_tree__8_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 73
+    },
+    "LC_Forest_pine_tree__9_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 88
+    },
+    "LC_Forest_pine_tree__10_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 65
+    },
+    "LC_Forest_pine_tree__-1_11": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 4
+    },
+    "LC_Forest_pine_tree__-1_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 4
+    },
+    "LC_Forest_pine_tree__0_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__1_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 100
+    },
+    "LC_Forest_pine_tree__2_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__3_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 84
+    },
+    "LC_Forest_pine_tree__4_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 75
+    },
+    "LC_Forest_pine_tree__5_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 67
+    },
+    "LC_Forest_pine_tree__6_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 75
+    },
+    "LC_Forest_pine_tree__7_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__8_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 94
+    },
+    "LC_Forest_pine_tree__9_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 94
+    },
+    "LC_Forest_pine_tree__10_12": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__0_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 96
+    },
+    "LC_Forest_pine_tree__1_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__2_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 89
+    },
+    "LC_Forest_pine_tree__3_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 78
+    },
+    "LC_Forest_pine_tree__4_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 90
+    },
+    "LC_Forest_pine_tree__5_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 50
+    },
+    "LC_Forest_pine_tree__6_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 61
+    },
+    "LC_Forest_pine_tree__7_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 56
+    },
+    "LC_Forest_pine_tree__8_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 87
+    },
+    "LC_Forest_pine_tree__9_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 79
+    },
+    "LC_Forest_pine_tree__10_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 80
+    },
+    "LC_Forest_pine_tree__-1_13": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__0_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 4
+    },
+    "LC_Forest_pine_tree__1_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__2_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 4
+    },
+    "LC_Forest_pine_tree__3_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 2
+    },
+    "LC_Forest_pine_tree__5_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 2
+    },
+    "LC_Forest_pine_tree__6_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 3
+    },
+    "LC_Forest_pine_tree__7_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 1
+    },
+    "LC_Forest_pine_tree__8_14": {
+      "region": "Forest",
+      "asset": "pine_tree",
+      "instances": 1
+    },
+    "LC_A_bamboo_cluster__0_0": {
+      "region": "A",
+      "asset": "bamboo_cluster",
+      "instances": 21
+    },
+    "LC_A_understory_cluster__0_0": {
+      "region": "A",
+      "asset": "understory_cluster",
+      "instances": 62
+    },
+    "LC_B_bamboo_cluster__0_0": {
+      "region": "B",
+      "asset": "bamboo_cluster",
+      "instances": 23
+    },
+    "LC_B_understory_cluster__0_0": {
+      "region": "B",
+      "asset": "understory_cluster",
+      "instances": 70
+    },
+    "LC_C_understory_cluster__0_0": {
+      "region": "C",
+      "asset": "understory_cluster",
+      "instances": 57
+    },
+    "LC_D_bamboo_cluster__0_0": {
+      "region": "D",
+      "asset": "bamboo_cluster",
+      "instances": 24
+    },
+    "LC_D_understory_cluster__0_0": {
+      "region": "D",
+      "asset": "understory_cluster",
+      "instances": 71
+    },
+    "LC_E_bamboo_cluster__0_0": {
+      "region": "E",
+      "asset": "bamboo_cluster",
+      "instances": 24
+    },
+    "LC_E_understory_cluster__0_0": {
+      "region": "E",
+      "asset": "understory_cluster",
+      "instances": 68
+    },
+    "LC_F_bamboo_cluster__0_0": {
+      "region": "F",
+      "asset": "bamboo_cluster",
+      "instances": 24
+    },
+    "LC_F_understory_cluster__0_0": {
+      "region": "F",
+      "asset": "understory_cluster",
+      "instances": 71
+    },
+    "LC_H_bamboo_cluster__0_0": {
+      "region": "H",
+      "asset": "bamboo_cluster",
+      "instances": 22
+    },
+    "LC_H_understory_cluster__0_0": {
+      "region": "H",
+      "asset": "understory_cluster",
+      "instances": 68
+    },
+    "LC_I_bamboo_cluster__0_0": {
+      "region": "I",
+      "asset": "bamboo_cluster",
+      "instances": 23
+    },
+    "LC_I_understory_cluster__0_0": {
+      "region": "I",
+      "asset": "understory_cluster",
+      "instances": 71
+    },
+    "LC_J_bamboo_cluster__0_0": {
+      "region": "J",
+      "asset": "bamboo_cluster",
+      "instances": 24
+    },
+    "LC_J_understory_cluster__0_0": {
+      "region": "J",
+      "asset": "understory_cluster",
+      "instances": 70
+    },
+    "LC_River_boulder_bank_a__7_13": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 19
+    },
+    "LC_River_boulder_bank_b__7_13": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 27
+    },
+    "LC_River_boulder_bank_b__7_12": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 23
+    },
+    "LC_River_boulder_bank_a__7_14": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 5
+    },
+    "LC_River_boulder_bank_b__7_14": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 1
+    },
+    "LC_River_boulder_bank_a__7_12": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 19
+    },
+    "LC_River_boulder_bank_a__7_11": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 16
+    },
+    "LC_River_boulder_bank_b__7_11": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 28
+    },
+    "LC_River_boulder_bank_b__7_10": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 23
+    },
+    "LC_River_boulder_bank_a__7_10": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 31
+    },
+    "LC_River_boulder_bank_b__7_9": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 22
+    },
+    "LC_River_boulder_bank_a__7_9": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 28
+    },
+    "LC_River_boulder_bank_b__7_8": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 25
+    },
+    "LC_River_boulder_bank_a__7_8": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 33
+    },
+    "LC_River_boulder_bank_b__7_7": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 24
+    },
+    "LC_River_boulder_bank_a__7_7": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 26
+    },
+    "LC_River_boulder_bank_b__7_6": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 28
+    },
+    "LC_River_boulder_bank_a__7_6": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 20
+    },
+    "LC_River_boulder_bank_a__7_5": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 30
+    },
+    "LC_River_boulder_bank_b__7_5": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 28
+    },
+    "LC_River_boulder_bank_b__8_5": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 5
+    },
+    "LC_River_boulder_bank_b__8_4": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 12
+    },
+    "LC_River_boulder_bank_a__8_4": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 23
+    },
+    "LC_River_boulder_bank_a__7_4": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 3
+    },
+    "LC_River_boulder_bank_a__8_5": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 7
+    },
+    "LC_River_boulder_bank_b__7_4": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 2
+    },
+    "LC_River_boulder_bank_a__8_3": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 31
+    },
+    "LC_River_boulder_bank_b__8_3": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 25
+    },
+    "LC_River_boulder_bank_b__8_2": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 26
+    },
+    "LC_River_boulder_bank_a__8_2": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 18
+    },
+    "LC_River_boulder_bank_b__8_1": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 15
+    },
+    "LC_River_boulder_bank_a__8_1": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 16
+    },
+    "LC_River_boulder_bank_a__9_1": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 6
+    },
+    "LC_River_boulder_bank_b__9_0": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 20
+    },
+    "LC_River_boulder_bank_b__9_1": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 5
+    },
+    "LC_River_boulder_bank_a__9_0": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 26
+    },
+    "LC_River_boulder_bank_b__9_-1": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 14
+    },
+    "LC_River_boulder_bank_a__10_-1": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 1
+    },
+    "LC_River_boulder_bank_a__9_-1": {
+      "region": "River",
+      "asset": "boulder_bank_a",
+      "instances": 8
+    },
+    "LC_River_boulder_bank_b__10_-1": {
+      "region": "River",
+      "asset": "boulder_bank_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__0_4": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_b__0_12": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__-1_4": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__-1_12": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_a__0_9": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__-1_13": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__-1_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_b__0_3": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__0_7": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__-1_3": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__0_13": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__-1_6": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__0_8": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_a__0_1": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__-1_3": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__0_8": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__-1_12": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_b__0_2": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_a__0_3": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_b__0_6": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__-1_9": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__0_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__-1_6": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__0_11": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__0_11": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__0_13": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_a__-1_8": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__-1_2": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__0_12": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 4
+    },
+    "LC_Mountains_cliff_layered_a__0_14": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__0_2": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__0_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__0_5": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_b__-1_9": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__-1_8": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__-1_5": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__0_6": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__0_4": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__-1_7": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__0_9": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__-1_13": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__-1_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__-1_7": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__-1_2": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__10_2": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 4
+    },
+    "LC_Mountains_cliff_layered_b__10_11": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_b__10_12": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__10_4": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__10_9": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 4
+    },
+    "LC_Mountains_cliff_layered_b__10_7": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__10_6": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__10_3": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 4
+    },
+    "LC_Mountains_cliff_layered_a__10_12": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 4
+    },
+    "LC_Mountains_cliff_layered_a__11_13": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__10_5": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__10_11": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_b__11_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_b__11_3": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__10_6": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__11_5": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_b__11_7": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 5
+    },
+    "LC_Mountains_cliff_layered_b__10_5": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_b__10_8": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 4
+    },
+    "LC_Mountains_cliff_layered_b__11_14": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__11_12": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__11_2": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__11_6": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__10_7": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__11_4": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__11_5": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__11_8": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__10_4": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__11_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_a__10_13": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__10_1": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 2
+    },
+    "LC_Mountains_cliff_layered_b__11_8": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 3
+    },
+    "LC_Mountains_cliff_layered_a__11_9": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_b__10_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_b",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__11_3": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 1
+    },
+    "LC_Mountains_cliff_layered_a__10_10": {
+      "region": "Mountains",
+      "asset": "cliff_layered_a",
+      "instances": 2
+    }
+  },
+  "cameras": {},
+  "errors": []
+}

@@ -1,0 +1,14 @@
+{
+  "methods": [
+    "data_layers",
+    "delete_unused_layers",
+    "force_layers_full_update",
+    "get_edit_layer_by_name_bp",
+    "get_edit_layers_bp",
+    "get_target_layer_names"
+  ],
+  "hit_tuple_doc": "to_tuple(self) -> Tuple[object, ...] -- break this Unreal struct into a tuple of its properties",
+  "get_edit_layer_by_name_bp": "get_edit_layer_by_name_bp() required argument 'layer_name' (pos 1) not found",
+  "get_edit_layers_bp": "[\"/Script/Landscape.LandscapeEditLayer'/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.Landscape_UAID_A85E45CFE404FBD100_1221515703.LandscapeEditLayer_0'\", \"/Script/Landscape.LandscapeEditLayer'/Game/PhysicsCultivation/Maps/L_Lanchuan_Sect.L_Lanchuan_Sect:PersistentLevel.Landscape_UAID_A85E45CFE404FBD100_1221515703.LandscapeEditLayer_1'\"]",
+  "get_target_layer_names": "[]"
+}

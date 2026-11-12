@@ -1,8 +1,8 @@
 # 人物交互验证版：UE 接入设计草案
 
-日期：2026-10-28。状态：供后续编码规划使用，尚未创建工程或通过联合验证。玩法与数据契约以[人物交互详细设计 v0.2](INTERACTION_DESIGN.md)为准；硬件与模型证据见[首轮推理验证](../validation/LOCAL_INFERENCE_VALIDATION.md)。下述技术分工为设计默认值，具体 UE 版本、工具链和资源依赖在工程建立前锁定。
+日期：2026-10-28。状态：供后续编码规划使用，尚未创建工程或通过联合验证。玩法与数据契约以[人物交互详细设计 v0.2](INTERACTION_DESIGN.md)为准；硬件与模型证据见[首轮推理验证](../validation/runtime/LOCAL_INFERENCE_VALIDATION.md)。下述技术分工为设计默认值，具体 UE 版本、工具链和资源依赖在工程建立前锁定。
 
-实现状态（2026-10-29）：普通 C++ 的[核心原型 M1](../../../prototype/interaction_core/README.md)已运行并验证固定借还与研习流程，包含存读档。UE 工程、场景适配器与联合负载尚待实施。
+实现状态（2026-10-29）：普通 C++ 的[核心原型 M1](../../../prototype/interaction_m1_m2a/prototype/interaction_core/README.md)已运行并验证固定借还与研习流程，包含存读档。UE 工程、场景适配器与联合负载尚待实施。
 
 ## 1. 方案与取舍
 

@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "direct_steps": 96,
+    "pre_save_steps": 48,
+    "resumed_steps": 48,
+    "exact_final_save": true,
+    "sha256": "9247d3857c91650bf9800f194e14fbb60378f44030e7583ce080252e29a1842b"
+  },
+  "hybrid-priors": {
+    "direct_steps": 96,
+    "pre_save_steps": 48,
+    "resumed_steps": 48,
+    "exact_final_save": true,
+    "sha256": "ae6206307f30683532be22ba388beda1fc76b23cf24c860c4824e66b51e3074f"
+  }
+}

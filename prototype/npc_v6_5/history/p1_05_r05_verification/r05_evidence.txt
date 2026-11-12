@@ -1,0 +1,15 @@
+test_r05_confidence_scales_risk_and_can_raise_k (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_confidence_scales_risk_and_can_raise_k) ... ok
+test_r05_conflict_is_independent_of_message_refs_and_input_order (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_conflict_is_independent_of_message_refs_and_input_order) ... ok
+test_r05_evidence_configuration_requires_complete_bounded_parameters (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_evidence_configuration_requires_complete_bounded_parameters) ... ok
+test_r05_expiry_invalid_probability_and_future_visibility (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_expiry_invalid_probability_and_future_visibility) ... ok
+test_r05_hidden_location_and_private_risk_evidence_do_not_change_scores (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_hidden_location_and_private_risk_evidence_do_not_change_scores) ... ok
+test_r05_independent_confirmation_changes_weight_and_can_lower_reserve (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_independent_confirmation_changes_weight_and_can_lower_reserve) ... ok
+test_r05_latest_claim_per_source_and_same_time_ties (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_latest_claim_per_source_and_same_time_ties) ... ok
+test_r05_latest_refuted_retires_prior_and_unresolved_cannot_reduce_risk (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_latest_refuted_retires_prior_and_unresolved_cannot_reduce_risk) ... ok
+test_r05_null_confidence_and_low_rumor_preserve_reserve (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_null_confidence_and_low_rumor_preserve_reserve) ... ok
+test_r05_trace_is_complete_and_recomputes_k (p1_tests.test_utility.SevereRiskEvidenceTest.test_r05_trace_is_complete_and_recomputes_k) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.108s
+
+OK

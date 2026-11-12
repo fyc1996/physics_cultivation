@@ -1,0 +1,7 @@
+test_r03_only_explicitly_public_and_personally_disclosed_topics_are_plannable (p1_tests.test_autonomy.AutonomousPlannerTest.test_r03_only_explicitly_public_and_personally_disclosed_topics_are_plannable) ... ok
+test_r03_registry_is_private_by_default_and_authority_checks_real_location (p1_tests.test_autonomy.AutonomousPlannerTest.test_r03_registry_is_private_by_default_and_authority_checks_real_location) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+OK

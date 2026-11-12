@@ -1,0 +1,643 @@
+{
+  "stage": "P1-01",
+  "seed": 17,
+  "snapshot": {
+    "schema_version": "npc-world-runtime/2",
+    "world": {
+      "at_s": 60,
+      "revision": 66,
+      "last_event_sequence": 6,
+      "actor_refs": [
+        "npc.1",
+        "npc.2"
+      ],
+      "collective_owners": [],
+      "resources": [
+        {
+          "resource_ref": "furnace.shared",
+          "owner_ref": "npc.2",
+          "kind": "furnace",
+          "quantity": 1,
+          "site_ref": "workshop"
+        },
+        {
+          "resource_ref": "lot.herbs",
+          "owner_ref": "npc.1",
+          "kind": "cultivation_material",
+          "quantity": 6,
+          "site_ref": "village"
+        },
+        {
+          "resource_ref": "lot.herbs.npc.2",
+          "owner_ref": "npc.2",
+          "kind": "cultivation_material",
+          "quantity": 2,
+          "site_ref": "village"
+        },
+        {
+          "resource_ref": "wallet.npc.1",
+          "owner_ref": "npc.1",
+          "kind": "spirit_stones",
+          "quantity": 8,
+          "site_ref": null
+        },
+        {
+          "resource_ref": "wallet.npc.2",
+          "owner_ref": "npc.2",
+          "kind": "spirit_stones",
+          "quantity": 8,
+          "site_ref": null
+        }
+      ],
+      "transactions": [],
+      "activities": [
+        {
+          "activity_ref": "activity.1",
+          "kind": "practice",
+          "transaction_ref": null,
+          "time_reservation_refs": [
+            "activity.1.person"
+          ],
+          "phase": "completed",
+          "actual_start_s": 0,
+          "actual_end_s": 3,
+          "outcome_cause": "completed",
+          "created_at_s": 0
+        },
+        {
+          "activity_ref": "activity.2",
+          "kind": "travel",
+          "transaction_ref": null,
+          "time_reservation_refs": [
+            "activity.2.person"
+          ],
+          "phase": "completed",
+          "actual_start_s": 0,
+          "actual_end_s": 4,
+          "outcome_cause": "completed",
+          "created_at_s": 0
+        }
+      ],
+      "person_reservations": [
+        {
+          "reservation_ref": "activity.1.person",
+          "actor_ref": "npc.1",
+          "activity_ref": "activity.1",
+          "transaction_ref": null,
+          "reserved_at_s": 0,
+          "start_s": 0,
+          "end_s": 3,
+          "status": "completed",
+          "released_at_s": 3
+        },
+        {
+          "reservation_ref": "activity.2.person",
+          "actor_ref": "npc.2",
+          "activity_ref": "activity.2",
+          "transaction_ref": null,
+          "reserved_at_s": 0,
+          "start_s": 0,
+          "end_s": 4,
+          "status": "completed",
+          "released_at_s": 4
+        }
+      ]
+    },
+    "site_refs": [
+      "village",
+      "ridge",
+      "workshop"
+    ],
+    "actors": {
+      "npc.1": {
+        "actor_ref": "npc.1",
+        "site_ref": "village",
+        "schema_version": "npc-actor-state/1",
+        "initial_age_s": 1072224000,
+        "lifespan_end_s": 60,
+        "practice_s": 3,
+        "research_s": {},
+        "extensions": {
+          "death_cause": "lifespan_expired"
+        },
+        "age_s": 1072224060,
+        "remaining_lifespan_s": 0,
+        "alive": false
+      },
+      "npc.2": {
+        "actor_ref": "npc.2",
+        "site_ref": "workshop",
+        "schema_version": "npc-actor-state/1",
+        "initial_age_s": 977616000,
+        "lifespan_end_s": 61,
+        "practice_s": 0,
+        "research_s": {},
+        "extensions": {},
+        "age_s": 977616060,
+        "remaining_lifespan_s": 1,
+        "alive": true
+      }
+    },
+    "scheduled_events": [
+      {
+        "job_id": "lifespan:npc.1",
+        "kind": "lifespan_expired",
+        "at_s": 60,
+        "priority": 1,
+        "order": 1,
+        "params": {
+          "actor_ref": "npc.1"
+        },
+        "status": "executed",
+        "result": "event.6",
+        "error": null
+      },
+      {
+        "job_id": "lifespan:npc.2",
+        "kind": "lifespan_expired",
+        "at_s": 61,
+        "priority": 1,
+        "order": 2,
+        "params": {
+          "actor_ref": "npc.2"
+        },
+        "status": "pending",
+        "result": null,
+        "error": null
+      },
+      {
+        "job_id": "complete:activity.1",
+        "kind": "activity_complete",
+        "at_s": 3,
+        "priority": 0,
+        "order": 3,
+        "params": {
+          "activity_ref": "activity.1"
+        },
+        "status": "executed",
+        "result": "event.4",
+        "error": null
+      },
+      {
+        "job_id": "complete:activity.2",
+        "kind": "activity_complete",
+        "at_s": 4,
+        "priority": 0,
+        "order": 4,
+        "params": {
+          "activity_ref": "activity.2"
+        },
+        "status": "executed",
+        "result": "event.5",
+        "error": null
+      }
+    ],
+    "activity_work": {},
+    "busy": {},
+    "research_sites": {
+      "primer.village": "village",
+      "primer.ridge": "ridge",
+      "primer.workshop": "workshop"
+    },
+    "travel_routes": [
+      {
+        "origin": "ridge",
+        "destination": "workshop",
+        "seconds": 4
+      },
+      {
+        "origin": "village",
+        "destination": "ridge",
+        "seconds": 4
+      },
+      {
+        "origin": "workshop",
+        "destination": "village",
+        "seconds": 4
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "command_id": "demo.npc.1",
+      "world_revision": 1,
+      "at_s": 0,
+      "decision": "accepted",
+      "reason": null,
+      "event_refs": [
+        "event.1"
+      ],
+      "transaction_ref": null,
+      "transaction_version": null
+    },
+    {
+      "command_id": "demo.npc.2",
+      "world_revision": 2,
+      "at_s": 0,
+      "decision": "accepted",
+      "reason": null,
+      "event_refs": [
+        "event.2"
+      ],
+      "transaction_ref": null,
+      "transaction_version": null
+    }
+  ],
+  "events": [
+    {
+      "event_ref": "event.1",
+      "sequence": 1,
+      "at_s": 0,
+      "schema_version": "npc-authority-event/1",
+      "kind": "activity_started",
+      "data": {
+        "event_ref": "event.1",
+        "sequence": 1,
+        "at_s": 0,
+        "effect": "schedule_work",
+        "command_id": "demo.npc.1",
+        "actor_ref": "npc.1",
+        "action_template": "cultivation.practice",
+        "transaction_ref": null,
+        "transaction_event": null,
+        "activity_ref": "activity.1",
+        "resource_deltas": [],
+        "consequences": [],
+        "disclosures": [],
+        "activity_state": {
+          "activity_ref": "activity.1",
+          "kind": "practice",
+          "transaction_ref": null,
+          "time_reservation_refs": [
+            "activity.1.person"
+          ],
+          "phase": "running",
+          "actual_start_s": 0,
+          "actual_end_s": null,
+          "outcome_cause": null,
+          "created_at_s": 0
+        },
+        "person_reservation": {
+          "reservation_ref": "activity.1.person",
+          "actor_ref": "npc.1",
+          "activity_ref": "activity.1",
+          "transaction_ref": null,
+          "reserved_at_s": 0,
+          "start_s": 0,
+          "end_s": 3,
+          "status": "running",
+          "released_at_s": null
+        }
+      },
+      "actor_refs": [
+        "npc.1"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "demo.npc.1"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.2",
+      "sequence": 2,
+      "at_s": 0,
+      "schema_version": "npc-authority-event/1",
+      "kind": "activity_started",
+      "data": {
+        "event_ref": "event.2",
+        "sequence": 2,
+        "at_s": 0,
+        "effect": "schedule_travel",
+        "command_id": "demo.npc.2",
+        "actor_ref": "npc.2",
+        "action_template": "travel.depart",
+        "transaction_ref": null,
+        "transaction_event": null,
+        "activity_ref": "activity.2",
+        "resource_deltas": [],
+        "consequences": [],
+        "disclosures": [],
+        "activity_state": {
+          "activity_ref": "activity.2",
+          "kind": "travel",
+          "transaction_ref": null,
+          "time_reservation_refs": [
+            "activity.2.person"
+          ],
+          "phase": "running",
+          "actual_start_s": 0,
+          "actual_end_s": null,
+          "outcome_cause": null,
+          "created_at_s": 0
+        },
+        "person_reservation": {
+          "reservation_ref": "activity.2.person",
+          "actor_ref": "npc.2",
+          "activity_ref": "activity.2",
+          "transaction_ref": null,
+          "reserved_at_s": 0,
+          "start_s": 0,
+          "end_s": 4,
+          "status": "running",
+          "released_at_s": null
+        }
+      },
+      "actor_refs": [
+        "npc.2"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "actor_command",
+        "ref": "demo.npc.2"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.3",
+      "sequence": 3,
+      "at_s": 0,
+      "schema_version": "npc-authority-event/1",
+      "kind": "resource_changed",
+      "data": {
+        "postings": [
+          {
+            "resource_ref": "wallet.npc.1",
+            "account_ref": "npc.1",
+            "kind": "spirit_stones",
+            "bucket": "owned",
+            "quantity_delta": -1,
+            "operation": "transfer"
+          },
+          {
+            "resource_ref": "wallet.npc.2",
+            "account_ref": "npc.2",
+            "kind": "spirit_stones",
+            "bucket": "owned",
+            "quantity_delta": 1,
+            "operation": "transfer"
+          },
+          {
+            "resource_ref": "wallet.npc.2",
+            "account_ref": "npc.2",
+            "kind": "spirit_stones",
+            "bucket": "owned",
+            "quantity_delta": -1,
+            "operation": "transfer"
+          },
+          {
+            "resource_ref": "wallet.npc.1",
+            "account_ref": "npc.1",
+            "kind": "spirit_stones",
+            "bucket": "owned",
+            "quantity_delta": 1,
+            "operation": "transfer"
+          },
+          {
+            "resource_ref": "lot.herbs",
+            "account_ref": "npc.1",
+            "kind": "cultivation_material",
+            "bucket": "owned",
+            "quantity_delta": -2,
+            "operation": "transfer"
+          },
+          {
+            "resource_ref": "lot.herbs.npc.2",
+            "account_ref": "npc.2",
+            "kind": "cultivation_material",
+            "bucket": "owned",
+            "quantity_delta": 2,
+            "operation": "transfer"
+          }
+        ],
+        "before": {
+          "lot.herbs": {
+            "resource_ref": "lot.herbs",
+            "owner_ref": "npc.1",
+            "kind": "cultivation_material",
+            "quantity": 8,
+            "site_ref": "village"
+          },
+          "lot.herbs.npc.2": null,
+          "wallet.npc.1": {
+            "resource_ref": "wallet.npc.1",
+            "owner_ref": "npc.1",
+            "kind": "spirit_stones",
+            "quantity": 8,
+            "site_ref": null
+          },
+          "wallet.npc.2": {
+            "resource_ref": "wallet.npc.2",
+            "owner_ref": "npc.2",
+            "kind": "spirit_stones",
+            "quantity": 8,
+            "site_ref": null
+          }
+        },
+        "after": {
+          "lot.herbs": {
+            "resource_ref": "lot.herbs",
+            "owner_ref": "npc.1",
+            "kind": "cultivation_material",
+            "quantity": 6,
+            "site_ref": "village"
+          },
+          "lot.herbs.npc.2": {
+            "resource_ref": "lot.herbs.npc.2",
+            "owner_ref": "npc.2",
+            "kind": "cultivation_material",
+            "quantity": 2,
+            "site_ref": "village"
+          },
+          "wallet.npc.1": {
+            "resource_ref": "wallet.npc.1",
+            "owner_ref": "npc.1",
+            "kind": "spirit_stones",
+            "quantity": 8,
+            "site_ref": null
+          },
+          "wallet.npc.2": {
+            "resource_ref": "wallet.npc.2",
+            "owner_ref": "npc.2",
+            "kind": "spirit_stones",
+            "quantity": 8,
+            "site_ref": null
+          }
+        },
+        "supply_delta": {}
+      },
+      "actor_refs": [
+        "npc.1",
+        "npc.2"
+      ],
+      "resource_refs": [
+        "lot.herbs",
+        "lot.herbs.npc.2",
+        "wallet.npc.1",
+        "wallet.npc.2"
+      ],
+      "source": {
+        "kind": "authority_command",
+        "ref": "demo.stock"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.4",
+      "sequence": 4,
+      "at_s": 3,
+      "schema_version": "npc-authority-event/1",
+      "kind": "activity_ended",
+      "data": {
+        "event_ref": "event.4",
+        "sequence": 4,
+        "at_s": 3,
+        "effect": "activity_ended",
+        "command_id": null,
+        "actor_ref": null,
+        "action_template": null,
+        "transaction_ref": null,
+        "transaction_event": null,
+        "activity_ref": "activity.1",
+        "resource_deltas": [],
+        "consequences": [],
+        "disclosures": [
+          {
+            "recipient_ref": "npc.1",
+            "observed_at_s": 3,
+            "kind": "activity_result",
+            "payload": {
+              "subject_ref": "activity.1",
+              "phase": "completed",
+              "cause": "completed",
+              "firsthand": true
+            }
+          }
+        ],
+        "activity_state": {
+          "activity_ref": "activity.1",
+          "kind": "practice",
+          "transaction_ref": null,
+          "time_reservation_refs": [
+            "activity.1.person"
+          ],
+          "phase": "completed",
+          "actual_start_s": 0,
+          "actual_end_s": 3,
+          "outcome_cause": "completed",
+          "created_at_s": 0
+        },
+        "person_reservation": {
+          "reservation_ref": "activity.1.person",
+          "actor_ref": "npc.1",
+          "activity_ref": "activity.1",
+          "transaction_ref": null,
+          "reserved_at_s": 0,
+          "start_s": 0,
+          "end_s": 3,
+          "status": "completed",
+          "released_at_s": 3
+        }
+      },
+      "actor_refs": [
+        "npc.1"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "scheduled",
+        "ref": "complete:activity.1"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.5",
+      "sequence": 5,
+      "at_s": 4,
+      "schema_version": "npc-authority-event/1",
+      "kind": "activity_ended",
+      "data": {
+        "event_ref": "event.5",
+        "sequence": 5,
+        "at_s": 4,
+        "effect": "activity_ended",
+        "command_id": null,
+        "actor_ref": null,
+        "action_template": null,
+        "transaction_ref": null,
+        "transaction_event": null,
+        "activity_ref": "activity.2",
+        "resource_deltas": [],
+        "consequences": [],
+        "disclosures": [
+          {
+            "recipient_ref": "npc.2",
+            "observed_at_s": 4,
+            "kind": "activity_result",
+            "payload": {
+              "subject_ref": "activity.2",
+              "phase": "completed",
+              "cause": "completed",
+              "firsthand": true
+            }
+          }
+        ],
+        "activity_state": {
+          "activity_ref": "activity.2",
+          "kind": "travel",
+          "transaction_ref": null,
+          "time_reservation_refs": [
+            "activity.2.person"
+          ],
+          "phase": "completed",
+          "actual_start_s": 0,
+          "actual_end_s": 4,
+          "outcome_cause": "completed",
+          "created_at_s": 0
+        },
+        "person_reservation": {
+          "reservation_ref": "activity.2.person",
+          "actor_ref": "npc.2",
+          "activity_ref": "activity.2",
+          "transaction_ref": null,
+          "reserved_at_s": 0,
+          "start_s": 0,
+          "end_s": 4,
+          "status": "completed",
+          "released_at_s": 4
+        }
+      },
+      "actor_refs": [
+        "npc.2"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "scheduled",
+        "ref": "complete:activity.2"
+      },
+      "result": "applied"
+    },
+    {
+      "event_ref": "event.6",
+      "sequence": 6,
+      "at_s": 60,
+      "schema_version": "npc-authority-event/1",
+      "kind": "lifespan_expired",
+      "data": {
+        "actor_ref": "npc.1",
+        "lifespan_end_s": 60
+      },
+      "actor_refs": [
+        "npc.1"
+      ],
+      "resource_refs": [],
+      "source": {
+        "kind": "scheduled",
+        "ref": "lifespan:npc.1"
+      },
+      "result": "applied"
+    }
+  ],
+  "resource_event_ref": "event.3",
+  "resource_totals_unchanged": true
+}

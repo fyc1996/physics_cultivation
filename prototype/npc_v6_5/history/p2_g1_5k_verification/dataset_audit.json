@@ -1,0 +1,35 @@
+{
+  "total_decisions": 5000,
+  "challenge_decisions": 250,
+  "split_counts": {
+    "train": 4000,
+    "validation": 500,
+    "test": 500
+  },
+  "cluster_counts": {
+    "deal": 1290,
+    "social": 750,
+    "growth": 996,
+    "duty": 742,
+    "ethics": 734,
+    "emergency": 488
+  },
+  "source_counts": {
+    "counterfactual": 1500,
+    "invariance": 200,
+    "regular_multistep": 3300
+  },
+  "proactive_ratio": 0.6926,
+  "npc_to_npc_ratio": 0.648,
+  "covered_25_dimensions": 25,
+  "covered_25_per_split": {
+    "train": 25,
+    "validation": 25,
+    "test": 25
+  },
+  "cross_split_world_group_leaks": 0,
+  "cross_split_template_family_leaks": 0,
+  "cross_split_cf_group_leaks": 0,
+  "hidden_truth_feature_leaks": 0,
+  "audit_passed": true
+}

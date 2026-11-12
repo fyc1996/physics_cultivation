@@ -1,0 +1,2595 @@
+{
+  "schema": "mind-experiment-summary/0.5.1",
+  "date": "2026-11-20",
+  "artifacts": {
+    "registration": {
+      "path": "prototype\\npc_policy\\checkpoints\\mind-v51-20261120\\registration.json",
+      "sha256": "6ac24d0063327cd09f33ca03aa55879fd2e887cd886065a1d6ecfffab5fc8d6c"
+    },
+    "behavior": {
+      "path": "logs\\mind-v51-20261120-behavior-r1\\report.json",
+      "sha256": "fc69d722e1c9ebaba4729b5c4c5448903e4345dcdc61aed5186bd3047b0bda43"
+    },
+    "audit": {
+      "path": "logs\\mind-v51-20261120-r3-course-audit.json",
+      "sha256": "b37da3cfe096b71593a2a59d39720641871fd9ef08607f4998494483348b3afd"
+    },
+    "browser": {
+      "path": "logs\\mind-v51-20261120-browser-final.json",
+      "sha256": "997a1d3699ed826594dee48b2f81024615e86f175ebcfd2abbea8e3979fc2abd"
+    },
+    "controls": {
+      "path": "logs\\mind-v51-20261120-neural-controls-final\\report.json",
+      "sha256": "ff686dd98e94982a5e51fa38ca09d01737f0cab31d4f4ec2686774f3f16eb43e"
+    }
+  },
+  "selected_manifest": {
+    "path": "prototype\\npc_policy\\checkpoints\\mind-v51-20261120\\192x96-seed612.manifest.json",
+    "sha256": "670f83b2a0cfcbdeb60d25a75c99c48eb0b9d1e16ee9156e9f73d51af25e96ae"
+  },
+  "dataset": {
+    "path": "prototype/npc_policy/datasets/mind-v51-20261120-r3",
+    "sha256": "a8143c79f9eceb96a09386a55cd701c8aa55db5b489e1709a786ba4134737c05",
+    "splits": {
+      "train": {
+        "rows": 27321,
+        "inherited": 13479,
+        "new": 13842,
+        "options": 132250,
+        "worlds": [
+          78000,
+          78001,
+          78002,
+          78003,
+          78004,
+          78005,
+          78006,
+          78007,
+          78008,
+          78009,
+          78010,
+          78011,
+          78012,
+          78013,
+          78014,
+          78015,
+          78016,
+          78017,
+          78018,
+          78019,
+          78020,
+          78021,
+          78022,
+          78023,
+          78024,
+          78025,
+          78026,
+          78027
+        ],
+        "variants": 3,
+        "actual_teacher_decisions": 4032,
+        "actual_actions": {
+          "say": 1478,
+          "propose": 3,
+          "start_with_lots": 126,
+          "buy_request": 91,
+          "buy_respond": 6,
+          "respond": 6,
+          "wait": 2119,
+          "post_reading": 59,
+          "grant_access": 23,
+          "tend": 4,
+          "accept_reading": 29,
+          "publish_practice": 15,
+          "use_access": 27,
+          "rejected": 8,
+          "self_study": 40,
+          "cultivate": 6
+        },
+        "option_coverage": {
+          "final:abandon": 5679,
+          "final:answer": 3642,
+          "final:ask": 16128,
+          "final:buy": 4584,
+          "final:defer": 5679,
+          "final:legacy": 10948,
+          "final:negotiate": 48,
+          "final:respond": 313,
+          "final:sell": 240,
+          "final:start": 210,
+          "final:wait": 20160,
+          "goal:wait": 1680,
+          "object:answer": 60,
+          "object:ask": 2016,
+          "object:buy": 225,
+          "object:legacy": 1230,
+          "object:negotiate": 6,
+          "object:respond": 3,
+          "object:sell": 126,
+          "object:start": 126,
+          "object:wait": 1680,
+          "route:answer": 51,
+          "route:ask": 672,
+          "route:buy": 75,
+          "route:legacy": 633,
+          "route:negotiate": 6,
+          "route:respond": 3,
+          "route:sell": 42,
+          "route:start": 126,
+          "route:wait": 1680,
+          "terms:answer": 120,
+          "terms:ask": 1344,
+          "terms:buy": 900,
+          "terms:legacy": 1053,
+          "terms:negotiate": 18,
+          "terms:respond": 3,
+          "terms:sell": 672,
+          "terms:start": 294,
+          "terms:wait": 1680
+        },
+        "teacher_top": {
+          "final:answer": 677,
+          "final:ask": 801,
+          "final:buy": 91,
+          "final:defer": 2071,
+          "final:legacy": 248,
+          "final:negotiate": 6,
+          "final:respond": 6,
+          "final:sell": 3,
+          "final:start": 126,
+          "final:wait": 3,
+          "goal:wait": 336,
+          "object:answer": 51,
+          "object:ask": 672,
+          "object:buy": 75,
+          "object:legacy": 633,
+          "object:negotiate": 6,
+          "object:respond": 3,
+          "object:sell": 42,
+          "object:start": 126,
+          "object:wait": 1680,
+          "route:answer": 51,
+          "route:ask": 126,
+          "route:respond": 3,
+          "route:sell": 36,
+          "route:start": 126,
+          "route:wait": 1338,
+          "terms:answer": 60,
+          "terms:ask": 1344,
+          "terms:buy": 150,
+          "terms:legacy": 1053,
+          "terms:negotiate": 6,
+          "terms:respond": 3,
+          "terms:sell": 84,
+          "terms:start": 126,
+          "terms:wait": 1680
+        },
+        "learning_completed_branches": 21
+      },
+      "validation": {
+        "rows": 12314,
+        "inherited": 5298,
+        "new": 7016,
+        "options": 63850,
+        "worlds": [
+          79000,
+          79001,
+          79002,
+          79003,
+          79004,
+          79005,
+          79006,
+          79007,
+          79008,
+          79009,
+          79010,
+          79011,
+          79012,
+          79013
+        ],
+        "variants": 3,
+        "actual_teacher_decisions": 2112,
+        "actual_actions": {
+          "say": 1018,
+          "start_with_lots": 60,
+          "buy_request": 41,
+          "wait": 872,
+          "tend": 3,
+          "post_reading": 21,
+          "self_study": 27,
+          "publish_practice": 9,
+          "accept_reading": 9,
+          "grant_access": 9,
+          "use_access": 15,
+          "propose": 6,
+          "respond": 20,
+          "buy_respond": 2,
+          "rejected": 12
+        },
+        "option_coverage": {
+          "final:abandon": 3190,
+          "final:answer": 2408,
+          "final:ask": 8448,
+          "final:buy": 2484,
+          "final:defer": 3190,
+          "final:legacy": 5892,
+          "final:negotiate": 136,
+          "final:respond": 102,
+          "final:sell": 144,
+          "final:start": 110,
+          "final:wait": 10560,
+          "goal:wait": 840,
+          "object:answer": 30,
+          "object:ask": 1008,
+          "object:buy": 126,
+          "object:legacy": 621,
+          "object:negotiate": 4,
+          "object:sell": 72,
+          "object:start": 60,
+          "object:wait": 840,
+          "route:answer": 24,
+          "route:ask": 336,
+          "route:buy": 42,
+          "route:legacy": 309,
+          "route:negotiate": 4,
+          "route:sell": 24,
+          "route:start": 60,
+          "route:wait": 840,
+          "terms:answer": 60,
+          "terms:ask": 672,
+          "terms:buy": 504,
+          "terms:legacy": 519,
+          "terms:negotiate": 12,
+          "terms:sell": 384,
+          "terms:start": 156,
+          "terms:wait": 840
+        },
+        "teacher_top": {
+          "final:answer": 462,
+          "final:ask": 556,
+          "final:buy": 41,
+          "final:defer": 851,
+          "final:legacy": 114,
+          "final:negotiate": 20,
+          "final:respond": 2,
+          "final:sell": 6,
+          "final:start": 60,
+          "goal:wait": 168,
+          "object:answer": 24,
+          "object:ask": 336,
+          "object:buy": 42,
+          "object:legacy": 309,
+          "object:negotiate": 4,
+          "object:sell": 24,
+          "object:start": 60,
+          "object:wait": 840,
+          "route:answer": 24,
+          "route:ask": 72,
+          "route:negotiate": 2,
+          "route:sell": 23,
+          "route:start": 60,
+          "route:wait": 659,
+          "terms:answer": 30,
+          "terms:ask": 672,
+          "terms:buy": 84,
+          "terms:legacy": 519,
+          "terms:negotiate": 4,
+          "terms:sell": 48,
+          "terms:start": 60,
+          "terms:wait": 840
+        },
+        "learning_completed_branches": 12
+      }
+    }
+  },
+  "experiments": [
+    {
+      "manifest": "prototype\\npc_policy\\checkpoints\\mind-v51-20261120\\128x64-seed612.manifest.json",
+      "schema": "mind-checkpoint/0.5.1",
+      "feature_schema": "mind-choice-features/0.5.1",
+      "feature_sha256": "3742f423c039936dc207912198239e19c4d5eda01d01e6990a346b01c6d6e640",
+      "width": 237,
+      "hidden": [
+        128,
+        64
+      ],
+      "checkpoint": "128x64-seed612.pt",
+      "checkpoint_sha256": "4cee9b72cd0b5aeecea9e8e3bf1ef25b529557284434bfd37b97b70d62756781",
+      "dataset_sha256": "a8143c79f9eceb96a09386a55cd701c8aa55db5b489e1709a786ba4134737c05",
+      "sources": {
+        "prototype/npc_policy/mind_v5.py": "0b4ac8edaf8baf1a1dda49e6f8fff7513ed227a2b1348fb2437a29621f0810c0",
+        "prototype/npc_policy/policy_v5.py": "e7b4e63e62e2bbce0222770bb9f40fbc5c1aea31078715da0133c3deefbf5110",
+        "prototype/npc_policy/model_v5.py": "983f6d0b39ac06896bde06135e854365ec9a84d87225935e0271d24812d67700",
+        "prototype/npc_policy/dataset_v5.py": "31d94a613495d8608d656591fbcb9cf961c087f0f77566e25ce52179fabc8afd",
+        "prototype/npc_policy/train_v5.py": "21f3b0aeb85ccc00fc90275d951a920d788713d06bfb36826bf197975312b1e8",
+        "prototype/shared_world/mind_runtime.py": "3e316b183fd0c4a482188cc4eab20a0d5b8aaf11368f10e28b157c1c29761f59",
+        "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+        "prototype/policy_learning/round2/gpu/optimizer.py": "801a87826a805bbe280744799e375b67eaf56a5bbb0d0af4fa0f897f7d75da70",
+        "prototype/npc_policy/mind_v51.py": "9726613b2321747fbbe934d7508a7a27e91ba3fbd40c429753ff05e41ec4fa15",
+        "prototype/npc_policy/policy_v51.py": "d0b7c264b2c0a0c208154bdb242f7cc3750b8b9d3aa43451f79fc8733d44520a",
+        "prototype/npc_policy/model_v51.py": "91b1256d8d7fb28b1bc6292af024dfed420a8fe4ee459b9fa353964a13074ec2",
+        "prototype/npc_policy/course_v51.py": "51d9a0d0656dd8f0600efc00822a57620184c6cb0e6cd8d98a919fea4027978b",
+        "prototype/npc_policy/train_v51.py": "f3bba9696886594ea1c1ae867802748bbe664fdaa0a9a83eebcad9348b6e943b",
+        "prototype/shared_world/mind_runtime_v51.py": "a8451ed0fd64f7f04d8d7d18bde2de76aa9ddbd931f74ec0dd1040504bd04355"
+      },
+      "parent_manifest": "prototype\\npc_policy\\checkpoints\\mind-v5-20261120\\128x64-seed611.manifest.json",
+      "parent_manifest_sha256": "1ede4f5dfbff236bc02937b9b95ac14fd7992ace0be7bd06ab9b5fa90e4d2035",
+      "parent_checkpoint_sha256": "374ab825b1c4999bfa443c3271db338f634ba4b674518a9cd8b70f5d89a7ac10",
+      "initialization_seed": 612,
+      "minibatch_seed": 1074,
+      "updates": 4000,
+      "batch": 128,
+      "learning_rate": 0.0007,
+      "rehearsal_batch": 51,
+      "device": "privateuseone:0",
+      "device_name": "AMD Radeon RX 6750 GRE 12GB",
+      "parameter_devices": [
+        "privateuseone:0"
+      ],
+      "gradient_devices": [
+        "privateuseone:0"
+      ],
+      "optimizer_devices": [
+        "privateuseone:0"
+      ],
+      "baseline_hit": 0.9960362400906002,
+      "old_metrics": {
+        "acceptable_hit": 0.9964137410343525,
+        "teacher_top1": 0.961117402793507,
+        "kl": 0.01877664567156642,
+        "rows": 5298
+      },
+      "new_metrics": {
+        "acceptable_hit": 0.9975769669327252,
+        "teacher_top1": 0.92403078677309,
+        "kl": 0.008219338448010937,
+        "rows": 7016
+      },
+      "final_metrics": {
+        "acceptable_hit": 0.9919507575757576,
+        "teacher_top1": 0.8390151515151515,
+        "kl": 0.023930234552332848,
+        "rows": 2112
+      },
+      "parameters": 38784,
+      "wall_seconds": 12.31262839998817,
+      "inference_parity_error": 1.9073486328125e-06,
+      "offline_gate_pass": true
+    },
+    {
+      "manifest": "prototype\\npc_policy\\checkpoints\\mind-v51-20261120\\192x96-seed612.manifest.json",
+      "schema": "mind-checkpoint/0.5.1",
+      "feature_schema": "mind-choice-features/0.5.1",
+      "feature_sha256": "3742f423c039936dc207912198239e19c4d5eda01d01e6990a346b01c6d6e640",
+      "width": 237,
+      "hidden": [
+        192,
+        96
+      ],
+      "checkpoint": "192x96-seed612.pt",
+      "checkpoint_sha256": "1279d1b9cec83dcee4f1b05e69234ca52a4b6c6dd5725ce9a0f70457c4c422ce",
+      "dataset_sha256": "a8143c79f9eceb96a09386a55cd701c8aa55db5b489e1709a786ba4134737c05",
+      "sources": {
+        "prototype/npc_policy/mind_v5.py": "0b4ac8edaf8baf1a1dda49e6f8fff7513ed227a2b1348fb2437a29621f0810c0",
+        "prototype/npc_policy/policy_v5.py": "e7b4e63e62e2bbce0222770bb9f40fbc5c1aea31078715da0133c3deefbf5110",
+        "prototype/npc_policy/model_v5.py": "983f6d0b39ac06896bde06135e854365ec9a84d87225935e0271d24812d67700",
+        "prototype/npc_policy/dataset_v5.py": "31d94a613495d8608d656591fbcb9cf961c087f0f77566e25ce52179fabc8afd",
+        "prototype/npc_policy/train_v5.py": "21f3b0aeb85ccc00fc90275d951a920d788713d06bfb36826bf197975312b1e8",
+        "prototype/shared_world/mind_runtime.py": "3e316b183fd0c4a482188cc4eab20a0d5b8aaf11368f10e28b157c1c29761f59",
+        "prototype/npc_policy/model.py": "4f5f9ac6ab5bbc781052fa481e25af17f1b93ca41411a858e2fb14570f1dd6f2",
+        "prototype/policy_learning/round2/gpu/optimizer.py": "801a87826a805bbe280744799e375b67eaf56a5bbb0d0af4fa0f897f7d75da70",
+        "prototype/npc_policy/mind_v51.py": "9726613b2321747fbbe934d7508a7a27e91ba3fbd40c429753ff05e41ec4fa15",
+        "prototype/npc_policy/policy_v51.py": "d0b7c264b2c0a0c208154bdb242f7cc3750b8b9d3aa43451f79fc8733d44520a",
+        "prototype/npc_policy/model_v51.py": "91b1256d8d7fb28b1bc6292af024dfed420a8fe4ee459b9fa353964a13074ec2",
+        "prototype/npc_policy/course_v51.py": "51d9a0d0656dd8f0600efc00822a57620184c6cb0e6cd8d98a919fea4027978b",
+        "prototype/npc_policy/train_v51.py": "f3bba9696886594ea1c1ae867802748bbe664fdaa0a9a83eebcad9348b6e943b",
+        "prototype/shared_world/mind_runtime_v51.py": "a8451ed0fd64f7f04d8d7d18bde2de76aa9ddbd931f74ec0dd1040504bd04355"
+      },
+      "parent_manifest": "prototype\\npc_policy\\checkpoints\\mind-v5-20261120\\128x64-seed611.manifest.json",
+      "parent_manifest_sha256": "1ede4f5dfbff236bc02937b9b95ac14fd7992ace0be7bd06ab9b5fa90e4d2035",
+      "parent_checkpoint_sha256": "374ab825b1c4999bfa443c3271db338f634ba4b674518a9cd8b70f5d89a7ac10",
+      "initialization_seed": 612,
+      "minibatch_seed": 1074,
+      "updates": 4000,
+      "batch": 128,
+      "learning_rate": 0.0007,
+      "rehearsal_batch": 51,
+      "device": "privateuseone:0",
+      "device_name": "AMD Radeon RX 6750 GRE 12GB",
+      "parameter_devices": [
+        "privateuseone:0"
+      ],
+      "gradient_devices": [
+        "privateuseone:0"
+      ],
+      "optimizer_devices": [
+        "privateuseone:0"
+      ],
+      "baseline_hit": 0.9960362400906002,
+      "old_metrics": {
+        "acceptable_hit": 0.9984899962249906,
+        "teacher_top1": 0.9622499056247641,
+        "kl": 0.018714627092820197,
+        "rows": 5298
+      },
+      "new_metrics": {
+        "acceptable_hit": 0.9982896237172177,
+        "teacher_top1": 0.931157354618016,
+        "kl": 0.007266746279587088,
+        "rows": 7016
+      },
+      "final_metrics": {
+        "acceptable_hit": 0.9943181818181818,
+        "teacher_top1": 0.8418560606060606,
+        "kl": 0.021179830909452656,
+        "rows": 2112
+      },
+      "parameters": 64320,
+      "wall_seconds": 11.848972300009336,
+      "inference_parity_error": 3.814697265625e-06,
+      "offline_gate_pass": true
+    }
+  ],
+  "audit": {
+    "schema": "mind-course-audit/0.5.1",
+    "dataset_sha256": "a8143c79f9eceb96a09386a55cd701c8aa55db5b489e1709a786ba4134737c05",
+    "splits": {
+      "train": {
+        "inherited_exact": 13479,
+        "new_groups_exact": 13842,
+        "actual_replayed_decisions": 4032,
+        "physical_worlds": 28,
+        "persona_branches": 84,
+        "worlds_with_persona_rollout_change": 9,
+        "personality_nonconstant_supervision": {
+          "caution": 2666,
+          "sociability": 2041,
+          "patience": 4884,
+          "assertiveness": 4710,
+          "suspicion": 4737,
+          "resentment": 165,
+          "wealth": 3342,
+          "cultivation": 990,
+          "integrity": 1407,
+          "reciprocity": 2041,
+          "autonomy": 1969,
+          "reputation": 864,
+          "survival": 2416,
+          "affiliation": 2565
+        }
+      },
+      "validation": {
+        "inherited_exact": 5298,
+        "new_groups_exact": 7016,
+        "actual_replayed_decisions": 2112,
+        "physical_worlds": 14,
+        "persona_branches": 42,
+        "worlds_with_persona_rollout_change": 3,
+        "personality_nonconstant_supervision": {
+          "caution": 1445,
+          "sociability": 1296,
+          "patience": 2534,
+          "assertiveness": 2452,
+          "suspicion": 2453,
+          "resentment": 28,
+          "wealth": 1978,
+          "cultivation": 497,
+          "integrity": 913,
+          "reciprocity": 1296,
+          "autonomy": 1259,
+          "reputation": 520,
+          "survival": 1172,
+          "affiliation": 1528
+        }
+      }
+    }
+  },
+  "behavior": {
+    "schema": "mind-behavior/0.5.1",
+    "model": "prototype/npc_policy/checkpoints/mind-v51-20261120/192x96-seed612.manifest.json",
+    "model_manifest_sha256": "670f83b2a0cfcbdeb60d25a75c99c48eb0b9d1e16ee9156e9f73d51af25e96ae",
+    "natural": [
+      {
+        "seed": 80000,
+        "profile": "scarce",
+        "decisions": 1024,
+        "elapsed": 4334373,
+        "stop": "decision_cap",
+        "actions": {
+          "say": 503,
+          "start_with_lots": 2,
+          "buy_request": 8,
+          "wait": 509,
+          "publish_practice": 1,
+          "recover": 1
+        },
+        "events": {
+          "OpenMessage": 503,
+          "SettlingStarted": 2,
+          "MaterialSelected": 2,
+          "OpenBuyRequest": 8,
+          "PracticePublished": 1,
+          "PlantDied": 8,
+          "CondensingStarted": 2,
+          "BacklashReceived": 1,
+          "AttemptEnded": 1,
+          "RecoveryStarted": 1,
+          "ProvisionalFoundation": 1,
+          "RecoveryCompleted": 1
+        },
+        "rejected": {},
+        "theory_seconds": 0,
+        "goals": {
+          "active": 1,
+          "suspended": 7,
+          "completed": 1
+        },
+        "goal_transitions": 141,
+        "final_stages": {
+          "realm.qi.layer_13": 3,
+          "realm.foundation.early": 1
+        },
+        "p95_choice_ms": 14.103749999999996,
+        "p95_decision_ms": 31.76437
+      },
+      {
+        "seed": 80001,
+        "profile": "mixed",
+        "decisions": 1024,
+        "elapsed": 8735986,
+        "stop": "decision_cap",
+        "actions": {
+          "wait": 650,
+          "post_reading": 1,
+          "start_with_lots": 2,
+          "recover": 1,
+          "say": 265,
+          "buy_request": 105
+        },
+        "events": {
+          "ReadingOffered": 1,
+          "SettlingStarted": 2,
+          "MaterialSelected": 2,
+          "PlantDied": 8,
+          "CondensingStarted": 2,
+          "ProvisionalFoundation": 1,
+          "BacklashReceived": 1,
+          "AttemptEnded": 1,
+          "RecoveryStarted": 1,
+          "RecoveryCompleted": 1,
+          "OpenMessage": 265,
+          "OpenBuyRequest": 105
+        },
+        "rejected": {},
+        "theory_seconds": 0,
+        "goals": {
+          "suspended": 6,
+          "completed": 1,
+          "active": 1
+        },
+        "goal_transitions": 197,
+        "final_stages": {
+          "realm.qi.layer_13": 3,
+          "realm.foundation.early": 1
+        },
+        "p95_choice_ms": 13.656349999999998,
+        "p95_decision_ms": 37.14176
+      },
+      {
+        "seed": 80002,
+        "profile": "ready",
+        "decisions": 1024,
+        "elapsed": 9256871,
+        "stop": "decision_cap",
+        "actions": {
+          "start_with_lots": 3,
+          "wait": 665,
+          "grant_access": 1,
+          "post_reading": 1,
+          "say": 295,
+          "recover": 1,
+          "buy_request": 58
+        },
+        "events": {
+          "SettlingStarted": 3,
+          "MaterialSelected": 3,
+          "AccessGranted": 1,
+          "ReadingOffered": 1,
+          "OpenMessage": 295,
+          "PlantDied": 8,
+          "CondensingStarted": 3,
+          "BacklashReceived": 1,
+          "AttemptEnded": 1,
+          "ProvisionalFoundation": 2,
+          "RecoveryStarted": 1,
+          "RecoveryCompleted": 1,
+          "OpenBuyRequest": 58
+        },
+        "rejected": {},
+        "theory_seconds": 0,
+        "goals": {
+          "suspended": 7,
+          "completed": 2
+        },
+        "goal_transitions": 140,
+        "final_stages": {
+          "realm.qi.layer_13": 2,
+          "realm.foundation.early": 2
+        },
+        "p95_choice_ms": 13.05955,
+        "p95_decision_ms": 34.359389999999976
+      },
+      {
+        "seed": 80003,
+        "profile": "mature",
+        "decisions": 426,
+        "elapsed": 11232000,
+        "stop": "time_window",
+        "actions": {
+          "start_with_lots": 3,
+          "grant_access": 1,
+          "wait": 393,
+          "post_reading": 1,
+          "say": 23,
+          "recover": 1,
+          "use_access": 4
+        },
+        "events": {
+          "SettlingStarted": 3,
+          "MaterialSelected": 3,
+          "AccessGranted": 1,
+          "ReadingOffered": 1,
+          "OpenMessage": 23,
+          "PlantDied": 8,
+          "CondensingStarted": 3,
+          "BacklashReceived": 1,
+          "AttemptEnded": 2,
+          "ProvisionalFoundation": 2,
+          "RecoveryStarted": 1,
+          "RecoveryCompleted": 1,
+          "FoundationStable": 1,
+          "ReadingStarted": 4,
+          "ReadingEnded": 4
+        },
+        "rejected": {},
+        "theory_seconds": 114358,
+        "goals": {
+          "suspended": 6,
+          "completed": 3
+        },
+        "goal_transitions": 38,
+        "final_stages": {
+          "realm.qi.layer_13": 2,
+          "realm.foundation.early": 2
+        },
+        "p95_choice_ms": 12.37875,
+        "p95_decision_ms": 15.011925
+      },
+      {
+        "seed": 80004,
+        "profile": "scarce",
+        "decisions": 1024,
+        "elapsed": 6061033,
+        "stop": "decision_cap",
+        "actions": {
+          "start_with_lots": 2,
+          "say": 368,
+          "wait": 566,
+          "buy_request": 79,
+          "recover": 9
+        },
+        "events": {
+          "SettlingStarted": 2,
+          "MaterialSelected": 2,
+          "OpenMessage": 368,
+          "OpenBuyRequest": 79,
+          "PlantDied": 8,
+          "CondensingStarted": 2,
+          "BacklashReceived": 2,
+          "AttemptEnded": 2,
+          "RecoveryStarted": 2,
+          "RecoveryCompleted": 2
+        },
+        "rejected": {
+          "recovery_environment_full": 7
+        },
+        "theory_seconds": 0,
+        "goals": {
+          "suspended": 9
+        },
+        "goal_transitions": 210,
+        "final_stages": {
+          "realm.qi.layer_13": 4
+        },
+        "p95_choice_ms": 13.638099999999998,
+        "p95_decision_ms": 34.279815
+      },
+      {
+        "seed": 80005,
+        "profile": "mixed",
+        "decisions": 1024,
+        "elapsed": 9515163,
+        "stop": "decision_cap",
+        "actions": {
+          "start_with_lots": 2,
+          "publish_practice": 1,
+          "wait": 586,
+          "say": 311,
+          "recover": 1,
+          "buy_request": 123
+        },
+        "events": {
+          "SettlingStarted": 2,
+          "MaterialSelected": 2,
+          "PracticePublished": 1,
+          "PlantDied": 8,
+          "CondensingStarted": 2,
+          "ProvisionalFoundation": 1,
+          "BacklashReceived": 1,
+          "AttemptEnded": 1,
+          "OpenMessage": 311,
+          "RecoveryStarted": 1,
+          "RecoveryCompleted": 1,
+          "OpenBuyRequest": 123
+        },
+        "rejected": {},
+        "theory_seconds": 0,
+        "goals": {
+          "completed": 1,
+          "suspended": 5,
+          "active": 2
+        },
+        "goal_transitions": 197,
+        "final_stages": {
+          "realm.foundation.early": 1,
+          "realm.qi.layer_13": 3
+        },
+        "p95_choice_ms": 13.917749999999998,
+        "p95_decision_ms": 40.664419999999986
+      },
+      {
+        "seed": 80006,
+        "profile": "ready",
+        "decisions": 1024,
+        "elapsed": 10640715,
+        "stop": "decision_cap",
+        "actions": {
+          "start_with_lots": 3,
+          "wait": 643,
+          "recover": 2,
+          "say": 301,
+          "buy_request": 75
+        },
+        "events": {
+          "SettlingStarted": 3,
+          "MaterialSelected": 3,
+          "PlantDied": 8,
+          "CondensingStarted": 3,
+          "BacklashReceived": 2,
+          "AttemptEnded": 2,
+          "ProvisionalFoundation": 1,
+          "RecoveryStarted": 2,
+          "OpenMessage": 301,
+          "RecoveryCompleted": 2,
+          "OpenBuyRequest": 75
+        },
+        "rejected": {},
+        "theory_seconds": 0,
+        "goals": {
+          "suspended": 6,
+          "active": 2,
+          "completed": 1
+        },
+        "goal_transitions": 139,
+        "final_stages": {
+          "realm.qi.layer_13": 3,
+          "realm.foundation.early": 1
+        },
+        "p95_choice_ms": 14.933549999999999,
+        "p95_decision_ms": 38.2225
+      },
+      {
+        "seed": 80007,
+        "profile": "mature",
+        "decisions": 509,
+        "elapsed": 11232000,
+        "stop": "time_window",
+        "actions": {
+          "start_with_lots": 4,
+          "grant_access": 1,
+          "wait": 464,
+          "post_reading": 1,
+          "say": 30,
+          "use_access": 9
+        },
+        "events": {
+          "SettlingStarted": 4,
+          "MaterialSelected": 4,
+          "AccessGranted": 1,
+          "ReadingOffered": 1,
+          "PlantDied": 8,
+          "CondensingStarted": 2,
+          "ProvisionalFoundation": 2,
+          "OpenMessage": 30,
+          "FoundationStable": 2,
+          "AttemptEnded": 2,
+          "ReadingStarted": 8,
+          "ReadingEnded": 8
+        },
+        "rejected": {
+          "copy_unavailable": 1
+        },
+        "theory_seconds": 229619,
+        "goals": {
+          "completed": 2,
+          "suspended": 8
+        },
+        "goal_transitions": 60,
+        "final_stages": {
+          "realm.foundation.early": 2,
+          "realm.qi.layer_13": 2
+        },
+        "p95_choice_ms": 8.4544,
+        "p95_decision_ms": 13.16608
+      }
+    ],
+    "personality_controls": [
+      {
+        "dimension": "caution",
+        "probes": 54,
+        "intent_changed": 7,
+        "action_changed": 6,
+        "examples": [
+          {
+            "dimension": "caution",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "caution",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "caution",
+            "seed": 80001,
+            "slot": 12,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "sociability",
+        "probes": 54,
+        "intent_changed": 6,
+        "action_changed": 4,
+        "examples": [
+          {
+            "dimension": "sociability",
+            "seed": 80000,
+            "slot": 32,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "answer",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":24}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "sociability",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "sociability",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "patience",
+        "probes": 54,
+        "intent_changed": 10,
+        "action_changed": 6,
+        "examples": [
+          {
+            "dimension": "patience",
+            "seed": 80000,
+            "slot": 32,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "answer",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":24}"
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "patience",
+            "seed": 80000,
+            "slot": 512,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.3",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "resources",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "patience",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "assertiveness",
+        "probes": 54,
+        "intent_changed": 5,
+        "action_changed": 3,
+        "examples": [
+          {
+            "dimension": "assertiveness",
+            "seed": 80000,
+            "slot": 64,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.3",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "assertiveness",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "recovery",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "assertiveness",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "suspicion",
+        "probes": 54,
+        "intent_changed": 6,
+        "action_changed": 3,
+        "examples": [
+          {
+            "dimension": "suspicion",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "recovery",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          },
+          {
+            "dimension": "suspicion",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "suspicion",
+            "seed": 80003,
+            "slot": 128,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "resentment",
+        "probes": 54,
+        "intent_changed": 3,
+        "action_changed": 1,
+        "examples": [
+          {
+            "dimension": "resentment",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "recovery",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "resentment",
+            "seed": 80003,
+            "slot": 128,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          },
+          {
+            "dimension": "resentment",
+            "seed": 80006,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "start",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "wealth",
+        "probes": 54,
+        "intent_changed": 6,
+        "action_changed": 3,
+        "examples": [
+          {
+            "dimension": "wealth",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          },
+          {
+            "dimension": "wealth",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "wealth",
+            "seed": 80003,
+            "slot": 128,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "cultivation",
+        "probes": 54,
+        "intent_changed": 10,
+        "action_changed": 5,
+        "examples": [
+          {
+            "dimension": "cultivation",
+            "seed": 80000,
+            "slot": 64,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.3",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "cultivation",
+            "seed": 80002,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "start",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          },
+          {
+            "dimension": "cultivation",
+            "seed": 80003,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "start",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "integrity",
+        "probes": 54,
+        "intent_changed": 7,
+        "action_changed": 5,
+        "examples": [
+          {
+            "dimension": "integrity",
+            "seed": 80000,
+            "slot": 32,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "answer",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":24}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "integrity",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "integrity",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "reciprocity",
+        "probes": 54,
+        "intent_changed": 5,
+        "action_changed": 4,
+        "examples": [
+          {
+            "dimension": "reciprocity",
+            "seed": 80000,
+            "slot": 32,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "answer",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":24}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "reciprocity",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "reciprocity",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "autonomy",
+        "probes": 54,
+        "intent_changed": 5,
+        "action_changed": 3,
+        "examples": [
+          {
+            "dimension": "autonomy",
+            "seed": 80000,
+            "slot": 32,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "answer",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":24}"
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "autonomy",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "recovery",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          },
+          {
+            "dimension": "autonomy",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "reputation",
+        "probes": 54,
+        "intent_changed": 3,
+        "action_changed": 2,
+        "examples": [
+          {
+            "dimension": "reputation",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "reputation",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "reputation",
+            "seed": 80006,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "start",
+                "action": {
+                  "verb": "start_with_lots",
+                  "terms": {
+                    "inputs": [
+                      {
+                        "lot": "medium.0",
+                        "quantity": 4
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "action_changed": false,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "survival",
+        "probes": 54,
+        "intent_changed": 5,
+        "action_changed": 3,
+        "examples": [
+          {
+            "dimension": "survival",
+            "seed": 80000,
+            "slot": 64,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "resources",
+                "route": "ask",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.3",
+                    "text": "{\"mind_v5\":1,\"kind\":\"ask\",\"topic\":\"stock\"}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "survival",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "survival",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      },
+      {
+        "dimension": "affiliation",
+        "probes": 54,
+        "intent_changed": 7,
+        "action_changed": 5,
+        "examples": [
+          {
+            "dimension": "affiliation",
+            "seed": 80000,
+            "slot": 32,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "answer",
+                "action": {
+                  "verb": "say",
+                  "terms": {
+                    "to": "actor.1",
+                    "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":24}"
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "affiliation",
+            "seed": 80001,
+            "slot": 0,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "learning",
+                "route": "wait",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "growth",
+                "route": "legacy",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 604800
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          },
+          {
+            "dimension": "affiliation",
+            "seed": 80001,
+            "slot": 4,
+            "choices": [
+              {
+                "value": 0,
+                "goal": "relationships",
+                "route": "defer",
+                "action": {
+                  "verb": "wait",
+                  "terms": {
+                    "seconds": 86400
+                  }
+                }
+              },
+              {
+                "value": 100,
+                "goal": "relationships",
+                "route": "legacy",
+                "action": {
+                  "verb": "grant_access",
+                  "terms": {
+                    "copy": "copy.foundation.1",
+                    "price": 2,
+                    "ttl": 31104000
+                  }
+                }
+              }
+            ],
+            "action_changed": true,
+            "intent_changed": true
+          }
+        ]
+      }
+    ],
+    "controlled": [
+      {
+        "seed": 81000,
+        "decisions": 256,
+        "elapsed": 1212612,
+        "stop": "decision_cap",
+        "actions": {
+          "start_with_lots": 2,
+          "say": 114,
+          "buy_request": 7,
+          "wait": 133
+        },
+        "events": {
+          "OpenBuyRequest": 8,
+          "OpenBuyResponse": 1,
+          "SettlingStarted": 2,
+          "MaterialSelected": 2,
+          "OpenMessage": 114,
+          "PlantDied": 8
+        },
+        "rejected": {},
+        "theory_seconds": 0,
+        "goals": {
+          "suspended": 6,
+          "active": 1
+        },
+        "goal_transitions": 105,
+        "final_stages": {
+          "realm.qi.layer_13": 4
+        },
+        "p95_choice_ms": 12.6455,
+        "p95_decision_ms": 21.2338
+      },
+      {
+        "seed": 81001,
+        "decisions": 256,
+        "elapsed": 749461,
+        "stop": "decision_cap",
+        "actions": {
+          "say": 132,
+          "post_reading": 1,
+          "accept_reading": 1,
+          "wait": 108,
+          "publish_practice": 1,
+          "buy_request": 4,
+          "grant_access": 1,
+          "use_access": 8
+        },
+        "events": {
+          "SettlingStarted": 4,
+          "MaterialSelected": 4,
+          "PlantDied": 8,
+          "CondensingStarted": 4,
+          "BacklashReceived": 3,
+          "AttemptEnded": 4,
+          "ProvisionalFoundation": 1,
+          "FoundationStable": 1,
+          "PreparationStarted": 4,
+          "PreparationEnded": 4,
+          "OpenMessage": 133,
+          "ReadingOffered": 1,
+          "ReadingStarted": 9,
+          "PracticePublished": 1,
+          "OpenBuyRequest": 4,
+          "ReadingEnded": 8,
+          "AccessGranted": 1
+        },
+        "rejected": {},
+        "theory_seconds": 229014,
+        "goals": {
+          "suspended": 5,
+          "active": 3
+        },
+        "goal_transitions": 121,
+        "final_stages": {
+          "realm.foundation.early": 1,
+          "realm.qi.layer_13": 3
+        },
+        "p95_choice_ms": 11.5655,
+        "p95_decision_ms": 20.990175
+      },
+      {
+        "seed": 81005,
+        "decisions": 256,
+        "elapsed": 576360,
+        "stop": "decision_cap",
+        "actions": {
+          "say": 92,
+          "self_study": 4,
+          "wait": 93,
+          "publish_practice": 1,
+          "buy_request": 1,
+          "grant_access": 1,
+          "post_reading": 3,
+          "use_access": 35,
+          "accept_reading": 26
+        },
+        "events": {
+          "SettlingStarted": 4,
+          "MaterialSelected": 4,
+          "PlantDied": 8,
+          "CondensingStarted": 4,
+          "ProvisionalFoundation": 3,
+          "FoundationStable": 3,
+          "AttemptEnded": 4,
+          "BacklashReceived": 1,
+          "PreparationStarted": 4,
+          "PreparationEnded": 4,
+          "OpenMessage": 92,
+          "ReadingStarted": 12,
+          "PracticePublished": 1,
+          "OpenBuyRequest": 1,
+          "ReadingEnded": 11,
+          "AccessGranted": 1,
+          "ReadingOffered": 3,
+          "ReadingWithdrawn": 1
+        },
+        "rejected": {
+          "copy_unavailable": 53
+        },
+        "theory_seconds": 314700,
+        "goals": {
+          "suspended": 5,
+          "active": 3
+        },
+        "goal_transitions": 123,
+        "final_stages": {
+          "realm.foundation.early": 3,
+          "realm.qi.layer_13": 1
+        },
+        "p95_choice_ms": 9.30075,
+        "p95_decision_ms": 16.99005
+      }
+    ],
+    "exact_resume": true,
+    "hidden_stock_invariance": true,
+    "population500": {
+      "count": 500,
+      "actual_distinct_actors": 500,
+      "decisions": 500,
+      "wall_seconds": 2.953856799984351,
+      "segment_seconds": {
+        "observe_ms": 0.307057,
+        "mind_context_ms": 0.1847353,
+        "choice_ms": 1.9290459,
+        "inference_ms": 0.2682737,
+        "submit_ms": 0.316034,
+        "finish_ms": 0.0543889,
+        "decision_ms": 2.861384
+      },
+      "choice_generation_encoding_seconds": 1.6607722,
+      "scheduler_and_other_seconds": 0.09247279998435065,
+      "p95_decision_ms": 6.151424999999998,
+      "p95_choice_ms": 4.0085999999999995,
+      "budget_seconds": 1,
+      "budget_pass": false,
+      "cold_start_only": true,
+      "segments_overlap_inference_is_part_of_choice": true
+    },
+    "blind_used_for_selection": false,
+    "full_product_acceptance": false
+  },
+  "browser": {
+    "schema": "mind-browser/0.5.1",
+    "url": "http://127.0.0.1:1337/",
+    "model_manifest_sha256": "670f83b2a0cfcbdeb60d25a75c99c48eb0b9d1e16ee9156e9f73d51af25e96ae",
+    "source": "NEURAL_INDIVIDUAL_MIND_V51",
+    "initialCount": 5,
+    "new_neural_decisions": 4,
+    "structured_inquiry_delivered": true,
+    "exact_save_load": true,
+    "sources": {
+      "index.html": "275192974b6c54cc9519f9c3c35ede4ba465889cc540c7cf5db4c663e6f5f7a0",
+      "events.js": "c5783c3e4faa33a3f382c9827b9b5e302008d600ebc44d224e2b48bbc11c0f98",
+      "view.js": "cc4dd150da8d64e12270070541546dee580fcea04ce1b6f81c6046435d922463",
+      "play.js": "c3ea3490a96e741b4ae7b4a93c89d17bacd11f40ebdb6d983c0b1ff5942963ef",
+      "smoke.cjs": "27d53176734a555f59c4a0198f1df437e64bf0d95b4891903c0b7ef9f0266460"
+    },
+    "screenshot": "D:\\AI\\physics_cultivation\\logs\\mind-v51-20261120-browser-final.png",
+    "screenshot_sha256": "8cb2900ebd082e1f16bb486e21183f7ff03e2d3f43bc24a037129cec8917e9d6"
+  },
+  "controls": {
+    "schema": "mind-neural-controlled/0.5.1",
+    "model_manifest_sha256": "670f83b2a0cfcbdeb60d25a75c99c48eb0b9d1e16ee9156e9f73d51af25e96ae",
+    "controlled_fixtures_not_natural": true,
+    "counterproposal": {
+      "seed": 81012,
+      "buyer": "actor.0",
+      "action": {
+        "verb": "respond",
+        "terms": {
+          "proposal": "open-proposal.1",
+          "decision": "accept"
+        }
+      },
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "open-proposal.1",
+        "command_id": "open-decision.1"
+      },
+      "traded": 1
+    },
+    "busy_message": {
+      "seed": 81014,
+      "action": {
+        "verb": "say",
+        "terms": {
+          "to": "actor.1",
+          "text": "{\"mind_v5\":1,\"kind\":\"inform\",\"topic\":\"stock\",\"value\":4,\"reply_to\":2}"
+        }
+      },
+      "receipt": {
+        "accepted": true,
+        "reason": "",
+        "reference": "event.3",
+        "command_id": "open-decision.1"
+      },
+      "work_before": {
+        "id": "label-work.1",
+        "kind": "information",
+        "started": 31104000000,
+        "due": 31104000060
+      },
+      "work_after": {
+        "id": "label-work.1",
+        "kind": "information",
+        "started": 31104000000,
+        "due": 31104000060
+      },
+      "preserved": true,
+      "job_finished": true,
+      "work_events": [
+        {
+          "sequence": 1,
+          "at": 31104000000,
+          "kind": "ReadLabelStarted",
+          "actor": "actor.0",
+          "other": null,
+          "work": "label-work.1",
+          "lot": "focus.0",
+          "due": 31104000060
+        },
+        {
+          "sequence": 4,
+          "at": 31104000060,
+          "kind": "LabelRead",
+          "actor": "actor.0",
+          "other": null,
+          "work": "label-work.1",
+          "lot": "focus.0",
+          "value": 31104000000
+        },
+        {
+          "sequence": 5,
+          "at": 31104000060,
+          "kind": "ReadLabelEnded",
+          "actor": "actor.0",
+          "other": null,
+          "work": "label-work.1",
+          "outcome": "completed"
+        }
+      ]
+    }
+  },
+  "default_replaced": false,
+  "full_product_acceptance": false
+}

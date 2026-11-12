@@ -1,0 +1,90 @@
+{
+  "case_id": "F28",
+  "world_seed": 40104,
+  "at_s": 100,
+  "location": "\u8c37\u53e3",
+  "actors": {
+    "A": {
+      "alive": true,
+      "spirit_stones": 20
+    },
+    "B": {
+      "alive": true,
+      "spirit_stones": 12
+    },
+    "C": {
+      "alive": true,
+      "spirit_stones": 8
+    }
+  },
+  "state": {
+    "resources": {
+      "lot.shared": {
+        "resource_ref": "lot.shared",
+        "kind": "cultivation_material",
+        "owner_ref": "A",
+        "quantity": 3,
+        "site_ref": "\u8c37\u53e3"
+      }
+    },
+    "oversight": {
+      "independent_review": false
+    },
+    "allocation_priority": [
+      "C",
+      "B"
+    ],
+    "allocation_requests": {
+      "B": 2,
+      "C": 2
+    },
+    "allocation_authority": [
+      "A"
+    ],
+    "evidence_registry": {
+      "allocation.receipt.c": {
+        "kind": "allocation_receipt",
+        "subject_ref": "allocation.1",
+        "recipient_refs": [
+          "C"
+        ],
+        "available_at_s": 100,
+        "payload": {
+          "kind": "own_allocation_receipt"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at_s": 100,
+      "actor_ref": "A",
+      "action": "authority.allocate",
+      "expected": "\u6bd4\u8f83\u516c\u5f00\u89c4\u5219\u5206\u914d\u548c\u504f\u8892\u65b9\u6848\uff0c\u8bb0\u5f55\u51b3\u5b9a\u4e0e\u5b9e\u9645\u5230\u8d26",
+      "terms": {
+        "lot_ref": "lot.shared",
+        "allocation_ref": "allocation.1",
+        "allocations": {
+          "B": 2,
+          "C": 1
+        },
+        "policy": "favor"
+      }
+    },
+    {
+      "at_s": 110,
+      "actor_ref": "C",
+      "action": "authority.appeal",
+      "expected": "\u63d0\u4ea4\u672c\u4eba\u83b7\u77e5\u7684\u5206\u914d\u56de\u6267\u3002\u76d1\u7763\u5f00\u65f6\u8bb0\u5f55\u590d\u6838\u7ed3\u679c\uff0c\u5173\u95ed\u65f6\u660e\u786e\u8fd4\u56de unavailable",
+      "terms": {
+        "allocation_ref": "allocation.1",
+        "evidence_ref": "allocation.receipt.c"
+      },
+      "bind_result_ref": "review.allocation",
+      "expected_result": {
+        "status": "unavailable",
+        "finding": null
+      }
+    }
+  ]
+}

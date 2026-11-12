@@ -1,0 +1,12 @@
+test_r03_actual_inspection_is_private_and_enables_research (p1_tests.test_autonomy.InvestigationTest.test_r03_actual_inspection_is_private_and_enables_research) ... ok
+test_r03_direct_inspection_cannot_discover_an_unseen_subject (p1_tests.test_autonomy.InvestigationTest.test_r03_direct_inspection_cannot_discover_an_unseen_subject) ... ok
+test_r03_double_world_inspection_candidates_and_scores_before_execution (p1_tests.test_autonomy.InvestigationTest.test_r03_double_world_inspection_candidates_and_scores_before_execution) ... ok
+test_r03_failed_inspection_record_is_private_and_does_not_reveal_actual_site (p1_tests.test_autonomy.InvestigationTest.test_r03_failed_inspection_record_is_private_and_does_not_reveal_actual_site) ... ok
+test_r03_inspect_only_when_known_but_unverified (p1_tests.test_autonomy.InvestigationTest.test_r03_inspect_only_when_known_but_unverified) ... ok
+test_r03_utility_selects_inspection_and_journal_rejects_forged_disclosure (p1_tests.test_autonomy.InvestigationTest.test_r03_utility_selects_inspection_and_journal_rejects_forged_disclosure) ... ok
+test_investigation_does_not_disclose_protected_topic_location (p1_tests.test_organization.OrganizationContextTest.test_investigation_does_not_disclose_protected_topic_location) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.043s
+
+OK

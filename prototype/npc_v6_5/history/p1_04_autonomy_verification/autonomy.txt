@@ -1,0 +1,21 @@
+test_candidate_transaction_references_are_local_and_replay_is_stable (p1_tests.test_autonomy.AutonomousPlannerTest.test_candidate_transaction_references_are_local_and_replay_is_stable) ... ok
+test_double_world_unknown_market_changes_no_candidates (p1_tests.test_autonomy.AutonomousPlannerTest.test_double_world_unknown_market_changes_no_candidates) ... ok
+test_each_transaction_family_reaches_real_terminal_state (p1_tests.test_autonomy.AutonomousPlannerTest.test_each_transaction_family_reaches_real_terminal_state) ... ok
+test_future_reservation_blocks_overlapping_work_before_it_starts (p1_tests.test_autonomy.AutonomousPlannerTest.test_future_reservation_blocks_overlapping_work_before_it_starts) ... ok
+test_generation_consumes_observe_mind_goals_and_filters_unrelated_subject (p1_tests.test_autonomy.AutonomousPlannerTest.test_generation_consumes_observe_mind_goals_and_filters_unrelated_subject) ... ok
+test_goal_coverage_fairness_and_candidate_budget (p1_tests.test_autonomy.AutonomousPlannerTest.test_goal_coverage_fairness_and_candidate_budget) ... ok
+test_hidden_transaction_number_preserves_visible_offer_and_reply (p1_tests.test_autonomy.AutonomousPlannerTest.test_hidden_transaction_number_preserves_visible_offer_and_reply) ... ok
+test_observation_binding_stale_and_forged_candidates (p1_tests.test_autonomy.AutonomousPlannerTest.test_observation_binding_stale_and_forged_candidates) ... ok
+test_real_research_wait_and_resume_through_world (p1_tests.test_autonomy.AutonomousPlannerTest.test_real_research_wait_and_resume_through_world) ... ok
+test_relationship_order_and_replan_after_real_decline (p1_tests.test_autonomy.AutonomousPlannerTest.test_relationship_order_and_replan_after_real_decline) ... ok
+test_route_comes_from_visible_claim_and_arrival_unlocks_research (p1_tests.test_autonomy.AutonomousPlannerTest.test_route_comes_from_visible_claim_and_arrival_unlocks_research) ... ok
+test_same_step_is_idempotent_and_rejected_proposal_varies_afterward (p1_tests.test_autonomy.AutonomousPlannerTest.test_same_step_is_idempotent_and_rejected_proposal_varies_afterward) ... ok
+test_seller_stock_and_buyer_own_funds_drive_reply_and_counteroffer (p1_tests.test_autonomy.AutonomousPlannerTest.test_seller_stock_and_buyer_own_funds_drive_reply_and_counteroffer) ... ok
+test_trade_uses_inventory_and_real_settlement (p1_tests.test_autonomy.AutonomousPlannerTest.test_trade_uses_inventory_and_real_settlement) ... ok
+test_two_agents_complete_trade_using_only_autonomous_steps (p1_tests.test_autonomy.AutonomousPlannerTest.test_two_agents_complete_trade_using_only_autonomous_steps) ... ok
+test_unfunded_offer_is_visible_but_not_executable_and_wait_survives (p1_tests.test_autonomy.AutonomousPlannerTest.test_unfunded_offer_is_visible_but_not_executable_and_wait_survives) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.425s
+
+OK

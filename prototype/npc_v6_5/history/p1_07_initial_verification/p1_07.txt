@@ -1,0 +1,11 @@
+test_cli_same_seed_produces_identical_evidence (p1_tests.test_p1_smoke.P1SmokeTest.test_cli_same_seed_produces_identical_evidence) ... ok
+test_extreme_and_zero_personality_and_values_have_finite_scores (p1_tests.test_p1_smoke.P1SmokeTest.test_extreme_and_zero_personality_and_values_have_finite_scores) ... ok
+test_f29_real_replay_reports_unmet_observation_without_false_pass (p1_tests.test_p1_smoke.P1SmokeTest.test_f29_real_replay_reports_unmet_observation_without_false_pass) ... ok
+test_fixed_worlds_record_settlement_and_replanning (p1_tests.test_p1_smoke.P1SmokeTest.test_fixed_worlds_record_settlement_and_replanning) ... ok
+test_r10_hidden_stock_changes_confirmation_without_leaking_into_scores (p1_tests.test_p1_smoke.P1SmokeTest.test_r10_hidden_stock_changes_confirmation_without_leaking_into_scores) ... ok
+test_twenty_person_smoke_replays_and_checks_personal_work (p1_tests.test_p1_smoke.P1SmokeTest.test_twenty_person_smoke_replays_and_checks_personal_work) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 9.841s
+
+OK

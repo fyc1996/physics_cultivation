@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1-02 transaction action terms",
+  "$defs": {
+    "transaction.dispute": {
+      "type": "object",
+      "required": [
+        "transaction_ref",
+        "expected_version",
+        "reason"
+      ],
+      "properties": {
+        "transaction_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "delivery",
+            "deadline",
+            "payment",
+            "other"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "transaction.dispute.reply": {
+      "type": "object",
+      "required": [
+        "transaction_ref",
+        "expected_version",
+        "accept"
+      ],
+      "properties": {
+        "transaction_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "accept": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "transaction.remedy.reply": {
+      "type": "object",
+      "required": [
+        "transaction_ref",
+        "expected_version",
+        "accept",
+        "proposal_version"
+      ],
+      "properties": {
+        "transaction_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "accept": {
+          "type": "boolean"
+        },
+        "proposal_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      },
+      "additionalProperties": false
+    },
+    "transaction.remedy.withdraw": {
+      "type": "object",
+      "required": [
+        "transaction_ref",
+        "expected_version",
+        "proposal_version"
+      ],
+      "properties": {
+        "transaction_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "proposal_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      },
+      "additionalProperties": false
+    },
+    "cooperation_terms_experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "goal_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "activity_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "lead_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Signed experimental metadata. It does not allocate any resources, progress or rewards."
+        }
+      },
+      "required": [
+        "goal_ref",
+        "activity_s",
+        "lead_share"
+      ],
+      "description": "Experimental cooperation uses signed work time and bilateral contribution records. No world target evaluator or outcome distribution is applied."
+    },
+    "transaction.compensate": {
+      "type": "object",
+      "required": [
+        "transaction_ref",
+        "expected_version",
+        "offer_stones"
+      ],
+      "properties": {
+        "transaction_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "offer_stones": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/transaction.dispute"
+    },
+    {
+      "$ref": "#/$defs/transaction.dispute.reply"
+    },
+    {
+      "$ref": "#/$defs/transaction.remedy.reply"
+    },
+    {
+      "$ref": "#/$defs/transaction.remedy.withdraw"
+    },
+    {
+      "$ref": "#/$defs/transaction.compensate"
+    }
+  ],
+  "x-npc-schema-version": "npc-transaction-actions/2",
+  "x-npc-remedy-valid-for-s": 30,
+  "x-npc-cooperation": {
+    "status": "experimental",
+    "criterion": "bilateral_recorded_work_time",
+    "world_target_evaluation": false,
+    "lead_share_allocation": false
+  }
+}

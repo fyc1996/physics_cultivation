@@ -1,0 +1,9 @@
+test_r10_forged_zero_paid_history_and_missing_payment_are_rejected (test_transaction_hardening.PositiveCompensationTest.test_r10_forged_zero_paid_history_and_missing_payment_are_rejected) ... ok
+test_r10_minimum_compensation_has_actual_payment_event_and_retry_is_idempotent (test_transaction_hardening.PositiveCompensationTest.test_r10_minimum_compensation_has_actual_payment_event_and_retry_is_idempotent) ... ok
+test_r10_schema_and_replay_validate_positive_amount_including_alternatives (test_transaction_hardening.PositiveCompensationTest.test_r10_schema_and_replay_validate_positive_amount_including_alternatives) ... ok
+test_r10_zero_negative_and_nonintegers_leave_world_untouched (test_transaction_hardening.PositiveCompensationTest.test_r10_zero_negative_and_nonintegers_leave_world_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.387s
+
+OK
