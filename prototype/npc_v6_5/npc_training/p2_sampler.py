@@ -24,25 +24,28 @@ SPLIT_SEED_BOUNDS = {
     "regression": (40000, 49999),
     "challenge": (50000, 59999),
 }
+MAX_VARIANT_INDEX = 248
 
 
 def derive_split_seed(split, base_seed, variant_index=0):
-    """Deterministically derive a world_seed staying strictly inside the frozen split namespace."""
+    """Deterministically derive a collision-free world_seed inside the frozen split namespace.
+
+    Each split owns 10,000 seeds; with 40 base scenarios (offsets 1..40), variant_index in
+    [0, 248] produces 249 * 40 = 9,960 unique seeds with zero wrap-around collisions.
+    """
     if split not in SPLIT_SEED_BOUNDS:
         raise ValueError(f"unknown split: {split}")
-    if type(variant_index) is not int or variant_index < 0:
-        raise ValueError("variant_index must be a non-negative integer")
+    if type(variant_index) is not int or not (0 <= variant_index <= MAX_VARIANT_INDEX):
+        raise ValueError(f"variant_index must be an integer in [0, {MAX_VARIANT_INDEX}]")
     low, high = SPLIT_SEED_BOUNDS[split]
     if not (low <= base_seed <= high):
         raise ValueError(f"base_seed {base_seed} outside {split} bounds [{low}, {high}]")
     if variant_index == 0:
         return base_seed
-    # Stride by 100 so B01..B40 (offsets 1..40) never collide across variants 0..99
-    derived = base_seed + variant_index * 100
-    if derived > high:
-        # Wrap safely within [low, high] while preserving scenario base offset mod 100
-        span = (high - low + 1) // 100
-        derived = low + (base_seed - low) % 100 + (variant_index % span) * 100
+    offset = base_seed - low
+    if not (1 <= offset <= 40):
+        raise ValueError(f"base_seed {base_seed} has unexpected catalog offset {offset}")
+    derived = low + variant_index * 40 + offset
     if not (low <= derived <= high):
         raise ValueError(f"derived seed {derived} escaped {split} namespace")
     return derived

@@ -1,0 +1,2880 @@
+{
+  "version": "2.1",
+  "source": "19 illustrated concept sheets, 239 annotated asset schematics",
+  "precision": "conceptual, not engineering CAD",
+  "world": {
+    "X_east_m": 2800,
+    "Y_north_m": 3600
+  },
+  "count": 239,
+  "assets": [
+    {
+      "id": "ARC-001",
+      "name": "标准圆木柱",
+      "kind": "frame",
+      "zones": "A/B/C/E/H/I",
+      "dims": [
+        0.42,
+        0.42,
+        3.6
+      ],
+      "source": "01/02/03/04/05"
+    },
+    {
+      "id": "ARC-002",
+      "name": "大殿主柱",
+      "kind": "frame",
+      "zones": "B",
+      "dims": [
+        0.9,
+        0.9,
+        7.2
+      ],
+      "source": "01"
+    },
+    {
+      "id": "ARC-003",
+      "name": "屋檐副柱",
+      "kind": "frame",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        0.3,
+        0.3,
+        3
+      ],
+      "source": "01/02/04"
+    },
+    {
+      "id": "ARC-004",
+      "name": "标准穿枋",
+      "kind": "beam",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        3.6,
+        0.24,
+        0.4
+      ],
+      "source": "01/02/03/04/05"
+    },
+    {
+      "id": "ARC-005",
+      "name": "大跨度抬梁",
+      "kind": "beam",
+      "zones": "B/E",
+      "dims": [
+        7.2,
+        0.45,
+        0.65
+      ],
+      "source": "01/03"
+    },
+    {
+      "id": "ARC-006",
+      "name": "木檩条",
+      "kind": "beam",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        3.6,
+        0.18,
+        0.22
+      ],
+      "source": "01/03/04/05"
+    },
+    {
+      "id": "ARC-007",
+      "name": "椽条",
+      "kind": "beam",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        2.8,
+        0.12,
+        0.14
+      ],
+      "source": "01/03/04/05"
+    },
+    {
+      "id": "ARC-008",
+      "name": "平身科斗拱",
+      "kind": "bracket",
+      "zones": "A/B/E",
+      "dims": [
+        1.2,
+        0.7,
+        0.8
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "ARC-009",
+      "name": "转角科斗拱",
+      "kind": "bracket",
+      "zones": "A/B/E",
+      "dims": [
+        1.2,
+        1.2,
+        0.9
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "ARC-010",
+      "name": "檐廊一跨",
+      "kind": "frame",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        3.6,
+        2.4,
+        3.6
+      ],
+      "source": "01/04/05"
+    },
+    {
+      "id": "ARC-011",
+      "name": "室内吊梁与连系杆",
+      "kind": "beam",
+      "zones": "B/C/E",
+      "dims": [
+        3.6,
+        0.25,
+        0.25
+      ],
+      "source": "13"
+    },
+    {
+      "id": "ARC-012",
+      "name": "木楼板架",
+      "kind": "plinth",
+      "zones": "B/C/E",
+      "dims": [
+        3.6,
+        3.6,
+        0.35
+      ],
+      "source": "03/13"
+    },
+    {
+      "id": "ROF-001",
+      "name": "普通双坡灰瓦面",
+      "kind": "roof",
+      "zones": "A/C/D/H/J",
+      "dims": [
+        3.6,
+        4.8,
+        0.3
+      ],
+      "source": "04/05/08/10"
+    },
+    {
+      "id": "ROF-002",
+      "name": "歇山正坡瓦面",
+      "kind": "roof",
+      "zones": "A/B/E/H",
+      "dims": [
+        3.6,
+        5.4,
+        0.4
+      ],
+      "source": "01/02/03/05"
+    },
+    {
+      "id": "ROF-003",
+      "name": "歇山转角屋面",
+      "kind": "roof",
+      "zones": "A/B/E/H",
+      "dims": [
+        3.6,
+        3.6,
+        1.2
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "ROF-004",
+      "name": "椽檐滴水瓦端",
+      "kind": "roof",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        3.6,
+        0.35,
+        0.25
+      ],
+      "source": "01/04/05"
+    },
+    {
+      "id": "ROF-005",
+      "name": "屋脊平直模块",
+      "kind": "beam",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        3.6,
+        0.4,
+        0.35
+      ],
+      "source": "01/03/04/05"
+    },
+    {
+      "id": "ROF-006",
+      "name": "屋脊兽吻端件",
+      "kind": "decor",
+      "zones": "A/B/E",
+      "dims": [
+        0.8,
+        0.8,
+        1.2
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "ROF-007",
+      "name": "飞檐屋角构件",
+      "kind": "roof",
+      "zones": "A/B/E",
+      "dims": [
+        2.4,
+        2.4,
+        1.3
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "ROF-008",
+      "name": "烟道瓦顶密封件",
+      "kind": "roof",
+      "zones": "C/H",
+      "dims": [
+        1.2,
+        1.2,
+        1.6
+      ],
+      "source": "05/16"
+    },
+    {
+      "id": "WAL-001",
+      "name": "夯土灰泥直墙",
+      "kind": "wall",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        3.6,
+        0.32,
+        2.7
+      ],
+      "source": "02/04/10"
+    },
+    {
+      "id": "WAL-002",
+      "name": "院墙转角",
+      "kind": "wall",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        0.8,
+        0.8,
+        2.7
+      ],
+      "source": "02/04/10"
+    },
+    {
+      "id": "WAL-003",
+      "name": "透花窗院墙",
+      "kind": "window",
+      "zones": "C/E",
+      "dims": [
+        3.6,
+        0.32,
+        2.7
+      ],
+      "source": "04"
+    },
+    {
+      "id": "WAL-004",
+      "name": "木板隔墙",
+      "kind": "wall",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        3.6,
+        0.2,
+        2.9
+      ],
+      "source": "04/05/10"
+    },
+    {
+      "id": "WAL-005",
+      "name": "木格窗单元",
+      "kind": "window",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        1.2,
+        0.22,
+        1.8
+      ],
+      "source": "01/02/03/04"
+    },
+    {
+      "id": "WAL-006",
+      "name": "木门单扇",
+      "kind": "door",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        1.2,
+        0.15,
+        2.4
+      ],
+      "source": "01/04/05"
+    },
+    {
+      "id": "WAL-007",
+      "name": "主殿双扇门",
+      "kind": "door",
+      "zones": "B",
+      "dims": [
+        4.8,
+        0.22,
+        4.2
+      ],
+      "source": "01"
+    },
+    {
+      "id": "WAL-008",
+      "name": "木门框与门槛",
+      "kind": "door",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        2.4,
+        0.24,
+        3
+      ],
+      "source": "02/04"
+    },
+    {
+      "id": "WAL-009",
+      "name": "屏风隔断",
+      "kind": "wall",
+      "zones": "B/C/E",
+      "dims": [
+        2.4,
+        0.12,
+        2.6
+      ],
+      "source": "13"
+    },
+    {
+      "id": "WAL-010",
+      "name": "外廊栏板",
+      "kind": "fence",
+      "zones": "B/C/E",
+      "dims": [
+        3.6,
+        0.18,
+        1.1
+      ],
+      "source": "01/03"
+    },
+    {
+      "id": "WAL-011",
+      "name": "瓦帽围墙段",
+      "kind": "wall",
+      "zones": "A/C/E",
+      "dims": [
+        3.6,
+        0.45,
+        2.8
+      ],
+      "source": "02/04"
+    },
+    {
+      "id": "STN-001",
+      "name": "基座方砖组合",
+      "kind": "plinth",
+      "zones": "A/B/C/E/H/I",
+      "dims": [
+        3.6,
+        3.6,
+        0.45
+      ],
+      "source": "01/02/03/07"
+    },
+    {
+      "id": "STN-002",
+      "name": "石砌台阶三步",
+      "kind": "stairs",
+      "zones": "A/B/C/E/I",
+      "dims": [
+        3.6,
+        1.2,
+        0.54
+      ],
+      "source": "01/02/03/07"
+    },
+    {
+      "id": "STN-003",
+      "name": "长阶梯坡段",
+      "kind": "stairs",
+      "zones": "B/E/F",
+      "dims": [
+        6,
+        3.6,
+        2.4
+      ],
+      "source": "01/03/09"
+    },
+    {
+      "id": "STN-004",
+      "name": "石质栏杆直段",
+      "kind": "fence",
+      "zones": "A/B/E/I",
+      "dims": [
+        3.6,
+        0.3,
+        1.15
+      ],
+      "source": "01/02/03/07"
+    },
+    {
+      "id": "STN-005",
+      "name": "石栏端柱",
+      "kind": "plinth",
+      "zones": "A/B/E/I",
+      "dims": [
+        0.45,
+        0.45,
+        1.4
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "STN-006",
+      "name": "石础圆柱座",
+      "kind": "plinth",
+      "zones": "A/B/E",
+      "dims": [
+        0.85,
+        0.85,
+        0.4
+      ],
+      "source": "01/03"
+    },
+    {
+      "id": "STN-007",
+      "name": "雕花石狮台座",
+      "kind": "plinth",
+      "zones": "A/B",
+      "dims": [
+        1.5,
+        1.5,
+        1.6
+      ],
+      "source": "01/02"
+    },
+    {
+      "id": "STN-008",
+      "name": "场地路缘石",
+      "kind": "plinth",
+      "zones": "A/B/C/D/I",
+      "dims": [
+        3.6,
+        0.4,
+        0.3
+      ],
+      "source": "06/07"
+    },
+    {
+      "id": "STN-009",
+      "name": "石砌院门槛",
+      "kind": "plinth",
+      "zones": "A/B/C/E",
+      "dims": [
+        3.6,
+        0.6,
+        0.25
+      ],
+      "source": "02/04"
+    },
+    {
+      "id": "RTE-001",
+      "name": "不规则石板路面",
+      "kind": "plinth",
+      "zones": "A/B/C/D/E/F/G/H/I",
+      "dims": [
+        4,
+        4,
+        0.2
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-002",
+      "name": "石径转角路块",
+      "kind": "plinth",
+      "zones": "A/B/C/E/F/I",
+      "dims": [
+        4,
+        4,
+        0.2
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-003",
+      "name": "缓坡碎石运输道路",
+      "kind": "plinth",
+      "zones": "A/C/D/H/I",
+      "dims": [
+        8,
+        4,
+        0.2
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-004",
+      "name": "山壁挡土墙直段",
+      "kind": "wall",
+      "zones": "D/E/F/G",
+      "dims": [
+        4,
+        0.65,
+        2.4
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-005",
+      "name": "挡土墙内转角",
+      "kind": "wall",
+      "zones": "D/E/F/G",
+      "dims": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-006",
+      "name": "临崖木扶栏",
+      "kind": "fence",
+      "zones": "D/E/F/G",
+      "dims": [
+        3.6,
+        0.2,
+        1.2
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-007",
+      "name": "主木桥石桥台",
+      "kind": "plinth",
+      "zones": "G",
+      "dims": [
+        5,
+        3,
+        3
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-008",
+      "name": "主木桥横梁",
+      "kind": "beam",
+      "zones": "G",
+      "dims": [
+        8,
+        0.35,
+        0.65
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-009",
+      "name": "主木桥纵梁",
+      "kind": "beam",
+      "zones": "G",
+      "dims": [
+        8,
+        0.35,
+        0.6
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-010",
+      "name": "主木桥桥面板",
+      "kind": "plinth",
+      "zones": "G",
+      "dims": [
+        4,
+        0.25,
+        0.1
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-011",
+      "name": "主木桥木护栏",
+      "kind": "fence",
+      "zones": "G",
+      "dims": [
+        3.6,
+        0.2,
+        1.2
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-012",
+      "name": "木桥斜撑牛腿",
+      "kind": "bracket",
+      "zones": "G",
+      "dims": [
+        2.4,
+        0.35,
+        0.35
+      ],
+      "source": "06"
+    },
+    {
+      "id": "RTE-013",
+      "name": "路边木牌指引",
+      "kind": "board",
+      "zones": "A/C/D/E/H/I",
+      "dims": [
+        0.6,
+        0.18,
+        2.2
+      ],
+      "source": "06"
+    },
+    {
+      "id": "TER-001",
+      "name": "层理直崖块",
+      "kind": "rock",
+      "zones": "D/E/F/G/H",
+      "dims": [
+        8,
+        4,
+        10
+      ],
+      "source": "06/09"
+    },
+    {
+      "id": "TER-002",
+      "name": "崖壁转角块",
+      "kind": "rock",
+      "zones": "D/E/F/G/H",
+      "dims": [
+        6,
+        6,
+        9
+      ],
+      "source": "06/09"
+    },
+    {
+      "id": "TER-003",
+      "name": "独立山石巨块",
+      "kind": "rock",
+      "zones": "A/C/D/E/F/G/H/J",
+      "dims": [
+        5,
+        4,
+        3
+      ],
+      "source": "06"
+    },
+    {
+      "id": "TER-004",
+      "name": "溪岸湿石组",
+      "kind": "rock",
+      "zones": "D/G",
+      "dims": [
+        4,
+        3,
+        2
+      ],
+      "source": "06/19"
+    },
+    {
+      "id": "TER-005",
+      "name": "洞府岩体门洞壳",
+      "kind": "cave",
+      "zones": "F",
+      "dims": [
+        8,
+        6,
+        6
+      ],
+      "source": "09"
+    },
+    {
+      "id": "TER-006",
+      "name": "洞府石门环拱",
+      "kind": "cave",
+      "zones": "F",
+      "dims": [
+        4,
+        1,
+        5
+      ],
+      "source": "09"
+    },
+    {
+      "id": "TER-007",
+      "name": "洞府护壁石砌块",
+      "kind": "wall",
+      "zones": "F",
+      "dims": [
+        3.6,
+        0.6,
+        2.8
+      ],
+      "source": "09"
+    },
+    {
+      "id": "TER-008",
+      "name": "山体凿石前庭",
+      "kind": "plinth",
+      "zones": "F",
+      "dims": [
+        8,
+        6,
+        0.8
+      ],
+      "source": "09"
+    },
+    {
+      "id": "TER-009",
+      "name": "石壁裂隙装饰",
+      "kind": "rock",
+      "zones": "F/H",
+      "dims": [
+        3,
+        0.1,
+        4
+      ],
+      "source": "06/09"
+    },
+    {
+      "id": "WTR-001",
+      "name": "溪流岸线段",
+      "kind": "channel",
+      "zones": "G",
+      "dims": [
+        8,
+        2,
+        0.5
+      ],
+      "source": "06/19"
+    },
+    {
+      "id": "WTR-002",
+      "name": "河床石滩块",
+      "kind": "rock",
+      "zones": "G",
+      "dims": [
+        8,
+        5,
+        0.3
+      ],
+      "source": "06/19"
+    },
+    {
+      "id": "WTR-003",
+      "name": "分段灌溉明渠",
+      "kind": "channel",
+      "zones": "D",
+      "dims": [
+        4,
+        0.8,
+        0.45
+      ],
+      "source": "08/19"
+    },
+    {
+      "id": "WTR-004",
+      "name": "明渠弯头",
+      "kind": "channel",
+      "zones": "D",
+      "dims": [
+        2,
+        2,
+        0.45
+      ],
+      "source": "08/19"
+    },
+    {
+      "id": "WTR-005",
+      "name": "分水木闸",
+      "kind": "gate",
+      "zones": "D",
+      "dims": [
+        1.2,
+        0.25,
+        1.1
+      ],
+      "source": "08/19"
+    },
+    {
+      "id": "WTR-006",
+      "name": "梯田引水沟",
+      "kind": "channel",
+      "zones": "D",
+      "dims": [
+        4,
+        0.4,
+        0.25
+      ],
+      "source": "08/19"
+    },
+    {
+      "id": "WTR-007",
+      "name": "石质蓄水池壁",
+      "kind": "wall",
+      "zones": "D/G",
+      "dims": [
+        4,
+        0.45,
+        1.6
+      ],
+      "source": "08/19"
+    },
+    {
+      "id": "WTR-008",
+      "name": "蓄水池池底瓦片",
+      "kind": "plinth",
+      "zones": "D/G",
+      "dims": [
+        4,
+        4,
+        0.2
+      ],
+      "source": "08/19"
+    },
+    {
+      "id": "WTR-009",
+      "name": "木水车轮体",
+      "kind": "machine",
+      "zones": "D",
+      "dims": [
+        3,
+        0.5,
+        3
+      ],
+      "source": "08/19"
+    },
+    {
+      "id": "WTR-010",
+      "name": "溪流瀑布岩檐",
+      "kind": "rock",
+      "zones": "G",
+      "dims": [
+        6,
+        4,
+        3
+      ],
+      "source": "06/19"
+    },
+    {
+      "id": "VEG-001",
+      "name": "老松树主干",
+      "kind": "plant",
+      "zones": "A/E/F/J",
+      "dims": [
+        1.4,
+        1.4,
+        12
+      ],
+      "source": "03/06"
+    },
+    {
+      "id": "VEG-002",
+      "name": "老松树冠簇",
+      "kind": "plant",
+      "zones": "A/E/F/J",
+      "dims": [
+        4,
+        4,
+        2
+      ],
+      "source": "03/06"
+    },
+    {
+      "id": "VEG-003",
+      "name": "藏经阁弯曲古松树干",
+      "kind": "plant",
+      "zones": "E",
+      "dims": [
+        2.5,
+        2.5,
+        14
+      ],
+      "source": "03"
+    },
+    {
+      "id": "VEG-004",
+      "name": "弯曲古松盘根",
+      "kind": "plant",
+      "zones": "E",
+      "dims": [
+        5,
+        4,
+        2.2
+      ],
+      "source": "03"
+    },
+    {
+      "id": "VEG-005",
+      "name": "弯曲古松伞冠簇",
+      "kind": "plant",
+      "zones": "E",
+      "dims": [
+        6,
+        4,
+        2.5
+      ],
+      "source": "03"
+    },
+    {
+      "id": "VEG-006",
+      "name": "竹丛风格变体",
+      "kind": "plant",
+      "zones": "A/C/D/E",
+      "dims": [
+        2,
+        2,
+        6
+      ],
+      "source": "03/06"
+    },
+    {
+      "id": "VEG-007",
+      "name": "阔叶树树冠",
+      "kind": "plant",
+      "zones": "A/C/D/E/J",
+      "dims": [
+        5,
+        5,
+        7
+      ],
+      "source": "06"
+    },
+    {
+      "id": "VEG-008",
+      "name": "草丛灌木簇",
+      "kind": "plant",
+      "zones": "A/C/D/E/F/J",
+      "dims": [
+        2,
+        1.5,
+        0.8
+      ],
+      "source": "06/08"
+    },
+    {
+      "id": "VEG-009",
+      "name": "普通药材行栽组合",
+      "kind": "plant",
+      "zones": "D",
+      "dims": [
+        4,
+        2,
+        0.7
+      ],
+      "source": "08"
+    },
+    {
+      "id": "VEG-010",
+      "name": "珍贵灵植簇",
+      "kind": "plant",
+      "zones": "D",
+      "dims": [
+        1.2,
+        1.2,
+        0.8
+      ],
+      "source": "08"
+    },
+    {
+      "id": "VEG-011",
+      "name": "苔藓岩石地被贴片",
+      "kind": "plant",
+      "zones": "A/C/D/F/G",
+      "dims": [
+        3,
+        3,
+        0.08
+      ],
+      "source": "06/08"
+    },
+    {
+      "id": "HAB-001",
+      "name": "双人木床榻",
+      "kind": "bench",
+      "zones": "C",
+      "dims": [
+        2.2,
+        1.6,
+        0.7
+      ],
+      "source": "04/13"
+    },
+    {
+      "id": "HAB-002",
+      "name": "书案与读经桌",
+      "kind": "desk",
+      "zones": "B/C/E",
+      "dims": [
+        1.8,
+        0.9,
+        0.8
+      ],
+      "source": "13"
+    },
+    {
+      "id": "HAB-003",
+      "name": "普通靠背木椅",
+      "kind": "bench",
+      "zones": "B/C/E",
+      "dims": [
+        0.55,
+        0.55,
+        0.95
+      ],
+      "source": "13"
+    },
+    {
+      "id": "HAB-004",
+      "name": "木制长凳",
+      "kind": "bench",
+      "zones": "A/B/C/E",
+      "dims": [
+        2.4,
+        0.4,
+        0.5
+      ],
+      "source": "04/13"
+    },
+    {
+      "id": "HAB-005",
+      "name": "多层书架",
+      "kind": "shelf",
+      "zones": "B/E",
+      "dims": [
+        2.4,
+        0.5,
+        2.4
+      ],
+      "source": "03/13"
+    },
+    {
+      "id": "HAB-006",
+      "name": "讲堂蒲团",
+      "kind": "bench",
+      "zones": "B/E",
+      "dims": [
+        0.7,
+        0.7,
+        0.15
+      ],
+      "source": "11/13"
+    },
+    {
+      "id": "HAB-007",
+      "name": "洗衣晾衣架",
+      "kind": "frame",
+      "zones": "C",
+      "dims": [
+        3,
+        1.2,
+        2.2
+      ],
+      "source": "04"
+    },
+    {
+      "id": "HAB-008",
+      "name": "普通水井与井台",
+      "kind": "pool",
+      "zones": "C",
+      "dims": [
+        2.2,
+        2.2,
+        2.4
+      ],
+      "source": "04"
+    },
+    {
+      "id": "HAB-009",
+      "name": "室内方桌",
+      "kind": "desk",
+      "zones": "A/B/C/E",
+      "dims": [
+        1.2,
+        0.8,
+        0.8
+      ],
+      "source": "13"
+    },
+    {
+      "id": "HAB-010",
+      "name": "陶罐水缸",
+      "kind": "crate",
+      "zones": "A/C/D/H",
+      "dims": [
+        0.7,
+        0.7,
+        1
+      ],
+      "source": "04/05"
+    },
+    {
+      "id": "PRD-001",
+      "name": "炼丹炉铜炉身",
+      "kind": "furnace",
+      "zones": "H",
+      "dims": [
+        2,
+        2,
+        2.8
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-002",
+      "name": "炼丹炉炉足",
+      "kind": "plinth",
+      "zones": "H",
+      "dims": [
+        0.6,
+        0.6,
+        0.8
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-003",
+      "name": "炼丹炉炉盖",
+      "kind": "roof",
+      "zones": "H",
+      "dims": [
+        2,
+        2,
+        0.5
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-004",
+      "name": "炼丹药材柜",
+      "kind": "shelf",
+      "zones": "H",
+      "dims": [
+        1.8,
+        0.55,
+        2.2
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-005",
+      "name": "药材挂晒架",
+      "kind": "frame",
+      "zones": "D/H",
+      "dims": [
+        3.6,
+        0.9,
+        2.4
+      ],
+      "source": "05/08"
+    },
+    {
+      "id": "PRD-006",
+      "name": "锻造石炉主体",
+      "kind": "furnace",
+      "zones": "H",
+      "dims": [
+        2.8,
+        2.2,
+        2.9
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-007",
+      "name": "锻造风箱",
+      "kind": "machine",
+      "zones": "H",
+      "dims": [
+        2.4,
+        1.2,
+        1.2
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-008",
+      "name": "重型铁砧",
+      "kind": "machine",
+      "zones": "H",
+      "dims": [
+        1.1,
+        0.55,
+        1.15
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-009",
+      "name": "锻造工具架",
+      "kind": "shelf",
+      "zones": "H",
+      "dims": [
+        2.4,
+        0.6,
+        2.2
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-010",
+      "name": "砖石排烟道",
+      "kind": "furnace",
+      "zones": "H",
+      "dims": [
+        1.2,
+        1.2,
+        4
+      ],
+      "source": "05"
+    },
+    {
+      "id": "PRD-011",
+      "name": "符箓制作台",
+      "kind": "desk",
+      "zones": "H",
+      "dims": [
+        2.4,
+        1.2,
+        0.8
+      ],
+      "source": "14"
+    },
+    {
+      "id": "PRD-012",
+      "name": "符纸压平板",
+      "kind": "plinth",
+      "zones": "H",
+      "dims": [
+        1,
+        0.6,
+        0.15
+      ],
+      "source": "14"
+    },
+    {
+      "id": "PRD-013",
+      "name": "阵盘刻制台",
+      "kind": "desk",
+      "zones": "H",
+      "dims": [
+        2.4,
+        1.5,
+        0.9
+      ],
+      "source": "14"
+    },
+    {
+      "id": "PRD-014",
+      "name": "药材清洗槽",
+      "kind": "pool",
+      "zones": "D/H",
+      "dims": [
+        2.4,
+        0.9,
+        0.65
+      ],
+      "source": "08/14"
+    },
+    {
+      "id": "LOG-001",
+      "name": "标准木箱",
+      "kind": "crate",
+      "zones": "A/C/D/H",
+      "dims": [
+        0.8,
+        0.6,
+        0.55
+      ],
+      "source": "05/10"
+    },
+    {
+      "id": "LOG-002",
+      "name": "货物大箱",
+      "kind": "crate",
+      "zones": "A/H",
+      "dims": [
+        1.2,
+        1,
+        0.9
+      ],
+      "source": "05/10"
+    },
+    {
+      "id": "LOG-003",
+      "name": "编织竹筐",
+      "kind": "crate",
+      "zones": "A/D/H",
+      "dims": [
+        0.65,
+        0.65,
+        0.7
+      ],
+      "source": "08/10"
+    },
+    {
+      "id": "LOG-004",
+      "name": "干草麻袋",
+      "kind": "crate",
+      "zones": "A/C/H",
+      "dims": [
+        0.8,
+        0.55,
+        0.35
+      ],
+      "source": "10"
+    },
+    {
+      "id": "LOG-005",
+      "name": "货运双轮车车架",
+      "kind": "machine",
+      "zones": "A/C/D/H",
+      "dims": [
+        3,
+        1.5,
+        1.3
+      ],
+      "source": "10"
+    },
+    {
+      "id": "LOG-006",
+      "name": "木质车轮",
+      "kind": "machine",
+      "zones": "A/C/D/H",
+      "dims": [
+        0.9,
+        0.18,
+        0.9
+      ],
+      "source": "10"
+    },
+    {
+      "id": "LOG-007",
+      "name": "兽驮架",
+      "kind": "frame",
+      "zones": "A/H",
+      "dims": [
+        1.4,
+        0.8,
+        0.9
+      ],
+      "source": "10"
+    },
+    {
+      "id": "LOG-008",
+      "name": "露天货棚支架",
+      "kind": "frame",
+      "zones": "A/H",
+      "dims": [
+        6,
+        4,
+        3.6
+      ],
+      "source": "10"
+    },
+    {
+      "id": "LOG-009",
+      "name": "摊位遮雨布",
+      "kind": "roof",
+      "zones": "A",
+      "dims": [
+        3,
+        2,
+        0.15
+      ],
+      "source": "10"
+    },
+    {
+      "id": "LOG-010",
+      "name": "仓储货架",
+      "kind": "shelf",
+      "zones": "A/C/H",
+      "dims": [
+        2.4,
+        0.65,
+        2.2
+      ],
+      "source": "10"
+    },
+    {
+      "id": "DEF-001",
+      "name": "演武圆形石盘",
+      "kind": "array",
+      "zones": "I",
+      "dims": [
+        8,
+        8,
+        0.25
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-002",
+      "name": "阵法刻纹石板",
+      "kind": "array",
+      "zones": "I/F",
+      "dims": [
+        4,
+        4,
+        0.18
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-003",
+      "name": "演武场木训练桩",
+      "kind": "frame",
+      "zones": "I",
+      "dims": [
+        0.4,
+        0.4,
+        2.1
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-004",
+      "name": "长兵器木架",
+      "kind": "shelf",
+      "zones": "I",
+      "dims": [
+        3.6,
+        0.8,
+        2
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-005",
+      "name": "兵器木剑模型",
+      "kind": "decor",
+      "zones": "I",
+      "dims": [
+        1.2,
+        0.1,
+        0.06
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-006",
+      "name": "护山阵基石柱",
+      "kind": "array",
+      "zones": "F/I",
+      "dims": [
+        0.8,
+        0.8,
+        6
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-007",
+      "name": "岗哨瞭望台木架",
+      "kind": "frame",
+      "zones": "I",
+      "dims": [
+        4,
+        4,
+        5
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-008",
+      "name": "关卡木障",
+      "kind": "fence",
+      "zones": "A/I",
+      "dims": [
+        4,
+        0.25,
+        1.25
+      ],
+      "source": "07"
+    },
+    {
+      "id": "DEF-009",
+      "name": "守卫铜锣与支架",
+      "kind": "decor",
+      "zones": "A/I",
+      "dims": [
+        1.6,
+        0.4,
+        2
+      ],
+      "source": "07"
+    },
+    {
+      "id": "ECO-001",
+      "name": "兽栏木栅栏",
+      "kind": "fence",
+      "zones": "J",
+      "dims": [
+        3.6,
+        0.2,
+        1.7
+      ],
+      "source": "18"
+    },
+    {
+      "id": "ECO-002",
+      "name": "兽舍简木屋架",
+      "kind": "frame",
+      "zones": "J",
+      "dims": [
+        6,
+        4,
+        3.6
+      ],
+      "source": "18"
+    },
+    {
+      "id": "ECO-003",
+      "name": "石砌饮水槽",
+      "kind": "pool",
+      "zones": "J",
+      "dims": [
+        2.4,
+        0.8,
+        0.7
+      ],
+      "source": "18"
+    },
+    {
+      "id": "ECO-004",
+      "name": "灵兽岩石栖地",
+      "kind": "rock",
+      "zones": "J",
+      "dims": [
+        6,
+        4,
+        2
+      ],
+      "source": "18"
+    },
+    {
+      "id": "ECO-005",
+      "name": "饲草槽木架",
+      "kind": "crate",
+      "zones": "J",
+      "dims": [
+        2.2,
+        0.8,
+        1
+      ],
+      "source": "18"
+    },
+    {
+      "id": "ECO-006",
+      "name": "巡护岗亭",
+      "kind": "frame",
+      "zones": "J",
+      "dims": [
+        4,
+        4,
+        4.8
+      ],
+      "source": "18"
+    },
+    {
+      "id": "MIN-001",
+      "name": "矿洞支撑木梁",
+      "kind": "frame",
+      "zones": "H",
+      "dims": [
+        3.6,
+        0.45,
+        3
+      ],
+      "source": "17"
+    },
+    {
+      "id": "MIN-002",
+      "name": "矿洞钢轨直段",
+      "kind": "beam",
+      "zones": "H",
+      "dims": [
+        4,
+        0.15,
+        0.1
+      ],
+      "source": "17"
+    },
+    {
+      "id": "MIN-003",
+      "name": "木质矿车",
+      "kind": "machine",
+      "zones": "H",
+      "dims": [
+        2.2,
+        1.2,
+        1.3
+      ],
+      "source": "17"
+    },
+    {
+      "id": "MIN-004",
+      "name": "碎矿石料堆",
+      "kind": "rock",
+      "zones": "H",
+      "dims": [
+        4,
+        3,
+        1.8
+      ],
+      "source": "17"
+    },
+    {
+      "id": "MIN-005",
+      "name": "采石绞盘卷扬",
+      "kind": "machine",
+      "zones": "H",
+      "dims": [
+        2,
+        1.8,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "MIN-006",
+      "name": "矿洞外边坡护壁",
+      "kind": "wall",
+      "zones": "H",
+      "dims": [
+        4,
+        0.6,
+        3
+      ],
+      "source": "17"
+    },
+    {
+      "id": "FX-001",
+      "name": "古铜悬灯",
+      "kind": "decor",
+      "zones": "A/B/C/E/H",
+      "dims": [
+        0.45,
+        0.45,
+        0.8
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "FX-002",
+      "name": "布幡旗帜",
+      "kind": "decor",
+      "zones": "A/B/H/I",
+      "dims": [
+        0.8,
+        0.05,
+        3
+      ],
+      "source": "01/02/07"
+    },
+    {
+      "id": "FX-003",
+      "name": "陈旧木匾额",
+      "kind": "board",
+      "zones": "A/B/E",
+      "dims": [
+        3.6,
+        0.2,
+        0.9
+      ],
+      "source": "01/02/03"
+    },
+    {
+      "id": "FX-004",
+      "name": "洞府弱阵纹环",
+      "kind": "array",
+      "zones": "F",
+      "dims": [
+        4,
+        0.08,
+        4
+      ],
+      "source": "09"
+    },
+    {
+      "id": "FX-005",
+      "name": "刻纹古铜边饰",
+      "kind": "decor",
+      "zones": "A/B/E/H",
+      "dims": [
+        0.6,
+        0.05,
+        0.6
+      ],
+      "source": "01/03"
+    },
+    {
+      "id": "NPC-001",
+      "name": "外门弟子角色白模",
+      "kind": "actor",
+      "zones": "A/B/C/D/E/F/H/I",
+      "dims": [
+        0.6,
+        0.4,
+        1.75
+      ],
+      "source": "01/04"
+    },
+    {
+      "id": "NPC-002",
+      "name": "内门弟子角色白模",
+      "kind": "actor",
+      "zones": "B/C/E/F/I",
+      "dims": [
+        0.6,
+        0.4,
+        1.75
+      ],
+      "source": "01/03"
+    },
+    {
+      "id": "NPC-003",
+      "name": "长老角色白模",
+      "kind": "actor",
+      "zones": "B/E/F",
+      "dims": [
+        0.65,
+        0.45,
+        1.75
+      ],
+      "source": "03"
+    },
+    {
+      "id": "NPC-004",
+      "name": "货运工匠角色白模",
+      "kind": "actor",
+      "zones": "A/D/H",
+      "dims": [
+        0.7,
+        0.5,
+        1.75
+      ],
+      "source": "05/10"
+    },
+    {
+      "id": "NPC-005",
+      "name": "巡逻守卫角色白模",
+      "kind": "actor",
+      "zones": "A/I",
+      "dims": [
+        0.7,
+        0.5,
+        1.75
+      ],
+      "source": "02/07"
+    },
+    {
+      "id": "NPC-006",
+      "name": "灵兽四足骨架白模",
+      "kind": "actor",
+      "zones": "J",
+      "dims": [
+        1.6,
+        0.6,
+        1.1
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-ED01",
+      "name": "殿堂石基",
+      "kind": "plinth",
+      "zones": "E",
+      "dims": [
+        12,
+        8,
+        0.6
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED02",
+      "name": "柱网单元",
+      "kind": "frame",
+      "zones": "E",
+      "dims": [
+        3.6,
+        3.6,
+        2.4
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED03",
+      "name": "穿枋 / 大梁",
+      "kind": "beam",
+      "zones": "E",
+      "dims": [
+        3.6,
+        0.3,
+        0.4
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED04",
+      "name": "墙板 / 格窗",
+      "kind": "wall",
+      "zones": "E",
+      "dims": [
+        3.6,
+        3,
+        2.4
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED05",
+      "name": "檩椽屋架",
+      "kind": "roof",
+      "zones": "E",
+      "dims": [
+        6,
+        4,
+        2.4
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED06",
+      "name": "双坡灰瓦顶",
+      "kind": "roof",
+      "zones": "E",
+      "dims": [
+        6,
+        4,
+        2.4
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED07",
+      "name": "讲台木案",
+      "kind": "desk",
+      "zones": "E",
+      "dims": [
+        2.4,
+        1,
+        0.8
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED08",
+      "name": "弟子座席",
+      "kind": "bench",
+      "zones": "E",
+      "dims": [
+        0.8,
+        1.2,
+        2.4
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED09",
+      "name": "典籍架",
+      "kind": "shelf",
+      "zones": "E",
+      "dims": [
+        2.4,
+        0.45,
+        2.4
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-ED10",
+      "name": "廊柱 / 院墙",
+      "kind": "wall",
+      "zones": "E",
+      "dims": [
+        3.6,
+        0.3,
+        2.8
+      ],
+      "source": "11"
+    },
+    {
+      "id": "SUP-GV01",
+      "name": "行政院墙",
+      "kind": "wall",
+      "zones": "B",
+      "dims": [
+        3.6,
+        0.3,
+        2.6
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV02",
+      "name": "院门 / 门楼",
+      "kind": "gate",
+      "zones": "B",
+      "dims": [
+        3.6,
+        2.8,
+        2.4
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV03",
+      "name": "办事柜台",
+      "kind": "desk",
+      "zones": "B",
+      "dims": [
+        2.4,
+        0.75,
+        1.1
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV04",
+      "name": "任务公告栏",
+      "kind": "board",
+      "zones": "B",
+      "dims": [
+        2.4,
+        2.2,
+        2.4
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV05",
+      "name": "卷宗档案柜",
+      "kind": "shelf",
+      "zones": "B",
+      "dims": [
+        1.8,
+        0.5,
+        2.2
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV06",
+      "name": "议事厅柱网",
+      "kind": "frame",
+      "zones": "B",
+      "dims": [
+        3.6,
+        3.6,
+        2.8
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV07",
+      "name": "案桌与座席",
+      "kind": "desk",
+      "zones": "B",
+      "dims": [
+        2.4,
+        1.2,
+        2.4
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV08",
+      "name": "隔断屏风",
+      "kind": "wall",
+      "zones": "B",
+      "dims": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV09",
+      "name": "门禁铜锁",
+      "kind": "decor",
+      "zones": "B",
+      "dims": [
+        0.3,
+        0.5,
+        2.4
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-GV10",
+      "name": "廊道转角",
+      "kind": "frame",
+      "zones": "B",
+      "dims": [
+        3.6,
+        3.6,
+        2.4
+      ],
+      "source": "12"
+    },
+    {
+      "id": "SUP-IN01",
+      "name": "柱础与地砖",
+      "kind": "plinth",
+      "zones": "B",
+      "dims": [
+        0.6,
+        0.6,
+        0.3
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN02",
+      "name": "梁架剖面",
+      "kind": "frame",
+      "zones": "B",
+      "dims": [
+        3.6,
+        3.6,
+        2.4
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN03",
+      "name": "楼板与楼梯",
+      "kind": "stairs",
+      "zones": "B",
+      "dims": [
+        3.6,
+        3.6,
+        2.8
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN04",
+      "name": "双面书架",
+      "kind": "shelf",
+      "zones": "B",
+      "dims": [
+        2.4,
+        0.6,
+        2.4
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN05",
+      "name": "藏书柜 / 箱",
+      "kind": "shelf",
+      "zones": "B",
+      "dims": [
+        1.2,
+        0.6,
+        1.5
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN06",
+      "name": "木案 / 讲桌",
+      "kind": "desk",
+      "zones": "B",
+      "dims": [
+        1.8,
+        0.9,
+        0.8
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN07",
+      "name": "蒲团 / 坐席",
+      "kind": "bench",
+      "zones": "B",
+      "dims": [
+        0.7,
+        0.7,
+        2.4
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN08",
+      "name": "窗格模块",
+      "kind": "window",
+      "zones": "B",
+      "dims": [
+        1.2,
+        1.8,
+        2.4
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN09",
+      "name": "屏风隔断",
+      "kind": "wall",
+      "zones": "B",
+      "dims": [
+        2.4,
+        2.3,
+        2.4
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-IN10",
+      "name": "铜灯 / 烛台",
+      "kind": "decor",
+      "zones": "B",
+      "dims": [
+        0.4,
+        0.7,
+        2.4
+      ],
+      "source": "13"
+    },
+    {
+      "id": "SUP-AR01",
+      "name": "绘符书案",
+      "kind": "desk",
+      "zones": "H",
+      "dims": [
+        1.8,
+        0.8,
+        0.8
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR02",
+      "name": "笔墨架",
+      "kind": "shelf",
+      "zones": "H",
+      "dims": [
+        1.2,
+        0.6,
+        1.6
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR03",
+      "name": "纸卷 / 符纸柜",
+      "kind": "shelf",
+      "zones": "H",
+      "dims": [
+        1.2,
+        0.6,
+        1.8
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR04",
+      "name": "刻阵石台",
+      "kind": "plinth",
+      "zones": "H",
+      "dims": [
+        2,
+        2,
+        0.75
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR05",
+      "name": "刻纹刀具台",
+      "kind": "desk",
+      "zones": "H",
+      "dims": [
+        1.4,
+        0.7,
+        2.4
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR06",
+      "name": "试验阵环",
+      "kind": "array",
+      "zones": "H",
+      "dims": [
+        3,
+        3,
+        1
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR07",
+      "name": "灵石检验架",
+      "kind": "shelf",
+      "zones": "H",
+      "dims": [
+        1.2,
+        0.6,
+        1.7
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR08",
+      "name": "通风窗 / 帘",
+      "kind": "window",
+      "zones": "H",
+      "dims": [
+        1.2,
+        1.8,
+        2.4
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR09",
+      "name": "耐火隔墙",
+      "kind": "wall",
+      "zones": "H",
+      "dims": [
+        3.6,
+        0.3,
+        3
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-AR10",
+      "name": "材料分类箱",
+      "kind": "crate",
+      "zones": "H",
+      "dims": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "source": "14"
+    },
+    {
+      "id": "SUP-MD01",
+      "name": "诊疗卧榻",
+      "kind": "bench",
+      "zones": "C",
+      "dims": [
+        2,
+        1,
+        0.65
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD02",
+      "name": "药柜 / 药架",
+      "kind": "shelf",
+      "zones": "C",
+      "dims": [
+        1.8,
+        0.45,
+        2.2
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD03",
+      "name": "隔断帘架",
+      "kind": "frame",
+      "zones": "C",
+      "dims": [
+        2.4,
+        2.2,
+        2.4
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD04",
+      "name": "煎药灶",
+      "kind": "furnace",
+      "zones": "C",
+      "dims": [
+        1.8,
+        0.9,
+        1.4
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD05",
+      "name": "木浴桶",
+      "kind": "barrel",
+      "zones": "C",
+      "dims": [
+        1.2,
+        1.2,
+        1
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD06",
+      "name": "蓄水缸",
+      "kind": "barrel",
+      "zones": "C",
+      "dims": [
+        1,
+        1,
+        1
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD07",
+      "name": "洗浴排水沟",
+      "kind": "channel",
+      "zones": "C",
+      "dims": [
+        4,
+        0.45,
+        0.3
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD08",
+      "name": "通风格窗",
+      "kind": "window",
+      "zones": "C",
+      "dims": [
+        1.2,
+        1.2,
+        2.4
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD09",
+      "name": "病房院墙",
+      "kind": "wall",
+      "zones": "C",
+      "dims": [
+        3.6,
+        2.6,
+        2.4
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-MD10",
+      "name": "担架 / 药盆",
+      "kind": "decor",
+      "zones": "C",
+      "dims": [
+        2.1,
+        0.7,
+        2.4
+      ],
+      "source": "15"
+    },
+    {
+      "id": "SUP-FS01",
+      "name": "石砌灶台",
+      "kind": "furnace",
+      "zones": "C",
+      "dims": [
+        2.4,
+        0.9,
+        1
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS02",
+      "name": "大型木桌",
+      "kind": "desk",
+      "zones": "C",
+      "dims": [
+        2.4,
+        0.9,
+        0.8
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS03",
+      "name": "长凳",
+      "kind": "bench",
+      "zones": "C",
+      "dims": [
+        2.4,
+        0.35,
+        0.45
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS04",
+      "name": "粮仓架台",
+      "kind": "plinth",
+      "zones": "C",
+      "dims": [
+        3.6,
+        2.4,
+        0.6
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS05",
+      "name": "米粮陶缸",
+      "kind": "barrel",
+      "zones": "C",
+      "dims": [
+        0.9,
+        0.9,
+        1
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS06",
+      "name": "晾晒/储物架",
+      "kind": "shelf",
+      "zones": "C",
+      "dims": [
+        3.6,
+        1.2,
+        2.3
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS07",
+      "name": "木水槽",
+      "kind": "channel",
+      "zones": "C",
+      "dims": [
+        2.4,
+        0.6,
+        0.7
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS08",
+      "name": "烟囱/火墙",
+      "kind": "furnace",
+      "zones": "C",
+      "dims": [
+        0.75,
+        0.75,
+        4
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS09",
+      "name": "后勤小推车",
+      "kind": "cart",
+      "zones": "C",
+      "dims": [
+        1.6,
+        0.9,
+        2.4
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-FS10",
+      "name": "垃圾分类槽",
+      "kind": "crate",
+      "zones": "C",
+      "dims": [
+        1.2,
+        0.8,
+        0.7
+      ],
+      "source": "16"
+    },
+    {
+      "id": "SUP-MN01",
+      "name": "岩壁矿洞入口",
+      "kind": "cave",
+      "zones": "H",
+      "dims": [
+        3.5,
+        3,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN02",
+      "name": "木支护门架",
+      "kind": "frame",
+      "zones": "H",
+      "dims": [
+        3,
+        3,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN03",
+      "name": "矿车 / 木轮",
+      "kind": "cart",
+      "zones": "H",
+      "dims": [
+        2,
+        1.2,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN04",
+      "name": "运输轨道",
+      "kind": "beam",
+      "zones": "H",
+      "dims": [
+        2,
+        0.3,
+        2.8
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN05",
+      "name": "石料堆体",
+      "kind": "rock",
+      "zones": "H",
+      "dims": [
+        2,
+        6,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN06",
+      "name": "分拣工作台",
+      "kind": "desk",
+      "zones": "H",
+      "dims": [
+        2.4,
+        0.8,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN07",
+      "name": "矿料仓箱",
+      "kind": "crate",
+      "zones": "H",
+      "dims": [
+        1.2,
+        1.2,
+        0.9
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN08",
+      "name": "支挡土墙",
+      "kind": "wall",
+      "zones": "H",
+      "dims": [
+        4,
+        1.6,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN09",
+      "name": "坡地护栏",
+      "kind": "fence",
+      "zones": "H",
+      "dims": [
+        3,
+        0.3,
+        2.8
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-MN10",
+      "name": "绞盘 / 卷扬",
+      "kind": "machine",
+      "zones": "H",
+      "dims": [
+        1.6,
+        1.2,
+        2.4
+      ],
+      "source": "17"
+    },
+    {
+      "id": "SUP-BE01",
+      "name": "木围栏直段",
+      "kind": "fence",
+      "zones": "J",
+      "dims": [
+        3,
+        1.6,
+        2.4
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE02",
+      "name": "围栏转角",
+      "kind": "fence",
+      "zones": "J",
+      "dims": [
+        1,
+        1,
+        3
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE03",
+      "name": "双扇围栏门",
+      "kind": "gate",
+      "zones": "J",
+      "dims": [
+        2.4,
+        1.7,
+        2.4
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE04",
+      "name": "遮雨栖棚",
+      "kind": "roof",
+      "zones": "J",
+      "dims": [
+        6,
+        4,
+        3.5
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE05",
+      "name": "石砌饮水槽",
+      "kind": "channel",
+      "zones": "J",
+      "dims": [
+        2.4,
+        0.8,
+        0.6
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE06",
+      "name": "饲料木槽",
+      "kind": "crate",
+      "zones": "J",
+      "dims": [
+        2,
+        0.6,
+        0.65
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE07",
+      "name": "草料储架",
+      "kind": "shelf",
+      "zones": "J",
+      "dims": [
+        2,
+        1.2,
+        2
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE08",
+      "name": "巡护小亭",
+      "kind": "frame",
+      "zones": "J",
+      "dims": [
+        3.6,
+        3.6,
+        4
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE09",
+      "name": "林道指路木牌",
+      "kind": "board",
+      "zones": "J",
+      "dims": [
+        1.5,
+        2.2,
+        2.4
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-BE10",
+      "name": "兽卧岩石簇",
+      "kind": "rock",
+      "zones": "J",
+      "dims": [
+        3,
+        6,
+        2.4
+      ],
+      "source": "18"
+    },
+    {
+      "id": "SUP-WT01",
+      "name": "石砌蓄水池",
+      "kind": "pool",
+      "zones": "D",
+      "dims": [
+        8,
+        8,
+        1.6
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT02",
+      "name": "直线灌溉沟",
+      "kind": "channel",
+      "zones": "D",
+      "dims": [
+        4,
+        0.6,
+        0.4
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT03",
+      "name": "渠弯头 / 三通",
+      "kind": "channel",
+      "zones": "D",
+      "dims": [
+        2,
+        2,
+        0.3
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT04",
+      "name": "可调木水闸",
+      "kind": "gate",
+      "zones": "D",
+      "dims": [
+        0.8,
+        1.2,
+        2.4
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT05",
+      "name": "溪岸挡墙",
+      "kind": "wall",
+      "zones": "D",
+      "dims": [
+        4,
+        1.2,
+        2.4
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT06",
+      "name": "跌水 / 小瀑布",
+      "kind": "water",
+      "zones": "D",
+      "dims": [
+        0.6,
+        2,
+        2.4
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT07",
+      "name": "检修小平台",
+      "kind": "plinth",
+      "zones": "D",
+      "dims": [
+        2,
+        2,
+        0.3
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT08",
+      "name": "引水石槽",
+      "kind": "channel",
+      "zones": "D",
+      "dims": [
+        3,
+        0.5,
+        0.4
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT09",
+      "name": "井盖与滤网",
+      "kind": "decor",
+      "zones": "D",
+      "dims": [
+        1.2,
+        1.2,
+        2.4
+      ],
+      "source": "19"
+    },
+    {
+      "id": "SUP-WT10",
+      "name": "雨水导流槽",
+      "kind": "channel",
+      "zones": "D",
+      "dims": [
+        4,
+        0.4,
+        0.3
+      ],
+      "source": "19"
+    }
+  ]
+}
